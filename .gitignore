@@ -1,0 +1,4 @@
+node_modules/
+tests/pdfs/*.pdf
+*.log
+subproof.zip

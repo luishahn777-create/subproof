@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SubProof — certificate requirement checker</title>
+<link rel="stylesheet" href="/css/app.css">
+</head>
+<body>
+<header class="hd">
+  <h1>Does this certificate meet the requirement?</h1>
+  <p>Upload a certificate, describe the job, read the findings. Nothing leaves the browser.</p>
+</header>
+<main>
+  <section class="card">
+    <h2>1. Job</h2>
+    <div class="grid">
+      <label>State<select id="state">
+        <option>TX</option><option>FL</option><option>NC</option><option>NY</option><option>CA</option>
+      </select></label>
+      <label>Trade<select id="trade">
+        <option>Roofing</option><option>Electrical</option><option>Concrete</option>
+        <option>Drywall / framing</option><option>Cleaning / janitorial</option>
+      </select></label>
+      <label>Contract value<select id="value">
+        <option value="a">Under $100,000</option>
+        <option value="b" selected>$100,000 – $1M</option>
+        <option value="c">$1M – $5M</option>
+        <option value="d">Over $5M</option>
+      </select></label>
+      <label>Tier<select id="tier">
+        <option value="p">Tier 1</option><option value="s">Tier 2 or deeper</option>
+      </select></label>
+    </div>
+  </section>
+  <section class="card">
+    <h2>2. Certificate</h2>
+    <input type="file" id="file" accept="application/pdf">
+    <button id="analyse" disabled>Analyse</button>
+    <p class="hint" id="hint">Text-based PDF only. Scanned documents are not supported yet.</p>
+  </section>
+  <section id="out" hidden></section>
+</main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script type="module" src="/js/ui/app.js"></script>
+</body>
+</html>

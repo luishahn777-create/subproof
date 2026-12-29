@@ -1,0 +1,30 @@
+:root{--ink:#0f1a2b;--mute:#5b6b83;--line:#e2e8f0;--bg:#f7f9fc;--acc:#1d4ed8}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}
+.hd{background:#0e1c30;color:#fff;padding:28px 20px}
+.hd h1{margin:0 0 6px;font-size:22px}
+.hd p{margin:0;color:#a9bdd6;font-size:13px}
+main{max-width:760px;margin:0 auto;padding:20px}
+.card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px;margin-bottom:16px}
+.card h2{margin:0 0 10px;font-size:12px;letter-spacing:.6px;text-transform:uppercase;color:var(--mute)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+label{display:block;font-size:11px;font-weight:700;color:var(--mute);text-transform:uppercase}
+select,input[type=file]{width:100%;margin-top:4px;padding:8px;border:1px solid #cbd5e1;border-radius:8px;font:inherit;background:#f8fafc}
+button{margin-top:10px;padding:11px 18px;border:0;border-radius:9px;background:var(--acc);color:#fff;font-weight:800;font:inherit;cursor:pointer}
+button:disabled{opacity:.5;cursor:default}
+.hint{font-size:12px;color:var(--mute);margin:8px 0 0}
+.verdict{font-weight:900;text-transform:uppercase;letter-spacing:.5px;padding:10px;border-radius:9px;margin-bottom:12px}
+.v-verified{background:#dcfce7;color:#15803d}
+.v-review{background:#fef3c7;color:#b45309}
+.v-non{background:#fee2e2;color:#b91c1c}
+.v-na{background:#e2e8f0;color:#334155}
+.sec{font-size:11px;font-weight:900;text-transform:uppercase;letter-spacing:.5px;color:var(--mute);margin:14px 0 4px}
+.f{padding:6px 0 6px 16px;position:relative;border-bottom:1px dashed var(--line);font-size:14px}
+.f::before{content:"";position:absolute;left:3px;top:14px;width:7px;height:7px;border-radius:99px}
+.f.ok::before{background:#16a34a}.f.bad::before{background:#dc2626}
+.f.rev::before{background:#d97706}.f.miss::before{background:#94a3b8}
+.f em{display:block;color:#7b8798;font-size:12px;font-style:normal}
+.tag{font-size:10px;font-weight:900;text-transform:uppercase;background:#fef3c7;color:#b45309;padding:1px 5px;border-radius:4px;margin-left:6px}
+.disc{font-size:12px;color:var(--mute);background:#f1f5f9;border-left:3px solid #94a3b8;padding:10px;border-radius:0 8px 8px 0;margin-top:12px}
+pre{background:#0e1c30;color:#c9d8ea;padding:10px;border-radius:8px;overflow:auto;font-size:11px;max-height:260px}
+@media (max-width:520px){.grid{grid-template-columns:1fr}.hd h1{font-size:18px}}

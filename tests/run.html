@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>SubProof tier C — browser upload harness</title>
+<link rel="stylesheet" href="/css/app.css">
+</head>
+<body>
+<header class="hd"><h1>Tier C — upload to report</h1>
+<p>Generates a PDF per fixture, parses it through pdf.js, runs the engine, asserts fields and findings.</p></header>
+<main>
+  <section class="card">
+    <button id="run">Run tier C</button>
+    <p class="hint" id="summary">Not run.</p>
+    <pre id="log"></pre>
+  </section>
+</main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script type="module" src="/tests/tier-c.js"></script>
+</body>
+</html>
