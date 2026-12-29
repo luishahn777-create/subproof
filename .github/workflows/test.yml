@@ -1,0 +1,29 @@
+name: phase1
+on: [push, pull_request, workflow_dispatch]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: '20' }
+      - run: npm install --no-save pdfjs-dist@4
+      - name: Download source PDFs
+        run: |
+          mkdir -p tests/pdfs
+          curl -sSL -o tests/pdfs/r1-insureon.pdf "https://www.insureon.com/-/media/pdf-downloads/sample-acord-certificate-of-liability-insurance.pdf" || true
+          curl -sSL -o tests/pdfs/r2-fittsandgoodwin.pdf "https://fittsandgoodwin.com/wp-content/uploads/2021/12/Subcontractor-Insurance-Sample.pdf" || true
+          curl -sSL -o tests/pdfs/r3-morenovalley.pdf "https://moval.org/departments/media/pdf/SampleInsuranceCertsEndorsements.pdf" || true
+          ls -l tests/pdfs
+      - name: Tier A
+        run: node tests/unit.mjs | tee unit.log
+      - name: Tier B
+        run: DUMP=1 node tests/parser.mjs | tee parser.log
+      - name: Summary
+        if: always()
+        run: |
+          { echo '## Tier A'; cat unit.log 2>/dev/null || echo 'no log';
+            echo '## Tier B'; cat parser.log 2>/dev/null || echo 'no log'; } >> $GITHUB_STEP_SUMMARY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: logs, path: '*.log' }
