@@ -231,8 +231,9 @@ export function buildContractProfilePayload(profile) {
   const source = sanitizeBoundedString(profile.source, 180);
   if (!source) throw new Error('Contract reference is required.');
   const effectiveDate = profile.effectiveDate || null;
+  if (effectiveDate !== null && typeof effectiveDate !== 'string') throw new Error('Contract effective date must be a string.');
   if (effectiveDate !== null) {
-    const parsed = /^\\d{4}-\\d{2}-\\d{2}$/.test(effectiveDate) ? new Date(`${effectiveDate}T00:00:00Z`) : null;
+    const parsed = /^\d{4}-\d{2}-\d{2}$/.test(effectiveDate) ? new Date(`${effectiveDate}T00:00:00Z`) : null;
     if (!parsed || Number.isNaN(parsed.getTime()) || parsed.toISOString().slice(0, 10) !== effectiveDate) {
       throw new Error('Contract effective date must be a real YYYY-MM-DD date.');
     }
