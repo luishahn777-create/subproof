@@ -155,7 +155,7 @@ export function createDemoClient(user) {
     const me = store.users[`${tenantId}/${uid}`];
     if (!me || !me.isActive) return [];
     return Object.entries(store.projects)
-      .filter(([, p]) => p.tenantId === tenantId)
+      .filter(([, p]) => p.tenantId === tenantId && (me.role === 'owner' || (Array.isArray(p.assignedUserIds) && p.assignedUserIds.includes(uid))))
       .map(([k, p]) => ({ id: k.split('/')[1], ...p }));
   }
 
@@ -173,6 +173,7 @@ export function createDemoClient(user) {
       valueBand: input.valueBand,
       tier: input.tier,
       contractProfile: input.contractProfile || null,
+      assignedUserIds: [uid],
       status: 'active',
       createdBy: uid,
       createdAt: ts,
@@ -181,6 +182,19 @@ export function createDemoClient(user) {
     store.projects[`${tenantId}/${id}`] = data;
     saveStore(store);
     return { id, ...data };
+  }
+
+  async function updateProjectAccess(tenantId, projectId, userIds) {
+    const store = loadStore();
+    const me = store.users[`${tenantId}/${uid}`];
+    if (!me || !me.isActive || me.role !== 'owner') throw new Error('Only the workspace owner can manage project access.');
+    const project = store.projects[`${tenantId}/${projectId}`];
+    if (!project) throw new Error('Project not found.');
+    const ids = [...new Set(userIds || [])];
+    if (ids.length < 1 || ids.length > 30 || !ids.includes(project.createdBy)) throw new Error('Project access must include its creator and contain 1–30 members.');
+    for (const id of ids) { const member = store.users[`${tenantId}/${id}`]; if (!member || !member.isActive) throw new Error(`Only active workspace members can be assigned: ${id}`); }
+    project.assignedUserIds = ids; project.updatedAt = nowIso(); saveStore(store);
+    return { id: projectId, ...project };
   }
 
   async function saveProjectContractRequirements(tenantId, projectId, profile) {
@@ -245,13 +259,13 @@ export function createDemoClient(user) {
     return { id, ...data };
   }
 
-  async function listAnalysisSummaries(tenantId, { pageSize = 20, cursor = null } = {}) {
+  async function listAnalysisSummaries(tenantId, { pageSize = 20, cursor = null, projectIds = null } = {}) {
     const store = loadStore();
     const me = store.users[`${tenantId}/${uid}`];
     if (!me || !me.isActive) return { items: [], nextCursor: null, hasMore: false };
     const size = Math.max(1, Math.min(50, Math.floor(Number(pageSize) || 20)));
     const ordered = Object.entries(store.analysisSummaries)
-      .filter(([, s]) => s.tenantId === tenantId)
+      .filter(([, s]) => s.tenantId === tenantId && (!Array.isArray(projectIds) || projectIds.includes(s.projectId)))
       .map(([id, s]) => ({ id, ...s }))
       .sort((a, b) => {
         const byDate = String(b.createdAt).localeCompare(String(a.createdAt));
@@ -290,13 +304,13 @@ export function createDemoClient(user) {
     return { id, ...data };
   }
 
-  async function listReportMetadata(tenantId, { pageSize = 12, cursor = null } = {}) {
+  async function listReportMetadata(tenantId, { pageSize = 12, cursor = null, projectIds = null } = {}) {
     const store = loadStore();
     const me = store.users[`${tenantId}/${uid}`];
     if (!me || !me.isActive) return { items: [], nextCursor: null, hasMore: false };
     const size = Math.max(1, Math.min(50, Math.floor(Number(pageSize) || 12)));
     const ordered = Object.entries(store.reportMetadata)
-      .filter(([, r]) => r.tenantId === tenantId)
+      .filter(([, r]) => r.tenantId === tenantId && (!Array.isArray(projectIds) || projectIds.includes(r.projectId)))
       .map(([id, r]) => ({ id, ...r }))
       .sort((a, b) => {
         const byDate = String(b.generatedAt).localeCompare(String(a.generatedAt));
@@ -326,6 +340,7 @@ export function createDemoClient(user) {
     listProjects,
     createProject,
     saveProjectContractRequirements,
+    updateProjectAccess,
     listSubcontractors,
     createSubcontractor,
     saveAnalysisSummary,
