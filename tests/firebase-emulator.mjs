@@ -316,7 +316,7 @@ try {
     projectId: PROJECT_ID,
     firestore: { host: FIRESTORE_HOST.split(':')[0], port: Number(FIRESTORE_HOST.split(':')[1]), rules }
   });
-  await runAuthEmulatorTests();
+  await test('Firebase Auth Emulator: sign-up, sign-in, email verification, and password reset', runAuthEmulatorTests);
   await runFirestoreRulesTests();
 } finally {
   if (env) await env.cleanup();

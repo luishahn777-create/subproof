@@ -14,7 +14,7 @@
 - Real-PDF parser suite: `node tests/parser.mjs` (or `npm run test:parser` for full text dump)
 - Browser harnesses (while `npm run dev` is running): `/tests/run.html` (Tier C) and `/tests/m2-browser.html` (OCR + report smoke)
 
-## Cloudflare Pages (recommended static deployment)
+## Firebase Emulator Tests (M3.1)\n\nThe Auth and Firestore emulator tests run locally without touching the production Firebase project:\n\n    npm install\n    npm run test:firebase-emulator\n\nThe command starts local Auth (port 9099) and Firestore (port 8080) emulators, runs `tests/firebase-emulator.mjs`, then stops them. Test users and documents exist only in the local emulators. Java is required by the Firebase Emulator Suite.\n\nThis validates emulator behavior only. It does not publish `firestore.rules`, change Firebase Console settings, or prove that the live Firebase project has matching rules.\n\n## Cloudflare Pages (recommended static deployment)
 
 The repository now has a dedicated static build. It copies only the browser app and the exact self-hosted PDF.js, Tesseract.js, language, and jsPDF runtime files into `dist/`; it does not expose the Node server, tests, or `node_modules/`.
 

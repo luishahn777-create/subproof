@@ -57,12 +57,13 @@ See [DEPLOY.md](DEPLOY.md) for deployment details.
 - `npm run test:regressions` — 38 regression cases
 - `npm run test:m2` — OCR, provenance, report export, offline asset checks
 - `npm run test:m3` — Auth state, Firestore schema, tenant isolation, and UI integration checks
+- `npm run test:firebase-emulator` — Firebase Auth sign-up/sign-in/email verification/password reset plus Firestore security-rule integration tests against local emulators (no production Firebase writes)
 - `npm run test:packaging` — deterministic ZIP, exclusion, extraction, and server smoke tests
 - `npm run test:static-build` — Cloudflare Pages output and runtime-asset checks
 - `npm run test:parser` — real-PDF parser cases; CI downloads three public sample PDFs and verifies their signatures
 - Browser harnesses: `/tests/run.html` and `/tests/m2-browser.html`
 
-Latest validated CI run before this README refresh: 31 unit, 38 regression, 14 M2, 8 M3, 5 packaging, 3 real-PDF parser cases, and 28 static-build assets all passed.
+The Firebase emulator suite is a local integration test; it does not verify the live Firebase project's deployed rules, production Auth settings, or real customer accounts.
 
 ## Not yet production-complete
 
