@@ -428,25 +428,64 @@ async function runFirestoreRulesTests() {
   });
 
   await test('analysis summaries and report metadata are tenant-scoped, minimized, and immutable', async () => {
-    await seedTenant();
+    await seedTenant({ extraUsers: [
+      { uid: 'member_1', email: 'member@example.test', role: 'member' },
+      { uid: 'member_unassigned', email: 'unassigned@example.test', role: 'member' },
+      { uid: 'viewer_1', email: 'viewer@example.test', role: 'viewer' }
+    ] });
     const owner = ownerDb();
+    const projectRef = doc(owner, 'tenants/ws_owner_1/projects/proj_1');
+    await assertSucceeds(updateDoc(projectRef, { assignedUserIds: ['owner_1', 'member_1', 'viewer_1'], updatedAt: serverTimestamp() }));
+    await assertSucceeds(setDoc(doc(owner, 'tenants/ws_owner_1/projects/proj_1/subcontractors/sub_other'), {
+      tenantId: 'ws_owner_1', projectId: 'proj_1', name: 'Other Sub',
+      trade: 'HVAC', tier: 'p', status: 'active', latestVerdict: 'none',
+      createdBy: 'owner_1', createdAt: serverTimestamp(), updatedAt: serverTimestamp()
+    }));
+
     const summaryRef = doc(owner, 'analysisSummaries', 'sum_1');
     await assertSucceeds(setDoc(summaryRef, validSummary()));
     await assertFails(updateDoc(summaryRef, { verdict: 'verified' }));
     await assertFails(getDoc(doc(userDb('outsider_1', 'outsider@example.test'), 'analysisSummaries/sum_1')));
-    await assertFails(getDoc(doc(userDb('member_1', 'member@example.test'), 'analysisSummaries/sum_1')));
+    await assertFails(getDoc(doc(userDb('member_unassigned', 'unassigned@example.test'), 'analysisSummaries/sum_1')));
 
+    // Missing required key and same-size swapped unknown key must both be rejected
     const dirty = { ...validSummary(), rawText: 'PRIVATE OCR CONTENT' };
     await assertFails(setDoc(doc(owner, 'analysisSummaries', 'sum_dirty'), dirty));
+    const missingKey = { ...validSummary() };
+    delete missingKey.contractProfileSnapshot;
+    await assertFails(setDoc(doc(owner, 'analysisSummaries', 'sum_missing_key'), missingKey));
+    const swappedKey = { ...missingKey, extraEvil: 'nope' };
+    await assertFails(setDoc(doc(owner, 'analysisSummaries', 'sum_swapped_key'), swappedKey));
+
     const invalidSnapshot = { ...validSummary(), contractProfileSnapshot: { enabled: true, source: 'Agreement', effectiveDate: null, limits: { glEach: -1, glAgg: 2000000, umb: 0 }, endorsements: ['ai'] } };
     await assertFails(setDoc(doc(owner, 'analysisSummaries', 'sum_bad_snapshot'), invalidSnapshot));
+
+    // Exact previously-failing case: owner creating analysisSummary with full contractProfileSnapshot
     const validSnapshot = { ...validSummary(), contractProfileSnapshot: { enabled: true, source: 'Agreement Section 12.4', effectiveDate: '2026-11-01', limits: { glEach: 1000000, glAgg: 2000000, umb: 3000000 }, endorsements: ['ai', 'wos'] } };
     await assertSucceeds(setDoc(doc(owner, 'analysisSummaries', 'sum_snapshot'), validSnapshot));
 
+    // Heavier branch: assigned member creating analysisSummary with full contractProfileSnapshot
+    const member = userDb('member_1', 'member@example.test');
+    const unassigned = userDb('member_unassigned', 'unassigned@example.test');
+    const viewer = userDb('viewer_1', 'viewer@example.test');
+    await assertSucceeds(setDoc(doc(member, 'analysisSummaries', 'sum_member_snapshot'), { ...validSnapshot, createdBy: 'member_1' }));
+    await assertFails(setDoc(doc(unassigned, 'analysisSummaries', 'sum_unassigned_snapshot'), { ...validSnapshot, createdBy: 'member_unassigned' }));
+    await assertFails(setDoc(doc(viewer, 'analysisSummaries', 'sum_viewer_snapshot'), { ...validSnapshot, createdBy: 'viewer_1' }));
+
+    // reportMetadata create (empty summaryId + valid linked summaryId + denied cases)
     await assertSucceeds(setDoc(doc(owner, 'reportMetadata', 'rpt_1'), validReport()));
+    await assertSucceeds(setDoc(doc(member, 'reportMetadata', 'rpt_linked'), { ...validReport(), createdBy: 'member_1', summaryId: 'sum_member_snapshot' }));
+    await assertFails(setDoc(doc(member, 'reportMetadata', 'rpt_missing_sum'), { ...validReport(), createdBy: 'member_1', summaryId: 'sum_does_not_exist' }));
+    await assertFails(setDoc(doc(member, 'reportMetadata', 'rpt_wrong_sub'), { ...validReport(), createdBy: 'member_1', subId: 'sub_other', summaryId: 'sum_member_snapshot' }));
+    const missingRptKey = { ...validReport(), createdBy: 'member_1' };
+    delete missingRptKey.verdict;
+    await assertFails(setDoc(doc(member, 'reportMetadata', 'rpt_missing_key'), missingRptKey));
+    await assertFails(setDoc(doc(unassigned, 'reportMetadata', 'rpt_unassigned'), { ...validReport(), createdBy: 'member_unassigned' }));
+    await assertFails(setDoc(doc(viewer, 'reportMetadata', 'rpt_viewer'), { ...validReport(), createdBy: 'viewer_1' }));
+
     await assertFails(updateDoc(doc(owner, 'reportMetadata', 'rpt_1'), { filename: 'changed.pdf' }));
     await assertFails(getDoc(doc(userDb('outsider_1', 'outsider@example.test'), 'reportMetadata/rpt_1')));
-    await assertFails(getDoc(doc(userDb('member_1', 'member@example.test'), 'reportMetadata/rpt_1')));
+    await assertFails(getDoc(doc(unassigned, 'reportMetadata/rpt_1')));
   });
 
   await test('email and role management does not allow self-promotion to owner', async () => {
