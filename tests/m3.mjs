@@ -476,6 +476,8 @@ await test('M3 history retrieval: cursor pagination returns every tenant record 
   assert.ok(demoSrc.includes('nextCursor: hasMore && last') && demoSrc.includes('ordered.slice(Math.max(0, start)'), 'Local Demo must support the same cursor page contract');
   assert.ok(workspaceSrc.includes('data-load-more-summaries') && workspaceSrc.includes('pageSize: 20, cursor: summaryCursor'), 'Workspace must expose incremental analysis loading');
   assert.ok(workspaceSrc.includes('data-load-more-reports') && workspaceSrc.includes('pageSize: 12, cursor: reportCursor'), 'Workspace must expose incremental report loading');
+  assert.ok(workspaceSrc.includes('.filter(r => !selectedProjectId || r.projectId === selectedProjectId)') && workspaceSrc.includes('.filter(r => !selectedSubId || r.subId === selectedSubId)'), 'Report history must follow the selected project and subcontractor filters');
+  assert.ok(workspaceSrc.includes('Unknown project') && workspaceSrc.includes('Unknown subcontractor'), 'Report history must safely label records whose parent names are unavailable');
   assert.equal(firebaseConfig.firestore.indexes, 'firestore.indexes.json', 'Firebase CLI must know the composite index configuration');
 
   const analysisIndex = indexes.indexes.find(x => x.collectionGroup === 'analysisSummaries');
