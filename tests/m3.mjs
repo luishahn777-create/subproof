@@ -461,21 +461,55 @@ await test('M3 integration: all ES module imports resolve to real exports and al
   assert.equal(/\bAUTH_STATUS\b/.test(wsSrc), false, 'unused AUTH_STATUS import should be removed from workspace.js');
 });
 
-await test('M3 history retrieval: Firebase and demo return the newest tenant records first', async () => {
+await test('M3 history retrieval: cursor pagination returns every tenant record newest-first', async () => {
   const fbSrc = await readFile(`${ROOT}/js/cloud/firebase-client.js`, 'utf8');
   const demoSrc = await readFile(`${ROOT}/js/cloud/demo-store.js`, 'utf8');
+  const workspaceSrc = await readFile(`${ROOT}/js/ui/workspace.js`, 'utf8');
   const firebaseConfig = JSON.parse(await readFile(`${ROOT}/firebase.json`, 'utf8'));
   const indexes = JSON.parse(await readFile(`${ROOT}/firestore.indexes.json`, 'utf8'));
 
-  assert.ok(fbSrc.includes("where('tenantId', '==', tid), orderBy('createdAt', 'desc'), limit(50)"), 'Firebase analysis history must fetch the newest 50 tenant records');
-  assert.ok(fbSrc.includes("where('tenantId', '==', tid), orderBy('generatedAt', 'desc'), limit(50)"), 'Firebase report metadata must fetch the newest 50 tenant records');
-  assert.ok(demoSrc.includes(".sort((a, b) => String(b.createdAt).localeCompare(String(a.createdAt)))"), 'Local Demo analysis history must sort newest first');
+  assert.ok(fbSrc.includes("orderBy('createdAt', 'desc')") && fbSrc.includes("orderBy(documentId(), 'desc')"), 'Firebase history must have deterministic newest-first ordering');
+  assert.ok(fbSrc.includes('startAfter(cursor)') && fbSrc.includes('limit(size + 1)'), 'Firebase history must fetch pages using a document cursor');
+  assert.ok(fbSrc.includes('nextCursor: hasMore ? pageDocs[pageDocs.length - 1] : null'), 'Firebase must return the last page document as the next cursor');
+  assert.ok(fbSrc.includes("orderBy('generatedAt', 'desc'), limit(50)"), 'Report metadata ordering must remain newest-first');
+  assert.ok(demoSrc.includes('nextCursor: hasMore && last') && demoSrc.includes('ordered.slice(Math.max(0, start)'), 'Local Demo must support the same cursor page contract');
+  assert.ok(workspaceSrc.includes('data-load-more-summaries') && workspaceSrc.includes('pageSize: 20, cursor: summaryCursor'), 'Workspace must expose incremental loading');
   assert.equal(firebaseConfig.firestore.indexes, 'firestore.indexes.json', 'Firebase CLI must know the composite index configuration');
 
   const analysisIndex = indexes.indexes.find(x => x.collectionGroup === 'analysisSummaries');
   const reportIndex = indexes.indexes.find(x => x.collectionGroup === 'reportMetadata');
-  assert.deepEqual(analysisIndex?.fields, [{ fieldPath: 'tenantId', order: 'ASCENDING' }, { fieldPath: 'createdAt', order: 'DESCENDING' }]);
+  assert.deepEqual(analysisIndex?.fields, [
+    { fieldPath: 'tenantId', order: 'ASCENDING' },
+    { fieldPath: 'createdAt', order: 'DESCENDING' },
+    { fieldPath: '__name__', order: 'DESCENDING' }
+  ]);
   assert.deepEqual(reportIndex?.fields, [{ fieldPath: 'tenantId', order: 'ASCENDING' }, { fieldPath: 'generatedAt', order: 'DESCENDING' }]);
+
+  const user = { uid: 'pagination-owner', email: 'owner@example.test', displayName: 'Pagination Owner' };
+  const demo = createDemoClient(user);
+  const workspace = await demo.ensureDefaultWorkspace();
+  const project = await demo.createProject(workspace.tenant.id, { name: 'Pagination Project', state: 'TX', trade: 'Roofing', valueBand: 'b', tier: 'p' });
+  const subcontractor = await demo.createSubcontractor(workspace.tenant.id, project.id, { name: 'Pagination Sub', trade: 'Roofing', tier: 'p' });
+  for (let i = 0; i < 45; i++) {
+    await demo.saveAnalysisSummary({
+      tenantId: workspace.tenant.id, projectId: project.id, subId: subcontractor.id,
+      result: { verdict: 'review', confidence: 0.9, metrics: {} },
+      job: { state: 'TX', trade: 'Roofing', value: 'b', tier: 'p' },
+      pageCount: 1, pagesProcessed: 1, truncated: false, ocrUsed: false, ocrConfidence: null
+    });
+  }
+  const collected = [];
+  let cursor = null;
+  let hasMore = true;
+  while (hasMore) {
+    const page = await demo.listAnalysisSummaries(workspace.tenant.id, { pageSize: 7, cursor });
+    collected.push(...page.items);
+    cursor = page.nextCursor;
+    hasMore = page.hasMore;
+  }
+  assert.equal(collected.length, 45, 'all records must be reachable over multiple pages');
+  assert.equal(new Set(collected.map(item => item.id)).size, 45, 'pagination must not duplicate records');
+  assert.deepEqual(collected.map(item => item.createdAt), [...collected.map(item => item.createdAt)].sort().reverse(), 'all pages must stay newest-first');
 });
 
 console.log(`\nM3 tests: ${passed} passed, ${failed} failed`);

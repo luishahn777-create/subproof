@@ -62,6 +62,9 @@ export function createWorkspaceController({ getJobMeta } = {}) {
   let subcontractors = [];
   let members = [];
   let summaries = [];
+  let summaryCursor = null;
+  let summaryHasMore = false;
+  let summaryLoading = false;
   let reportMetas = [];
   let selectedProjectId = '';
   let selectedSubId = '';
@@ -269,8 +272,7 @@ export function createWorkspaceController({ getJobMeta } = {}) {
     if (summaryList) {
       const visibleSummaries = summaries
         .filter(s => !selectedProjectId || s.projectId === selectedProjectId)
-        .filter(s => !selectedSubId || s.subId === selectedSubId)
-        .slice(0, 20);
+        .filter(s => !selectedSubId || s.subId === selectedSubId);
       if (!visibleSummaries.length) {
         summaryList.innerHTML = '<p class="hint">No saved analysis summaries for this project and subcontractor yet.</p>';
       } else {
@@ -318,6 +320,10 @@ export function createWorkspaceController({ getJobMeta } = {}) {
             </details>
           </article>`;
         }).join('');
+      }
+      if (summaryHasMore || summaryLoading) {
+        summaryList.insertAdjacentHTML('beforeend',
+          `<div class="ws-history-more"><button type="button" class="secondary ws-mini-btn" data-load-more-summaries ${summaryLoading ? 'disabled' : ''}>${summaryLoading ? 'Loading…' : 'Load older analyses'}</button></div>`);
       }
     }
 
@@ -408,6 +414,25 @@ export function createWorkspaceController({ getJobMeta } = {}) {
     emit();
   }
 
+  async function loadMoreSummaries() {
+    if (!activeClient || !currentTenant || !summaryHasMore || summaryLoading) return;
+    summaryLoading = true;
+    renderWorkspacePanels();
+    try {
+      const page = await activeClient.listAnalysisSummaries(currentTenant.id, { pageSize: 20, cursor: summaryCursor });
+      const existing = new Set(summaries.map(item => item.id));
+      summaries.push(...page.items.filter(item => !existing.has(item.id)));
+      summaries.sort((a, b) => tsMs(b.createdAt) - tsMs(a.createdAt) || String(b.id).localeCompare(String(a.id)));
+      summaryCursor = page.nextCursor;
+      summaryHasMore = Boolean(page.hasMore);
+    } catch (err) {
+      setStatus('ws-msg', err.message || 'Could not load older analysis history.', true);
+    } finally {
+      summaryLoading = false;
+      renderWorkspacePanels();
+    }
+  }
+
   async function refreshTenantData() {
     if (!activeClient || !currentTenant) return;
     try {
@@ -416,9 +441,12 @@ export function createWorkspaceController({ getJobMeta } = {}) {
         selectedProjectId = projects[0]?.id || '';
       }
       applySelectedProjectContractProfile();
-      summaries = await activeClient.listAnalysisSummaries(currentTenant.id);
+      const summaryPage = await activeClient.listAnalysisSummaries(currentTenant.id, { pageSize: 20 });
+      summaries = summaryPage.items;
+      summaryCursor = summaryPage.nextCursor;
+      summaryHasMore = Boolean(summaryPage.hasMore);
       reportMetas = await activeClient.listReportMetadata(currentTenant.id);
-      summaries.sort((a, b) => tsMs(b.createdAt) - tsMs(a.createdAt));
+      summaries.sort((a, b) => tsMs(b.createdAt) - tsMs(a.createdAt) || String(b.id).localeCompare(String(a.id)));
       reportMetas.sort((a, b) => tsMs(b.generatedAt) - tsMs(a.generatedAt));
     } catch (err) {
       setStatus('ws-msg', err.message || 'Could not load workspace data.', true);
@@ -434,6 +462,9 @@ export function createWorkspaceController({ getJobMeta } = {}) {
     subcontractors = [];
     members = [];
     summaries = [];
+    summaryCursor = null;
+    summaryHasMore = false;
+    summaryLoading = false;
     reportMetas = [];
     selectedProjectId = '';
     selectedSubId = '';
@@ -711,6 +742,13 @@ export function createWorkspaceController({ getJobMeta } = {}) {
         lastSavedSummaryId = '';
         applySelectedProjectContractProfile();
         refreshSubcontractors();
+      });
+    }
+
+    const summaryListEl = $('ws-summaries-list');
+    if (summaryListEl) {
+      summaryListEl.addEventListener('click', event => {
+        if (event.target.closest('[data-load-more-summaries]')) loadMoreSummaries();
       });
     }
 
