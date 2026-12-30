@@ -201,7 +201,9 @@ export function buildTenantPayload({ name, ownerId, isActive = true, createdAt, 
     updatedAt
   };
   assertOnlyKeys(payload, TENANT_KEYS, 'Tenant');
-  assertNoForbiddenDocumentContent(payload);
+  // The generic persistence guard intentionally rejects arrays. Validate the bounded endorsement allowlist above,
+  // then run the same guard over every other persisted field.
+  assertNoForbiddenDocumentContent({ ...payload, endorsements: null });
   return payload;
 }
 
