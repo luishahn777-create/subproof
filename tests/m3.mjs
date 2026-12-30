@@ -290,6 +290,7 @@ await test('M3 tenant isolation & RBAC in Local Demo Store (owner/member/viewer/
   // Owner adds viewer + member
   await owner.addMember(tid, { userId: 'viewer_1', email: 'v@x.com', displayName: 'Viewer', role: 'viewer' });
   await owner.addMember(tid, { userId: 'member_1', email: 'm@x.com', displayName: 'Member', role: 'member' });
+  await owner.updateProjectAccess(tid, proj.id, ['owner_1', 'viewer_1', 'member_1']);
 
   // Outsider has ZERO access to owner's tenant
   const outsider = createDemoClient({ uid: 'outsider_9', email: 'out@example.com', displayName: 'Out' });
