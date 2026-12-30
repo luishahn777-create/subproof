@@ -124,7 +124,7 @@ service cloud.firestore {
     }
     function isValidProject(data, tenantId) {
       return data.keys().hasAll(['tenantId', 'name', 'state', 'trade', 'valueBand', 'tier', 'status', 'createdBy', 'createdAt', 'updatedAt'])
-        && data.keys().hasOnly(['tenantId', 'name', 'state', 'trade', 'valueBand', 'tier', 'status', 'contractProfile', 'createdBy', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['tenantId', 'name', 'state', 'trade', 'valueBand', 'tier', 'status', 'contractProfile', 'assignedUserIds', 'createdBy', 'createdAt', 'updatedAt'])
         && isValidId(data.tenantId) && data.tenantId == tenantId
         && data.name is string && data.name.size() >= 1 && data.name.size() <= 120
         && data.state is string && data.state in ['TX', 'FL', 'NC', 'NY', 'CA']
