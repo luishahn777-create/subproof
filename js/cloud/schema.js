@@ -226,6 +226,8 @@ export function buildTenantUserPayload({ userId, tenantId, displayName = '', ema
 
 export function buildContractProfilePayload(profile) {
   if (!profile || profile.enabled !== true) return null;
+  const allowedProfileKeys = ['enabled', 'source', 'effectiveDate', 'limits', 'endorsements'];
+  if (Object.keys(profile).some(key => !allowedProfileKeys.includes(key))) throw new Error('Unexpected contract profile field.');
   const source = sanitizeBoundedString(profile.source, 180);
   if (!source) throw new Error('Contract reference is required.');
   const effectiveDate = profile.effectiveDate || null;
@@ -236,6 +238,8 @@ export function buildContractProfilePayload(profile) {
     }
   }
   const limits = profile.limits || {};
+  if (Object.keys(limits).some(key => !['glEach', 'glAgg', 'umb'].includes(key))) throw new Error('Unexpected contract limit field.');
+  if (!Array.isArray(profile.endorsements)) throw new Error('Contract endorsements must be a list.');
   const glEach = Number(limits.glEach);
   const glAgg = Number(limits.glAgg);
   const umb = limits.umb === '' || limits.umb === null || limits.umb === undefined ? 0 : Number(limits.umb);
