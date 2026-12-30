@@ -259,7 +259,7 @@ async function startLocalOcr(file) {
       return;
     }
     const job = getJobMeta();
-    const req = build({ state: job.state, trade: job.trade, value: job.value, tier: job.tier });
+    const req = build({ state: job.state, trade: job.trade, value: job.value, tier: job.tier, contractProfile: job.contractProfile });
     const cert = markOcrCert(fromText(ocrResult.text), {
       pagesOcr: ocrResult.pagesOcr,
       meanConfidence: ocrResult.meanConfidence,
@@ -348,7 +348,7 @@ button.addEventListener('click', async () => {
       return;
     }
     const job = getJobMeta();
-    const req = build({ state: job.state, trade: job.trade, value: job.value, tier: job.tier });
+    const req = build({ state: job.state, trade: job.trade, value: job.value, tier: job.tier, contractProfile: job.contractProfile });
     const result = run(fromText(extracted.text), req, {
       pageCount: extracted.pageCount,
       pagesProcessed: extracted.pagesProcessed,
