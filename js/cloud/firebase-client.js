@@ -348,7 +348,12 @@ function buildClient(cfg, auth, db, authMod, fsMod, initialOffline) {
       const tid = assertValidId(tenantId, 'tenantId');
       const path = `tenants/${tid}/projects`;
       try {
-        const q = query(collection(db, 'tenants', tid, 'projects'), where('tenantId', '==', tid), limit(50));
+        const memberSnap = await getDoc(doc(db, 'tenants', tid, 'users', auth.currentUser.uid));
+        if (!memberSnap.exists() || memberSnap.data().isActive !== true) return [];
+        const constraints = [where('tenantId', '==', tid)];
+        if (memberSnap.data().role !== 'owner') constraints.push(where('assignedUserIds', 'array-contains', auth.currentUser.uid));
+        constraints.push(limit(50));
+        const q = query(collection(db, 'tenants', tid, 'projects'), ...constraints);
         const snap = await getDocs(q);
         return snap.docs.map(mapSnap);
       } catch (err) {
@@ -369,6 +374,7 @@ function buildClient(cfg, auth, db, authMod, fsMod, initialOffline) {
         valueBand: input.valueBand,
         tier: input.tier,
         contractProfile: input.contractProfile || null,
+        assignedUserIds: [uid],
         status: 'active',
         createdBy: uid,
         createdAt: serverTimestamp(),
@@ -380,6 +386,21 @@ function buildClient(cfg, auth, db, authMod, fsMod, initialOffline) {
       } catch (err) {
         handleFirestoreError(auth, err, OperationType.CREATE, path);
       }
+    },
+
+    async updateProjectAccess(tenantId, projectId, userIds) {
+      requireUid();
+      const tid = assertValidId(tenantId, 'tenantId');
+      const pid = assertValidId(projectId, 'projectId');
+      const ids = [...new Set(userIds || [])];
+      if (ids.length < 1 || ids.length > 30 || ids.some(id => !isValidId(id))) throw new Error('Choose 1–30 valid workspace members.');
+      const memberDocs = await Promise.all(ids.map(id => getDoc(doc(db, 'tenants', tid, 'users', id))));
+      if (memberDocs.some(snap => !snap.exists() || snap.data().isActive !== true)) throw new Error('Only active workspace members can be assigned.');
+      const projectRef = doc(db, 'tenants', tid, 'projects', pid);
+      const projectSnap = await getDoc(projectRef);
+      if (!projectSnap.exists() || !ids.includes(projectSnap.data().createdBy)) throw new Error('Project access must include its creator.');
+      try { await updateDoc(projectRef, { assignedUserIds: ids, updatedAt: serverTimestamp() }); return { id: pid, ...projectSnap.data(), assignedUserIds: ids }; }
+      catch (err) { handleFirestoreError(auth, err, OperationType.UPDATE, `tenants/${tid}/projects/${pid}`); }
     },
 
     async saveProjectContractRequirements(tenantId, projectId, profile) {
@@ -468,13 +489,16 @@ function buildClient(cfg, auth, db, authMod, fsMod, initialOffline) {
       }
     },
 
-    async listAnalysisSummaries(tenantId, { pageSize = 20, cursor = null } = {}) {
+    async listAnalysisSummaries(tenantId, { pageSize = 20, cursor = null, projectIds = null } = {}) {
       requireUid();
       const tid = assertValidId(tenantId, 'tenantId');
       const size = Math.max(1, Math.min(50, Math.floor(Number(pageSize) || 20)));
       try {
+        if (Array.isArray(projectIds) && projectIds.length === 0) return { items: [], nextCursor: null, hasMore: false };
+        if (Array.isArray(projectIds) && projectIds.length > 30) throw new Error('A member can access at most 30 projects in one history query.');
         const constraints = [
           where('tenantId', '==', tid),
+          ...(Array.isArray(projectIds) ? [where('projectId', 'in', projectIds)] : []),
           orderBy('createdAt', 'desc'),
           orderBy(documentId(), 'desc')
         ];
@@ -510,13 +534,16 @@ function buildClient(cfg, auth, db, authMod, fsMod, initialOffline) {
       }
     },
 
-    async listReportMetadata(tenantId, { pageSize = 12, cursor = null } = {}) {
+    async listReportMetadata(tenantId, { pageSize = 12, cursor = null, projectIds = null } = {}) {
       requireUid();
       const tid = assertValidId(tenantId, 'tenantId');
       const size = Math.max(1, Math.min(50, Math.floor(Number(pageSize) || 12)));
       try {
+        if (Array.isArray(projectIds) && projectIds.length === 0) return { items: [], nextCursor: null, hasMore: false };
+        if (Array.isArray(projectIds) && projectIds.length > 30) throw new Error('A member can access at most 30 projects in one history query.');
         const constraints = [
           where('tenantId', '==', tid),
+          ...(Array.isArray(projectIds) ? [where('projectId', 'in', projectIds)] : []),
           orderBy('generatedAt', 'desc'),
           orderBy(documentId(), 'desc')
         ];
