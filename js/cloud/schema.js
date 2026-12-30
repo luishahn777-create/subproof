@@ -28,7 +28,7 @@ export const ALLOWED_CONFIDENCES = Object.freeze(['high', 'medium', 'low', 'none
 
 export const TENANT_KEYS = Object.freeze(['name', 'ownerId', 'isActive', 'createdAt', 'updatedAt']);
 export const TENANT_USER_KEYS = Object.freeze(['userId', 'tenantId', 'displayName', 'email', 'role', 'isActive', 'createdAt', 'updatedAt']);
-export const PROJECT_KEYS = Object.freeze(['tenantId', 'name', 'state', 'trade', 'valueBand', 'tier', 'status', 'contractProfile', 'createdBy', 'createdAt', 'updatedAt']);
+export const PROJECT_KEYS = Object.freeze(['tenantId', 'name', 'state', 'trade', 'valueBand', 'tier', 'status', 'contractProfile', 'assignedUserIds', 'createdBy', 'createdAt', 'updatedAt']);
 export const ALLOWED_CONTRACT_ENDORSEMENTS = Object.freeze(['ai', 'ai_umb', 'wos', 'pnc', 'notice', 'wc', 'co', 'ppa']);
 export const SUB_KEYS = Object.freeze(['tenantId', 'projectId', 'name', 'trade', 'tier', 'status', 'latestVerdict', 'createdBy', 'createdAt', 'updatedAt']);
 export const SUMMARY_KEYS = Object.freeze([
@@ -255,7 +255,7 @@ export function buildContractProfilePayload(profile) {
   return payload;
 }
 
-export function buildProjectPayload({ tenantId, name, state, trade, valueBand, tier, status = 'active', contractProfile = null, createdBy, createdAt, updatedAt }) {
+export function buildProjectPayload({ tenantId, name, state, trade, valueBand, tier, status = 'active', contractProfile = null, assignedUserIds = null, createdBy, createdAt, updatedAt }) {
   if (!ALLOWED_STATES.includes(state)) throw new Error(`Invalid state: ${state}`);
   if (!ALLOWED_VALUE_BANDS.includes(valueBand)) throw new Error(`Invalid valueBand: ${valueBand}`);
   if (!ALLOWED_TIERS.includes(tier)) throw new Error(`Invalid tier: ${tier}`);
@@ -264,6 +264,9 @@ export function buildProjectPayload({ tenantId, name, state, trade, valueBand, t
   const cleanTrade = sanitizeBoundedString(trade, MAX_TRADE_LEN);
   if (!cleanName) throw new Error('Project name is required.');
   if (!cleanTrade) throw new Error('Project trade is required.');
+  const creatorId = assertValidId(createdBy, 'createdBy');
+  const assignees = assignedUserIds == null ? [creatorId] : [...new Set(assignedUserIds)];
+  if (!Array.isArray(assignees) || assignees.length < 1 || assignees.length > 30 || assignees.some(id => !isValidId(id)) || !assignees.includes(creatorId)) throw new Error('Project access must include its creator and contain 1–30 valid member IDs.');
   const payload = {
     tenantId: assertValidId(tenantId, 'tenantId'),
     name: cleanName,
@@ -273,15 +276,15 @@ export function buildProjectPayload({ tenantId, name, state, trade, valueBand, t
     tier,
     status,
     contractProfile: buildContractProfilePayload(contractProfile),
-    createdBy: assertValidId(createdBy, 'createdBy'),
+    assignedUserIds: assignees,
+    createdBy: creatorId,
     createdAt,
     updatedAt
   };
   assertOnlyKeys(payload, PROJECT_KEYS, 'Project');
   // Contract endorsements are a validated, bounded enum list; exclude only that list from the generic no-array guard.
-  const guardPayload = payload.contractProfile
-    ? { ...payload, contractProfile: { ...payload.contractProfile, endorsements: null } }
-    : payload;
+  const guardPayload = { ...payload, assignedUserIds: null };
+  if (payload.contractProfile) guardPayload.contractProfile = { ...payload.contractProfile, endorsements: null };
   assertNoForbiddenDocumentContent(guardPayload);
   return payload;
 }
