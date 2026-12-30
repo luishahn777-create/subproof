@@ -6,6 +6,7 @@ const days = (d, now) => Math.round((d - now) / 864e5);
 export function run(cert, req, opt = {}) {
   const now = opt.now || new Date();
   const f = [], F = cert.fields;
+  const requirementInfo = req.metadata || { basis: 'unknown', jurisdiction: null, jurisdictionApplied: false };
   const isOcr = cert.source === 'ocr' || !!opt.ocrUsed;
   const add = (id, label, status, detail, ev, basis, provenance, confidence) => {
     let finalStatus = status;
@@ -32,17 +33,17 @@ export function run(cert, req, opt = {}) {
 
   if (cert.unreadable) {
     add('read', 'Document', 'gap', 'Bytes could not be parsed as a PDF.', null, 'certificate', 'unresolved');
-    return { verdict: 'unreadable', findings: f };
+    return { verdict: 'unreadable', findings: f, requirements: requirementInfo };
   }
   if (req.errors && req.errors.length) {
     add('req', 'Requirements', 'gap', 'Rejected: ' + req.errors.join('; ') + '.', null, 'certificate', 'unresolved');
-    return { verdict: 'invalid_requirements', findings: f };
+    return { verdict: 'invalid_requirements', findings: f, requirements: requirementInfo };
   }
 
   const gd = Guard.evaluate(cert.raw);
   if (!gd.pass) {
     add('guard', 'Document type', 'gap', 'Rejected: ' + gd.reasons.join('; ') + '.', JSON.stringify(gd.m), 'certificate', 'unresolved');
-    return { verdict: 'not_a_certificate', findings: f, guard: gd };
+    return { verdict: 'not_a_certificate', findings: f, guard: gd, requirements: requirementInfo };
   }
 
   if (cert.source === 'ocr' || opt.ocrUsed) {
@@ -201,5 +202,5 @@ export function run(cert, req, opt = {}) {
   let v = 'verified';
   if (f.some(x => ['gap', 'expired', 'missing'].includes(x.status))) v = 'not_compliant';
   else if (f.some(x => x.status === 'needs_review')) v = 'needs_review';
-  return { verdict: v, findings: f, guard: gd };
+  return { verdict: v, findings: f, guard: gd, requirements: requirementInfo };
 }
