@@ -767,6 +767,37 @@ test('contract requirements: invalid profile never falls back to illustrative th
   assert.equal(invalid.limits, null);
 });
 
+
+test('contract requirements: umbrella AI is checked only when explicitly required', () => {
+  const req = Req.build({
+    state: 'TX', trade: 'Electrical', value: 'b', tier: 'p',
+    contractProfile: {
+      enabled: true, source: 'Agreement § 9', limits: { glEach: 1000000, glAgg: 2000000, umb: 2000000 },
+      endorsements: ['ai']
+    }
+  });
+  assert.equal(req.errors.length, 0);
+  assert.ok(!req.endorsements.some(e => e.id === 'ai_umb'));
+  const res = C.run(X.fromText(baseCert()), req, { now: NOW });
+  assert.ok(!res.findings.some(f => f.id === 'ai_umb'));
+});
+
+test('contract requirements: user-supplied basis is clearly disclosed in report', () => {
+  const req = Req.build({
+    state: 'NY', trade: 'Electrical', value: 'b', tier: 'p',
+    contractProfile: {
+      enabled: true, source: 'Subcontract § 14.2', effectiveDate: '2026-01-01',
+      limits: { glEach: 1000000, glAgg: 2000000, umb: 0 }, endorsements: ['ai']
+    }
+  });
+  const result = C.run(X.fromText(baseCert()), req, { now: NOW });
+  const { render } = await import('../js/report/render.js');
+  const html = render(result);
+  assert.ok(html.includes('User-entered contract requirements'));
+  assert.ok(html.includes('Subcontract § 14.2'));
+  assert.ok(html.includes('not independently checked'));
+});
+
 // 7. Requirement provenance: selected state is recorded but never represented as applied law.
 test('requirements: marks generated thresholds as illustrative and state rules unapplied', () => {
   const req = Req.build({ state: 'CA', trade: 'Roofing', value: 'b', tier: 'p' });
