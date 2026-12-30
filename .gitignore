@@ -7,3 +7,4 @@ subproof.zip
 .v3/
 .DS_Store
 bun.lock
+dist/
