@@ -130,6 +130,7 @@ export function run(cert, req, opt = {}) {
     lim('elEachAccident', 'Employers’ liability, each accident', req.limits.elEachAccident, F.elEachAccident?.evidence);
   }
 
+  if (req.endorsements.some(e => e.id === 'wc')) {
   switch (F.wcStatus.value) {
     case 'policy':
       if (F.wcStatus.provenance !== 'extracted') {
@@ -144,7 +145,9 @@ export function run(cert, req, opt = {}) {
   }
   eff('wcEff', 'Workers’ compensation effective date');
   exp('wcExp', 'Workers’ compensation expiration', F.wcExp.evidence);
+  }
 
+  if (req.endorsements.some(e => e.id === 'ai')) {
   const ai = F.ai.value;
   if (ai === 'endorsement_attached') {
     const nOk = F.aiNamesHolder.value === 'yes', pOk = F.aiPolicyMatch.value === 'yes';
@@ -167,6 +170,7 @@ export function run(cert, req, opt = {}) {
   else if (ai === 'see_attached') add('ai', 'Additional insured on GL', 'needs_review', 'Points at an attachment that is not present.', null, 'certificate', 'inferred');
   else if (ai === 'description_only') add('ai', 'Additional insured on GL', 'needs_review', 'In description only, not a coverage line.', null, 'certificate', 'inferred');
   else add('ai', 'Additional insured on GL', 'gap', 'Not shown.', null, 'certificate', 'unresolved');
+  }
 
   if (req.limits.umb > 0 && req.endorsements.some(e => e.id === 'ai_umb')) {
     const auUmb = F.aiUmb.value;
