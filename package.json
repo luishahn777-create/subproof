@@ -17,7 +17,8 @@
     "test:parser": "DUMP=1 node tests/parser.mjs",
     "zip": "node scripts/make-zip.mjs",
     "build:static": "node scripts/build-static.mjs",
-    "test:static-build": "node tests/static-build.mjs"
+    "test:static-build": "node tests/static-build.mjs",
+    "test:file-security": "node tests/file-security.mjs"
   },
   "dependencies": {
     "@tesseract.js-data/eng": "^1.0.0",

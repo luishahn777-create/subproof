@@ -24,6 +24,11 @@ SubProof is a browser-based assistant for reviewing subcontractor Certificates o
 - Automated M3 tests cover schema, data minimization, and local tenant isolation. **A real Firebase account creation and end-to-end Firestore read/write test has not yet been completed.**
 - The Firestore rules in this repository are source code only. They have not been deployed from this repository; compare with the currently deployed Firebase rules before publishing any change.
 
+### M4.1 — Local PDF intake hardening
+- Validate file extension, browser MIME (when available), file size, and PDF signature before analysis is enabled.
+- Sanitize displayed filenames and discard stale analysis output when a new file is selected.
+- Files remain in the browser; this does not add cloud file storage or imply that local browser memory is encrypted.
+
 ## Build and deploy
 
 ### Cloudflare Pages (static deployment)
@@ -56,6 +61,7 @@ See [DEPLOY.md](DEPLOY.md) for deployment details.
 - `npm run test:unit` — 31 unit fixtures
 - `npm run test:regressions` — 38 regression cases
 - `npm run test:m2` — OCR, provenance, report export, offline asset checks
+- `npm run test:file-security` — local PDF filename, MIME, size, and signature validation
 - `npm run test:m3` — Auth state, Firestore schema, tenant isolation, and UI integration checks
 - `npm run test:firebase-emulator` — Firebase Auth sign-up/sign-in/email verification/password reset plus Firestore security-rule integration tests against local emulators (no production Firebase writes)
 - `npm run test:packaging` — deterministic ZIP, exclusion, extraction, and server smoke tests
