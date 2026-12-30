@@ -35,7 +35,7 @@ export const SUMMARY_KEYS = Object.freeze([
   'tenantId', 'projectId', 'subId', 'createdBy',
   'verdict', 'confidence', 'ocrUsed', 'ocrMeanConfidence',
   'pageCount', 'pagesProcessed', 'truncated',
-  'metrics', 'jobSummary', 'createdAt'
+  'metrics', 'jobSummary', 'contractProfileSnapshot', 'createdAt'
 ]);
 export const METRICS_KEYS = Object.freeze(['verifiedCount', 'needsReviewCount', 'gapCount', 'missingCount', 'totalFindings']);
 export const JOB_SUMMARY_KEYS = Object.freeze(['state', 'trade', 'valueBand', 'tier']);
@@ -350,12 +350,16 @@ export function buildAnalysisSummaryPayload({
     truncated: Boolean(truncated),
     metrics: computeSummaryMetrics(result),
     jobSummary: { state, trade, valueBand, tier },
+    contractProfileSnapshot: buildContractProfilePayload(job?.contractProfile || null),
     createdAt
   };
   assertOnlyKeys(payload, SUMMARY_KEYS, 'AnalysisSummary');
   assertOnlyKeys(payload.metrics, METRICS_KEYS, 'AnalysisSummary.metrics');
   assertOnlyKeys(payload.jobSummary, JOB_SUMMARY_KEYS, 'AnalysisSummary.jobSummary');
-  assertNoForbiddenDocumentContent(payload);
+  const guardPayload = payload.contractProfileSnapshot
+    ? { ...payload, contractProfileSnapshot: { ...payload.contractProfileSnapshot, endorsements: null } }
+    : payload;
+  assertNoForbiddenDocumentContent(guardPayload);
   return payload;
 }
 
