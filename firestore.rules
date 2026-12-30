@@ -103,7 +103,7 @@ service cloud.firestore {
         && p.keys().hasOnly(['enabled', 'source', 'effectiveDate', 'limits', 'endorsements'])
         && p.enabled == true
         && p.source is string && p.source.size() >= 1 && p.source.size() <= 180
-        && (p.effectiveDate == null || (p.effectiveDate is string && p.effectiveDate.matches('^[0-9]{4}-[0-9]{2}-[0-9]{2}
+        && (p.effectiveDate == null || (p.effectiveDate is string && p.effectiveDate.size() == 10 && p.effectiveDate.matches('^[0-9]{4}-[0-9]{2}-[0-9]{2}.*')))
         && p.limits is map
         && p.limits.keys().hasAll(['glEach', 'glAgg', 'umb'])
         && p.limits.keys().hasOnly(['glEach', 'glAgg', 'umb'])
