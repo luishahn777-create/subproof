@@ -23,6 +23,24 @@ function cancelActiveOcr() {
   }
 }
 
+function getContractProfile() {
+  if (!$('contract-profile-enabled')?.checked) return null;
+  const number = id => $(id)?.value === '' ? '' : Number($(id).value);
+  const endorsements = ['ai', 'ai_umb', 'wos', 'pnc', 'notice', 'wc', 'co', 'ppa']
+    .filter(id => $(`contract-${id}`)?.checked);
+  return {
+    enabled: true,
+    source: $('contract-source')?.value || '',
+    effectiveDate: $('contract-effective-date')?.value || null,
+    limits: {
+      glEach: number('contract-gl-each'),
+      glAgg: number('contract-gl-aggregate'),
+      umb: number('contract-umbrella')
+    },
+    endorsements
+  };
+}
+
 function getJobMeta() {
   const valueEl = $('value');
   const tierEl = $('tier');
@@ -32,7 +50,8 @@ function getJobMeta() {
     value: valueEl.value,
     tier: tierEl.value,
     valueLabel: valueEl.options[valueEl.selectedIndex]?.text || valueEl.value,
-    tierLabel: tierEl.options[tierEl.selectedIndex]?.text || tierEl.value
+    tierLabel: tierEl.options[tierEl.selectedIndex]?.text || tierEl.value,
+    contractProfile: getContractProfile()
   };
 }
 
