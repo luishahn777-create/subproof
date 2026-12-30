@@ -1,46 +1,78 @@
-# SubProof — M2 Local OCR & PDF Report Export
+# SubProof — M1–M3 implementation
 
-Certificate-of-insurance (ACORD 25) requirement checker. Browser-side PDF parsing, optional local OCR, and downloadable PDF compliance reports with no backend analysis, no uploaded document transmission, and no paid services.
+SubProof is a browser-based assistant for reviewing subcontractor Certificates of Insurance (ACORD 25) against configurable project requirements. It is an informational workflow tool, not legal advice and not a determination that an insurer will provide coverage.
 
-## Current Status (Milestone M2)
-- Deterministic engine (`guard`, `extract`, `requirements`, `compare`, `render`) active.
-- Self-hosted open-source browser assets (no external CDN at runtime):
-  - `pdfjs-dist` (`4.x`, Apache-2.0) at `/vendor/pdfjs/`
-  - `tesseract.js` (`7.x`, Apache-2.0), `tesseract.js-core` LSTM WASM cores (`7.x`, Apache-2.0), and `@tesseract.js-data/eng` (`4.0.0_best_int`, 2.9 MB, MIT) at `/vendor/tesseract/`, `/vendor/tesseract-core/`, and `/vendor/tesseract-lang/`
-  - `jspdf` (`4.x`, MIT) at `/vendor/jspdf/`
-- Enforces 15 MB upload limit, `%PDF-` signature validation, corrupted/password error handling, and yielding multi-page processing up to 50 pages with explicit truncation warning.
-- **Scanned PDF detection & local OCR:** when a PDF has no or minimal embedded text (`< 40` non-space chars or `< 25` alphanumeric chars), SubProof offers an explicit **Run local OCR (stays in browser)** action with progress display, cancellation, and a 10-page OCR cap. All OCR-derived fields are downgraded to `provenance: 'inferred'` (`low` or `medium` confidence) and cannot produce `verified` outcomes.
-- **Downloadable PDF compliance report:** exports a local multi-page PDF containing verdict, timestamp, filename, page count, extraction mode (text vs. OCR + average confidence), job profile, grouped findings with basis/provenance/confidence/evidence, limitations, and legal disclaimer.
-- **Self-contained deployment bundle:** `npm run zip` produces a deterministic, reproducible `subproof.zip` with bundled `vendor/` assets and zero `tests/`, `.github/`, `.env`, test PDFs, or `node_modules/`.
-- Preliminary requirement thresholds are examples only and do not constitute legal advice. State selection does not yet modify requirements.
+## Current implementation
 
-## Run (Development)
+### M1 — PDF parsing and conservative comparison
+- Browser-side PDF text extraction with a 15 MB upload limit, PDF signature checks, corrupted/password-protected file handling, and a 50-page processing cap.
+- Structured findings retain provenance and confidence; unresolved or inferred values are not promoted to verified.
+- Additional Insured status is not verified from a certificate checkbox or form number alone. Endorsement evidence remains subject to review.
+- Preliminary example requirements are not a complete legal or contractual rule set. Selecting a state does not yet load state-specific requirements.
+
+### M2 — Local OCR and PDF report export
+- Scanned-PDF detection and optional local OCR using self-hosted Tesseract.js assets; OCR is capped at 10 pages.
+- OCR-derived fields are marked inferred and cannot produce a verified outcome.
+- Local PDF reports include findings, provenance, confidence, extraction details, limitations, and a disclaimer.
+- PDF parsing, OCR, comparison, and report generation run in the browser. Original PDFs and OCR text are not uploaded to the application server.
+
+### M3 — Accounts and workspace persistence (implementation)
+- Firebase Authentication flows for email/password sign-up, sign-in, sign-out, and password reset.
+- Firestore tenant/workspace schema and security rules for owner/member/viewer access.
+- Only minimized analysis summaries and report metadata are designed to be stored; original PDFs and extracted/OCR text are excluded.
+- Local Demo Mode is available as a separate browser-only fallback.
+- Automated M3 tests cover schema, data minimization, and local tenant isolation. **A real Firebase account creation and end-to-end Firestore read/write test has not yet been completed.**
+- The Firestore rules in this repository are source code only. They have not been deployed from this repository; compare with the currently deployed Firebase rules before publishing any change.
+
+## Build and deploy
+
+### Cloudflare Pages (static deployment)
+The canonical repository is `luishahn777-create/subproof`. The static build copies the browser app and required self-hosted runtime assets into `dist/`.
+
+    npm install --omit=dev
+    npm run build:static
+
+Cloudflare Pages settings:
+- Production branch: `main`
+- Framework preset: `None`
+- Build command: `npm install --omit=dev && npm run build:static`
+- Build output directory: `dist`
+- Environment variable: `NODE_VERSION=20`
+
+CI runs `npm run test:static-build` and uploads the generated `dist/` folder as a `cloudflare-pages-dist` artifact. This validates the build output; it does not itself connect a Cloudflare account or deploy the site.
+
+### Other run options
+
     npm install
-    npm run dev        → http://localhost:3000  (Express server.js)
-    npm run serve      → http://localhost:4173  (zero-dependency Node server)
+    npm run dev        # Express server at http://localhost:3000
+    npm run serve      # zero-dependency static Node server at http://localhost:4173
+    npm run zip        # deterministic standalone subproof.zip
 
-## Build & Deploy (Self-Contained ZIP)
-    npm run zip        → builds deterministic subproof.zip with bundled vendor/ assets
+See [DEPLOY.md](DEPLOY.md) for deployment details.
 
-Extract `subproof.zip` and choose any deployment mode (see `DEPLOY.md` for full details):
-- **Static host:** upload `index.html`, `css/`, `js/`, and `vendor/` directly (no Node required).
-- **Zero-install Node server:** `node scripts/serve.mjs` (no `npm install` required; serves bundled `vendor/`).
-- **Express server:** `npm install --omit=dev && npm start` (runs `server.js`, serves bundled `vendor/`).
+## Tests
 
-## Tests & Checks
-- Build syntax: `npm run build`
-- Tier A (unit, 31 fixtures): `npm run test:unit`
-- Regressions: `node tests/regressions.mjs`
-- M2 (OCR fallback, provenance, PDF report export, offline assets): `node tests/m2.mjs`
-- Packaging bundle & standalone serve smoke check: `node tests/packaging.mjs`
-- Tier B (real PDFs in `tests/pdfs/*.pdf`; exits non-zero if missing/skipped): `npm run test:parser`
-- Tier C (browser harness, synthetic PDFs, self-hosted jsPDF): open `/tests/run.html` in a browser
-- M2 browser OCR smoke test: open `/tests/m2-browser.html` in a browser
+- `npm run build` — JavaScript syntax checks
+- `npm run test:unit` — 31 unit fixtures
+- `npm run test:regressions` — 38 regression cases
+- `npm run test:m2` — OCR, provenance, report export, offline asset checks
+- `npm run test:m3` — Auth state, Firestore schema, tenant isolation, and UI integration checks
+- `npm run test:packaging` — deterministic ZIP, exclusion, extraction, and server smoke tests
+- `npm run test:static-build` — Cloudflare Pages output and runtime-asset checks
+- `npm run test:parser` — real-PDF parser cases; CI downloads three public sample PDFs and verifies their signatures
+- Browser harnesses: `/tests/run.html` and `/tests/m2-browser.html`
 
-## Real PDF Sample Sources (not committed to Git)
-- https://www.insureon.com/-/media/pdf-downloads/sample-acord-certificate-of-liability-insurance.pdf
-- https://fittsandgoodwin.com/wp-content/uploads/2021/12/Subcontractor-Insurance-Sample.pdf
-- https://moval.org/departments/media/pdf/SampleInsuranceCertsEndorsements.pdf
+Latest validated CI run before this README refresh: 31 unit, 38 regression, 14 M2, 8 M3, 5 packaging, 3 real-PDF parser cases, and 28 static-build assets all passed.
 
-## Not Built Yet (Later Milestones)
-User authentication, multi-tenant database, private document storage, alerts, billing, admin dashboard, and verified 50-state statutory rules.
+## Not yet production-complete
+
+- Real Firebase sign-up/sign-in and Firestore end-to-end validation.
+- Reconciliation and controlled deployment of Firestore rules.
+- Complete, source-cited, versioned state-by-state and contract-specific insurance requirements across the United States.
+- Human-reviewed validation against a wider range of real customer certificates and endorsements.
+- Production monitoring, support, billing, and customer onboarding.
+- Cloudflare Pages account connection and first live deployment.
+
+## Safety and scope
+
+A Certificate of Insurance is evidence of reported policy information; it is not the insurance policy or an endorsement and does not itself amend coverage. SubProof must not imply that a COI alone establishes Additional Insured status or guarantees coverage. Final acceptance should be checked against the actual policy, endorsements, contract, and qualified insurance/legal professionals.
