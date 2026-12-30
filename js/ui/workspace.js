@@ -66,6 +66,9 @@ export function createWorkspaceController({ getJobMeta } = {}) {
   let summaryHasMore = false;
   let summaryLoading = false;
   let reportMetas = [];
+  let reportCursor = null;
+  let reportHasMore = false;
+  let reportLoading = false;
   let selectedProjectId = '';
   let selectedSubId = '';
   let lastSavedSummaryId = '';
@@ -331,7 +334,7 @@ export function createWorkspaceController({ getJobMeta } = {}) {
       if (!reportMetas.length) {
         reportList.innerHTML = '<p class="hint">No exported report metadata recorded yet.</p>';
       } else {
-        reportList.innerHTML = reportMetas.slice(0, 12).map(r =>
+        reportList.innerHTML = reportMetas.map(r =>
           `<div class="ws-row">
             <div>
               <strong>${esc(r.filename)}</strong>
@@ -340,6 +343,10 @@ export function createWorkspaceController({ getJobMeta } = {}) {
             <span class="ws-sub">${esc(fmtDate(r.generatedAt))}</span>
           </div>`
         ).join('');
+      }
+      if (reportHasMore || reportLoading) {
+        reportList.insertAdjacentHTML('beforeend',
+          `<div class="ws-history-more"><button type="button" class="secondary ws-mini-btn" data-load-more-reports ${reportLoading ? 'disabled' : ''}>${reportLoading ? 'Loading…' : 'Load older reports'}</button></div>`);
       }
     }
   }
@@ -433,6 +440,25 @@ export function createWorkspaceController({ getJobMeta } = {}) {
     }
   }
 
+  async function loadMoreReportMetas() {
+    if (!activeClient || !currentTenant || !reportHasMore || reportLoading) return;
+    reportLoading = true;
+    renderWorkspacePanels();
+    try {
+      const page = await activeClient.listReportMetadata(currentTenant.id, { pageSize: 12, cursor: reportCursor });
+      const existing = new Set(reportMetas.map(item => item.id));
+      reportMetas.push(...page.items.filter(item => !existing.has(item.id)));
+      reportMetas.sort((a, b) => tsMs(b.generatedAt) - tsMs(a.generatedAt) || String(b.id).localeCompare(String(a.id)));
+      reportCursor = page.nextCursor;
+      reportHasMore = Boolean(page.hasMore);
+    } catch (err) {
+      setStatus('ws-msg', err.message || 'Could not load older report history.', true);
+    } finally {
+      reportLoading = false;
+      renderWorkspacePanels();
+    }
+  }
+
   async function refreshTenantData() {
     if (!activeClient || !currentTenant) return;
     try {
@@ -445,9 +471,12 @@ export function createWorkspaceController({ getJobMeta } = {}) {
       summaries = summaryPage.items;
       summaryCursor = summaryPage.nextCursor;
       summaryHasMore = Boolean(summaryPage.hasMore);
-      reportMetas = await activeClient.listReportMetadata(currentTenant.id);
+      const reportPage = await activeClient.listReportMetadata(currentTenant.id, { pageSize: 12 });
+      reportMetas = reportPage.items;
+      reportCursor = reportPage.nextCursor;
+      reportHasMore = Boolean(reportPage.hasMore);
       summaries.sort((a, b) => tsMs(b.createdAt) - tsMs(a.createdAt) || String(b.id).localeCompare(String(a.id)));
-      reportMetas.sort((a, b) => tsMs(b.generatedAt) - tsMs(a.generatedAt));
+      reportMetas.sort((a, b) => tsMs(b.generatedAt) - tsMs(a.generatedAt) || String(b.id).localeCompare(String(a.id)));
     } catch (err) {
       setStatus('ws-msg', err.message || 'Could not load workspace data.', true);
     }
@@ -466,6 +495,9 @@ export function createWorkspaceController({ getJobMeta } = {}) {
     summaryHasMore = false;
     summaryLoading = false;
     reportMetas = [];
+    reportCursor = null;
+    reportHasMore = false;
+    reportLoading = false;
     selectedProjectId = '';
     selectedSubId = '';
     lastSavedSummaryId = '';
@@ -749,6 +781,13 @@ export function createWorkspaceController({ getJobMeta } = {}) {
     if (summaryListEl) {
       summaryListEl.addEventListener('click', event => {
         if (event.target.closest('[data-load-more-summaries]')) loadMoreSummaries();
+      });
+    }
+
+    const reportListEl = $('ws-reports-list');
+    if (reportListEl) {
+      reportListEl.addEventListener('click', event => {
+        if (event.target.closest('[data-load-more-reports]')) loadMoreReportMetas();
       });
     }
 
