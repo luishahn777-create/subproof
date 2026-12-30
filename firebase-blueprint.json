@@ -33,7 +33,13 @@
           "description": "Server last-updated timestamp."
         }
       },
-      "required": ["name", "ownerId", "isActive", "createdAt", "updatedAt"]
+      "required": [
+        "name",
+        "ownerId",
+        "isActive",
+        "createdAt",
+        "updatedAt"
+      ]
     },
     "TenantUser": {
       "title": "TenantUser",
@@ -68,7 +74,11 @@
         },
         "role": {
           "type": "string",
-          "enum": ["owner", "member", "viewer"],
+          "enum": [
+            "owner",
+            "member",
+            "viewer"
+          ],
           "description": "Tenant-scoped RBAC role."
         },
         "isActive": {
@@ -86,7 +96,16 @@
           "description": "Server last-updated timestamp."
         }
       },
-      "required": ["userId", "tenantId", "displayName", "email", "role", "isActive", "createdAt", "updatedAt"]
+      "required": [
+        "userId",
+        "tenantId",
+        "displayName",
+        "email",
+        "role",
+        "isActive",
+        "createdAt",
+        "updatedAt"
+      ]
     },
     "Project": {
       "title": "Project",
@@ -106,7 +125,13 @@
         },
         "state": {
           "type": "string",
-          "enum": ["TX", "FL", "NC", "NY", "CA"]
+          "enum": [
+            "TX",
+            "FL",
+            "NC",
+            "NY",
+            "CA"
+          ]
         },
         "trade": {
           "type": "string",
@@ -115,19 +140,33 @@
         },
         "valueBand": {
           "type": "string",
-          "enum": ["a", "b", "c", "d"]
+          "enum": [
+            "a",
+            "b",
+            "c",
+            "d"
+          ]
         },
         "tier": {
           "type": "string",
-          "enum": ["p", "s"]
+          "enum": [
+            "p",
+            "s"
+          ]
         },
         "contractProfile": {
-          "type": ["object", "null"],
+          "type": [
+            "object",
+            "null"
+          ],
           "description": "Optional minimized user-transcribed contract requirements. No contract text or uploaded documents are stored."
         },
         "status": {
           "type": "string",
-          "enum": ["active", "archived"]
+          "enum": [
+            "active",
+            "archived"
+          ]
         },
         "createdBy": {
           "type": "string",
@@ -142,9 +181,33 @@
         "updatedAt": {
           "type": "string",
           "format": "date-time"
+        },
+        "assignedUserIds": {
+          "type": "array",
+          "description": "Firebase UIDs allowed to access this project. The project creator is always included; at most 30 users.",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "pattern": "^[a-zA-Z0-9_\\\\-]+$"
+          },
+          "minItems": 1,
+          "maxItems": 30
         }
       },
-      "required": ["tenantId", "name", "state", "trade", "valueBand", "tier", "status", "createdBy", "createdAt", "updatedAt"]
+      "required": [
+        "tenantId",
+        "name",
+        "state",
+        "trade",
+        "valueBand",
+        "tier",
+        "status",
+        "createdBy",
+        "createdAt",
+        "updatedAt",
+        "assignedUserIds"
+      ]
     },
     "Subcontractor": {
       "title": "Subcontractor",
@@ -175,15 +238,27 @@
         },
         "tier": {
           "type": "string",
-          "enum": ["p", "s"]
+          "enum": [
+            "p",
+            "s"
+          ]
         },
         "status": {
           "type": "string",
-          "enum": ["active", "inactive"]
+          "enum": [
+            "active",
+            "inactive"
+          ]
         },
         "latestVerdict": {
           "type": "string",
-          "enum": ["none", "verified", "needs_review", "non_compliant", "not_a_certificate"]
+          "enum": [
+            "none",
+            "verified",
+            "needs_review",
+            "non_compliant",
+            "not_a_certificate"
+          ]
         },
         "createdBy": {
           "type": "string",
@@ -200,7 +275,18 @@
           "format": "date-time"
         }
       },
-      "required": ["tenantId", "projectId", "name", "trade", "tier", "status", "latestVerdict", "createdBy", "createdAt", "updatedAt"]
+      "required": [
+        "tenantId",
+        "projectId",
+        "name",
+        "trade",
+        "tier",
+        "status",
+        "latestVerdict",
+        "createdBy",
+        "createdAt",
+        "updatedAt"
+      ]
     },
     "AnalysisSummary": {
       "title": "AnalysisSummary",
@@ -233,11 +319,21 @@
         },
         "verdict": {
           "type": "string",
-          "enum": ["verified", "needs_review", "non_compliant", "not_a_certificate"]
+          "enum": [
+            "verified",
+            "needs_review",
+            "non_compliant",
+            "not_a_certificate"
+          ]
         },
         "confidence": {
           "type": "string",
-          "enum": ["high", "medium", "low", "none"]
+          "enum": [
+            "high",
+            "medium",
+            "low",
+            "none"
+          ]
         },
         "ocrUsed": {
           "type": "boolean"
@@ -264,7 +360,10 @@
           "description": "Bounded job metadata: state, trade, valueBand, tier."
         },
         "contractProfileSnapshot": {
-          "type": ["object", "null"],
+          "type": [
+            "object",
+            "null"
+          ],
           "description": "Minimized snapshot of contract reference, effective date, numeric limits, and required endorsement IDs at analysis time; never contract text or documents."
         },
         "createdAt": {
@@ -272,7 +371,23 @@
           "format": "date-time"
         }
       },
-      "required": ["tenantId", "projectId", "subId", "createdBy", "verdict", "confidence", "ocrUsed", "ocrMeanConfidence", "pageCount", "pagesProcessed", "truncated", "metrics", "jobSummary", "contractProfileSnapshot", "createdAt"]
+      "required": [
+        "tenantId",
+        "projectId",
+        "subId",
+        "createdBy",
+        "verdict",
+        "confidence",
+        "ocrUsed",
+        "ocrMeanConfidence",
+        "pageCount",
+        "pagesProcessed",
+        "truncated",
+        "metrics",
+        "jobSummary",
+        "contractProfileSnapshot",
+        "createdAt"
+      ]
     },
     "ReportMetadata": {
       "title": "ReportMetadata",
@@ -326,39 +441,68 @@
         },
         "verdict": {
           "type": "string",
-          "enum": ["verified", "needs_review", "non_compliant", "not_a_certificate"]
+          "enum": [
+            "verified",
+            "needs_review",
+            "non_compliant",
+            "not_a_certificate"
+          ]
         },
         "generatedAt": {
           "type": "string",
           "format": "date-time"
         }
       },
-      "required": ["tenantId", "projectId", "subId", "summaryId", "createdBy", "filename", "reportSizeBytes", "pageCount", "ocrUsed", "verdict", "generatedAt"]
+      "required": [
+        "tenantId",
+        "projectId",
+        "subId",
+        "summaryId",
+        "createdBy",
+        "filename",
+        "reportSizeBytes",
+        "pageCount",
+        "ocrUsed",
+        "verdict",
+        "generatedAt"
+      ]
     }
   },
   "firestore": {
     "/tenants/{tenantId}": {
-      "schema": { "$ref": "#/entities/Tenant" },
+      "schema": {
+        "$ref": "#/entities/Tenant"
+      },
       "description": "Tenant/workspace root documents."
     },
     "/tenants/{tenantId}/users/{userId}": {
-      "schema": { "$ref": "#/entities/TenantUser" },
+      "schema": {
+        "$ref": "#/entities/TenantUser"
+      },
       "description": "Tenant membership and RBAC role documents (PII email isolated to self/owner)."
     },
     "/tenants/{tenantId}/projects/{projectId}": {
-      "schema": { "$ref": "#/entities/Project" },
+      "schema": {
+        "$ref": "#/entities/Project"
+      },
       "description": "Projects belonging to a tenant."
     },
     "/tenants/{tenantId}/projects/{projectId}/subcontractors/{subId}": {
-      "schema": { "$ref": "#/entities/Subcontractor" },
+      "schema": {
+        "$ref": "#/entities/Subcontractor"
+      },
       "description": "Subcontractors belonging to a project."
     },
     "/analysisSummaries/{id}": {
-      "schema": { "$ref": "#/entities/AnalysisSummary" },
+      "schema": {
+        "$ref": "#/entities/AnalysisSummary"
+      },
       "description": "Tenant-scoped, immutable minimized compliance analysis summaries (no PDFs/OCR text)."
     },
     "/reportMetadata/{id}": {
-      "schema": { "$ref": "#/entities/ReportMetadata" },
+      "schema": {
+        "$ref": "#/entities/ReportMetadata"
+      },
       "description": "Tenant-scoped, immutable generated PDF report metadata (no PDF bytes/text)."
     }
   }
