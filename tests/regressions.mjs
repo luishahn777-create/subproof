@@ -725,3 +725,14 @@ for (const t of asyncTests) {
 
 console.log(`\nRegressions: ${passed} passed, ${failed} failed`);
 process.exit(failed ? 1 : 0);
+
+
+// 7. Requirement provenance: selected state is recorded but never represented as applied law.
+test('requirements: marks generated thresholds as illustrative and state rules unapplied', () => {
+  const req = Req.build({ state: 'CA', trade: 'Roofing', value: 'b', tier: 'p' });
+  assert.equal(req.metadata.basis, 'illustrative_example');
+  assert.equal(req.metadata.jurisdiction, 'CA');
+  assert.equal(req.metadata.jurisdictionApplied, false);
+  assert.equal(req.metadata.source, null);
+  assert.equal(req.metadata.effectiveDate, null);
+});
