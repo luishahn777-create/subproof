@@ -709,15 +709,14 @@ export function createWorkspaceController({ getJobMeta } = {}) {
           return;
         }
         const job = typeof getJobMeta === 'function' ? getJobMeta() : null;
-        if (!job?.contractProfile) {
-          setStatus('ws-msg', 'Enable contract-specific requirements and complete the required fields first.', true);
-          return;
-        }
+        const profile = job?.contractProfile || null;
         try {
-          const updated = await activeClient.saveProjectContractRequirements(currentTenant.id, selectedProjectId, job.contractProfile);
+          const updated = await activeClient.saveProjectContractRequirements(currentTenant.id, selectedProjectId, profile);
           projects = projects.map(p => p.id === updated.id ? updated : p);
           applySelectedProjectContractProfile();
-          setStatus('ws-msg', 'Contract requirements saved to this project. They will be restored when you reopen it.');
+          setStatus('ws-msg', profile
+            ? 'Contract requirements saved to this project. They will be restored when you reopen it.'
+            : 'Saved contract requirements cleared from this project.');
           renderWorkspacePanels();
           emit();
         } catch (err) {
