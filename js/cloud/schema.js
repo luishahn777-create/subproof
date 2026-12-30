@@ -201,9 +201,7 @@ export function buildTenantPayload({ name, ownerId, isActive = true, createdAt, 
     updatedAt
   };
   assertOnlyKeys(payload, TENANT_KEYS, 'Tenant');
-  // The generic persistence guard intentionally rejects arrays. Validate the bounded endorsement allowlist above,
-  // then run the same guard over every other persisted field.
-  assertNoForbiddenDocumentContent({ ...payload, endorsements: null });
+  assertNoForbiddenDocumentContent(payload);
   return payload;
 }
 
@@ -252,7 +250,8 @@ export function buildContractProfilePayload(profile) {
   const endorsements = Array.isArray(profile.endorsements) ? [...new Set(profile.endorsements)] : [];
   if (endorsements.some(id => !ALLOWED_CONTRACT_ENDORSEMENTS.includes(id))) throw new Error('Unknown contract endorsement requirement.');
   const payload = { enabled: true, source, effectiveDate, limits: { glEach, glAgg, umb }, endorsements };
-  assertNoForbiddenDocumentContent(payload);
+  // Endorsements are a validated, bounded enum list; the generic guard rejects all arrays.
+  assertNoForbiddenDocumentContent({ ...payload, endorsements: null });
   return payload;
 }
 
