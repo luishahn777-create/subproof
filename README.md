@@ -1,4 +1,4 @@
-# SubProof — M1–M3 implementation
+# SubProof — M1–M4.2 implementation plan
 
 SubProof is a browser-based assistant for reviewing subcontractor Certificates of Insurance (ACORD 25) against configurable project requirements. It is an informational workflow tool, not legal advice and not a determination that an insurer will provide coverage.
 
@@ -21,13 +21,18 @@ SubProof is a browser-based assistant for reviewing subcontractor Certificates o
 - Firestore tenant/workspace schema and security rules for owner/member/viewer access.
 - Only minimized analysis summaries and report metadata are designed to be stored; original PDFs and extracted/OCR text are excluded.
 - Local Demo Mode is available as a separate browser-only fallback.
-- Automated M3 tests cover schema, data minimization, and local tenant isolation. **A real Firebase account creation and end-to-end Firestore read/write test has not yet been completed.**
+- Automated M3 tests cover schema, data minimization, and local tenant isolation. Firebase Auth and Firestore emulator end-to-end tests run in CI; they do not prove live-project configuration.
 - The Firestore rules in this repository are source code only. They have not been deployed from this repository; compare with the currently deployed Firebase rules before publishing any change.
 
 ### M4.1 — Local PDF intake hardening
 - Validate file extension, browser MIME (when available), file size, and PDF signature before analysis is enabled.
 - Sanitize displayed filenames and discard stale analysis output when a new file is selected.
 - Files remain in the browser; this does not add cloud file storage or imply that local browser memory is encrypted.
+
+### M4.2 — Private document storage architecture (design only)
+- A provider-neutral security and API design is documented in [docs/M4-private-document-storage-design.md](docs/M4-private-document-storage-design.md).
+- No cloud storage provider has been selected or connected. No upload endpoint, bucket, storage SDK, service credential, or production configuration has been added.
+- Until a provider and server-side authorization implementation are reviewed and tested, original PDFs must remain browser-local.
 
 ## Build and deploy
 
@@ -58,23 +63,24 @@ See [DEPLOY.md](DEPLOY.md) for deployment details.
 ## Tests
 
 - `npm run build` — JavaScript syntax checks
-- `npm run test:unit` — 31 unit fixtures
-- `npm run test:regressions` — 38 regression cases
+- `npm run test:unit` — unit fixtures
+- `npm run test:regressions` — regression cases
 - `npm run test:m2` — OCR, provenance, report export, offline asset checks
 - `npm run test:file-security` — local PDF filename, MIME, size, and signature validation
 - `npm run test:m3` — Auth state, Firestore schema, tenant isolation, and UI integration checks
 - `npm run test:firebase-emulator` — Firebase Auth sign-up/sign-in/email verification/password reset plus Firestore security-rule integration tests against local emulators (no production Firebase writes)
 - `npm run test:packaging` — deterministic ZIP, exclusion, extraction, and server smoke tests
 - `npm run test:static-build` — Cloudflare Pages output and runtime-asset checks
-- `npm run test:parser` — real-PDF parser cases; CI downloads three public sample PDFs and verifies their signatures
+- `npm run test:parser` — real-PDF parser cases; CI downloads public sample PDFs and verifies their signatures
 - Browser harnesses: `/tests/run.html` and `/tests/m2-browser.html`
 
 The Firebase emulator suite is a local integration test; it does not verify the live Firebase project's deployed rules, production Auth settings, or real customer accounts.
 
 ## Not yet production-complete
 
-- Real Firebase sign-up/sign-in and Firestore end-to-end validation.
+- Secure private document storage, server-side upload/download authorization, retention and deletion workflows.
 - Reconciliation and controlled deployment of Firestore rules.
+- Live Firebase sign-up/sign-in and Firestore end-to-end validation.
 - Complete, source-cited, versioned state-by-state and contract-specific insurance requirements across the United States.
 - Human-reviewed validation against a wider range of real customer certificates and endorsements.
 - Production monitoring, support, billing, and customer onboarding.
@@ -82,4 +88,4 @@ The Firebase emulator suite is a local integration test; it does not verify the 
 
 ## Safety and scope
 
-A Certificate of Insurance is evidence of reported policy information; it is not the insurance policy or an endorsement and does not itself amend coverage. SubProof must not imply that a COI alone establishes Additional Insured status or guarantees coverage. Final acceptance should be checked against the actual policy, endorsements, contract, and qualified insurance/legal professionals.
+A Certificate of Insurance is evidence of reported policy information; it is not the insurance policy or an endorsement and it does not itself amend coverage. SubProof must not imply that a COI alone establishes Additional Insured status or guarantees coverage. Final acceptance should be checked against the actual policy, endorsements, contract, and qualified insurance/legal professionals.
