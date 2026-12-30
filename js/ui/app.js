@@ -55,6 +55,14 @@ function getJobMeta() {
   };
 }
 
+const contractToggle = $('contract-profile-enabled');
+if (contractToggle) {
+  contractToggle.addEventListener('change', () => {
+    const fields = $('contract-profile-fields');
+    if (fields) fields.open = contractToggle.checked;
+  });
+}
+
 const workspace = createWorkspaceController({ getJobMeta });
 workspace.start();
 
