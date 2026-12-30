@@ -267,18 +267,56 @@ export function createWorkspaceController({ getJobMeta } = {}) {
     }
 
     if (summaryList) {
-      if (!summaries.length) {
-        summaryList.innerHTML = '<p class="hint">No saved analysis summaries yet.</p>';
+      const visibleSummaries = summaries
+        .filter(s => !selectedProjectId || s.projectId === selectedProjectId)
+        .filter(s => !selectedSubId || s.subId === selectedSubId)
+        .slice(0, 20);
+      if (!visibleSummaries.length) {
+        summaryList.innerHTML = '<p class="hint">No saved analysis summaries for this project and subcontractor yet.</p>';
       } else {
-        summaryList.innerHTML = summaries.slice(0, 12).map(s => {
+        const endorsementLabels = {
+          ai: 'Additional insured — GL',
+          ai_umb: 'Additional insured — umbrella',
+          wos: 'Waiver of subrogation',
+          pnc: 'Primary and non-contributory',
+          notice: 'Cancellation notice',
+          wc: "Workers' compensation",
+          co: 'Completed operations',
+          ppa: 'Per-project aggregate'
+        };
+        const money = value => '$' + Number(value || 0).toLocaleString('en-US');
+        summaryList.innerHTML = visibleSummaries.map(s => {
           const m = s.metrics || {};
-          return `<div class="ws-row">
-            <div>
-              <strong>${esc(String(s.verdict || '').replace(/_/g, ' ').toUpperCase())}</strong>
-              <span class="ws-sub">confidence: ${esc(s.confidence)} · ${s.ocrUsed ? 'OCR' : 'text'} · ${esc(m.verifiedCount ?? 0)} ok / ${esc(m.needsReviewCount ?? 0)} review / ${esc(m.gapCount ?? 0)} gap / ${esc(m.missingCount ?? 0)} missing</span>
+          const projectName = projects.find(p => p.id === s.projectId)?.name || 'Project';
+          const subName = subcontractors.find(sub => sub.id === s.subId)?.name || 'Subcontractor';
+          const snapshot = s.contractProfileSnapshot;
+          const snapshotHtml = snapshot
+            ? `<div class="ws-history-terms">
+                <span><b>Contract reference:</b> ${esc(snapshot.source)}</span>
+                <span><b>Effective date:</b> ${esc(snapshot.effectiveDate || 'Not stated')}</span>
+                <span><b>GL each occurrence:</b> ${money(snapshot.limits?.glEach)}</span>
+                <span><b>GL aggregate:</b> ${money(snapshot.limits?.glAgg)}</span>
+                ${Number(snapshot.limits?.umb || 0) > 0 ? `<span><b>Umbrella:</b> ${money(snapshot.limits.umb)}</span>` : ''}
+                <span><b>Endorsements:</b> ${(snapshot.endorsements || []).length
+                  ? snapshot.endorsements.map(id => esc(endorsementLabels[id] || id)).join(' · ')
+                  : 'None selected'}</span>
+              </div>`
+            : '<p class="hint">A contract-specific requirements snapshot is not available for this historical record.</p>';
+          return `<article class="ws-history-item">
+            <div class="ws-history-heading">
+              <div>
+                <strong>${esc(projectName)} · ${esc(subName)}</strong>
+                <span class="ws-sub">${esc(String(s.verdict || '').replace(/_/g, ' ').toUpperCase())} · confidence: ${esc(s.confidence)} · ${s.ocrUsed ? 'OCR' : 'text'}</span>
+                <span class="ws-sub">${esc(m.verifiedCount ?? 0)} verified / ${esc(m.needsReviewCount ?? 0)} review / ${esc(m.gapCount ?? 0)} gap / ${esc(m.missingCount ?? 0)} missing</span>
+              </div>
+              <span class="ws-sub">${esc(fmtDate(s.createdAt))}</span>
             </div>
-            <span class="ws-sub">${esc(fmtDate(s.createdAt))}</span>
-          </div>`;
+            <details class="ws-history-details">
+              <summary>Requirements used in this analysis</summary>
+              ${snapshotHtml}
+              <p class="hint">This is a record of the settings used at analysis time, not independent verification of contract wording or insurance coverage.</p>
+            </details>
+          </article>`;
         }).join('');
       }
     }
@@ -681,6 +719,7 @@ export function createWorkspaceController({ getJobMeta } = {}) {
       subSel.addEventListener('change', () => {
         selectedSubId = subSel.value;
         lastSavedSummaryId = '';
+        renderWorkspacePanels();
         emit();
       });
     }
