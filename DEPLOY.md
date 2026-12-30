@@ -5,12 +5,33 @@
 - Primary Express server (`0.0.0.0:3000`): `npm run dev` (or `npm start`)
 - Zero-dependency static Node server (`127.0.0.1:4173`): `npm run serve`
 - Syntax check: `npm run build`
+- Cloudflare Pages output: `npm run build:static` (writes `dist/`)
+- Static output test: `npm run test:static-build`
 - Unit suite: `npm run test:unit`
 - Regression suite: `node tests/regressions.mjs`
 - M2 suite: `node tests/m2.mjs`
 - Packaging suite: `node tests/packaging.mjs`
 - Real-PDF parser suite: `node tests/parser.mjs` (or `npm run test:parser` for full text dump)
 - Browser harnesses (while `npm run dev` is running): `/tests/run.html` (Tier C) and `/tests/m2-browser.html` (OCR + report smoke)
+
+## Cloudflare Pages (recommended static deployment)
+
+The repository now has a dedicated static build. It copies only the browser app and the exact self-hosted PDF.js, Tesseract.js, language, and jsPDF runtime files into `dist/`; it does not expose the Node server, tests, or `node_modules/`.
+
+Build locally or in CI:
+
+    npm install --omit=dev
+    npm run build:static
+
+Cloudflare Pages Git integration settings:
+- Connect the canonical GitHub repository: `luishahn777-create/subproof`.
+- Production branch: `main`.
+- Framework preset: `None`.
+- Build command: `npm install --omit=dev && npm run build:static`.
+- Build output directory: `dist`.
+- Set the build environment variable `NODE_VERSION` to `20`.
+
+The pull request CI also runs `npm run test:static-build` and uploads the generated `dist/` directory as the `cloudflare-pages-dist` artifact. This validates the build output; it does not deploy the site or connect a Cloudflare account.
 
 ## Self-Contained Production Bundle (`subproof.zip`)
 Build the reproducible deployment ZIP:
