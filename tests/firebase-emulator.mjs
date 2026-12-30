@@ -236,6 +236,39 @@ async function runFirestoreRulesTests() {
     }));
   });
 
+  await test('project contract requirements persist for editors and reject viewers, outsiders, and malformed data', async () => {
+    await seedTenant({ extraUsers: [
+      { uid: 'member_1', email: 'member@example.test', role: 'member' },
+      { uid: 'viewer_1', email: 'viewer@example.test', role: 'viewer' }
+    ] });
+    const profile = {
+      enabled: true, source: 'Agreement Section 12.4', effectiveDate: '2026-11-01',
+      limits: { glEach: 1000000, glAgg: 2000000, umb: 3000000 },
+      endorsements: ['ai', 'wos', 'pnc']
+    };
+    const owner = ownerDb();
+    const projectRef = doc(owner, 'tenants/ws_owner_1/projects/proj_1');
+    await assertSucceeds(updateDoc(projectRef, { contractProfile: profile, updatedAt: serverTimestamp() }));
+    const stored = await getDoc(projectRef);
+    assert.deepEqual(stored.data().contractProfile, profile);
+    const member = userDb('member_1', 'member@example.test');
+    await assertSucceeds(updateDoc(doc(member, 'tenants/ws_owner_1/projects/proj_1'), {
+      contractProfile: { ...profile, source: 'Updated contract section' }, updatedAt: serverTimestamp()
+    }));
+    const viewer = userDb('viewer_1', 'viewer@example.test');
+    await assertFails(updateDoc(doc(viewer, 'tenants/ws_owner_1/projects/proj_1'), {
+      contractProfile: profile, updatedAt: serverTimestamp()
+    }));
+    await assertFails(updateDoc(doc(userDb('outsider_1', 'outsider@example.test'), 'tenants/ws_owner_1/projects/proj_1'), {
+      contractProfile: profile, updatedAt: serverTimestamp()
+    }));
+    await assertFails(updateDoc(projectRef, {
+      contractProfile: { ...profile, source: '', unexpected: 'nope' }, updatedAt: serverTimestamp()
+    }));
+    await assertFails(updateDoc(projectRef, {
+      contractProfile: { ...profile, endorsements: ['admin'] }, updatedAt: serverTimestamp()
+    }));
+  });
   await test('users cannot read or write another tenant workspace', async () => {
     await seedTenant();
     await seedTenant({ tenantId: 'ws_other_2', ownerId: 'owner_2' });
