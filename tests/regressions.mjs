@@ -725,6 +725,48 @@ for (const t of asyncTests) {
 
 
 
+
+
+// Manual contract profile: explicit user-entered values only; never infer legal thresholds.
+test('contract requirements: accepts sourced user-entered limits and explicit endorsements', () => {
+  const req = Req.build({
+    state: 'CA', trade: 'Roofing', value: 'b', tier: 'p',
+    contractProfile: {
+      enabled: true, source: 'Agreement § 12.4', effectiveDate: '2026-01-01',
+      limits: { glEach: 2000000, glAgg: 4000000, umb: 3000000 },
+      endorsements: ['ai', 'wos', 'pnc', 'co']
+    }
+  });
+  assert.equal(req.errors.length, 0);
+  assert.deepEqual(req.limits, { glEach: 2000000, glAgg: 4000000, umb: 3000000 });
+  assert.deepEqual(req.endorsements.map(x => x.id), ['ai', 'wos', 'pnc', 'co']);
+  assert.equal(req.metadata.basis, 'user_supplied_contract');
+  assert.equal(req.metadata.source, 'Agreement § 12.4');
+  assert.equal(req.metadata.jurisdictionApplied, false);
+});
+
+test('contract requirements: rejects missing source, invalid limits, and unknown endorsement ids', () => {
+  const invalid = Req.build({
+    state: 'TX', trade: 'Roofing', value: 'b', tier: 'p',
+    contractProfile: {
+      enabled: true, source: '', limits: { glEach: 0, glAgg: 'x', umb: -1 },
+      endorsements: ['invented']
+    }
+  });
+  assert.ok(invalid.errors.length >= 4);
+  assert.equal(invalid.limits, null);
+});
+
+test('contract requirements: invalid profile never falls back to illustrative thresholds', () => {
+  const invalid = Req.build({
+    state: 'TX', trade: 'Roofing', value: 'b', tier: 'p',
+    contractProfile: { enabled: true, source: 'Contract § 8', limits: { glEach: '', glAgg: '', umb: 0 }, endorsements: [] }
+  });
+  assert.ok(invalid.errors.length > 0);
+  assert.equal(invalid.metadata.basis, 'user_supplied_contract');
+  assert.equal(invalid.limits, null);
+});
+
 // 7. Requirement provenance: selected state is recorded but never represented as applied law.
 test('requirements: marks generated thresholds as illustrative and state rules unapplied', () => {
   const req = Req.build({ state: 'CA', trade: 'Roofing', value: 'b', tier: 'p' });
