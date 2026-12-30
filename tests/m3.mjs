@@ -471,9 +471,11 @@ await test('M3 history retrieval: cursor pagination returns every tenant record 
   assert.ok(fbSrc.includes("orderBy('createdAt', 'desc')") && fbSrc.includes("orderBy(documentId(), 'desc')"), 'Firebase history must have deterministic newest-first ordering');
   assert.ok(fbSrc.includes('startAfter(cursor)') && fbSrc.includes('limit(size + 1)'), 'Firebase history must fetch pages using a document cursor');
   assert.ok(fbSrc.includes('nextCursor: hasMore ? pageDocs[pageDocs.length - 1] : null'), 'Firebase must return the last page document as the next cursor');
-  assert.ok(fbSrc.includes("orderBy('generatedAt', 'desc'), limit(50)"), 'Report metadata ordering must remain newest-first');
+  assert.ok(fbSrc.includes("orderBy('generatedAt', 'desc')") && fbSrc.includes("orderBy(documentId(), 'desc')"), 'Firebase report history must have deterministic newest-first ordering');
+  assert.ok(fbSrc.includes("handleFirestoreError(auth, err, OperationType.LIST, 'reportMetadata')") && fbSrc.includes('startAfter(cursor)'), 'Firebase report history must use cursor pagination');
   assert.ok(demoSrc.includes('nextCursor: hasMore && last') && demoSrc.includes('ordered.slice(Math.max(0, start)'), 'Local Demo must support the same cursor page contract');
-  assert.ok(workspaceSrc.includes('data-load-more-summaries') && workspaceSrc.includes('pageSize: 20, cursor: summaryCursor'), 'Workspace must expose incremental loading');
+  assert.ok(workspaceSrc.includes('data-load-more-summaries') && workspaceSrc.includes('pageSize: 20, cursor: summaryCursor'), 'Workspace must expose incremental analysis loading');
+  assert.ok(workspaceSrc.includes('data-load-more-reports') && workspaceSrc.includes('pageSize: 12, cursor: reportCursor'), 'Workspace must expose incremental report loading');
   assert.equal(firebaseConfig.firestore.indexes, 'firestore.indexes.json', 'Firebase CLI must know the composite index configuration');
 
   const analysisIndex = indexes.indexes.find(x => x.collectionGroup === 'analysisSummaries');
@@ -483,7 +485,11 @@ await test('M3 history retrieval: cursor pagination returns every tenant record 
     { fieldPath: 'createdAt', order: 'DESCENDING' },
     { fieldPath: '__name__', order: 'DESCENDING' }
   ]);
-  assert.deepEqual(reportIndex?.fields, [{ fieldPath: 'tenantId', order: 'ASCENDING' }, { fieldPath: 'generatedAt', order: 'DESCENDING' }]);
+  assert.deepEqual(reportIndex?.fields, [
+    { fieldPath: 'tenantId', order: 'ASCENDING' },
+    { fieldPath: 'generatedAt', order: 'DESCENDING' },
+    { fieldPath: '__name__', order: 'DESCENDING' }
+  ]);
 
   const user = { uid: 'pagination-owner', email: 'owner@example.test', displayName: 'Pagination Owner' };
   const demo = createDemoClient(user);
@@ -510,6 +516,26 @@ await test('M3 history retrieval: cursor pagination returns every tenant record 
   assert.equal(collected.length, 45, 'all records must be reachable over multiple pages');
   assert.equal(new Set(collected.map(item => item.id)).size, 45, 'pagination must not duplicate records');
   assert.deepEqual(collected.map(item => item.createdAt), [...collected.map(item => item.createdAt)].sort().reverse(), 'all pages must stay newest-first');
+
+  for (let i = 0; i < 31; i++) {
+    await demo.saveReportMetadata({
+      tenantId: workspace.tenant.id, projectId: project.id, subId: subcontractor.id,
+      filename: `report-${i}.pdf`, reportSizeBytes: 2048, pageCount: 1,
+      ocrUsed: false, verdict: 'review', summaryId: ''
+    });
+  }
+  const collectedReports = [];
+  let reportCursor = null;
+  let reportsHaveMore = true;
+  while (reportsHaveMore) {
+    const page = await demo.listReportMetadata(workspace.tenant.id, { pageSize: 5, cursor: reportCursor });
+    collectedReports.push(...page.items);
+    reportCursor = page.nextCursor;
+    reportsHaveMore = page.hasMore;
+  }
+  assert.equal(collectedReports.length, 31, 'all report metadata must be reachable over multiple pages');
+  assert.equal(new Set(collectedReports.map(item => item.id)).size, 31, 'report pagination must not duplicate records');
+  assert.deepEqual(collectedReports.map(item => item.generatedAt), [...collectedReports.map(item => item.generatedAt)].sort().reverse(), 'report pages must stay newest-first');
 });
 
 console.log(`\nM3 tests: ${passed} passed, ${failed} failed`);

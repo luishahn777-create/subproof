@@ -290,15 +290,30 @@ export function createDemoClient(user) {
     return { id, ...data };
   }
 
-  async function listReportMetadata(tenantId) {
+  async function listReportMetadata(tenantId, { pageSize = 12, cursor = null } = {}) {
     const store = loadStore();
     const me = store.users[`${tenantId}/${uid}`];
-    if (!me || !me.isActive) return [];
-    return Object.entries(store.reportMetadata)
+    if (!me || !me.isActive) return { items: [], nextCursor: null, hasMore: false };
+    const size = Math.max(1, Math.min(50, Math.floor(Number(pageSize) || 12)));
+    const ordered = Object.entries(store.reportMetadata)
       .filter(([, r]) => r.tenantId === tenantId)
       .map(([id, r]) => ({ id, ...r }))
-      .sort((a, b) => String(b.generatedAt).localeCompare(String(a.generatedAt)))
-      .slice(0, 50);
+      .sort((a, b) => {
+        const byDate = String(b.generatedAt).localeCompare(String(a.generatedAt));
+        return byDate || b.id.localeCompare(a.id);
+      });
+    const start = cursor
+      ? ordered.findIndex(item => String(item.generatedAt) === String(cursor.generatedAt) && item.id === cursor.id) + 1
+      : 0;
+    const page = ordered.slice(Math.max(0, start), Math.max(0, start) + size + 1);
+    const hasMore = page.length > size;
+    const items = page.slice(0, size);
+    const last = items[items.length - 1];
+    return {
+      items,
+      nextCursor: hasMore && last ? { id: last.id, generatedAt: last.generatedAt } : null,
+      hasMore
+    };
   }
 
   return {
