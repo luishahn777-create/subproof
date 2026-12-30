@@ -207,7 +207,7 @@ await test('M3 data minimization: analysisSummaries stores ONLY verdict, confide
     subId: 'sub_1',
     createdBy: 'u1',
     result,
-    job: { state: 'TX', trade: 'Roofing', value: 'b', tier: 'p' },
+    job: { state: 'TX', trade: 'Roofing', value: 'b', tier: 'p', contractProfile: { enabled: true, source: 'Agreement Section 12.4', effectiveDate: '2026-11-01', limits: { glEach: 1000000, glAgg: 2000000, umb: 3000000 }, endorsements: ['ai', 'wos'] } },
     pageCount: 1,
     pagesProcessed: 1,
     truncated: false,
@@ -219,6 +219,7 @@ await test('M3 data minimization: analysisSummaries stores ONLY verdict, confide
   assert.deepEqual(Object.keys(summary).sort(), [...SUMMARY_KEYS].sort());
   assert.deepEqual(Object.keys(summary.metrics).sort(), [...METRICS_KEYS].sort());
   assert.deepEqual(Object.keys(summary.jobSummary).sort(), [...JOB_SUMMARY_KEYS].sort());
+  assert.deepEqual(summary.contractProfileSnapshot, { enabled: true, source: 'Agreement Section 12.4', effectiveDate: '2026-11-01', limits: { glEach: 1000000, glAgg: 2000000, umb: 3000000 }, endorsements: ['ai', 'wos'] });
   assert.equal(summary.ocrUsed, true);
   assert.equal(summary.ocrMeanConfidence, 81);
   assert.notEqual(summary.verdict, 'verified', 'OCR summary must never be verified');

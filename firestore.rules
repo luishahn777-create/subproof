@@ -166,8 +166,8 @@ service cloud.firestore {
     }
 
     function isValidAnalysisSummary(data) {
-      return data.keys().hasAll(['tenantId', 'projectId', 'subId', 'createdBy', 'verdict', 'confidence', 'ocrUsed', 'ocrMeanConfidence', 'pageCount', 'pagesProcessed', 'truncated', 'metrics', 'jobSummary', 'createdAt'])
-        && data.keys().hasOnly(['tenantId', 'projectId', 'subId', 'createdBy', 'verdict', 'confidence', 'ocrUsed', 'ocrMeanConfidence', 'pageCount', 'pagesProcessed', 'truncated', 'metrics', 'jobSummary', 'createdAt'])
+      return data.keys().hasAll(['tenantId', 'projectId', 'subId', 'createdBy', 'verdict', 'confidence', 'ocrUsed', 'ocrMeanConfidence', 'pageCount', 'pagesProcessed', 'truncated', 'metrics', 'jobSummary', 'contractProfileSnapshot', 'createdAt'])
+        && data.keys().hasOnly(['tenantId', 'projectId', 'subId', 'createdBy', 'verdict', 'confidence', 'ocrUsed', 'ocrMeanConfidence', 'pageCount', 'pagesProcessed', 'truncated', 'metrics', 'jobSummary', 'contractProfileSnapshot', 'createdAt'])
         && isValidId(data.tenantId)
         && isValidId(data.projectId)
         && isValidId(data.subId)
@@ -181,6 +181,7 @@ service cloud.firestore {
         && data.truncated is bool
         && isValidMetricsMap(data.metrics)
         && isValidJobSummaryMap(data.jobSummary)
+        && (data.contractProfileSnapshot == null || isValidContractProfile(data.contractProfileSnapshot))
         && data.createdAt is timestamp;
     }
 

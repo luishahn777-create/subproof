@@ -131,6 +131,7 @@ function validSummary() {
       missingCount: 0, totalFindings: 3
     },
     jobSummary: { state: 'TX', trade: 'Roofing', valueBand: 'b', tier: 'p' },
+    contractProfileSnapshot: null,
     createdAt: serverTimestamp()
   };
 }
@@ -313,6 +314,10 @@ async function runFirestoreRulesTests() {
 
     const dirty = { ...validSummary(), rawText: 'PRIVATE OCR CONTENT' };
     await assertFails(setDoc(doc(owner, 'analysisSummaries', 'sum_dirty'), dirty));
+    const invalidSnapshot = { ...validSummary(), contractProfileSnapshot: { enabled: true, source: 'Agreement', effectiveDate: null, limits: { glEach: -1, glAgg: 2000000, umb: 0 }, endorsements: ['ai'] } };
+    await assertFails(setDoc(doc(owner, 'analysisSummaries', 'sum_bad_snapshot'), invalidSnapshot));
+    const validSnapshot = { ...validSummary(), contractProfileSnapshot: { enabled: true, source: 'Agreement Section 12.4', effectiveDate: '2026-11-01', limits: { glEach: 1000000, glAgg: 2000000, umb: 3000000 }, endorsements: ['ai', 'wos'] } };
+    await assertSucceeds(setDoc(doc(owner, 'analysisSummaries', 'sum_snapshot'), validSnapshot));
 
     await assertSucceeds(setDoc(doc(owner, 'reportMetadata', 'rpt_1'), validReport()));
     await assertFails(updateDoc(doc(owner, 'reportMetadata', 'rpt_1'), { filename: 'changed.pdf' }));

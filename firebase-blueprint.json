@@ -263,12 +263,16 @@
           "type": "object",
           "description": "Bounded job metadata: state, trade, valueBand, tier."
         },
+        "contractProfileSnapshot": {
+          "type": ["object", "null"],
+          "description": "Minimized snapshot of contract reference, effective date, numeric limits, and required endorsement IDs at analysis time; never contract text or documents."
+        },
         "createdAt": {
           "type": "string",
           "format": "date-time"
         }
       },
-      "required": ["tenantId", "projectId", "subId", "createdBy", "verdict", "confidence", "ocrUsed", "ocrMeanConfidence", "pageCount", "pagesProcessed", "truncated", "metrics", "jobSummary", "createdAt"]
+      "required": ["tenantId", "projectId", "subId", "createdBy", "verdict", "confidence", "ocrUsed", "ocrMeanConfidence", "pageCount", "pagesProcessed", "truncated", "metrics", "jobSummary", "contractProfileSnapshot", "createdAt"]
     },
     "ReportMetadata": {
       "title": "ReportMetadata",
