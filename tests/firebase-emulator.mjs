@@ -99,7 +99,7 @@ async function seedTenant({ tenantId = 'ws_owner_1', ownerId = 'owner_1', extraU
     }
     batch.set(doc(db, 'tenants', tenantId, 'projects', 'proj_1'), {
       tenantId, name: 'Tower A', state: 'TX', trade: 'Roofing', valueBand: 'b',
-      tier: 'p', status: 'active', createdBy: ownerId,
+      tier: 'p', status: 'active', assignedUserIds: [ownerId], createdBy: ownerId,
       createdAt: new Date('2026-01-01T00:00:00Z'),
       updatedAt: new Date('2026-01-01T00:00:00Z')
     });
@@ -225,16 +225,27 @@ async function runFirestoreRulesTests() {
     const owner = ownerDb();
     await assertSucceeds(setDoc(doc(owner, 'tenants/ws_owner_1/projects/proj_2'), {
       tenantId: 'ws_owner_1', name: 'Annex', state: 'TX', trade: 'Concrete',
-      valueBand: 'b', tier: 'p', status: 'active', createdBy: 'owner_1',
+      valueBand: 'b', tier: 'p', status: 'active', assignedUserIds: ['owner_1'], createdBy: 'owner_1',
       createdAt: serverTimestamp(), updatedAt: serverTimestamp()
     }));
     const viewer = userDb('viewer_1', 'viewer@example.test');
-    await assertSucceeds(getDoc(doc(viewer, 'tenants/ws_owner_1/projects/proj_1')));
+    await assertFails(getDoc(doc(viewer, 'tenants/ws_owner_1/projects/proj_1')));
     await assertFails(setDoc(doc(viewer, 'tenants/ws_owner_1/projects/proj_3'), {
       tenantId: 'ws_owner_1', name: 'Blocked', state: 'TX', trade: 'Concrete',
       valueBand: 'b', tier: 'p', status: 'active', createdBy: 'viewer_1',
       createdAt: serverTimestamp(), updatedAt: serverTimestamp()
     }));
+  });
+
+  await test('project access is enforced for project and nested subcontractor reads', async () => {
+    await seedTenant({ extraUsers: [{ uid: 'member_1', email: 'member@example.test', role: 'member' }] });
+    const owner = ownerDb();
+    const projectRef = doc(owner, 'tenants/ws_owner_1/projects/proj_1');
+    await assertSucceeds(updateDoc(projectRef, { assignedUserIds: ['owner_1', 'member_1'], updatedAt: serverTimestamp() }));
+    const member = userDb('member_1', 'member@example.test');
+    await assertSucceeds(getDoc(doc(member, 'tenants/ws_owner_1/projects/proj_1')));
+    await assertSucceeds(getDoc(doc(member, 'tenants/ws_owner_1/projects/proj_1/subcontractors/sub_1')));
+    await assertFails(updateDoc(doc(member, 'tenants/ws_owner_1/projects/proj_1'), { assignedUserIds: ['owner_1'], updatedAt: serverTimestamp() }));
   });
 
   await test('project contract requirements persist for editors and reject viewers, outsiders, and malformed data', async () => {
@@ -311,6 +322,7 @@ async function runFirestoreRulesTests() {
     await assertSucceeds(setDoc(summaryRef, validSummary()));
     await assertFails(updateDoc(summaryRef, { verdict: 'verified' }));
     await assertFails(getDoc(doc(userDb('outsider_1', 'outsider@example.test'), 'analysisSummaries/sum_1')));
+    await assertFails(getDoc(doc(userDb('member_1', 'member@example.test'), 'analysisSummaries/sum_1')));
 
     const dirty = { ...validSummary(), rawText: 'PRIVATE OCR CONTENT' };
     await assertFails(setDoc(doc(owner, 'analysisSummaries', 'sum_dirty'), dirty));
@@ -322,6 +334,7 @@ async function runFirestoreRulesTests() {
     await assertSucceeds(setDoc(doc(owner, 'reportMetadata', 'rpt_1'), validReport()));
     await assertFails(updateDoc(doc(owner, 'reportMetadata', 'rpt_1'), { filename: 'changed.pdf' }));
     await assertFails(getDoc(doc(userDb('outsider_1', 'outsider@example.test'), 'reportMetadata/rpt_1')));
+    await assertFails(getDoc(doc(userDb('member_1', 'member@example.test'), 'reportMetadata/rpt_1')));
   });
 
   await test('email and role management does not allow self-promotion to owner', async () => {
