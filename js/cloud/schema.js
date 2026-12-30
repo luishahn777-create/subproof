@@ -265,8 +265,9 @@ export function buildProjectPayload({ tenantId, name, state, trade, valueBand, t
   if (!cleanName) throw new Error('Project name is required.');
   if (!cleanTrade) throw new Error('Project trade is required.');
   const creatorId = assertValidId(createdBy, 'createdBy');
+  if (assignedUserIds !== null && assignedUserIds !== undefined && !Array.isArray(assignedUserIds)) throw new Error('Project access must be a list of member IDs.');
   const assignees = assignedUserIds == null ? [creatorId] : [...new Set(assignedUserIds)];
-  if (!Array.isArray(assignees) || assignees.length < 1 || assignees.length > 30 || assignees.some(id => !isValidId(id)) || !assignees.includes(creatorId)) throw new Error('Project access must include its creator and contain 1–30 valid member IDs.');
+  if (assignees.length < 1 || assignees.length > 30 || assignees.some(id => !isValidId(id)) || !assignees.includes(creatorId)) throw new Error('Project access must include its creator and contain 1–30 valid member IDs.');
   const payload = {
     tenantId: assertValidId(tenantId, 'tenantId'),
     name: cleanName,
