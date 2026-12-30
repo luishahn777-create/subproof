@@ -331,18 +331,26 @@ export function createWorkspaceController({ getJobMeta } = {}) {
     }
 
     if (reportList) {
-      if (!reportMetas.length) {
-        reportList.innerHTML = '<p class="hint">No exported report metadata recorded yet.</p>';
+      const visibleReports = reportMetas
+        .filter(r => !selectedProjectId || r.projectId === selectedProjectId)
+        .filter(r => !selectedSubId || r.subId === selectedSubId);
+      if (!visibleReports.length) {
+        reportList.innerHTML = reportMetas.length
+          ? '<p class="hint">No exported reports for the selected project and subcontractor.</p>'
+          : '<p class="hint">No exported report metadata recorded yet.</p>';
       } else {
-        reportList.innerHTML = reportMetas.map(r =>
-          `<div class="ws-row">
+        reportList.innerHTML = visibleReports.map(r => {
+          const projectName = projects.find(p => p.id === r.projectId)?.name || 'Unknown project';
+          const subcontractorName = subcontractors.find(s => s.id === r.subId)?.name || 'Unknown subcontractor';
+          return `<div class="ws-row">
             <div>
               <strong>${esc(r.filename)}</strong>
+              <span class="ws-sub">${esc(projectName)} · ${esc(subcontractorName)}</span>
               <span class="ws-sub">${Math.round((r.reportSizeBytes || 0) / 1024)} KB · ${esc(r.pageCount)} pg · ${esc(String(r.verdict || '').replace(/_/g, ' '))}${r.ocrUsed ? ' · OCR' : ''}</span>
             </div>
             <span class="ws-sub">${esc(fmtDate(r.generatedAt))}</span>
-          </div>`
-        ).join('');
+          </div>`;
+        }).join('');
       }
       if (reportHasMore || reportLoading) {
         reportList.insertAdjacentHTML('beforeend',
