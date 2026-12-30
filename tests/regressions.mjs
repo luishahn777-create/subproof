@@ -734,5 +734,5 @@ test('requirements: marks generated thresholds as illustrative and state rules u
   assert.equal(req.metadata.source, null);
   assert.equal(req.metadata.effectiveDate, null);
 });
-\nconsole.log(`\nRegressions: ${passed} passed, ${failed} failed`);
+console.log(`\nRegressions: ${passed} passed, ${failed} failed`);
 process.exit(failed ? 1 : 0);
