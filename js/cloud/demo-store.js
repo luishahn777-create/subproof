@@ -215,6 +215,8 @@ export function createDemoClient(user) {
     const store = loadStore();
     const me = store.users[`${tenantId}/${uid}`];
     if (!me || !me.isActive) return [];
+    const project = store.projects[`${tenantId}/${projectId}`];
+    if (!project || (me.role !== 'owner' && !project.assignedUserIds?.includes(uid))) return [];
     return Object.entries(store.subcontractors)
       .filter(([, s]) => s.tenantId === tenantId && s.projectId === projectId)
       .map(([k, s]) => ({ id: k.split('/')[2], ...s }));
@@ -224,7 +226,8 @@ export function createDemoClient(user) {
     const store = loadStore();
     const me = store.users[`${tenantId}/${uid}`];
     if (!me || !me.isActive || !['owner', 'member'].includes(me.role)) throw new Error('Permission denied.');
-    if (!store.projects[`${tenantId}/${projectId}`]) throw new Error('Parent project not found.');
+    const parentProject = store.projects[`${tenantId}/${projectId}`];
+    if (!parentProject || (me.role !== 'owner' && !parentProject.assignedUserIds?.includes(uid))) throw new Error('Permission denied for this project.');
     const id = generateSafeId('sub');
     const ts = nowIso();
     const data = buildSubcontractorPayload({
@@ -248,6 +251,8 @@ export function createDemoClient(user) {
     const store = loadStore();
     const me = store.users[`${input.tenantId}/${uid}`];
     if (!me || !me.isActive || !['owner', 'member'].includes(me.role)) throw new Error('Permission denied.');
+    const project = store.projects[`${input.tenantId}/${input.projectId}`];
+    if (!project || (me.role !== 'owner' && !project.assignedUserIds?.includes(uid))) throw new Error('Permission denied for this project.');
     const id = generateSafeId('sum');
     const data = buildAnalysisSummaryPayload({ ...input, createdBy: uid, createdAt: nowIso() });
     const subKey = `${data.tenantId}/${data.projectId}/${data.subId}`;
@@ -289,6 +294,8 @@ export function createDemoClient(user) {
     const store = loadStore();
     const me = store.users[`${input.tenantId}/${uid}`];
     if (!me || !me.isActive || !['owner', 'member'].includes(me.role)) throw new Error('Permission denied.');
+    const project = store.projects[`${input.tenantId}/${input.projectId}`];
+    if (!project || (me.role !== 'owner' && !project.assignedUserIds?.includes(uid))) throw new Error('Permission denied for this project.');
     const id = generateSafeId('rpt');
     const data = buildReportMetadataPayload({ ...input, createdBy: uid, generatedAt: nowIso() });
     const subKey = `${data.tenantId}/${data.projectId}/${data.subId}`;
