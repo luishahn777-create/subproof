@@ -15,7 +15,7 @@ const CONTRACT_ENDORSEMENTS = new Set(['ai', 'ai_umb', 'wos', 'pnc', 'notice', '
 
 export function buildFromContract(i) {
   const profile = i?.contractProfile;
-  const errors = [];
+  const errors = validate(i);
   if (!profile || typeof profile !== 'object') errors.push('contract requirements profile is required');
   const source = typeof profile?.source === 'string' ? profile.source.trim() : '';
   if (!source) errors.push('contract reference is required');
