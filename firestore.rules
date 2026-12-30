@@ -9,14 +9,15 @@ service cloud.firestore {
     }
 
     // -------------------------------------------------------------------------
-    // Global Hardened Helpers (Phase 3)
+    // Global Hardened Helpers (Phase 3 — flattened to stay well under the
+    // Firestore Rules 1,000-expression evaluation limit with no weakened checks)
     // -------------------------------------------------------------------------
     function isSignedIn() {
       return request.auth != null;
     }
 
     function isVerified() {
-      return isSignedIn() && request.auth.token.email_verified == true;
+      return request.auth != null && request.auth.token.email_verified == true;
     }
 
     function incoming() {
@@ -28,7 +29,7 @@ service cloud.firestore {
     }
 
     function isValidId(id) {
-      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+      return id is string && id.matches('^[a-zA-Z0-9_\\-]{1,128}$');
     }
 
     function tenantPath(tid) {
@@ -47,50 +48,98 @@ service cloud.firestore {
       return /databases/$(database)/documents/tenants/$(tid)/projects/$(pid)/subcontractors/$(sid);
     }
 
+    function memberDoc(tid) {
+      return get(memberPath(tid, request.auth.uid)).data;
+    }
+
     function hasActiveMember(tid) {
       return isSignedIn()
         && isValidId(tid)
         && exists(memberPath(tid, request.auth.uid))
-        && get(memberPath(tid, request.auth.uid)).data.isActive == true;
-    }
-
-    function memberRole(tid) {
-      return get(memberPath(tid, request.auth.uid)).data.role;
+        && memberDoc(tid).isActive == true;
     }
 
     function isTenantOwner(tid) {
-      return hasActiveMember(tid)
-        && memberRole(tid) == 'owner'
-        && exists(tenantPath(tid))
+      let m = memberDoc(tid);
+      return isSignedIn()
+        && isValidId(tid)
+        && m.isActive == true
+        && m.role == 'owner'
         && get(tenantPath(tid)).data.ownerId == request.auth.uid;
     }
 
-    function isTenantEditor(tid) {
-      return hasActiveMember(tid)
-        && memberRole(tid) in ['owner', 'member'];
+    function isActiveEditor(tid) {
+      let m = memberDoc(tid);
+      return m.isActive == true && m.role in ['owner', 'member'];
     }
 
+    function isAssignedToProject(tid, pid) {
+      let p = get(projectPath(tid, pid)).data;
+      return p.assignedUserIds is list && request.auth.uid in p.assignedUserIds;
+    }
+
+    // Single-pass membership + owner/assignment check for reads (get/list).
+    // Caller must verify isSignedIn(), isValidId(tid), and isValidId(pid).
+    // Missing membership/tenant/project docs fail closed (permission-denied).
     function canAccessProject(tid, pid) {
-      return isSignedIn()
-        && isValidId(tid)
-        && isValidId(pid)
-        && hasActiveMember(tid)
+      let m = memberDoc(tid);
+      return m.isActive == true
         && (
-          isTenantOwner(tid)
+          (m.role == 'owner' && get(tenantPath(tid)).data.ownerId == request.auth.uid)
+          || isAssignedToProject(tid, pid)
+        );
+    }
+
+    // Single-pass membership + owner/assigned-editor check for writes.
+    // Caller must verify isVerified(), isValidId(tid), and isValidId(pid).
+    // Missing membership/tenant/project docs fail closed (permission-denied).
+    function canEditProject(tid, pid) {
+      let m = memberDoc(tid);
+      return m.isActive == true
+        && (
+          (m.role == 'owner' && get(tenantPath(tid)).data.ownerId == request.auth.uid)
+          || (m.role == 'member' && isAssignedToProject(tid, pid))
+        );
+    }
+
+    function canGetProjectDoc(tid, data) {
+      let m = memberDoc(tid);
+      return m.isActive == true
+        && (
+          (m.role == 'owner' && get(tenantPath(tid)).data.ownerId == request.auth.uid)
+          || (data.assignedUserIds is list && request.auth.uid in data.assignedUserIds)
+        );
+    }
+
+    function canUpdateProjectDoc(tid, existingData, affectedKeys) {
+      let m = memberDoc(tid);
+      return m.isActive == true
+        && (
+          (m.role == 'owner' && get(tenantPath(tid)).data.ownerId == request.auth.uid)
           || (
-            exists(projectPath(tid, pid))
-            && get(projectPath(tid, pid)).data.assignedUserIds is list
-            && request.auth.uid in get(projectPath(tid, pid)).data.assignedUserIds
+            m.role == 'member'
+            && existingData.assignedUserIds is list
+            && request.auth.uid in existingData.assignedUserIds
+            && !affectedKeys.hasAny(['assignedUserIds'])
           )
         );
+    }
+
+    function summaryMatchesReport(sid, tid, pid, subId) {
+      let s = get(/databases/$(database)/documents/analysisSummaries/$(sid)).data;
+      return s.tenantId == tid
+        && s.projectId == pid
+        && s.subId == subId;
     }
 
     // -------------------------------------------------------------------------
     // Validation Blueprints (Pillar 2 — called on BOTH create and update)
     // Exact maxLength & pattern constraints synced with firebase-blueprint.json
+    // Fixed-key maps use size() == N && keys().hasOnly([...]) which is
+    // equivalent to hasAll + hasOnly with far fewer expression evaluations.
     // -------------------------------------------------------------------------
     function isValidTenant(data) {
-      return data.keys().hasAll(['name', 'ownerId', 'isActive', 'createdAt', 'updatedAt'])
+      return data.size() == 5
         && data.keys().hasOnly(['name', 'ownerId', 'isActive', 'createdAt', 'updatedAt'])
         && data.name is string && data.name.size() >= 1 && data.name.size() <= 120
         && isValidId(data.ownerId)
@@ -100,7 +149,7 @@ service cloud.firestore {
     }
 
     function isValidTenantUser(data, tenantId, userId) {
-      return data.keys().hasAll(['userId', 'tenantId', 'displayName', 'email', 'role', 'isActive', 'createdAt', 'updatedAt'])
+      return data.size() == 8
         && data.keys().hasOnly(['userId', 'tenantId', 'displayName', 'email', 'role', 'isActive', 'createdAt', 'updatedAt'])
         && isValidId(data.userId) && data.userId == userId
         && isValidId(data.tenantId) && data.tenantId == tenantId
@@ -113,21 +162,25 @@ service cloud.firestore {
     }
 
     function isValidContractProfile(p) {
+      let l = p.limits;
+      let d = p.effectiveDate;
+      let e = p.endorsements;
       return p is map
-        && p.keys().hasAll(['enabled', 'source', 'effectiveDate', 'limits', 'endorsements'])
+        && p.size() == 5
         && p.keys().hasOnly(['enabled', 'source', 'effectiveDate', 'limits', 'endorsements'])
         && p.enabled == true
         && p.source is string && p.source.size() >= 1 && p.source.size() <= 180
-        && (p.effectiveDate == null || (p.effectiveDate is string && p.effectiveDate.size() == 10 && p.effectiveDate.matches('^[0-9]{4}-[0-9]{2}-[0-9]{2}.*')))
-        && p.limits is map
-        && p.limits.keys().hasAll(['glEach', 'glAgg', 'umb'])
-        && p.limits.keys().hasOnly(['glEach', 'glAgg', 'umb'])
-        && p.limits.glEach is int && p.limits.glEach > 0 && p.limits.glEach <= 1000000000
-        && p.limits.glAgg is int && p.limits.glAgg > 0 && p.limits.glAgg <= 1000000000
-        && p.limits.umb is int && p.limits.umb >= 0 && p.limits.umb <= 1000000000
-        && p.endorsements is list && p.endorsements.size() <= 8
-        && p.endorsements.hasOnly(['ai', 'ai_umb', 'wos', 'pnc', 'notice', 'wc', 'co', 'ppa']);
+        && (d == null || (d is string && d.matches('^[0-9]{4}-[0-9]{2}-[0-9]{2}$')))
+        && l is map
+        && l.size() == 3
+        && l.keys().hasOnly(['glEach', 'glAgg', 'umb'])
+        && l.glEach is int && l.glEach > 0 && l.glEach <= 1000000000
+        && l.glAgg is int && l.glAgg > 0 && l.glAgg <= 1000000000
+        && l.umb is int && l.umb >= 0 && l.umb <= 1000000000
+        && e is list && e.size() <= 8
+        && e.hasOnly(['ai', 'ai_umb', 'wos', 'pnc', 'notice', 'wc', 'co', 'ppa']);
     }
+
     function isValidProject(data, tenantId) {
       return data.keys().hasAll(['tenantId', 'name', 'state', 'trade', 'valueBand', 'tier', 'status', 'createdBy', 'createdAt', 'updatedAt'])
         && data.keys().hasOnly(['tenantId', 'name', 'state', 'trade', 'valueBand', 'tier', 'status', 'contractProfile', 'assignedUserIds', 'createdBy', 'createdAt', 'updatedAt'])
@@ -146,7 +199,7 @@ service cloud.firestore {
     }
 
     function isValidSubcontractor(data, tenantId, projectId) {
-      return data.keys().hasAll(['tenantId', 'projectId', 'name', 'trade', 'tier', 'status', 'latestVerdict', 'createdBy', 'createdAt', 'updatedAt'])
+      return data.size() == 10
         && data.keys().hasOnly(['tenantId', 'projectId', 'name', 'trade', 'tier', 'status', 'latestVerdict', 'createdBy', 'createdAt', 'updatedAt'])
         && isValidId(data.tenantId) && data.tenantId == tenantId
         && isValidId(data.projectId) && data.projectId == projectId
@@ -162,7 +215,7 @@ service cloud.firestore {
 
     function isValidMetricsMap(m) {
       return m is map
-        && m.keys().hasAll(['verifiedCount', 'needsReviewCount', 'gapCount', 'missingCount', 'totalFindings'])
+        && m.size() == 5
         && m.keys().hasOnly(['verifiedCount', 'needsReviewCount', 'gapCount', 'missingCount', 'totalFindings'])
         && m.verifiedCount is int && m.verifiedCount >= 0 && m.verifiedCount <= 500
         && m.needsReviewCount is int && m.needsReviewCount >= 0 && m.needsReviewCount <= 500
@@ -173,48 +226,50 @@ service cloud.firestore {
 
     function isValidJobSummaryMap(j) {
       return j is map
-        && j.keys().hasAll(['state', 'trade', 'valueBand', 'tier'])
+        && j.size() == 4
         && j.keys().hasOnly(['state', 'trade', 'valueBand', 'tier'])
-        && j.state is string && j.state in ['TX', 'FL', 'NC', 'NY', 'CA']
+        && j.state in ['TX', 'FL', 'NC', 'NY', 'CA']
         && j.trade is string && j.trade.size() >= 1 && j.trade.size() <= 60
-        && j.valueBand is string && j.valueBand in ['a', 'b', 'c', 'd']
-        && j.tier is string && j.tier in ['p', 's'];
+        && j.valueBand in ['a', 'b', 'c', 'd']
+        && j.tier in ['p', 's'];
     }
 
-    function isValidAnalysisSummary(data) {
-      return data.keys().hasAll(['tenantId', 'projectId', 'subId', 'createdBy', 'verdict', 'confidence', 'ocrUsed', 'ocrMeanConfidence', 'pageCount', 'pagesProcessed', 'truncated', 'metrics', 'jobSummary', 'contractProfileSnapshot', 'createdAt'])
-        && data.keys().hasOnly(['tenantId', 'projectId', 'subId', 'createdBy', 'verdict', 'confidence', 'ocrUsed', 'ocrMeanConfidence', 'pageCount', 'pagesProcessed', 'truncated', 'metrics', 'jobSummary', 'contractProfileSnapshot', 'createdAt'])
-        && isValidId(data.tenantId)
-        && isValidId(data.projectId)
-        && isValidId(data.subId)
-        && isValidId(data.createdBy)
-        && data.verdict is string && data.verdict in ['verified', 'needs_review', 'non_compliant', 'not_a_certificate']
-        && data.confidence is string && data.confidence in ['high', 'medium', 'low', 'none']
-        && data.ocrUsed is bool
-        && (data.ocrMeanConfidence == null || (data.ocrMeanConfidence is number && data.ocrMeanConfidence >= 0 && data.ocrMeanConfidence <= 100))
-        && data.pageCount is int && data.pageCount >= 0 && data.pageCount <= 500
-        && data.pagesProcessed is int && data.pagesProcessed >= 0 && data.pagesProcessed <= 500
-        && data.truncated is bool
-        && isValidMetricsMap(data.metrics)
-        && isValidJobSummaryMap(data.jobSummary)
-        && (data.contractProfileSnapshot == null || isValidContractProfile(data.contractProfileSnapshot))
-        && data.createdAt is timestamp;
+    function isValidAnalysisSummary(d) {
+      let ocr = d.ocrMeanConfidence;
+      let snap = d.contractProfileSnapshot;
+      return d.size() == 15
+        && d.keys().hasOnly(['tenantId', 'projectId', 'subId', 'createdBy', 'verdict', 'confidence', 'ocrUsed', 'ocrMeanConfidence', 'pageCount', 'pagesProcessed', 'truncated', 'metrics', 'jobSummary', 'contractProfileSnapshot', 'createdAt'])
+        && isValidId(d.tenantId)
+        && isValidId(d.projectId)
+        && isValidId(d.subId)
+        && isValidId(d.createdBy)
+        && d.verdict in ['verified', 'needs_review', 'non_compliant', 'not_a_certificate']
+        && d.confidence in ['high', 'medium', 'low', 'none']
+        && d.ocrUsed is bool
+        && (ocr == null || (ocr is number && ocr >= 0 && ocr <= 100))
+        && d.pageCount is int && d.pageCount >= 0 && d.pageCount <= 500
+        && d.pagesProcessed is int && d.pagesProcessed >= 0 && d.pagesProcessed <= 500
+        && d.truncated is bool
+        && isValidMetricsMap(d.metrics)
+        && isValidJobSummaryMap(d.jobSummary)
+        && (snap == null || isValidContractProfile(snap))
+        && d.createdAt is timestamp;
     }
 
-    function isValidReportMetadata(data) {
-      return data.keys().hasAll(['tenantId', 'projectId', 'subId', 'summaryId', 'createdBy', 'filename', 'reportSizeBytes', 'pageCount', 'ocrUsed', 'verdict', 'generatedAt'])
-        && data.keys().hasOnly(['tenantId', 'projectId', 'subId', 'summaryId', 'createdBy', 'filename', 'reportSizeBytes', 'pageCount', 'ocrUsed', 'verdict', 'generatedAt'])
-        && isValidId(data.tenantId)
-        && isValidId(data.projectId)
-        && isValidId(data.subId)
-        && data.summaryId is string && data.summaryId.size() <= 128 && data.summaryId.matches('^[a-zA-Z0-9_\\-]*$')
-        && isValidId(data.createdBy)
-        && data.filename is string && data.filename.size() >= 1 && data.filename.size() <= 160 && data.filename.matches('^[a-zA-Z0-9._\\- ]+$') && !data.filename.matches('.*\\.\\..*')
-        && data.reportSizeBytes is int && data.reportSizeBytes >= 1 && data.reportSizeBytes <= 52428800
-        && data.pageCount is int && data.pageCount >= 1 && data.pageCount <= 500
-        && data.ocrUsed is bool
-        && data.verdict is string && data.verdict in ['verified', 'needs_review', 'non_compliant', 'not_a_certificate']
-        && data.generatedAt is timestamp;
+    function isValidReportMetadata(d) {
+      return d.size() == 11
+        && d.keys().hasOnly(['tenantId', 'projectId', 'subId', 'summaryId', 'createdBy', 'filename', 'reportSizeBytes', 'pageCount', 'ocrUsed', 'verdict', 'generatedAt'])
+        && isValidId(d.tenantId)
+        && isValidId(d.projectId)
+        && isValidId(d.subId)
+        && d.summaryId is string && d.summaryId.matches('^[a-zA-Z0-9_\\-]{0,128}$')
+        && isValidId(d.createdBy)
+        && d.filename is string && d.filename.size() >= 1 && d.filename.size() <= 160 && d.filename.matches('^[a-zA-Z0-9._\\- ]+$') && !d.filename.matches('.*\\.\\..*')
+        && d.reportSizeBytes is int && d.reportSizeBytes >= 1 && d.reportSizeBytes <= 52428800
+        && d.pageCount is int && d.pageCount >= 1 && d.pageCount <= 500
+        && d.ocrUsed is bool
+        && d.verdict in ['verified', 'needs_review', 'non_compliant', 'not_a_certificate']
+        && d.generatedAt is timestamp;
     }
 
     // -------------------------------------------------------------------------
@@ -331,7 +386,8 @@ service cloud.firestore {
       // /tenants/{tenantId}/projects/{projectId}
       // -----------------------------------------------------------------------
       match /projects/{projectId} {
-        allow get: if isSignedIn() && isValidId(tenantId) && isValidId(projectId) && hasActiveMember(tenantId) && (memberRole(tenantId) == 'owner' || (resource.data.assignedUserIds is list && request.auth.uid in resource.data.assignedUserIds));
+        allow get: if isSignedIn() && isValidId(tenantId) && isValidId(projectId) && canGetProjectDoc(tenantId, resource.data);
+
         // Owners may list all tenant projects (including legacy records without assignedUserIds);
         // non-owner active members must prove assignment via array-contains on assignedUserIds.
         allow list: if isSignedIn()
@@ -345,34 +401,26 @@ service cloud.firestore {
         allow create: if isVerified()
           && isValidId(tenantId)
           && isValidId(projectId)
-          && isValidProject(incoming(), tenantId)
-          && incoming().createdBy == request.auth.uid
-          && incoming().createdAt == request.time
-          && incoming().updatedAt == request.time
-          && incoming().assignedUserIds is list
-          && incoming().assignedUserIds.size() == 1
-          && incoming().assignedUserIds.hasAll([request.auth.uid])
+          && isValidProject(request.resource.data, tenantId)
+          && request.resource.data.createdBy == request.auth.uid
+          && request.resource.data.createdAt == request.time
+          && request.resource.data.updatedAt == request.time
+          && request.resource.data.assignedUserIds is list
+          && request.resource.data.assignedUserIds.size() == 1
+          && request.resource.data.assignedUserIds.hasAll([request.auth.uid])
           && exists(tenantPath(tenantId))
-          && isTenantEditor(tenantId);
+          && isActiveEditor(tenantId);
 
         allow update: if isVerified()
           && isValidId(tenantId)
           && isValidId(projectId)
-          && isValidProject(incoming(), tenantId)
-          && incoming().tenantId == existing().tenantId
-          && incoming().createdBy == existing().createdBy
-          && incoming().createdAt == existing().createdAt
-          && incoming().updatedAt == request.time
-          && incoming().diff(existing()).affectedKeys().hasOnly(['name', 'state', 'trade', 'valueBand', 'tier', 'status', 'contractProfile', 'assignedUserIds', 'updatedAt'])
-          && (
-            isTenantOwner(tenantId)
-            || (
-              isTenantEditor(tenantId)
-              && existing().assignedUserIds is list
-              && request.auth.uid in existing().assignedUserIds
-              && !incoming().diff(existing()).affectedKeys().hasAny(['assignedUserIds'])
-            )
-          );
+          && isValidProject(request.resource.data, tenantId)
+          && request.resource.data.tenantId == resource.data.tenantId
+          && request.resource.data.createdBy == resource.data.createdBy
+          && request.resource.data.createdAt == resource.data.createdAt
+          && request.resource.data.updatedAt == request.time
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['name', 'state', 'trade', 'valueBand', 'tier', 'status', 'contractProfile', 'assignedUserIds', 'updatedAt'])
+          && canUpdateProjectDoc(tenantId, resource.data, request.resource.data.diff(resource.data).affectedKeys());
 
         allow delete: if isVerified()
           && isValidId(tenantId)
@@ -384,32 +432,30 @@ service cloud.firestore {
         // ---------------------------------------------------------------------
         match /subcontractors/{subId} {
           allow get: if isSignedIn() && isValidId(tenantId) && isValidId(projectId) && isValidId(subId) && canAccessProject(tenantId, projectId);
-          allow list: if isSignedIn() && existing().tenantId == tenantId && existing().projectId == projectId && canAccessProject(tenantId, projectId);
+          allow list: if isSignedIn() && isValidId(tenantId) && isValidId(projectId) && resource.data.tenantId == tenantId && resource.data.projectId == projectId && canAccessProject(tenantId, projectId);
 
           allow create: if isVerified()
             && isValidId(tenantId)
             && isValidId(projectId)
             && isValidId(subId)
-            && isValidSubcontractor(incoming(), tenantId, projectId)
-            && incoming().createdBy == request.auth.uid
-            && incoming().createdAt == request.time
-            && incoming().updatedAt == request.time
-            && canAccessProject(tenantId, projectId)
-            && isTenantEditor(tenantId);
+            && isValidSubcontractor(request.resource.data, tenantId, projectId)
+            && request.resource.data.createdBy == request.auth.uid
+            && request.resource.data.createdAt == request.time
+            && request.resource.data.updatedAt == request.time
+            && canEditProject(tenantId, projectId);
 
           allow update: if isVerified()
             && isValidId(tenantId)
             && isValidId(projectId)
             && isValidId(subId)
-            && isValidSubcontractor(incoming(), tenantId, projectId)
-            && incoming().tenantId == existing().tenantId
-            && incoming().projectId == existing().projectId
-            && incoming().createdBy == existing().createdBy
-            && incoming().createdAt == existing().createdAt
-            && incoming().updatedAt == request.time
-            && incoming().diff(existing()).affectedKeys().hasOnly(['name', 'trade', 'tier', 'status', 'latestVerdict', 'updatedAt'])
-            && canAccessProject(tenantId, projectId)
-            && isTenantEditor(tenantId);
+            && isValidSubcontractor(request.resource.data, tenantId, projectId)
+            && request.resource.data.tenantId == resource.data.tenantId
+            && request.resource.data.projectId == resource.data.projectId
+            && request.resource.data.createdBy == resource.data.createdBy
+            && request.resource.data.createdAt == resource.data.createdAt
+            && request.resource.data.updatedAt == request.time
+            && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['name', 'trade', 'tier', 'status', 'latestVerdict', 'updatedAt'])
+            && canEditProject(tenantId, projectId);
 
           allow delete: if isVerified()
             && isValidId(tenantId)
@@ -427,28 +473,29 @@ service cloud.firestore {
     match /analysisSummaries/{id} {
       allow get: if isSignedIn()
         && isValidId(id)
-        && canAccessProject(existing().tenantId, existing().projectId);
+        && isValidId(resource.data.tenantId)
+        && isValidId(resource.data.projectId)
+        && canAccessProject(resource.data.tenantId, resource.data.projectId);
 
       allow list: if isSignedIn()
         && (
-          isTenantOwner(existing().tenantId)
-          || canAccessProject(existing().tenantId, existing().projectId)
+          isTenantOwner(resource.data.tenantId)
+          || canAccessProject(resource.data.tenantId, resource.data.projectId)
         );
 
       allow create: if isVerified()
         && isValidId(id)
-        && isValidAnalysisSummary(incoming())
-        && incoming().createdBy == request.auth.uid
-        && incoming().createdAt == request.time
-        && exists(subPath(incoming().tenantId, incoming().projectId, incoming().subId))
-        && canAccessProject(incoming().tenantId, incoming().projectId)
-        && isTenantEditor(incoming().tenantId);
+        && isValidAnalysisSummary(request.resource.data)
+        && request.resource.data.createdBy == request.auth.uid
+        && request.resource.data.createdAt == request.time
+        && exists(subPath(request.resource.data.tenantId, request.resource.data.projectId, request.resource.data.subId))
+        && canEditProject(request.resource.data.tenantId, request.resource.data.projectId);
 
       allow update: if false;
 
       allow delete: if isVerified()
         && isValidId(id)
-        && isTenantOwner(existing().tenantId);
+        && isTenantOwner(resource.data.tenantId);
     }
 
     // -------------------------------------------------------------------------
@@ -458,37 +505,38 @@ service cloud.firestore {
     match /reportMetadata/{id} {
       allow get: if isSignedIn()
         && isValidId(id)
-        && canAccessProject(existing().tenantId, existing().projectId);
+        && isValidId(resource.data.tenantId)
+        && isValidId(resource.data.projectId)
+        && canAccessProject(resource.data.tenantId, resource.data.projectId);
 
       allow list: if isSignedIn()
         && (
-          isTenantOwner(existing().tenantId)
-          || canAccessProject(existing().tenantId, existing().projectId)
+          isTenantOwner(resource.data.tenantId)
+          || canAccessProject(resource.data.tenantId, resource.data.projectId)
         );
 
       allow create: if isVerified()
         && isValidId(id)
-        && isValidReportMetadata(incoming())
-        && incoming().createdBy == request.auth.uid
-        && incoming().generatedAt == request.time
-        && exists(subPath(incoming().tenantId, incoming().projectId, incoming().subId))
-        && canAccessProject(incoming().tenantId, incoming().projectId)
+        && isValidReportMetadata(request.resource.data)
+        && request.resource.data.createdBy == request.auth.uid
+        && request.resource.data.generatedAt == request.time
+        && exists(subPath(request.resource.data.tenantId, request.resource.data.projectId, request.resource.data.subId))
+        && canEditProject(request.resource.data.tenantId, request.resource.data.projectId)
         && (
-          incoming().summaryId == ''
-          || (
-            exists(/databases/$(database)/documents/analysisSummaries/$(incoming().summaryId))
-            && get(/databases/$(database)/documents/analysisSummaries/$(incoming().summaryId)).data.tenantId == incoming().tenantId
-            && get(/databases/$(database)/documents/analysisSummaries/$(incoming().summaryId)).data.projectId == incoming().projectId
-            && get(/databases/$(database)/documents/analysisSummaries/$(incoming().summaryId)).data.subId == incoming().subId
-          )
-        )
-        && isTenantEditor(incoming().tenantId);
+          request.resource.data.summaryId == ''
+          || summaryMatchesReport(
+               request.resource.data.summaryId,
+               request.resource.data.tenantId,
+               request.resource.data.projectId,
+               request.resource.data.subId
+             )
+        );
 
       allow update: if false;
 
       allow delete: if isVerified()
         && isValidId(id)
-        && isTenantOwner(existing().tenantId);
+        && isTenantOwner(resource.data.tenantId);
     }
   }
 }
