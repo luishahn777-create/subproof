@@ -303,6 +303,27 @@ export function createWorkspaceController({ getJobMeta } = {}) {
     renderWorkspacePanels();
   }
 
+  function applyProjectContractProfile(profile) {
+    const enabled = Boolean(profile?.enabled);
+    const toggle = $('contract-profile-enabled');
+    if (toggle) toggle.checked = enabled;
+    const fields = $('contract-profile-fields');
+    if (fields) fields.open = enabled;
+    $('contract-source').value = enabled ? (profile.source || '') : '';
+    $('contract-effective-date').value = enabled ? (profile.effectiveDate || '') : '';
+    $('contract-gl-each').value = enabled ? String(profile.limits?.glEach ?? '') : '';
+    $('contract-gl-aggregate').value = enabled ? String(profile.limits?.glAgg ?? '') : '';
+    $('contract-umbrella').value = enabled ? String(profile.limits?.umb ?? 0) : '0';
+    for (const id of ['ai', 'ai_umb', 'wos', 'pnc', 'notice', 'wc', 'co', 'ppa']) {
+      const checkbox = $('contract-' + id);
+      if (checkbox) checkbox.checked = enabled && Array.isArray(profile.endorsements) && profile.endorsements.includes(id);
+    }
+  }
+
+  function applySelectedProjectContractProfile() {
+    const project = projects.find(p => p.id === selectedProjectId);
+    applyProjectContractProfile(project?.contractProfile || null);
+  }
   async function refreshSubcontractors() {
     if (!activeClient || !currentTenant || !selectedProjectId) {
       subcontractors = [];
@@ -332,6 +353,7 @@ export function createWorkspaceController({ getJobMeta } = {}) {
       if (!projects.some(p => p.id === selectedProjectId)) {
         selectedProjectId = projects[0]?.id || '';
       }
+      applySelectedProjectContractProfile();
       summaries = await activeClient.listAnalysisSummaries(currentTenant.id);
       reportMetas = await activeClient.listReportMetadata(currentTenant.id);
       summaries.sort((a, b) => tsMs(b.createdAt) - tsMs(a.createdAt));
@@ -625,6 +647,7 @@ export function createWorkspaceController({ getJobMeta } = {}) {
         selectedProjectId = projSel.value;
         selectedSubId = '';
         lastSavedSummaryId = '';
+        applySelectedProjectContractProfile();
         refreshSubcontractors();
       });
     }
@@ -665,7 +688,8 @@ export function createWorkspaceController({ getJobMeta } = {}) {
             state: job.state,
             trade: job.trade,
             valueBand: job.value,
-            tier: job.tier
+            tier: job.tier,
+            contractProfile: job.contractProfile
           });
           $('ws-project-name').value = '';
           selectedProjectId = created.id;
@@ -677,6 +701,29 @@ export function createWorkspaceController({ getJobMeta } = {}) {
       });
     }
 
+    const saveContractBtn = $('ws-save-contract-btn');
+    if (saveContractBtn) {
+      saveContractBtn.addEventListener('click', async () => {
+        if (!currentTenant || !selectedProjectId || !activeClient) {
+          setStatus('ws-msg', 'Select a project before saving contract requirements.', true);
+          return;
+        }
+        const job = typeof getJobMeta === 'function' ? getJobMeta() : null;
+        const profile = job?.contractProfile || null;
+        try {
+          const updated = await activeClient.saveProjectContractRequirements(currentTenant.id, selectedProjectId, profile);
+          projects = projects.map(p => p.id === updated.id ? updated : p);
+          applySelectedProjectContractProfile();
+          setStatus('ws-msg', profile
+            ? 'Contract requirements saved to this project. They will be restored when you reopen it.'
+            : 'Saved contract requirements cleared from this project.');
+          renderWorkspacePanels();
+          emit();
+        } catch (err) {
+          setStatus('ws-msg', err.message || 'Could not save project contract requirements.', true);
+        }
+      });
+    }
     const subForm = $('ws-sub-create-form');
     if (subForm) {
       subForm.addEventListener('submit', async e => {

@@ -97,9 +97,25 @@ service cloud.firestore {
         && data.updatedAt is timestamp;
     }
 
+    function isValidContractProfile(p) {
+      return p is map
+        && p.keys().hasAll(['enabled', 'source', 'effectiveDate', 'limits', 'endorsements'])
+        && p.keys().hasOnly(['enabled', 'source', 'effectiveDate', 'limits', 'endorsements'])
+        && p.enabled == true
+        && p.source is string && p.source.size() >= 1 && p.source.size() <= 180
+        && (p.effectiveDate == null || (p.effectiveDate is string && p.effectiveDate.size() == 10 && p.effectiveDate.matches('^[0-9]{4}-[0-9]{2}-[0-9]{2}.*')))
+        && p.limits is map
+        && p.limits.keys().hasAll(['glEach', 'glAgg', 'umb'])
+        && p.limits.keys().hasOnly(['glEach', 'glAgg', 'umb'])
+        && p.limits.glEach is int && p.limits.glEach > 0 && p.limits.glEach <= 1000000000
+        && p.limits.glAgg is int && p.limits.glAgg > 0 && p.limits.glAgg <= 1000000000
+        && p.limits.umb is int && p.limits.umb >= 0 && p.limits.umb <= 1000000000
+        && p.endorsements is list && p.endorsements.size() <= 8
+        && p.endorsements.hasOnly(['ai', 'ai_umb', 'wos', 'pnc', 'notice', 'wc', 'co', 'ppa']);
+    }
     function isValidProject(data, tenantId) {
       return data.keys().hasAll(['tenantId', 'name', 'state', 'trade', 'valueBand', 'tier', 'status', 'createdBy', 'createdAt', 'updatedAt'])
-        && data.keys().hasOnly(['tenantId', 'name', 'state', 'trade', 'valueBand', 'tier', 'status', 'createdBy', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['tenantId', 'name', 'state', 'trade', 'valueBand', 'tier', 'status', 'contractProfile', 'createdBy', 'createdAt', 'updatedAt'])
         && isValidId(data.tenantId) && data.tenantId == tenantId
         && data.name is string && data.name.size() >= 1 && data.name.size() <= 120
         && data.state is string && data.state in ['TX', 'FL', 'NC', 'NY', 'CA']
@@ -107,6 +123,7 @@ service cloud.firestore {
         && data.valueBand is string && data.valueBand in ['a', 'b', 'c', 'd']
         && data.tier is string && data.tier in ['p', 's']
         && data.status is string && data.status in ['active', 'archived']
+        && (!('contractProfile' in data) || data.contractProfile == null || isValidContractProfile(data.contractProfile))
         && isValidId(data.createdBy)
         && data.createdAt is timestamp
         && data.updatedAt is timestamp;
@@ -318,7 +335,7 @@ service cloud.firestore {
           && incoming().createdBy == existing().createdBy
           && incoming().createdAt == existing().createdAt
           && incoming().updatedAt == request.time
-          && incoming().diff(existing()).affectedKeys().hasOnly(['name', 'state', 'trade', 'valueBand', 'tier', 'status', 'updatedAt'])
+          && incoming().diff(existing()).affectedKeys().hasOnly(['name', 'state', 'trade', 'valueBand', 'tier', 'status', 'contractProfile', 'updatedAt'])
           && isTenantEditor(tenantId);
 
         allow delete: if isVerified()

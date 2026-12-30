@@ -7,6 +7,7 @@ import {
   ASSIGNABLE_MEMBER_ROLES,
   assertValidId,
   buildAnalysisSummaryPayload,
+  buildContractProfilePayload,
   buildProjectPayload,
   buildReportMetadataPayload,
   buildSubcontractorPayload,
@@ -367,6 +368,7 @@ function buildClient(cfg, auth, db, authMod, fsMod, initialOffline) {
         trade: input.trade,
         valueBand: input.valueBand,
         tier: input.tier,
+        contractProfile: input.contractProfile || null,
         status: 'active',
         createdBy: uid,
         createdAt: serverTimestamp(),
@@ -377,6 +379,25 @@ function buildClient(cfg, auth, db, authMod, fsMod, initialOffline) {
         return { id: pid, ...payload };
       } catch (err) {
         handleFirestoreError(auth, err, OperationType.CREATE, path);
+      }
+    },
+
+    async saveProjectContractRequirements(tenantId, projectId, profile) {
+      const tid = assertValidId(tenantId, 'tenantId');
+      const pid = assertValidId(projectId, 'projectId');
+      requireUid();
+      const contractProfile = buildContractProfilePayload(profile);
+      const path = `tenants/${tid}/projects/${pid}`;
+      try {
+        await updateDoc(doc(db, 'tenants', tid, 'projects', pid), {
+          contractProfile,
+          updatedAt: serverTimestamp()
+        });
+        const snap = await getDoc(doc(db, 'tenants', tid, 'projects', pid));
+        if (!snap.exists() || snap.data().tenantId !== tid) throw new Error('Project not found in this workspace.');
+        return { id: pid, ...snap.data() };
+      } catch (err) {
+        handleFirestoreError(auth, err, OperationType.UPDATE, path);
       }
     },
 
