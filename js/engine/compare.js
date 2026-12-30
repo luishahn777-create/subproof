@@ -109,7 +109,7 @@ export function run(cert, req, opt = {}) {
   if (req.limits.umb > 0) lim('umbEach', 'Umbrella / excess liability', req.limits.umb, F.umbEach.evidence);
   eff('glEff', 'General liability effective date');
   exp('glExp', 'General liability expiration', F.glExp.evidence);
-  if (req.limits.umb > 0) {
+  if (req.limits.umb > 0 && req.endorsements.some(e => e.id === 'ai_umb')) {
     eff('umbEff', 'Umbrella effective date');
     exp('umbExp', 'Umbrella expiration', F.umbExp.evidence);
   }
@@ -175,7 +175,7 @@ export function run(cert, req, opt = {}) {
     else add('ai_umb', 'Additional insured on umbrella', 'gap', 'Not shown on the umbrella.', null, 'certificate', 'unresolved');
   }
 
-  [['wos', 'Waiver of subrogation'], ['pnc', 'Primary and non-contributory'], ['notice', '30-day notice'],
+  [['wos', 'Waiver of subrogation'], ['pnc', 'Primary and non-contributory'], ['notice', 'Cancellation notice'],
    ['co', 'Completed operations'], ['ppa', 'Per-project aggregate']].forEach(([id, label]) => {
     if (!req.endorsements.some(e => e.id === id)) return;
     if (F[id].value === 'yes') add(id, label, 'needs_review', 'Referenced; endorsement not attached.', null, 'certificate', F[id].provenance);
