@@ -31,6 +31,7 @@ SubProof is a browser-based assistant for reviewing subcontractor Certificates o
 
 ### M4.2 — Private document storage architecture (design only)
 - A provider-neutral security and API design is documented in [docs/M4-private-document-storage-design.md](docs/M4-private-document-storage-design.md).
+- The current provider evaluation and conditional recommendation are documented in [docs/M4-storage-provider-decision.md](docs/M4-storage-provider-decision.md).
 - No cloud storage provider has been selected or connected. No upload endpoint, bucket, storage SDK, service credential, or production configuration has been added.
 - Until a provider and server-side authorization implementation are reviewed and tested, original PDFs must remain browser-local.
 
