@@ -5,6 +5,7 @@
 import {
   ASSIGNABLE_MEMBER_ROLES,
   buildAnalysisSummaryPayload,
+  buildContractProfilePayload,
   buildProjectPayload,
   buildReportMetadataPayload,
   buildSubcontractorPayload,
@@ -181,6 +182,20 @@ export function createDemoClient(user) {
     return { id, ...data };
   }
 
+  async function saveProjectContractRequirements(tenantId, projectId, profile) {
+    const store = loadStore();
+    const me = store.users[`${tenantId}/${uid}`];
+    if (!me || !me.isActive || !['owner', 'member'].includes(me.role)) throw new Error('Permission denied.');
+    const key = `${tenantId}/${projectId}`;
+    const project = store.projects[key];
+    if (!project || project.tenantId !== tenantId) throw new Error('Project not found in this workspace.');
+    const contractProfile = buildContractProfilePayload(profile);
+    project.contractProfile = contractProfile;
+    project.updatedAt = nowIso();
+    saveStore(store);
+    return { id: projectId, ...project };
+  }
+
   async function listSubcontractors(tenantId, projectId) {
     const store = loadStore();
     const me = store.users[`${tenantId}/${uid}`];
@@ -279,6 +294,7 @@ export function createDemoClient(user) {
     updateMember,
     listProjects,
     createProject,
+    saveProjectContractRequirements,
     listSubcontractors,
     createSubcontractor,
     saveAnalysisSummary,
