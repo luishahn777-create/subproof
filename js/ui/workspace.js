@@ -301,7 +301,7 @@ export function createWorkspaceController({ getJobMeta } = {}) {
                   ? snapshot.endorsements.map(id => esc(endorsementLabels[id] || id)).join(' · ')
                   : 'None selected'}</span>
               </div>`
-            : '<p class="hint">This analysis used illustrative example requirements, not a saved contract-specific profile.</p>';
+            : '<p class="hint">A contract-specific requirements snapshot is not available for this historical record.</p>';
           return `<article class="ws-history-item">
             <div class="ws-history-heading">
               <div>
