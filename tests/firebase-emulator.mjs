@@ -309,6 +309,7 @@ async function runFirestoreRulesTests() {
       { uid: 'viewer_1', email: 'viewer@example.test', role: 'viewer' }
     ] });
     const member = userDb('member_1', 'member@example.test');
+    await assertSucceeds(updateDoc(doc(ownerDb(), 'tenants/ws_owner_1/projects/proj_1'), { assignedUserIds: ['owner_1', 'member_1'], updatedAt: serverTimestamp() }));
     await assertSucceeds(setDoc(doc(member, 'tenants/ws_owner_1/projects/proj_1/subcontractors/sub_2'), {
       tenantId: 'ws_owner_1', projectId: 'proj_1', name: 'Electrical Co',
       trade: 'Electrical', tier: 'p', status: 'active', latestVerdict: 'none',
