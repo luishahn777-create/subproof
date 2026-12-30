@@ -14,7 +14,9 @@
     "test:m3": "node tests/m3.mjs",
     "test:packaging": "node tests/packaging.mjs",
     "test:parser": "DUMP=1 node tests/parser.mjs",
-    "zip": "node scripts/make-zip.mjs"
+    "zip": "node scripts/make-zip.mjs",
+    "build:static": "node scripts/build-static.mjs",
+    "test:static-build": "node tests/static-build.mjs"
   },
   "dependencies": {
     "@tesseract.js-data/eng": "^1.0.0",
@@ -26,5 +28,8 @@
   "devDependencies": {
     "@firebase/eslint-plugin-security-rules": "^0.0.2",
     "eslint": "^10.17.0"
+  },
+  "engines": {
+    "node": ">=20"
   }
 }
