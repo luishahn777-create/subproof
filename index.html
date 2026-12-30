@@ -151,8 +151,10 @@
         </select></label>
       </div>
       <p class="hint">Preliminary configurable example thresholds only — not legal advice. State selection does not currently alter requirements.</p>
-      <details class="contract-profile">
-        <summary><label class="contract-toggle"><input type="checkbox" id="contract-profile-enabled"> Use requirements transcribed from this project's contract</label></summary>
+      <div class="contract-profile">
+        <label class="contract-toggle"><input type="checkbox" id="contract-profile-enabled"> Use requirements transcribed from this project's contract</label>
+        <details id="contract-profile-fields">
+          <summary>Enter contract limits and endorsements</summary>
         <p class="hint">Enter the limits and endorsement requirements exactly as written in the contract. SubProof does not interpret legal wording or independently verify this source. Leave this off to use clearly labeled illustrative examples.</p>
         <label>Contract section / reference<input type="text" id="contract-source" maxlength="180" placeholder="e.g. Agreement § 12.4 — Insurance"></label>
         <label>Effective date (if stated)<input type="date" id="contract-effective-date"></label>
@@ -172,7 +174,8 @@
           <label><input type="checkbox" id="contract-co"> Completed operations</label>
           <label><input type="checkbox" id="contract-ppa"> Per-project aggregate</label>
         </div>
-      </details>
+        </details>
+      </div>
     </section>
     <section class="card">
       <h2>2. Certificate</h2>
