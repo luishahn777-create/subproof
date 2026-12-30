@@ -510,13 +510,27 @@ function buildClient(cfg, auth, db, authMod, fsMod, initialOffline) {
       }
     },
 
-    async listReportMetadata(tenantId) {
+    async listReportMetadata(tenantId, { pageSize = 12, cursor = null } = {}) {
       requireUid();
       const tid = assertValidId(tenantId, 'tenantId');
+      const size = Math.max(1, Math.min(50, Math.floor(Number(pageSize) || 12)));
       try {
-        const q = query(collection(db, 'reportMetadata'), where('tenantId', '==', tid), orderBy('generatedAt', 'desc'), limit(50));
+        const constraints = [
+          where('tenantId', '==', tid),
+          orderBy('generatedAt', 'desc'),
+          orderBy(documentId(), 'desc')
+        ];
+        if (cursor) constraints.push(startAfter(cursor));
+        constraints.push(limit(size + 1));
+        const q = query(collection(db, 'reportMetadata'), ...constraints);
         const snap = await getDocs(q);
-        return snap.docs.map(mapSnap);
+        const hasMore = snap.docs.length > size;
+        const pageDocs = snap.docs.slice(0, size);
+        return {
+          items: pageDocs.map(mapSnap),
+          nextCursor: hasMore ? pageDocs[pageDocs.length - 1] : null,
+          hasMore
+        };
       } catch (err) {
         handleFirestoreError(auth, err, OperationType.LIST, 'reportMetadata');
       }
