@@ -171,6 +171,8 @@ await test('M3 project contract profile: strict validation and durable tenant-sc
   const ws = await owner.ensureDefaultWorkspace('Contract Workspace');
   const project = await owner.createProject(ws.tenant.id, { name: 'Contract Job', state: 'TX', trade: 'Roofing', valueBand: 'b', tier: 'p' });
   const profile = { enabled: true, source: 'Agreement Section 12.4', effectiveDate: '2026-11-01', limits: { glEach: 1000000, glAgg: 2000000, umb: 3000000 }, endorsements: ['ai', 'wos', 'pnc'] };
+  const createdWithProfile = await owner.createProject(ws.tenant.id, { name: 'Preconfigured Job', state: 'TX', trade: 'Roofing', valueBand: 'b', tier: 'p', contractProfile: profile });
+  assert.deepEqual(createdWithProfile.contractProfile, profile, 'new projects must persist contract settings at creation');
   assert.deepEqual(buildContractProfilePayload(profile), profile);
   assert.equal(buildContractProfilePayload(null), null);
   assert.throws(() => buildContractProfilePayload({ ...profile, source: '' }));
