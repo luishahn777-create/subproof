@@ -3,6 +3,7 @@ import * as Req from '../js/engine/requirements.js';
 import * as X from '../js/engine/extract.js';
 import * as C from '../js/engine/compare.js';
 import * as Guard from '../js/engine/guard.js';
+import { render } from '../js/report/render.js';
 
 const NOW = new Date('2026-12-28T00:00:00Z');
 const baseCert = (overrides = {}) => [
@@ -724,6 +725,91 @@ for (const t of asyncTests) {
 }
 
 
+
+
+
+// Manual contract profile: explicit user-entered values only; never infer legal thresholds.
+test('contract requirements: accepts sourced user-entered limits and explicit endorsements', () => {
+  const req = Req.build({
+    state: 'CA', trade: 'Roofing', value: 'b', tier: 'p',
+    contractProfile: {
+      enabled: true, source: 'Agreement § 12.4', effectiveDate: '2026-01-01',
+      limits: { glEach: 2000000, glAgg: 4000000, umb: 3000000 },
+      endorsements: ['ai', 'wos', 'pnc', 'co']
+    }
+  });
+  assert.equal(req.errors.length, 0);
+  assert.deepEqual(req.limits, { glEach: 2000000, glAgg: 4000000, umb: 3000000 });
+  assert.deepEqual(req.endorsements.map(x => x.id), ['ai', 'wos', 'pnc', 'co']);
+  assert.equal(req.metadata.basis, 'user_supplied_contract');
+  assert.equal(req.metadata.source, 'Agreement § 12.4');
+  assert.equal(req.metadata.jurisdictionApplied, false);
+});
+
+test('contract requirements: rejects missing source, invalid limits, and unknown endorsement ids', () => {
+  const invalid = Req.build({
+    state: 'TX', trade: 'Roofing', value: 'b', tier: 'p',
+    contractProfile: {
+      enabled: true, source: '', limits: { glEach: 0, glAgg: 'x', umb: -1 },
+      endorsements: ['invented']
+    }
+  });
+  assert.ok(invalid.errors.length >= 4);
+  assert.equal(invalid.limits, null);
+});
+
+test('contract requirements: invalid profile never falls back to illustrative thresholds', () => {
+  const invalid = Req.build({
+    state: 'TX', trade: 'Roofing', value: 'b', tier: 'p',
+    contractProfile: { enabled: true, source: 'Contract § 8', limits: { glEach: '', glAgg: '', umb: 0 }, endorsements: [] }
+  });
+  assert.ok(invalid.errors.length > 0);
+  assert.equal(invalid.metadata.basis, 'user_supplied_contract');
+  assert.equal(invalid.limits, null);
+});
+
+
+test('contract requirements: rejects impossible effective dates', () => {
+  const invalid = Req.build({
+    state: 'TX', trade: 'Roofing', value: 'b', tier: 'p',
+    contractProfile: {
+      enabled: true, source: 'Contract § 8', effectiveDate: '2026-02-31',
+      limits: { glEach: 1000000, glAgg: 2000000, umb: 0 }, endorsements: []
+    }
+  });
+  assert.ok(invalid.errors.some(error => error.includes('real date')));
+  assert.equal(invalid.limits, null);
+});
+
+test('contract requirements: umbrella AI is checked only when explicitly required', () => {
+  const req = Req.build({
+    state: 'TX', trade: 'Electrical', value: 'b', tier: 'p',
+    contractProfile: {
+      enabled: true, source: 'Agreement § 9', limits: { glEach: 1000000, glAgg: 2000000, umb: 2000000 },
+      endorsements: ['ai']
+    }
+  });
+  assert.equal(req.errors.length, 0);
+  assert.ok(!req.endorsements.some(e => e.id === 'ai_umb'));
+  const res = C.run(X.fromText(baseCert()), req, { now: NOW });
+  assert.ok(!res.findings.some(f => f.id === 'ai_umb'));
+  assert.ok(!res.findings.some(f => f.id === 'wc'));
+});
+
+test('contract requirements: user-supplied basis is clearly disclosed in report', () => {
+  const req = Req.build({
+    state: 'NY', trade: 'Electrical', value: 'b', tier: 'p',
+    contractProfile: {
+      enabled: true, source: 'Subcontract § 14.2', effectiveDate: '2026-01-01',
+      limits: { glEach: 1000000, glAgg: 2000000, umb: 0 }, endorsements: ['ai']
+    }
+  });
+  const result = C.run(X.fromText(baseCert()), req, { now: NOW });
+    const html = render(result);
+  assert.ok(html.includes('User-entered contract requirements'));
+  assert.ok(html.includes('Subcontract § 14.2'));
+  assert.ok(html.includes('not independently checked'));
+});
 
 // 7. Requirement provenance: selected state is recorded but never represented as applied law.
 test('requirements: marks generated thresholds as illustrative and state rules unapplied', () => {

@@ -151,6 +151,31 @@
         </select></label>
       </div>
       <p class="hint">Preliminary configurable example thresholds only — not legal advice. State selection does not currently alter requirements.</p>
+      <div class="contract-profile">
+        <label class="contract-toggle"><input type="checkbox" id="contract-profile-enabled"> Use requirements transcribed from this project's contract</label>
+        <details id="contract-profile-fields">
+          <summary>Enter contract limits and endorsements</summary>
+        <p class="hint">Enter the limits and endorsement requirements exactly as written in the contract. SubProof does not interpret legal wording or independently verify this source. Leave this off to use clearly labeled illustrative examples.</p>
+        <label>Contract section / reference<input type="text" id="contract-source" maxlength="180" placeholder="e.g. Agreement § 12.4 — Insurance"></label>
+        <label>Effective date (if stated)<input type="date" id="contract-effective-date"></label>
+        <div class="grid">
+          <label>GL each occurrence ($)<input type="number" id="contract-gl-each" min="1" step="1" placeholder="1000000"></label>
+          <label>GL general aggregate ($)<input type="number" id="contract-gl-aggregate" min="1" step="1" placeholder="2000000"></label>
+          <label>Umbrella each occurrence ($; 0 if none)<input type="number" id="contract-umbrella" min="0" step="1" value="0"></label>
+        </div>
+        <p class="hint">Check only requirements explicitly stated in the contract:</p>
+        <div class="contract-checks">
+          <label><input type="checkbox" id="contract-ai"> Additional insured — GL</label>
+          <label><input type="checkbox" id="contract-ai_umb"> Additional insured — umbrella</label>
+          <label><input type="checkbox" id="contract-wos"> Waiver of subrogation</label>
+          <label><input type="checkbox" id="contract-pnc"> Primary and non-contributory</label>
+          <label><input type="checkbox" id="contract-notice"> Cancellation notice requirement</label>
+          <label><input type="checkbox" id="contract-wc"> Workers' compensation</label>
+          <label><input type="checkbox" id="contract-co"> Completed operations</label>
+          <label><input type="checkbox" id="contract-ppa"> Per-project aggregate</label>
+        </div>
+        </details>
+      </div>
     </section>
     <section class="card">
       <h2>2. Certificate</h2>

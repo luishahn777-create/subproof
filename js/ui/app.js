@@ -23,6 +23,24 @@ function cancelActiveOcr() {
   }
 }
 
+function getContractProfile() {
+  if (!$('contract-profile-enabled')?.checked) return null;
+  const number = id => $(id)?.value === '' ? '' : Number($(id).value);
+  const endorsements = ['ai', 'ai_umb', 'wos', 'pnc', 'notice', 'wc', 'co', 'ppa']
+    .filter(id => $(`contract-${id}`)?.checked);
+  return {
+    enabled: true,
+    source: $('contract-source')?.value || '',
+    effectiveDate: $('contract-effective-date')?.value || null,
+    limits: {
+      glEach: number('contract-gl-each'),
+      glAgg: number('contract-gl-aggregate'),
+      umb: number('contract-umbrella')
+    },
+    endorsements
+  };
+}
+
 function getJobMeta() {
   const valueEl = $('value');
   const tierEl = $('tier');
@@ -32,8 +50,17 @@ function getJobMeta() {
     value: valueEl.value,
     tier: tierEl.value,
     valueLabel: valueEl.options[valueEl.selectedIndex]?.text || valueEl.value,
-    tierLabel: tierEl.options[tierEl.selectedIndex]?.text || tierEl.value
+    tierLabel: tierEl.options[tierEl.selectedIndex]?.text || tierEl.value,
+    contractProfile: getContractProfile()
   };
+}
+
+const contractToggle = $('contract-profile-enabled');
+if (contractToggle) {
+  contractToggle.addEventListener('change', () => {
+    const fields = $('contract-profile-fields');
+    if (fields) fields.open = contractToggle.checked;
+  });
 }
 
 const workspace = createWorkspaceController({ getJobMeta });
@@ -232,7 +259,7 @@ async function startLocalOcr(file) {
       return;
     }
     const job = getJobMeta();
-    const req = build({ state: job.state, trade: job.trade, value: job.value, tier: job.tier });
+    const req = build({ state: job.state, trade: job.trade, value: job.value, tier: job.tier, contractProfile: job.contractProfile });
     const cert = markOcrCert(fromText(ocrResult.text), {
       pagesOcr: ocrResult.pagesOcr,
       meanConfidence: ocrResult.meanConfidence,
@@ -321,7 +348,7 @@ button.addEventListener('click', async () => {
       return;
     }
     const job = getJobMeta();
-    const req = build({ state: job.state, trade: job.trade, value: job.value, tier: job.tier });
+    const req = build({ state: job.state, trade: job.trade, value: job.value, tier: job.tier, contractProfile: job.contractProfile });
     const result = run(fromText(extracted.text), req, {
       pageCount: extracted.pageCount,
       pagesProcessed: extracted.pagesProcessed,

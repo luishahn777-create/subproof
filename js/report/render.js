@@ -13,7 +13,10 @@ const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':
 
 export function render(result) {
   const head = `<div class="verdict v-${VC[result.verdict]}">Verdict: ${VL[result.verdict]}</div>`;
-  const basisNotice = `<div class="disc"><b>Preliminary example only — not a compliance determination.</b> The selected state (${esc(result.requirements?.jurisdiction || 'not specified')}) does not load state-specific rules. These illustrative thresholds are not verified against the project contract, current law, or insurer requirements. Treat every result as a screening aid and obtain human review.</div>`;
+  const requirementMeta = result.requirements || {};
+  const basisNotice = requirementMeta.basis === 'user_supplied_contract'
+    ? `<div class="disc"><b>User-entered contract requirements — human verification required.</b> Source entered: ${esc(requirementMeta.source || 'not specified')}. Effective date: ${esc(requirementMeta.effectiveDate || 'not stated')}. Values and checked endorsements were entered by the user and were not independently checked against the complete contract, amendments, current law, or insurer policy. Confirm the source wording and all schedules before relying on this screening.</div>`
+    : `<div class="disc"><b>Preliminary example only — not a compliance determination.</b> The selected state (${esc(requirementMeta.jurisdiction || 'not specified')}) does not load state-specific rules. These illustrative thresholds are not verified against the project contract, current law, or insurer requirements. Treat every result as a screening aid and obtain human review.</div>`;
   if (['not_a_certificate','unreadable','invalid_requirements'].includes(result.verdict)) {
     const g = result.guard
       ? `<pre>anchor=${result.guard.m.heading || result.guard.m.acord} structural=${result.guard.structural}\nreasons: ${esc(result.guard.reasons.join(' | ') || 'none')}</pre>`
@@ -31,5 +34,5 @@ export function render(result) {
       `<em>${esc(f.detail)}${f.evidence ? ' — "' + esc(f.evidence) + '"' : ''}</em></div>`).join('');
   }).join('');
   return head + basisNotice + body +
-    `<div class="disc"><b>Disclaimer:</b> Only items tagged <b>endorsement</b> come from an attached endorsement page; name and policy matches do not prove operative endorsement wording or active coverage. Everything else rests on certificate text alone. If local browser OCR was used, all OCR-derived fields are marked <b>inferred</b> / <b>needs_review</b> and must be checked against the original scanned document. Requirements shown are preliminary examples, not legal advice.</div>`;
+    `<div class="disc"><b>Disclaimer:</b> Only items tagged <b>endorsement</b> come from an attached endorsement page; name and policy matches do not prove operative endorsement wording or active coverage. Everything else rests on certificate text alone. If local browser OCR was used, all OCR-derived fields are marked <b>inferred</b> / <b>needs_review</b> and must be checked against the original scanned document. Requirements shown are user-entered contract terms or preliminary examples, not legal advice.</div>`;
 }
