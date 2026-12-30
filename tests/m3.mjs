@@ -438,12 +438,15 @@ await test('M3 firestore.rules: enforces default deny, exact collections, active
     assert.equal(/firebase\/storage|firebase-storage|firebase-admin/i.test(src), false, `forbidden Storage/Admin import in ${rel}`);
   }
 
-  // PR #16 project-scoped security invariants
-  assert.ok(rules.includes('existing().assignedUserIds is list'), 'projects update must require existing assignedUserIds for non-owner editors');
+  // PR #16 project-scoped security invariants + expression-budget guards
+  assert.ok(rules.includes('existingData.assignedUserIds is list'), 'projects update must require existing assignedUserIds for non-owner editors');
+  assert.ok(rules.includes('request.auth.uid in existingData.assignedUserIds'), 'projects update must verify requester is assigned');
   assert.ok(rules.includes('request.auth.uid in resource.data.assignedUserIds'), 'projects list must enforce assignedUserIds for non-owners');
   assert.ok(rules.includes('isTenantOwner(tenantId)\n            || request.auth.uid in resource.data.assignedUserIds'), 'projects list must preserve owner access including legacy records');
-  assert.ok(rules.includes('get(/databases/$(database)/documents/analysisSummaries/$(incoming().summaryId)).data.projectId == incoming().projectId'), 'reportMetadata create must enforce same projectId on summaryId');
-  assert.ok(rules.includes('get(/databases/$(database)/documents/analysisSummaries/$(incoming().summaryId)).data.subId == incoming().subId'), 'reportMetadata create must enforce same subId on summaryId');
+  assert.ok(rules.includes('function summaryMatchesReport(') && rules.includes('s.tenantId == tid') && rules.includes('s.projectId == pid') && rules.includes('s.subId == subId'), 'reportMetadata create must enforce same tenantId, projectId, and subId on summaryId');
+  assert.ok(rules.includes('function canEditProject(tid, pid)'), 'write rules must use single-pass canEditProject helper to avoid 1000-expression limit');
+  assert.equal(/match \/analysisSummaries\/\{id\}[\s\S]*?allow create:[\s\S]*?isTenantEditor\(/.test(rules), false, 'analysisSummaries create must not stack isTenantEditor on top of canEditProject');
+  assert.equal(/match \/reportMetadata\/\{id\}[\s\S]*?allow create:[\s\S]*?isTenantEditor\(/.test(rules), false, 'reportMetadata create must not stack isTenantEditor on top of canEditProject');
   assert.equal(fbSrc.includes("where('projectId', 'in',"), false, 'firebase-client must use per-project equality queries instead of `in` for rules-provable history queries');
   assert.ok(/\bisValidId\b/.test(fbSrc.split('from \'./schema.js\'')[0]), 'firebase-client must import isValidId from schema.js');
 });
