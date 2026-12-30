@@ -368,6 +368,7 @@ function buildClient(cfg, auth, db, authMod, fsMod, initialOffline) {
         trade: input.trade,
         valueBand: input.valueBand,
         tier: input.tier,
+        contractProfile: input.contractProfile || null,
         status: 'active',
         createdBy: uid,
         createdAt: serverTimestamp(),
