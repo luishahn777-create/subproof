@@ -1,3 +1,5 @@
+const LIMIT_LABEL = '(?:EACH OCCURRENCE|GENERAL AGGREGATE|COMBINED SINGLE LIMIT)';
+
 export const markers = t => ({
   heading: /CERTIFICATE OF LIABILITY INSURANCE/i.test(t),
   acord: /ACORD\s?25/i.test(t),
@@ -6,7 +8,10 @@ export const markers = t => ({
   policyNo: /POLICY NUMBER/i.test(t),
   insurer: /\bINSURER\b/i.test(t),
   gl: /\bGENERAL LIABILITY\b/i.test(t),
-  limitWithMoney: /(EACH OCCURRENCE|GENERAL AGGREGATE|COMBINED SINGLE LIMIT)[^\d$\n]{0,60}\$?\s*[\d][\d,]{3,}/i.test(t)
+  limitWithMoney: new RegExp(
+    `(?:${LIMIT_LABEL}[^\\d$\\n]{0,60}\\$?\\s*[\\d][\\d,]{3,})|(?:\\$\\s*[\\d][\\d,]{3,}(?:\\.\\d{2})?[^\\n]{0,40}${LIMIT_LABEL})`,
+    'i'
+  ).test(t)
 });
 
 export function evaluate(t) {

@@ -2,9 +2,18 @@ import { SYNTH, NOW_FOR_TESTS } from './synthetic.mjs';
 import { build } from '../js/engine/requirements.js';
 import { fromText } from '../js/engine/extract.js';
 import { run } from '../js/engine/compare.js';
+import { extractTextFromDoc, DEFAULT_MAX_PAGES } from '../js/io/pdf-core.js';
 
-pdfjsLib.GlobalWorkerOptions.workerSrc =
-  'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+let pdfjsPromise = null;
+async function getPdfjs() {
+  if (!pdfjsPromise) {
+    pdfjsPromise = import('/vendor/pdfjs/pdf.min.mjs').then(mod => {
+      mod.GlobalWorkerOptions.workerSrc = '/vendor/pdfjs/pdf.worker.min.mjs';
+      return mod;
+    });
+  }
+  return pdfjsPromise;
+}
 
 const toPdf = text => {
   const doc = new jspdf.jsPDF({ unit: 'pt', format: 'a4' });
@@ -18,33 +27,31 @@ const toPdf = text => {
 };
 
 const fromPdf = async buf => {
-  const doc = await pdfjsLib.getDocument({ data: buf }).promise;
-  const out = [];
-  for (let i = 1; i <= Math.min(doc.numPages, 10); i++) {
-    const content = await (await doc.getPage(i)).getTextContent();
-    const rows = new Map();
-    content.items.forEach(it => {
-      const y = Math.round(it.transform[5]);
-      if (!rows.has(y)) rows.set(y, []);
-      rows.get(y).push(it.str);
-    });
-    [...rows.keys()].sort((a, b) => b - a).forEach(y => out.push(rows.get(y).join(' ')));
+  const pdfjs = await getPdfjs();
+  const doc = await pdfjs.getDocument({ data: new Uint8Array(buf) }).promise;
+  try {
+    return await extractTextFromDoc(doc, { maxPages: DEFAULT_MAX_PAGES, includePageMarkers: true });
+  } finally {
+    if (doc && typeof doc.destroy === 'function') await doc.destroy();
   }
-  return out.join('\n');
 };
 
-let pass = 0, fail = 0;
-const log = [];
-
 document.getElementById('run').addEventListener('click', async () => {
+  let pass = 0, fail = 0;
+  const log = [];
   for (const [i, fx] of SYNTH.entries()) {
     const n = i + 1, problems = [];
     let verdict = 'error';
     try {
-      const text = await fromPdf(toPdf(fx.txt));
-      const req = build({ state:'TX', trade: fx.trade || 'Roofing', value: fx.val || 'b', tier: fx.tier || 'p' });
-      const cert = fromText(text);
-      const res = run(cert, req, { now: NOW_FOR_TESTS });
+      const extracted = await fromPdf(toPdf(fx.txt));
+      const req = build({ state: 'TX', trade: fx.trade || 'Roofing', value: fx.val || 'b', tier: fx.tier || 'p' });
+      const cert = fromText(extracted.text);
+      const res = run(cert, req, {
+        now: NOW_FOR_TESTS,
+        truncated: extracted.truncated,
+        pageCount: extracted.pageCount,
+        pagesProcessed: extracted.pagesProcessed
+      });
       verdict = res.verdict;
       if (res.verdict !== fx.exp) problems.push(`verdict ${res.verdict} != ${fx.exp}`);
       for (const [k, v] of Object.entries(fx.want || {})) {
@@ -58,7 +65,7 @@ document.getElementById('run').addEventListener('click', async () => {
     } catch (e) { problems.push('exception: ' + e.message); }
     const ok = problems.length === 0;
     ok ? pass++ : fail++;
-    log.push(`${ok ? 'PASS' : 'FAIL'} ${String(n).padStart(2,'0')} ${fx.n} verdict=${verdict}` +
+    log.push(`${ok ? 'PASS' : 'FAIL'} ${String(n).padStart(2, '0')} ${fx.n} verdict=${verdict}` +
       (problems.length ? '\n      ' + problems.join('\n      ') : ''));
   }
   document.getElementById('summary').textContent = `${pass} passed, ${fail} failed, ${SYNTH.length} fixtures`;

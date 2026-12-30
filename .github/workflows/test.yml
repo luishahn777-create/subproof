@@ -1,29 +1,73 @@
 name: phase1
 on: [push, pull_request, workflow_dispatch]
+defaults:
+  run:
+    shell: bash
 jobs:
   test:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
-        with: { node-version: '20' }
+        with:
+          node-version: '20'
       - run: npm install --no-save pdfjs-dist@4
-      - name: Download source PDFs
+      - name: Download and verify source PDFs
         run: |
+          set -euo pipefail
           mkdir -p tests/pdfs
-          curl -sSL -o tests/pdfs/r1-insureon.pdf "https://www.insureon.com/-/media/pdf-downloads/sample-acord-certificate-of-liability-insurance.pdf" || true
-          curl -sSL -o tests/pdfs/r2-fittsandgoodwin.pdf "https://fittsandgoodwin.com/wp-content/uploads/2021/12/Subcontractor-Insurance-Sample.pdf" || true
-          curl -sSL -o tests/pdfs/r3-morenovalley.pdf "https://moval.org/departments/media/pdf/SampleInsuranceCertsEndorsements.pdf" || true
-          ls -l tests/pdfs
-      - name: Tier A
-        run: node tests/unit.mjs | tee unit.log
-      - name: Tier B
-        run: DUMP=1 node tests/parser.mjs | tee parser.log
+          curl -fsSL -o tests/pdfs/r1-insureon.pdf "https://www.insureon.com/-/media/pdf-downloads/sample-acord-certificate-of-liability-insurance.pdf"
+          curl -fsSL -o tests/pdfs/r2-fittsandgoodwin.pdf "https://fittsandgoodwin.com/wp-content/uploads/2021/12/Subcontractor-Insurance-Sample.pdf"
+          curl -fsSL -o tests/pdfs/r3-morenovalley.pdf "https://moval.org/departments/media/pdf/SampleInsuranceCertsEndorsements.pdf"
+          for f in tests/pdfs/r1-insureon.pdf tests/pdfs/r2-fittsandgoodwin.pdf tests/pdfs/r3-morenovalley.pdf; do
+            test -s "$f"
+            sig="$(head -c 5 "$f")"
+            if [ "$sig" != "%PDF-" ]; then
+              echo "Invalid PDF signature in $f"
+              exit 1
+            fi
+          done
+          ls -lh tests/pdfs
+      - name: Tier A (unit)
+        run: |
+          set -euo pipefail
+          node tests/unit.mjs | tee unit.log
+      - name: Regressions
+        run: |
+          set -euo pipefail
+          node tests/regressions.mjs | tee regressions.log
+      - name: M2 OCR, provenance, report export, and offline assets
+        run: node tests/m2.mjs | tee m2.log
+      - name: M3 Auth, Firestore schema, and tenant isolation
+        run: node tests/m3.mjs | tee m3.log
+      - name: Deployment packaging and standalone server smoke test
+        run: node tests/packaging.mjs | tee packaging.log
+      - name: Tier B (real PDFs)
+        run: |
+          set -euo pipefail
+          DUMP=1 node tests/parser.mjs | tee parser.log
+      - name: Build syntax check
+        run: npm run build
+      - name: Cloudflare Pages static build
+        run: npm run test:static-build | tee static-build.log
       - name: Summary
         if: always()
         run: |
           { echo '## Tier A'; cat unit.log 2>/dev/null || echo 'no log';
-            echo '## Tier B'; cat parser.log 2>/dev/null || echo 'no log'; } >> $GITHUB_STEP_SUMMARY
+            echo '## Regressions'; cat regressions.log 2>/dev/null || echo 'no log';
+            echo '## M2'; cat m2.log 2>/dev/null || echo 'no log';
+            echo '## M3'; cat m3.log 2>/dev/null || echo 'no log';
+            echo '## Packaging'; cat packaging.log 2>/dev/null || echo 'no log';
+            echo '## Cloudflare Pages static build'; cat static-build.log 2>/dev/null || echo 'no log';
+            echo '## Tier B'; cat parser.log 2>/dev/null || echo 'no log'; } >> "$GITHUB_STEP_SUMMARY"
       - uses: actions/upload-artifact@v4
         if: always()
-        with: { name: logs, path: '*.log' }
+        with:
+          name: logs
+          path: '*.log'
+      - uses: actions/upload-artifact@v4
+        if: success()
+        with:
+          name: cloudflare-pages-dist
+          path: dist/
+          if-no-files-found: error

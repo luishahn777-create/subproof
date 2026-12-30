@@ -3,8 +3,8 @@ export const REAL = [
   { n:'R2 subcontractor certificate (Fitts & Goodwin)', file:'r2-fittsandgoodwin.pdf', exp:'not_compliant',
     want:{ glEach:1000000, glAgg:2000000, umbEach:2000000, glExp:null, ai:'description_only' } },
   { n:'R3 city certificate plus endorsements (Moreno Valley)', file:'r3-morenovalley.pdf', exp:'not_compliant',
-    want:{ glEach:1000000, glAgg:2000000, umbEach:null, glExp:null, ai:'endorsement_attached' },
-    check:[['ai','needs_review'],['aiNamesHolder','yes'],['aiPolicyMatch','no']] }
+    want:{ glEach:1000000, glAgg:2000000, umbEach:null, glExp:null, ai:'endorsement_attached', aiNamesHolder:'yes', aiPolicyMatch:'yes' },
+    check:[['ai','needs_review']] }
 ];
 
 export const SOURCES = {

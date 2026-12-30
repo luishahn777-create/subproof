@@ -1,36 +1,80 @@
-const PDFJS = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/';
-let configured = false;
+import { MAX_PDF_BYTES, DEFAULT_MAX_PAGES, validatePdfSize, validatePdfBuffer, extractTextFromDoc } from './pdf-core.js';
 
-function lib() {
-  const g = globalThis.pdfjsLib;
-  if (!g) throw new Error('pdf.js not loaded');
-  if (!configured) { g.GlobalWorkerOptions.workerSrc = PDFJS + 'pdf.worker.min.js'; configured = true; }
-  return g;
+export { MAX_PDF_BYTES, DEFAULT_MAX_PAGES, validatePdfSize, validatePdfBuffer };
+
+const PDFJS_MODULE = '/vendor/pdfjs/pdf.min.mjs';
+const PDFJS_WORKER = '/vendor/pdfjs/pdf.worker.min.mjs';
+let pdfjsPromise = null;
+
+async function lib() {
+  if (!pdfjsPromise) {
+    pdfjsPromise = import(PDFJS_MODULE).then(mod => {
+      if (!mod || !mod.getDocument) throw new Error('PDF.js module failed to load.');
+      mod.GlobalWorkerOptions.workerSrc = PDFJS_WORKER;
+      return mod;
+    }).catch(err => {
+      pdfjsPromise = null;
+      throw err;
+    });
+  }
+  return pdfjsPromise;
 }
 
-export async function textFromFile(file) {
-  return textFromBuffer(await file.arrayBuffer());
+export async function extractFromFile(file, opts = {}) {
+  if (!file) throw new Error('No file selected.');
+  const maxBytes = opts.maxBytes ?? MAX_PDF_BYTES;
+  const sizeCheck = validatePdfSize(file.size, maxBytes);
+  if (!sizeCheck.ok) {
+    const err = new Error(sizeCheck.error);
+    err.code = sizeCheck.code;
+    throw err;
+  }
+  const buf = await file.arrayBuffer();
+  return extractFromBuffer(buf, opts);
 }
 
-export async function textFromUrl(url) {
+export async function textFromFile(file, opts = {}) {
+  const res = await extractFromFile(file, opts);
+  return res.text;
+}
+
+export async function textFromUrl(url, opts = {}) {
   const res = await fetch(url);
   if (!res.ok) throw new Error('HTTP ' + res.status);
-  return textFromBuffer(await res.arrayBuffer());
+  const extracted = await extractFromBuffer(await res.arrayBuffer(), opts);
+  return extracted.text;
 }
 
-async function textFromBuffer(buf) {
-  const doc = await lib().getDocument({ data: buf }).promise;
-  const pages = [];
-  for (let i = 1; i <= Math.min(doc.numPages, 10); i++) {
-    const content = await (await doc.getPage(i)).getTextContent();
-    const rows = new Map();
-    content.items.forEach(it => {
-      const y = Math.round(it.transform[5]);
-      if (!rows.has(y)) rows.set(y, []);
-      rows.get(y).push(it.str);
-    });
-    pages.push('--- PAGE ' + i + ' ---');
-    [...rows.keys()].sort((a, b) => b - a).forEach(y => pages.push(rows.get(y).join(' ')));
+async function extractFromBuffer(buf, opts = {}) {
+  const check = validatePdfBuffer(buf, opts);
+  if (!check.ok) {
+    const err = new Error(check.error);
+    err.code = check.code;
+    throw err;
   }
-  return pages.join('\n');
+  const pdfjs = await lib();
+  let doc;
+  try {
+    doc = await pdfjs.getDocument({ data: new Uint8Array(buf) }).promise;
+  } catch (e) {
+    const name = e && e.name ? e.name : '';
+    if (name === 'PasswordException') {
+      const err = new Error('This PDF is password-protected and cannot be analysed.');
+      err.code = 'password_protected';
+      throw err;
+    }
+    const err = new Error('PDF could not be parsed (file may be corrupted or unsupported).');
+    err.code = 'corrupted_pdf';
+    throw err;
+  }
+  try {
+    return await extractTextFromDoc(doc, {
+      maxPages: opts.maxPages ?? DEFAULT_MAX_PAGES,
+      includePageMarkers: true,
+      yieldControl: opts.yieldControl !== false,
+      onProgress: opts.onProgress
+    });
+  } finally {
+    if (doc && typeof doc.destroy === 'function') await doc.destroy();
+  }
 }

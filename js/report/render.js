@@ -25,8 +25,10 @@ export function render(result) {
     if (!rows.length) return '';
     return `<div class="sec">${title} (${rows.length})</div>` + rows.map(f =>
       `<div class="f ${cls}">${esc(f.label)}${f.basis !== 'certificate' ? `<span class="tag">${esc(f.basis)}</span>` : ''}` +
+      `${f.provenance && f.provenance !== 'extracted' ? `<span class="tag">${esc(f.provenance)}</span>` : ''}` +
+      `${f.provenance && f.provenance !== 'extracted' && f.confidence ? `<span class="tag">${esc(f.confidence)}</span>` : ''}` +
       `<em>${esc(f.detail)}${f.evidence ? ' — "' + esc(f.evidence) + '"' : ''}</em></div>`).join('');
   }).join('');
   return head + body +
-    `<div class="disc">Only items tagged <b>endorsement</b> rest on an attached form. Everything else rests on certificate text and does not prove policy wording.</div>`;
+    `<div class="disc"><b>Disclaimer:</b> Only items tagged <b>endorsement</b> come from an attached endorsement page; name and policy matches do not prove operative endorsement wording or active coverage. Everything else rests on certificate text alone. If local browser OCR was used, all OCR-derived fields are marked <b>inferred</b> / <b>needs_review</b> and must be checked against the original scanned document. Requirements shown are preliminary examples, not legal advice.</div>`;
 }

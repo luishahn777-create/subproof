@@ -2,3 +2,9 @@ node_modules/
 tests/pdfs/*.pdf
 *.log
 subproof.zip
+.env
+.env.*
+.v3/
+.DS_Store
+bun.lock
+dist/

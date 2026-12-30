@@ -9,39 +9,158 @@
 <body>
 <header class="hd">
   <h1>Does this certificate meet the requirement?</h1>
-  <p>Upload a certificate, describe the job, read the findings. Nothing leaves the browser.</p>
+  <p>Upload a certificate, describe the job, read the findings. PDFs and OCR stay strictly in your browser.</p>
 </header>
 <main>
-  <section class="card">
-    <h2>1. Job</h2>
-    <div class="grid">
-      <label>State<select id="state">
-        <option>TX</option><option>FL</option><option>NC</option><option>NY</option><option>CA</option>
-      </select></label>
-      <label>Trade<select id="trade">
-        <option>Roofing</option><option>Electrical</option><option>Concrete</option>
-        <option>Drywall / framing</option><option>Cleaning / janitorial</option>
-      </select></label>
-      <label>Contract value<select id="value">
-        <option value="a">Under $100,000</option>
-        <option value="b" selected>$100,000 – $1M</option>
-        <option value="c">$1M – $5M</option>
-        <option value="d">Over $5M</option>
-      </select></label>
-      <label>Tier<select id="tier">
-        <option value="p">Tier 1</option><option value="s">Tier 2 or deeper</option>
-      </select></label>
+  <section id="auth-loading" class="card">
+    <p class="hint">Checking sign-in status…</p>
+  </section>
+
+  <section id="auth-view" class="card" hidden>
+    <div class="auth-tabs" role="tablist">
+      <button type="button" id="tab-login" class="auth-tab active" role="tab">Sign in</button>
+      <button type="button" id="tab-signup" class="auth-tab" role="tab">Create account</button>
+      <button type="button" id="tab-reset" class="auth-tab" role="tab">Reset password</button>
+    </div>
+
+    <form id="form-login" class="auth-form">
+      <label>Email<input type="email" id="login-email" autocomplete="email" required></label>
+      <label>Password<input type="password" id="login-password" autocomplete="current-password" required></label>
+      <button type="submit" id="login-submit">Sign in</button>
+    </form>
+
+    <form id="form-signup" class="auth-form" hidden>
+      <label>Display name<input type="text" id="signup-name" maxlength="100" autocomplete="name"></label>
+      <label>Email<input type="email" id="signup-email" autocomplete="email" required></label>
+      <label>Password<input type="password" id="signup-password" minlength="6" autocomplete="new-password" required></label>
+      <button type="submit" id="signup-submit">Create account</button>
+    </form>
+
+    <form id="form-reset" class="auth-form" hidden>
+      <label>Account email<input type="email" id="reset-email" autocomplete="email" required></label>
+      <button type="submit" id="reset-submit">Send reset email</button>
+    </form>
+
+    <p id="auth-msg" class="ws-msg" hidden></p>
+
+    <div id="demo-fallback-box" class="disc" hidden>
+      <b>Local Demo Mode fallback:</b> <span id="demo-fallback-reason"></span>
+      <div class="actions">
+        <button type="button" id="enter-demo-btn" class="secondary">Continue in Local Demo Mode</button>
+        <button type="button" id="retry-firebase-btn" class="secondary">Retry Firebase</button>
+      </div>
     </div>
   </section>
-  <section class="card">
-    <h2>2. Certificate</h2>
-    <input type="file" id="file" accept="application/pdf">
-    <button id="analyse" disabled>Analyse</button>
-    <p class="hint" id="hint">Text-based PDF only. Scanned documents are not supported yet.</p>
-  </section>
-  <section id="out" hidden></section>
+
+  <div id="dashboard-view" hidden>
+    <div id="demo-banner" class="ocr-note" hidden>
+      <b>LOCAL DEMO MODE:</b> Data is saved only in this browser (not synced to Firebase).
+      <span id="demo-banner-reason"></span>
+      <div class="actions"><button type="button" id="demo-reconnect-btn" class="secondary ws-mini-btn">Switch to Firebase sign-in</button></div>
+    </div>
+
+    <div id="verify-banner" class="ocr-note" hidden>
+      <b>Email verification required for cloud writes.</b> Check your inbox for the verification link before creating projects or saving summaries.
+      <div class="actions">
+        <button type="button" id="verify-resend-btn" class="secondary ws-mini-btn">Resend email</button>
+        <button type="button" id="verify-refresh-btn" class="secondary ws-mini-btn">I've verified — refresh</button>
+      </div>
+    </div>
+
+    <section class="card ws-bar">
+      <div class="ws-bar-info">
+        <strong id="ws-user-email">—</strong>
+        <span class="ws-chip" id="ws-user-role">—</span>
+        <span class="ws-sub">Workspace: <code id="ws-tenant-id">—</code></span>
+      </div>
+      <button type="button" id="ws-signout-btn" class="secondary ws-mini-btn">Sign out</button>
+    </section>
+
+    <section class="card">
+      <h2>Workspace (Summaries &amp; Metadata Only)</h2>
+      <p class="hint">Only workspace records, verdict/metric summaries, and report metadata are stored. Original PDFs, OCR text, and extracted document contents never leave your browser.</p>
+
+      <div class="grid ws-grid">
+        <label>Project<select id="ws-project-select"><option value="">No projects yet</option></select></label>
+        <label>Subcontractor<select id="ws-sub-select"><option value="">No subcontractors yet</option></select></label>
+      </div>
+
+      <div class="ws-forms">
+        <form id="ws-project-create-form" class="ws-inline-form">
+          <input type="text" id="ws-project-name" maxlength="120" placeholder="New project name (uses Job settings below)" required>
+          <button type="submit" id="ws-project-create-btn" class="secondary ws-mini-btn">Add project</button>
+        </form>
+        <form id="ws-sub-create-form" class="ws-inline-form">
+          <input type="text" id="ws-sub-name" maxlength="120" placeholder="New subcontractor name" required>
+          <button type="submit" id="ws-sub-create-btn" class="secondary ws-mini-btn">Add subcontractor</button>
+        </form>
+        <form id="ws-switch-form" class="ws-inline-form">
+          <input type="text" id="ws-switch-input" maxlength="128" placeholder="Switch workspace ID (if invited)">
+          <button type="submit" class="secondary ws-mini-btn">Open</button>
+        </form>
+      </div>
+
+      <p id="ws-msg" class="ws-msg" hidden></p>
+
+      <details class="ws-details">
+        <summary>Saved analysis summaries &amp; report metadata</summary>
+        <div class="ws-subsec">
+          <h3>Analysis summaries</h3>
+          <div id="ws-summaries-list"><p class="hint">No saved analysis summaries yet.</p></div>
+        </div>
+        <div class="ws-subsec">
+          <h3>Exported report metadata</h3>
+          <div id="ws-reports-list"><p class="hint">No exported report metadata recorded yet.</p></div>
+        </div>
+      </details>
+
+      <details id="ws-members-panel" class="ws-details" hidden>
+        <summary>Workspace members (owner only)</summary>
+        <form id="ws-member-add-form" class="ws-member-form">
+          <input type="text" id="ws-member-uid" maxlength="128" placeholder="Member Firebase UID" required>
+          <input type="email" id="ws-member-email" maxlength="254" placeholder="Member email">
+          <input type="text" id="ws-member-name" maxlength="100" placeholder="Display name">
+          <select id="ws-member-role">
+            <option value="member">member</option>
+            <option value="viewer">viewer</option>
+          </select>
+          <button type="submit" class="secondary ws-mini-btn">Add member</button>
+        </form>
+        <div id="ws-members-list"></div>
+      </details>
+    </section>
+
+    <section class="card">
+      <h2>1. Job</h2>
+      <div class="grid">
+        <label>State<select id="state">
+          <option>TX</option><option>FL</option><option>NC</option><option>NY</option><option>CA</option>
+        </select></label>
+        <label>Trade<select id="trade">
+          <option>Roofing</option><option>Electrical</option><option>Concrete</option>
+          <option>Drywall / framing</option><option>Cleaning / janitorial</option>
+        </select></label>
+        <label>Contract value<select id="value">
+          <option value="a">Under $100,000</option>
+          <option value="b" selected>$100,000 – $1M</option>
+          <option value="c">$1M – $5M</option>
+          <option value="d">Over $5M</option>
+        </select></label>
+        <label>Tier<select id="tier">
+          <option value="p">Tier 1</option><option value="s">Tier 2 or deeper</option>
+        </select></label>
+      </div>
+      <p class="hint">Preliminary configurable example thresholds only — not legal advice. State selection does not currently alter requirements.</p>
+    </section>
+    <section class="card">
+      <h2>2. Certificate</h2>
+      <input type="file" id="file" accept="application/pdf">
+      <button id="analyse" disabled>Analyse</button>
+      <p class="hint" id="hint">Text-based or scanned PDF (max 15 MB, up to 50 pages; local OCR up to 10 pages). Nothing leaves the browser.</p>
+    </section>
+    <section id="out" hidden></section>
+  </div>
 </main>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
 <script type="module" src="/js/ui/app.js"></script>
 </body>
 </html>

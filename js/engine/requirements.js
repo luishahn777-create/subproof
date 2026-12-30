@@ -4,7 +4,8 @@ export const TIERS = ['p','s'];
 
 export function validate(i) {
   const errors = [];
-  if (!(i.trade in TRADES)) errors.push(`unknown trade "${i.trade}"`);
+  if (!i || typeof i !== 'object') return ['invalid requirements input'];
+  if (typeof i.trade !== 'string' || !Object.hasOwn(TRADES, i.trade)) errors.push(`unknown trade "${i.trade}"`);
   if (!VALUES.includes(i.value)) errors.push(`unknown contract value "${i.value}"`);
   if (!TIERS.includes(i.tier)) errors.push(`unknown tier "${i.tier}"`);
   return errors;
