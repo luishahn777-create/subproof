@@ -769,6 +769,18 @@ test('contract requirements: invalid profile never falls back to illustrative th
 });
 
 
+test('contract requirements: rejects impossible effective dates', () => {
+  const invalid = Req.build({
+    state: 'TX', trade: 'Roofing', value: 'b', tier: 'p',
+    contractProfile: {
+      enabled: true, source: 'Contract § 8', effectiveDate: '2026-02-31',
+      limits: { glEach: 1000000, glAgg: 2000000, umb: 0 }, endorsements: []
+    }
+  });
+  assert.ok(invalid.errors.some(error => error.includes('real date')));
+  assert.equal(invalid.limits, null);
+});
+
 test('contract requirements: umbrella AI is checked only when explicitly required', () => {
   const req = Req.build({
     state: 'TX', trade: 'Electrical', value: 'b', tier: 'p',
