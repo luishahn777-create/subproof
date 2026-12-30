@@ -109,7 +109,7 @@ export function run(cert, req, opt = {}) {
   if (req.limits.umb > 0) lim('umbEach', 'Umbrella / excess liability', req.limits.umb, F.umbEach.evidence);
   eff('glEff', 'General liability effective date');
   exp('glExp', 'General liability expiration', F.glExp.evidence);
-  if (req.limits.umb > 0 && req.endorsements.some(e => e.id === 'ai_umb')) {
+  if (req.limits.umb > 0) {
     eff('umbEff', 'Umbrella effective date');
     exp('umbExp', 'Umbrella expiration', F.umbExp.evidence);
   }
