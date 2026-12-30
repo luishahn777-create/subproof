@@ -329,8 +329,12 @@ service cloud.firestore {
       // -----------------------------------------------------------------------
       match /projects/{projectId} {
         allow get: if isSignedIn() && isValidId(tenantId) && isValidId(projectId) && hasActiveMember(tenantId) && (memberRole(tenantId) == 'owner' || (resource.data.assignedUserIds is list && request.auth.uid in resource.data.assignedUserIds));
-        // The collection path already scopes tenantId; omit a redundant document-field predicate so Firestore can prove the assignedUserIds query constraint.
-        allow list: if isSignedIn() && hasActiveMember(tenantId) && (memberRole(tenantId) == 'owner' || (resource.data.assignedUserIds is list && request.auth.uid in resource.data.assignedUserIds));
+        // Queries must prove assignment for every returned document. Project creators are included in assignedUserIds; owners retain direct get access for legacy records pending explicit migration.
+        allow list: if isSignedIn()
+          && exists(memberPath(tenantId, request.auth.uid))
+          && get(memberPath(tenantId, request.auth.uid)).data.isActive == true
+          && resource.data.assignedUserIds is list
+          && request.auth.uid in resource.data.assignedUserIds;
 
         allow create: if isVerified()
           && isValidId(tenantId)
