@@ -71,10 +71,13 @@ service cloud.firestore {
     }
 
     function canAccessProject(tid, pid) {
-      return hasActiveMember(tid)
+      return isSignedIn()
+        && isValidId(tid)
         && isValidId(pid)
+        && exists(memberPath(tid, request.auth.uid))
+        && get(memberPath(tid, request.auth.uid)).data.isActive == true
         && exists(projectPath(tid, pid))
-        && (isTenantOwner(tid)
+        && (get(memberPath(tid, request.auth.uid)).data.role == 'owner'
           || (get(projectPath(tid, pid)).data.assignedUserIds is list
             && request.auth.uid in get(projectPath(tid, pid)).data.assignedUserIds));
     }
@@ -325,8 +328,8 @@ service cloud.firestore {
       // /tenants/{tenantId}/projects/{projectId}
       // -----------------------------------------------------------------------
       match /projects/{projectId} {
-        allow get: if isSignedIn() && isValidId(tenantId) && isValidId(projectId) && canAccessProject(tenantId, projectId);
-        allow list: if isSignedIn() && existing().tenantId == tenantId && canAccessProject(tenantId, projectId);
+        allow get: if isSignedIn() && isValidId(tenantId) && isValidId(projectId) && hasActiveMember(tenantId) && (memberRole(tenantId) == 'owner' || (resource.data.assignedUserIds is list && request.auth.uid in resource.data.assignedUserIds));
+        allow list: if isSignedIn() && resource.data.tenantId == tenantId && hasActiveMember(tenantId) && (memberRole(tenantId) == 'owner' || (resource.data.assignedUserIds is list && request.auth.uid in resource.data.assignedUserIds));
 
         allow create: if isVerified()
           && isValidId(tenantId)
