@@ -781,6 +781,8 @@ test('contract requirements: umbrella AI is checked only when explicitly require
   assert.ok(!req.endorsements.some(e => e.id === 'ai_umb'));
   const res = C.run(X.fromText(baseCert()), req, { now: NOW });
   assert.ok(!res.findings.some(f => f.id === 'ai_umb'));
+  assert.ok(!res.findings.some(f => f.id === 'ai'));
+  assert.ok(!res.findings.some(f => f.id === 'wc'));
 });
 
 test('contract requirements: user-supplied basis is clearly disclosed in report', () => {
