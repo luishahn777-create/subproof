@@ -279,7 +279,11 @@ export function buildProjectPayload({ tenantId, name, state, trade, valueBand, t
     updatedAt
   };
   assertOnlyKeys(payload, PROJECT_KEYS, 'Project');
-  assertNoForbiddenDocumentContent(payload);
+  // Contract endorsements are a validated, bounded enum list; exclude only that list from the generic no-array guard.
+  const guardPayload = payload.contractProfile
+    ? { ...payload, contractProfile: { ...payload.contractProfile, endorsements: null } }
+    : payload;
+  assertNoForbiddenDocumentContent(guardPayload);
   return payload;
 }
 
