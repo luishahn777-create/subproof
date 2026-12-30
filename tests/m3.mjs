@@ -461,5 +461,22 @@ await test('M3 integration: all ES module imports resolve to real exports and al
   assert.equal(/\bAUTH_STATUS\b/.test(wsSrc), false, 'unused AUTH_STATUS import should be removed from workspace.js');
 });
 
+await test('M3 history retrieval: Firebase and demo return the newest tenant records first', async () => {
+  const fbSrc = await readFile(`${ROOT}/js/cloud/firebase-client.js`, 'utf8');
+  const demoSrc = await readFile(`${ROOT}/js/cloud/demo-store.js`, 'utf8');
+  const firebaseConfig = JSON.parse(await readFile(`${ROOT}/firebase.json`, 'utf8'));
+  const indexes = JSON.parse(await readFile(`${ROOT}/firestore.indexes.json`, 'utf8'));
+
+  assert.ok(fbSrc.includes("where('tenantId', '==', tid), orderBy('createdAt', 'desc'), limit(50)"), 'Firebase analysis history must fetch the newest 50 tenant records');
+  assert.ok(fbSrc.includes("where('tenantId', '==', tid), orderBy('generatedAt', 'desc'), limit(50)"), 'Firebase report metadata must fetch the newest 50 tenant records');
+  assert.ok(demoSrc.includes(".sort((a, b) => String(b.createdAt).localeCompare(String(a.createdAt)))"), 'Local Demo analysis history must sort newest first');
+  assert.equal(firebaseConfig.firestore.indexes, 'firestore.indexes.json', 'Firebase CLI must know the composite index configuration');
+
+  const analysisIndex = indexes.indexes.find(x => x.collectionGroup === 'analysisSummaries');
+  const reportIndex = indexes.indexes.find(x => x.collectionGroup === 'reportMetadata');
+  assert.deepEqual(analysisIndex?.fields, [{ fieldPath: 'tenantId', order: 'ASCENDING' }, { fieldPath: 'createdAt', order: 'DESCENDING' }]);
+  assert.deepEqual(reportIndex?.fields, [{ fieldPath: 'tenantId', order: 'ASCENDING' }, { fieldPath: 'generatedAt', order: 'DESCENDING' }]);
+});
+
 console.log(`\nM3 tests: ${passed} passed, ${failed} failed`);
 process.exit(failed ? 1 : 0);
