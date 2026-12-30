@@ -72,3 +72,12 @@ input[type=email],input[type=password],input[type=text]{width:100%;margin-top:4p
 .contract-checks{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .contract-checks label{display:flex;align-items:center;gap:7px;text-transform:none;font-size:12px;font-weight:600;color:var(--ink)}
 @media(max-width:560px){.contract-checks{grid-template-columns:1fr}}
+
+
+.ws-history-item{padding:10px 0;border-bottom:1px solid var(--line)}
+.ws-history-heading{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;font-size:13px}
+.ws-history-details{margin-top:7px;padding:7px 9px;background:#f8fafc;border-radius:8px}
+.ws-history-details summary{font-size:11px}
+.ws-history-terms{display:grid;gap:4px;margin-top:8px;font-size:12px;color:var(--ink)}
+.ws-history-terms span{overflow-wrap:anywhere}
+@media(max-width:520px){.ws-history-heading{flex-direction:column;gap:4px}}
