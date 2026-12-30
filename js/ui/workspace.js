@@ -40,6 +40,16 @@ function tsMs(val) {
   }
 }
 
+export function getProjectJobSettings(project) {
+  if (!project) return null;
+  return {
+    state: project.state || 'TX',
+    trade: project.trade || 'Roofing',
+    value: project.valueBand || 'b',
+    tier: project.tier || 'p'
+  };
+}
+
 export function createWorkspaceController({ getJobMeta } = {}) {
   let authState = createInitialAuthState();
   let fbClient = null;
@@ -322,6 +332,20 @@ export function createWorkspaceController({ getJobMeta } = {}) {
 
   function applySelectedProjectContractProfile() {
     const project = projects.find(p => p.id === selectedProjectId);
+    const settings = getProjectJobSettings(project);
+    if (settings) {
+      for (const [id, value] of [['state', settings.state], ['trade', settings.trade], ['value', settings.value], ['tier', settings.tier]]) {
+        const select = $(id);
+        if (!select) continue;
+        if (![...select.options].some(option => option.value === value)) {
+          const option = document.createElement('option');
+          option.value = value;
+          option.textContent = value;
+          select.append(option);
+        }
+        select.value = value;
+      }
+    }
     applyProjectContractProfile(project?.contractProfile || null);
   }
   async function refreshSubcontractors() {
