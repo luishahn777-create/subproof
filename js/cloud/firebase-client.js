@@ -140,7 +140,7 @@ export async function initFirebase() {
 function buildClient(cfg, auth, db, authMod, fsMod, initialOffline) {
   const {
     collection, doc, getDoc, getDocs, setDoc, updateDoc, deleteDoc,
-    query, where, orderBy, limit, serverTimestamp, writeBatch
+    query, where, orderBy, documentId, startAfter, limit, serverTimestamp, writeBatch
   } = fsMod;
 
   function requireUid() {
@@ -468,13 +468,27 @@ function buildClient(cfg, auth, db, authMod, fsMod, initialOffline) {
       }
     },
 
-    async listAnalysisSummaries(tenantId) {
+    async listAnalysisSummaries(tenantId, { pageSize = 20, cursor = null } = {}) {
       requireUid();
       const tid = assertValidId(tenantId, 'tenantId');
+      const size = Math.max(1, Math.min(50, Math.floor(Number(pageSize) || 20)));
       try {
-        const q = query(collection(db, 'analysisSummaries'), where('tenantId', '==', tid), orderBy('createdAt', 'desc'), limit(50));
+        const constraints = [
+          where('tenantId', '==', tid),
+          orderBy('createdAt', 'desc'),
+          orderBy(documentId(), 'desc')
+        ];
+        if (cursor) constraints.push(startAfter(cursor));
+        constraints.push(limit(size + 1));
+        const q = query(collection(db, 'analysisSummaries'), ...constraints);
         const snap = await getDocs(q);
-        return snap.docs.map(mapSnap);
+        const hasMore = snap.docs.length > size;
+        const pageDocs = snap.docs.slice(0, size);
+        return {
+          items: pageDocs.map(mapSnap),
+          nextCursor: hasMore ? pageDocs[pageDocs.length - 1] : null,
+          hasMore
+        };
       } catch (err) {
         handleFirestoreError(auth, err, OperationType.LIST, 'analysisSummaries');
       }
