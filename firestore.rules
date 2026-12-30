@@ -70,6 +70,15 @@ service cloud.firestore {
         && memberRole(tid) in ['owner', 'member'];
     }
 
+    function canAccessProject(tid, pid) {
+      return hasActiveMember(tid)
+        && isValidId(pid)
+        && exists(projectPath(tid, pid))
+        && (isTenantOwner(tid)
+          || (get(projectPath(tid, pid)).data.assignedUserIds is list
+            && request.auth.uid in get(projectPath(tid, pid)).data.assignedUserIds));
+    }
+
     // -------------------------------------------------------------------------
     // Validation Blueprints (Pillar 2 — called on BOTH create and update)
     // Exact maxLength & pattern constraints synced with firebase-blueprint.json
@@ -124,6 +133,7 @@ service cloud.firestore {
         && data.tier is string && data.tier in ['p', 's']
         && data.status is string && data.status in ['active', 'archived']
         && (!('contractProfile' in data) || data.contractProfile == null || isValidContractProfile(data.contractProfile))
+        && (!('assignedUserIds' in data) || (data.assignedUserIds is list && data.assignedUserIds.size() >= 1 && data.assignedUserIds.size() <= 30 && data.createdBy in data.assignedUserIds))
         && isValidId(data.createdBy)
         && data.createdAt is timestamp
         && data.updatedAt is timestamp;
@@ -315,8 +325,8 @@ service cloud.firestore {
       // /tenants/{tenantId}/projects/{projectId}
       // -----------------------------------------------------------------------
       match /projects/{projectId} {
-        allow get: if isSignedIn() && isValidId(tenantId) && isValidId(projectId) && hasActiveMember(tenantId);
-        allow list: if isSignedIn() && existing().tenantId == tenantId && hasActiveMember(tenantId);
+        allow get: if isSignedIn() && isValidId(tenantId) && isValidId(projectId) && canAccessProject(tenantId, projectId);
+        allow list: if isSignedIn() && existing().tenantId == tenantId && canAccessProject(tenantId, projectId);
 
         allow create: if isVerified()
           && isValidId(tenantId)
@@ -325,6 +335,9 @@ service cloud.firestore {
           && incoming().createdBy == request.auth.uid
           && incoming().createdAt == request.time
           && incoming().updatedAt == request.time
+          && incoming().assignedUserIds is list
+          && incoming().assignedUserIds.size() == 1
+          && incoming().assignedUserIds.hasAll([request.auth.uid])
           && exists(tenantPath(tenantId))
           && isTenantEditor(tenantId);
 
@@ -336,8 +349,8 @@ service cloud.firestore {
           && incoming().createdBy == existing().createdBy
           && incoming().createdAt == existing().createdAt
           && incoming().updatedAt == request.time
-          && incoming().diff(existing()).affectedKeys().hasOnly(['name', 'state', 'trade', 'valueBand', 'tier', 'status', 'contractProfile', 'updatedAt'])
-          && isTenantEditor(tenantId);
+          && incoming().diff(existing()).affectedKeys().hasOnly(['name', 'state', 'trade', 'valueBand', 'tier', 'status', 'contractProfile', 'assignedUserIds', 'updatedAt'])
+          && (isTenantOwner(tenantId) || (!incoming().diff(existing()).affectedKeys().hasAny(['assignedUserIds']) && isTenantEditor(tenantId)));
 
         allow delete: if isVerified()
           && isValidId(tenantId)
@@ -348,8 +361,8 @@ service cloud.firestore {
         // /tenants/{tenantId}/projects/{projectId}/subcontractors/{subId}
         // ---------------------------------------------------------------------
         match /subcontractors/{subId} {
-          allow get: if isSignedIn() && isValidId(tenantId) && isValidId(projectId) && isValidId(subId) && hasActiveMember(tenantId);
-          allow list: if isSignedIn() && existing().tenantId == tenantId && existing().projectId == projectId && hasActiveMember(tenantId);
+          allow get: if isSignedIn() && isValidId(tenantId) && isValidId(projectId) && isValidId(subId) && canAccessProject(tenantId, projectId);
+          allow list: if isSignedIn() && existing().tenantId == tenantId && existing().projectId == projectId && canAccessProject(tenantId, projectId);
 
           allow create: if isVerified()
             && isValidId(tenantId)
@@ -359,7 +372,7 @@ service cloud.firestore {
             && incoming().createdBy == request.auth.uid
             && incoming().createdAt == request.time
             && incoming().updatedAt == request.time
-            && exists(projectPath(tenantId, projectId))
+            && canAccessProject(tenantId, projectId)
             && isTenantEditor(tenantId);
 
           allow update: if isVerified()
@@ -373,6 +386,7 @@ service cloud.firestore {
             && incoming().createdAt == existing().createdAt
             && incoming().updatedAt == request.time
             && incoming().diff(existing()).affectedKeys().hasOnly(['name', 'trade', 'tier', 'status', 'latestVerdict', 'updatedAt'])
+            && canAccessProject(tenantId, projectId)
             && isTenantEditor(tenantId);
 
           allow delete: if isVerified()
@@ -391,10 +405,10 @@ service cloud.firestore {
     match /analysisSummaries/{id} {
       allow get: if isSignedIn()
         && isValidId(id)
-        && hasActiveMember(existing().tenantId);
+        && canAccessProject(existing().tenantId, existing().projectId);
 
       allow list: if isSignedIn()
-        && hasActiveMember(existing().tenantId);
+        && canAccessProject(existing().tenantId, existing().projectId);
 
       allow create: if isVerified()
         && isValidId(id)
@@ -402,12 +416,14 @@ service cloud.firestore {
         && incoming().createdBy == request.auth.uid
         && incoming().createdAt == request.time
         && exists(subPath(incoming().tenantId, incoming().projectId, incoming().subId))
+        && canAccessProject(incoming().tenantId, incoming().projectId)
         && isTenantEditor(incoming().tenantId);
 
       allow update: if false;
 
       allow delete: if isVerified()
         && isValidId(id)
+        && canAccessProject(existing().tenantId, existing().projectId)
         && isTenantOwner(existing().tenantId);
     }
 
@@ -418,10 +434,10 @@ service cloud.firestore {
     match /reportMetadata/{id} {
       allow get: if isSignedIn()
         && isValidId(id)
-        && hasActiveMember(existing().tenantId);
+        && canAccessProject(existing().tenantId, existing().projectId);
 
       allow list: if isSignedIn()
-        && hasActiveMember(existing().tenantId);
+        && canAccessProject(existing().tenantId, existing().projectId);
 
       allow create: if isVerified()
         && isValidId(id)
@@ -429,6 +445,7 @@ service cloud.firestore {
         && incoming().createdBy == request.auth.uid
         && incoming().generatedAt == request.time
         && exists(subPath(incoming().tenantId, incoming().projectId, incoming().subId))
+        && canAccessProject(incoming().tenantId, incoming().projectId)
         && (incoming().summaryId == '' || (exists(/databases/$(database)/documents/analysisSummaries/$(incoming().summaryId)) && get(/databases/$(database)/documents/analysisSummaries/$(incoming().summaryId)).data.tenantId == incoming().tenantId))
         && isTenantEditor(incoming().tenantId);
 
@@ -436,6 +453,7 @@ service cloud.firestore {
 
       allow delete: if isVerified()
         && isValidId(id)
+        && canAccessProject(existing().tenantId, existing().projectId)
         && isTenantOwner(existing().tenantId);
     }
   }
