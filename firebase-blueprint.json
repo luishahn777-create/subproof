@@ -1,0 +1,357 @@
+{
+  "entities": {
+    "Tenant": {
+      "title": "Tenant",
+      "description": "Isolated customer workspace holding projects and active memberships.",
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120,
+          "description": "Workspace display name."
+        },
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Immutable Firebase UID of the workspace owner."
+        },
+        "isActive": {
+          "type": "boolean",
+          "description": "Whether the workspace is active."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server last-updated timestamp."
+        }
+      },
+      "required": ["name", "ownerId", "isActive", "createdAt", "updatedAt"]
+    },
+    "TenantUser": {
+      "title": "TenantUser",
+      "description": "Membership record tying a user UID to a tenant with role and active status.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Member Firebase UID (matches document ID)."
+        },
+        "tenantId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Parent tenant ID (matches path)."
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 100,
+          "description": "Member display name."
+        },
+        "email": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 254,
+          "description": "Member email (PII; readable only by self or tenant owner)."
+        },
+        "role": {
+          "type": "string",
+          "enum": ["owner", "member", "viewer"],
+          "description": "Tenant-scoped RBAC role."
+        },
+        "isActive": {
+          "type": "boolean",
+          "description": "Active membership flag required for all tenant access."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server last-updated timestamp."
+        }
+      },
+      "required": ["userId", "tenantId", "displayName", "email", "role", "isActive", "createdAt", "updatedAt"]
+    },
+    "Project": {
+      "title": "Project",
+      "description": "Construction job/project scoped to a tenant.",
+      "type": "object",
+      "properties": {
+        "tenantId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "state": {
+          "type": "string",
+          "enum": ["TX", "FL", "NC", "NY", "CA"]
+        },
+        "trade": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60
+        },
+        "valueBand": {
+          "type": "string",
+          "enum": ["a", "b", "c", "d"]
+        },
+        "tier": {
+          "type": "string",
+          "enum": ["p", "s"]
+        },
+        "status": {
+          "type": "string",
+          "enum": ["active", "archived"]
+        },
+        "createdBy": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["tenantId", "name", "state", "trade", "valueBand", "tier", "status", "createdBy", "createdAt", "updatedAt"]
+    },
+    "Subcontractor": {
+      "title": "Subcontractor",
+      "description": "Subcontractor record nested under a tenant project.",
+      "type": "object",
+      "properties": {
+        "tenantId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "projectId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "trade": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60
+        },
+        "tier": {
+          "type": "string",
+          "enum": ["p", "s"]
+        },
+        "status": {
+          "type": "string",
+          "enum": ["active", "inactive"]
+        },
+        "latestVerdict": {
+          "type": "string",
+          "enum": ["none", "verified", "needs_review", "non_compliant", "not_a_certificate"]
+        },
+        "createdBy": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["tenantId", "projectId", "name", "trade", "tier", "status", "latestVerdict", "createdBy", "createdAt", "updatedAt"]
+    },
+    "AnalysisSummary": {
+      "title": "AnalysisSummary",
+      "description": "Immutable minimized compliance summary (verdict, confidence, integer metrics only). Never stores PDFs, OCR text, or extracted document contents.",
+      "type": "object",
+      "properties": {
+        "tenantId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "projectId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "subId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "createdBy": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "verdict": {
+          "type": "string",
+          "enum": ["verified", "needs_review", "non_compliant", "not_a_certificate"]
+        },
+        "confidence": {
+          "type": "string",
+          "enum": ["high", "medium", "low", "none"]
+        },
+        "ocrUsed": {
+          "type": "boolean"
+        },
+        "ocrMeanConfidence": {
+          "type": "number",
+          "description": "0-100 OCR mean confidence or null when OCR was not used."
+        },
+        "pageCount": {
+          "type": "integer"
+        },
+        "pagesProcessed": {
+          "type": "integer"
+        },
+        "truncated": {
+          "type": "boolean"
+        },
+        "metrics": {
+          "type": "object",
+          "description": "Integer finding counts: verifiedCount, needsReviewCount, gapCount, missingCount, totalFindings."
+        },
+        "jobSummary": {
+          "type": "object",
+          "description": "Bounded job metadata: state, trade, valueBand, tier."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["tenantId", "projectId", "subId", "createdBy", "verdict", "confidence", "ocrUsed", "ocrMeanConfidence", "pageCount", "pagesProcessed", "truncated", "metrics", "jobSummary", "createdAt"]
+    },
+    "ReportMetadata": {
+      "title": "ReportMetadata",
+      "description": "Immutable PDF export metadata (filename, size, timestamp, verdict). Never stores PDF bytes or document content.",
+      "type": "object",
+      "properties": {
+        "tenantId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "projectId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "subId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "summaryId": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]*$"
+        },
+        "createdBy": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "filename": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160,
+          "pattern": "^[a-zA-Z0-9._\\- ]+$"
+        },
+        "reportSizeBytes": {
+          "type": "integer"
+        },
+        "pageCount": {
+          "type": "integer"
+        },
+        "ocrUsed": {
+          "type": "boolean"
+        },
+        "verdict": {
+          "type": "string",
+          "enum": ["verified", "needs_review", "non_compliant", "not_a_certificate"]
+        },
+        "generatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["tenantId", "projectId", "subId", "summaryId", "createdBy", "filename", "reportSizeBytes", "pageCount", "ocrUsed", "verdict", "generatedAt"]
+    }
+  },
+  "firestore": {
+    "/tenants/{tenantId}": {
+      "schema": { "$ref": "#/entities/Tenant" },
+      "description": "Tenant/workspace root documents."
+    },
+    "/tenants/{tenantId}/users/{userId}": {
+      "schema": { "$ref": "#/entities/TenantUser" },
+      "description": "Tenant membership and RBAC role documents (PII email isolated to self/owner)."
+    },
+    "/tenants/{tenantId}/projects/{projectId}": {
+      "schema": { "$ref": "#/entities/Project" },
+      "description": "Projects belonging to a tenant."
+    },
+    "/tenants/{tenantId}/projects/{projectId}/subcontractors/{subId}": {
+      "schema": { "$ref": "#/entities/Subcontractor" },
+      "description": "Subcontractors belonging to a project."
+    },
+    "/analysisSummaries/{id}": {
+      "schema": { "$ref": "#/entities/AnalysisSummary" },
+      "description": "Tenant-scoped, immutable minimized compliance analysis summaries (no PDFs/OCR text)."
+    },
+    "/reportMetadata/{id}": {
+      "schema": { "$ref": "#/entities/ReportMetadata" },
+      "description": "Tenant-scoped, immutable generated PDF report metadata (no PDF bytes/text)."
+    }
+  }
+}

@@ -1,0 +1,424 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Pillar 4.1: Global Safety Net (Default Deny All)
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // -------------------------------------------------------------------------
+    // Global Hardened Helpers (Phase 3)
+    // -------------------------------------------------------------------------
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerified() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function tenantPath(tid) {
+      return /databases/$(database)/documents/tenants/$(tid);
+    }
+
+    function memberPath(tid, uid) {
+      return /databases/$(database)/documents/tenants/$(tid)/users/$(uid);
+    }
+
+    function projectPath(tid, pid) {
+      return /databases/$(database)/documents/tenants/$(tid)/projects/$(pid);
+    }
+
+    function subPath(tid, pid, sid) {
+      return /databases/$(database)/documents/tenants/$(tid)/projects/$(pid)/subcontractors/$(sid);
+    }
+
+    function hasActiveMember(tid) {
+      return isSignedIn()
+        && isValidId(tid)
+        && exists(memberPath(tid, request.auth.uid))
+        && get(memberPath(tid, request.auth.uid)).data.isActive == true;
+    }
+
+    function memberRole(tid) {
+      return get(memberPath(tid, request.auth.uid)).data.role;
+    }
+
+    function isTenantOwner(tid) {
+      return hasActiveMember(tid)
+        && memberRole(tid) == 'owner'
+        && exists(tenantPath(tid))
+        && get(tenantPath(tid)).data.ownerId == request.auth.uid;
+    }
+
+    function isTenantEditor(tid) {
+      return hasActiveMember(tid)
+        && memberRole(tid) in ['owner', 'member'];
+    }
+
+    // -------------------------------------------------------------------------
+    // Validation Blueprints (Pillar 2 — called on BOTH create and update)
+    // Exact maxLength & pattern constraints synced with firebase-blueprint.json
+    // -------------------------------------------------------------------------
+    function isValidTenant(data) {
+      return data.keys().hasAll(['name', 'ownerId', 'isActive', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['name', 'ownerId', 'isActive', 'createdAt', 'updatedAt'])
+        && data.name is string && data.name.size() >= 1 && data.name.size() <= 120
+        && isValidId(data.ownerId)
+        && data.isActive is bool
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidTenantUser(data, tenantId, userId) {
+      return data.keys().hasAll(['userId', 'tenantId', 'displayName', 'email', 'role', 'isActive', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['userId', 'tenantId', 'displayName', 'email', 'role', 'isActive', 'createdAt', 'updatedAt'])
+        && isValidId(data.userId) && data.userId == userId
+        && isValidId(data.tenantId) && data.tenantId == tenantId
+        && data.displayName is string && data.displayName.size() <= 100
+        && data.email is string && data.email.size() <= 254
+        && data.role is string && data.role in ['owner', 'member', 'viewer']
+        && data.isActive is bool
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidProject(data, tenantId) {
+      return data.keys().hasAll(['tenantId', 'name', 'state', 'trade', 'valueBand', 'tier', 'status', 'createdBy', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['tenantId', 'name', 'state', 'trade', 'valueBand', 'tier', 'status', 'createdBy', 'createdAt', 'updatedAt'])
+        && isValidId(data.tenantId) && data.tenantId == tenantId
+        && data.name is string && data.name.size() >= 1 && data.name.size() <= 120
+        && data.state is string && data.state in ['TX', 'FL', 'NC', 'NY', 'CA']
+        && data.trade is string && data.trade.size() >= 1 && data.trade.size() <= 60
+        && data.valueBand is string && data.valueBand in ['a', 'b', 'c', 'd']
+        && data.tier is string && data.tier in ['p', 's']
+        && data.status is string && data.status in ['active', 'archived']
+        && isValidId(data.createdBy)
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidSubcontractor(data, tenantId, projectId) {
+      return data.keys().hasAll(['tenantId', 'projectId', 'name', 'trade', 'tier', 'status', 'latestVerdict', 'createdBy', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['tenantId', 'projectId', 'name', 'trade', 'tier', 'status', 'latestVerdict', 'createdBy', 'createdAt', 'updatedAt'])
+        && isValidId(data.tenantId) && data.tenantId == tenantId
+        && isValidId(data.projectId) && data.projectId == projectId
+        && data.name is string && data.name.size() >= 1 && data.name.size() <= 120
+        && data.trade is string && data.trade.size() >= 1 && data.trade.size() <= 60
+        && data.tier is string && data.tier in ['p', 's']
+        && data.status is string && data.status in ['active', 'inactive']
+        && data.latestVerdict is string && data.latestVerdict in ['none', 'verified', 'needs_review', 'non_compliant', 'not_a_certificate']
+        && isValidId(data.createdBy)
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidMetricsMap(m) {
+      return m is map
+        && m.keys().hasAll(['verifiedCount', 'needsReviewCount', 'gapCount', 'missingCount', 'totalFindings'])
+        && m.keys().hasOnly(['verifiedCount', 'needsReviewCount', 'gapCount', 'missingCount', 'totalFindings'])
+        && m.verifiedCount is int && m.verifiedCount >= 0 && m.verifiedCount <= 500
+        && m.needsReviewCount is int && m.needsReviewCount >= 0 && m.needsReviewCount <= 500
+        && m.gapCount is int && m.gapCount >= 0 && m.gapCount <= 500
+        && m.missingCount is int && m.missingCount >= 0 && m.missingCount <= 500
+        && m.totalFindings is int && m.totalFindings >= 0 && m.totalFindings <= 500;
+    }
+
+    function isValidJobSummaryMap(j) {
+      return j is map
+        && j.keys().hasAll(['state', 'trade', 'valueBand', 'tier'])
+        && j.keys().hasOnly(['state', 'trade', 'valueBand', 'tier'])
+        && j.state is string && j.state in ['TX', 'FL', 'NC', 'NY', 'CA']
+        && j.trade is string && j.trade.size() >= 1 && j.trade.size() <= 60
+        && j.valueBand is string && j.valueBand in ['a', 'b', 'c', 'd']
+        && j.tier is string && j.tier in ['p', 's'];
+    }
+
+    function isValidAnalysisSummary(data) {
+      return data.keys().hasAll(['tenantId', 'projectId', 'subId', 'createdBy', 'verdict', 'confidence', 'ocrUsed', 'ocrMeanConfidence', 'pageCount', 'pagesProcessed', 'truncated', 'metrics', 'jobSummary', 'createdAt'])
+        && data.keys().hasOnly(['tenantId', 'projectId', 'subId', 'createdBy', 'verdict', 'confidence', 'ocrUsed', 'ocrMeanConfidence', 'pageCount', 'pagesProcessed', 'truncated', 'metrics', 'jobSummary', 'createdAt'])
+        && isValidId(data.tenantId)
+        && isValidId(data.projectId)
+        && isValidId(data.subId)
+        && isValidId(data.createdBy)
+        && data.verdict is string && data.verdict in ['verified', 'needs_review', 'non_compliant', 'not_a_certificate']
+        && data.confidence is string && data.confidence in ['high', 'medium', 'low', 'none']
+        && data.ocrUsed is bool
+        && (data.ocrMeanConfidence == null || (data.ocrMeanConfidence is number && data.ocrMeanConfidence >= 0 && data.ocrMeanConfidence <= 100))
+        && data.pageCount is int && data.pageCount >= 0 && data.pageCount <= 500
+        && data.pagesProcessed is int && data.pagesProcessed >= 0 && data.pagesProcessed <= 500
+        && data.truncated is bool
+        && isValidMetricsMap(data.metrics)
+        && isValidJobSummaryMap(data.jobSummary)
+        && data.createdAt is timestamp;
+    }
+
+    function isValidReportMetadata(data) {
+      return data.keys().hasAll(['tenantId', 'projectId', 'subId', 'summaryId', 'createdBy', 'filename', 'reportSizeBytes', 'pageCount', 'ocrUsed', 'verdict', 'generatedAt'])
+        && data.keys().hasOnly(['tenantId', 'projectId', 'subId', 'summaryId', 'createdBy', 'filename', 'reportSizeBytes', 'pageCount', 'ocrUsed', 'verdict', 'generatedAt'])
+        && isValidId(data.tenantId)
+        && isValidId(data.projectId)
+        && isValidId(data.subId)
+        && data.summaryId is string && data.summaryId.size() <= 128 && data.summaryId.matches('^[a-zA-Z0-9_\\-]*$')
+        && isValidId(data.createdBy)
+        && data.filename is string && data.filename.size() >= 1 && data.filename.size() <= 160 && data.filename.matches('^[a-zA-Z0-9._\\- ]+$') && !data.filename.matches('.*\\.\\..*')
+        && data.reportSizeBytes is int && data.reportSizeBytes >= 1 && data.reportSizeBytes <= 52428800
+        && data.pageCount is int && data.pageCount >= 1 && data.pageCount <= 500
+        && data.ocrUsed is bool
+        && data.verdict is string && data.verdict in ['verified', 'needs_review', 'non_compliant', 'not_a_certificate']
+        && data.generatedAt is timestamp;
+    }
+
+    // -------------------------------------------------------------------------
+    // /tenants/{tenantId}
+    // -------------------------------------------------------------------------
+    match /tenants/{tenantId} {
+      allow get: if isSignedIn() && isValidId(tenantId) && hasActiveMember(tenantId);
+      allow list: if false;
+
+      // Atomic bootstrap: tenant + owner membership must be created together
+      allow create: if isVerified()
+        && isValidId(tenantId)
+        && isValidTenant(incoming())
+        && incoming().ownerId == request.auth.uid
+        && incoming().isActive == true
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time
+        && !exists(tenantPath(tenantId))
+        && existsAfter(memberPath(tenantId, request.auth.uid))
+        && getAfter(memberPath(tenantId, request.auth.uid)).data.role == 'owner'
+        && getAfter(memberPath(tenantId, request.auth.uid)).data.isActive == true
+        && getAfter(memberPath(tenantId, request.auth.uid)).data.userId == request.auth.uid
+        && getAfter(memberPath(tenantId, request.auth.uid)).data.tenantId == tenantId;
+
+      allow update: if isVerified()
+        && isValidId(tenantId)
+        && isValidTenant(incoming())
+        && isTenantOwner(tenantId)
+        && incoming().ownerId == existing().ownerId
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly(['name', 'isActive', 'updatedAt']);
+
+      allow delete: if false;
+
+      // -----------------------------------------------------------------------
+      // /tenants/{tenantId}/users/{userId}
+      // PII (email) readable ONLY by self or tenant owner (Pillar 6).
+      // -----------------------------------------------------------------------
+      match /users/{userId} {
+        allow get: if isSignedIn()
+          && isValidId(tenantId)
+          && isValidId(userId)
+          && (
+            (userId == request.auth.uid)
+            || isTenantOwner(tenantId)
+          );
+
+        allow list: if isSignedIn()
+          && isValidId(tenantId)
+          && (
+            existing().userId == request.auth.uid
+            || isTenantOwner(tenantId)
+          );
+
+        allow create: if isVerified()
+          && isValidId(tenantId)
+          && isValidId(userId)
+          && isValidTenantUser(incoming(), tenantId, userId)
+          && incoming().createdAt == request.time
+          && incoming().updatedAt == request.time
+          && (
+            // Branch A: Atomic initial-owner bootstrap for a brand-new tenant ONLY
+            (
+              userId == request.auth.uid
+              && incoming().role == 'owner'
+              && incoming().isActive == true
+              && !exists(tenantPath(tenantId))
+              && existsAfter(tenantPath(tenantId))
+              && getAfter(tenantPath(tenantId)).data.ownerId == request.auth.uid
+            )
+            // Branch B: Existing tenant owner adding a non-owner member ('member' or 'viewer')
+            || (
+              userId != request.auth.uid
+              && incoming().role in ['member', 'viewer']
+              && isTenantOwner(tenantId)
+            )
+          );
+
+        allow update: if isVerified()
+          && isValidId(tenantId)
+          && isValidId(userId)
+          && isValidTenantUser(incoming(), tenantId, userId)
+          && incoming().userId == existing().userId
+          && incoming().tenantId == existing().tenantId
+          && incoming().createdAt == existing().createdAt
+          && incoming().updatedAt == request.time
+          && (
+            // Action 1: Owner manages another member's role/active status (cannot mint owner/admin)
+            (
+              isTenantOwner(tenantId)
+              && userId != request.auth.uid
+              && incoming().role in ['member', 'viewer']
+              && incoming().diff(existing()).affectedKeys().hasOnly(['role', 'isActive', 'displayName', 'updatedAt'])
+            )
+            // Action 2: Active member updates own displayName only (cannot touch role or isActive)
+            || (
+              userId == request.auth.uid
+              && hasActiveMember(tenantId)
+              && incoming().role == existing().role
+              && incoming().isActive == existing().isActive
+              && incoming().diff(existing()).affectedKeys().hasOnly(['displayName', 'updatedAt'])
+            )
+          );
+
+        allow delete: if isVerified()
+          && isValidId(tenantId)
+          && isValidId(userId)
+          && userId != request.auth.uid
+          && isTenantOwner(tenantId);
+      }
+
+      // -----------------------------------------------------------------------
+      // /tenants/{tenantId}/projects/{projectId}
+      // -----------------------------------------------------------------------
+      match /projects/{projectId} {
+        allow get: if isSignedIn() && isValidId(tenantId) && isValidId(projectId) && hasActiveMember(tenantId);
+        allow list: if isSignedIn() && existing().tenantId == tenantId && hasActiveMember(tenantId);
+
+        allow create: if isVerified()
+          && isValidId(tenantId)
+          && isValidId(projectId)
+          && isValidProject(incoming(), tenantId)
+          && incoming().createdBy == request.auth.uid
+          && incoming().createdAt == request.time
+          && incoming().updatedAt == request.time
+          && exists(tenantPath(tenantId))
+          && isTenantEditor(tenantId);
+
+        allow update: if isVerified()
+          && isValidId(tenantId)
+          && isValidId(projectId)
+          && isValidProject(incoming(), tenantId)
+          && incoming().tenantId == existing().tenantId
+          && incoming().createdBy == existing().createdBy
+          && incoming().createdAt == existing().createdAt
+          && incoming().updatedAt == request.time
+          && incoming().diff(existing()).affectedKeys().hasOnly(['name', 'state', 'trade', 'valueBand', 'tier', 'status', 'updatedAt'])
+          && isTenantEditor(tenantId);
+
+        allow delete: if isVerified()
+          && isValidId(tenantId)
+          && isValidId(projectId)
+          && isTenantOwner(tenantId);
+
+        // ---------------------------------------------------------------------
+        // /tenants/{tenantId}/projects/{projectId}/subcontractors/{subId}
+        // ---------------------------------------------------------------------
+        match /subcontractors/{subId} {
+          allow get: if isSignedIn() && isValidId(tenantId) && isValidId(projectId) && isValidId(subId) && hasActiveMember(tenantId);
+          allow list: if isSignedIn() && existing().tenantId == tenantId && existing().projectId == projectId && hasActiveMember(tenantId);
+
+          allow create: if isVerified()
+            && isValidId(tenantId)
+            && isValidId(projectId)
+            && isValidId(subId)
+            && isValidSubcontractor(incoming(), tenantId, projectId)
+            && incoming().createdBy == request.auth.uid
+            && incoming().createdAt == request.time
+            && incoming().updatedAt == request.time
+            && exists(projectPath(tenantId, projectId))
+            && isTenantEditor(tenantId);
+
+          allow update: if isVerified()
+            && isValidId(tenantId)
+            && isValidId(projectId)
+            && isValidId(subId)
+            && isValidSubcontractor(incoming(), tenantId, projectId)
+            && incoming().tenantId == existing().tenantId
+            && incoming().projectId == existing().projectId
+            && incoming().createdBy == existing().createdBy
+            && incoming().createdAt == existing().createdAt
+            && incoming().updatedAt == request.time
+            && incoming().diff(existing()).affectedKeys().hasOnly(['name', 'trade', 'tier', 'status', 'latestVerdict', 'updatedAt'])
+            && isTenantEditor(tenantId);
+
+          allow delete: if isVerified()
+            && isValidId(tenantId)
+            && isValidId(projectId)
+            && isValidId(subId)
+            && isTenantOwner(tenantId);
+        }
+      }
+    }
+
+    // -------------------------------------------------------------------------
+    // /analysisSummaries/{id} (Top-level, tenant-scoped, immutable, minimized)
+    // NEVER stores PDFs, OCR text, or extracted document contents.
+    // -------------------------------------------------------------------------
+    match /analysisSummaries/{id} {
+      allow get: if isSignedIn()
+        && isValidId(id)
+        && hasActiveMember(existing().tenantId);
+
+      allow list: if isSignedIn()
+        && hasActiveMember(existing().tenantId);
+
+      allow create: if isVerified()
+        && isValidId(id)
+        && isValidAnalysisSummary(incoming())
+        && incoming().createdBy == request.auth.uid
+        && incoming().createdAt == request.time
+        && exists(subPath(incoming().tenantId, incoming().projectId, incoming().subId))
+        && isTenantEditor(incoming().tenantId);
+
+      allow update: if false;
+
+      allow delete: if isVerified()
+        && isValidId(id)
+        && isTenantOwner(existing().tenantId);
+    }
+
+    // -------------------------------------------------------------------------
+    // /reportMetadata/{id} (Top-level, tenant-scoped, immutable, metadata only)
+    // NEVER stores PDF bytes or document content.
+    // -------------------------------------------------------------------------
+    match /reportMetadata/{id} {
+      allow get: if isSignedIn()
+        && isValidId(id)
+        && hasActiveMember(existing().tenantId);
+
+      allow list: if isSignedIn()
+        && hasActiveMember(existing().tenantId);
+
+      allow create: if isVerified()
+        && isValidId(id)
+        && isValidReportMetadata(incoming())
+        && incoming().createdBy == request.auth.uid
+        && incoming().generatedAt == request.time
+        && exists(subPath(incoming().tenantId, incoming().projectId, incoming().subId))
+        && (incoming().summaryId == '' || (exists(/databases/$(database)/documents/analysisSummaries/$(incoming().summaryId)) && get(/databases/$(database)/documents/analysisSummaries/$(incoming().summaryId)).data.tenantId == incoming().tenantId))
+        && isTenantEditor(incoming().tenantId);
+
+      allow update: if false;
+
+      allow delete: if isVerified()
+        && isValidId(id)
+        && isTenantOwner(existing().tenantId);
+    }
+  }
+}

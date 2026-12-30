@@ -1,0 +1,501 @@
+// Browser-side Firebase Auth & Firestore client (modular Web SDK v11.4.0 via gstatic ESM).
+// Loads ONLY real config from /firebase-applet-config.json (never fabricated keys/placeholders).
+// Explicitly initializes Firestore with cfg.firestoreDatabaseId (never defaults to '(default)').
+// NO Firebase Storage or paid/Blaze services are imported or used.
+
+import {
+  ASSIGNABLE_MEMBER_ROLES,
+  assertValidId,
+  buildAnalysisSummaryPayload,
+  buildProjectPayload,
+  buildReportMetadataPayload,
+  buildSubcontractorPayload,
+  buildTenantPayload,
+  buildTenantUserPayload,
+  deriveDefaultTenantId,
+  generateSafeId,
+  isRealFirebaseConfig,
+  sanitizeBoundedString,
+  MAX_DISPLAY_NAME_LEN
+} from './schema.js';
+
+const SDK_BASE = 'https://www.gstatic.com/firebasejs/11.4.0';
+
+export const OperationType = Object.freeze({
+  CREATE: 'create',
+  UPDATE: 'update',
+  DELETE: 'delete',
+  LIST: 'list',
+  GET: 'get',
+  WRITE: 'write'
+});
+
+let initPromise = null;
+let cached = null;
+
+export function handleFirestoreError(auth, error, operationType, path) {
+  const user = auth?.currentUser || null;
+  const errInfo = {
+    error: error instanceof Error ? error.message : String(error),
+    authInfo: {
+      userId: user?.uid ?? null,
+      email: user?.email ?? null,
+      emailVerified: user?.emailVerified ?? null,
+      isAnonymous: user?.isAnonymous ?? null,
+      tenantId: user?.tenantId ?? null,
+      providerInfo: Array.isArray(user?.providerData)
+        ? user.providerData.map(p => ({ providerId: p.providerId, email: p.email }))
+        : []
+    },
+    operationType,
+    path
+  };
+  console.error('Firestore Error: ', JSON.stringify(errInfo));
+  throw new Error(JSON.stringify(errInfo));
+}
+
+export function formatAuthError(err) {
+  const code = err?.code || '';
+  switch (code) {
+    case 'auth/invalid-email': return 'Enter a valid email address.';
+    case 'auth/missing-password': return 'Enter a password.';
+    case 'auth/weak-password': return 'Password must be at least 6 characters.';
+    case 'auth/email-already-in-use': return 'An account with this email already exists.';
+    case 'auth/invalid-credential':
+    case 'auth/user-not-found':
+    case 'auth/wrong-password': return 'Incorrect email or password.';
+    case 'auth/too-many-requests': return 'Too many attempts. Please wait a moment and try again.';
+    case 'auth/operation-not-allowed':
+      return 'Email/Password sign-in is not yet enabled in Firebase Console (Authentication → Sign-in method → Email/Password). You can enable it there or use Local Demo Mode below.';
+    case 'auth/network-request-failed':
+      return 'Network error contacting Firebase Authentication. Check your connection or use Local Demo Mode.';
+    default:
+      return err?.message || 'Authentication request failed.';
+  }
+}
+
+async function loadFirebaseModules() {
+  const [appMod, authMod, fsMod] = await Promise.all([
+    import(`${SDK_BASE}/firebase-app.js`),
+    import(`${SDK_BASE}/firebase-auth.js`),
+    import(`${SDK_BASE}/firebase-firestore.js`)
+  ]);
+  return { appMod, authMod, fsMod };
+}
+
+async function testConnection(fsMod, db) {
+  try {
+    await fsMod.getDocFromServer(fsMod.doc(db, 'test', 'connection'));
+  } catch (error) {
+    if (error instanceof Error && error.message.includes('the client is offline')) {
+      console.error('Please check your Firebase configuration.');
+      throw error;
+    }
+    // Expected permission-denied against default-deny rules proves live connectivity.
+  }
+}
+
+export async function initFirebase() {
+  if (cached) return cached;
+  if (initPromise) return initPromise;
+
+  initPromise = (async () => {
+    const res = await fetch('/firebase-applet-config.json', { cache: 'no-store' });
+    if (!res.ok) {
+      throw new Error(`Firebase config unavailable (HTTP ${res.status}).`);
+    }
+    const cfg = await res.json();
+    if (!isRealFirebaseConfig(cfg)) {
+      throw new Error('Firebase configuration is missing or incomplete.');
+    }
+
+    const { appMod, authMod, fsMod } = await loadFirebaseModules();
+    const app = appMod.getApps().length ? appMod.getApp() : appMod.initializeApp(cfg);
+    const auth = authMod.getAuth(app);
+    // CRITICAL: Always pass cfg.firestoreDatabaseId explicitly
+    const db = fsMod.getFirestore(app, cfg.firestoreDatabaseId);
+
+    // Non-fatal startup probe per error-handling-and-sdk.md
+    let offline = false;
+    try {
+      await testConnection(fsMod, db);
+    } catch {
+      offline = true;
+    }
+
+    const client = buildClient(cfg, auth, db, authMod, fsMod, offline);
+    cached = client;
+    return client;
+  })();
+
+  try {
+    return await initPromise;
+  } catch (err) {
+    initPromise = null;
+    throw err;
+  }
+}
+
+function buildClient(cfg, auth, db, authMod, fsMod, initialOffline) {
+  const {
+    collection, doc, getDoc, getDocs, setDoc, updateDoc, deleteDoc,
+    query, where, limit, serverTimestamp, writeBatch
+  } = fsMod;
+
+  function requireUid() {
+    const uid = auth.currentUser?.uid;
+    if (!uid) throw new Error('You must be signed in.');
+    return uid;
+  }
+
+  function mapSnap(snap) {
+    return { id: snap.id, ...snap.data() };
+  }
+
+  return {
+    mode: 'firebase',
+    projectId: cfg.projectId,
+    databaseId: cfg.firestoreDatabaseId,
+    offline: initialOffline,
+
+    subscribeAuth(callback) {
+      return authMod.onAuthStateChanged(auth, callback);
+    },
+
+    getCurrentUser() {
+      return auth.currentUser;
+    },
+
+    async signUp(email, password, displayName = '') {
+      const cred = await authMod.createUserWithEmailAndPassword(auth, email.trim(), password);
+      const cleanName = sanitizeBoundedString(displayName, MAX_DISPLAY_NAME_LEN);
+      if (cleanName) {
+        try {
+          await authMod.updateProfile(cred.user, { displayName: cleanName });
+        } catch {
+          // Non-fatal profile name update failure
+        }
+      }
+      try {
+        await authMod.sendEmailVerification(cred.user);
+      } catch {
+        // User can resend verification from dashboard banner
+      }
+      return cred.user;
+    },
+
+    async signIn(email, password) {
+      const cred = await authMod.signInWithEmailAndPassword(auth, email.trim(), password);
+      return cred.user;
+    },
+
+    async signOut() {
+      await authMod.signOut(auth);
+    },
+
+    async resetPassword(email) {
+      await authMod.sendPasswordResetEmail(auth, email.trim());
+    },
+
+    async resendVerification() {
+      if (!auth.currentUser) throw new Error('Not signed in.');
+      await authMod.sendEmailVerification(auth.currentUser);
+    },
+
+    async refreshUser() {
+      if (!auth.currentUser) return null;
+      await authMod.reload(auth.currentUser);
+      await auth.currentUser.getIdToken(true);
+      return auth.currentUser;
+    },
+
+    // Atomic tenant + initial-owner bootstrap matching firestore.rules getAfter/existsAfter
+    async ensureDefaultWorkspace(workspaceName = 'My Workspace') {
+      const user = auth.currentUser;
+      if (!user) throw new Error('Not signed in.');
+      const tenantId = deriveDefaultTenantId(user.uid);
+      const existing = await this.loadWorkspace(tenantId);
+      if (existing) return existing;
+      if (!user.emailVerified) {
+        const err = new Error('Please verify your email address before creating your cloud workspace.');
+        err.code = 'email_unverified';
+        throw err;
+      }
+
+      const tenantRef = doc(db, 'tenants', tenantId);
+      const memberRef = doc(db, 'tenants', tenantId, 'users', user.uid);
+      const tenantData = buildTenantPayload({
+        name: workspaceName,
+        ownerId: user.uid,
+        isActive: true,
+        createdAt: serverTimestamp(),
+        updatedAt: serverTimestamp()
+      });
+      const memberData = buildTenantUserPayload({
+        userId: user.uid,
+        tenantId,
+        displayName: user.displayName || user.email?.split('@')[0] || 'Owner',
+        email: user.email || '',
+        role: 'owner',
+        isActive: true,
+        createdAt: serverTimestamp(),
+        updatedAt: serverTimestamp()
+      });
+
+      const batch = writeBatch(db);
+      batch.set(tenantRef, tenantData);
+      batch.set(memberRef, memberData);
+      try {
+        await batch.commit();
+      } catch (err) {
+        handleFirestoreError(auth, err, OperationType.CREATE, `tenants/${tenantId}`);
+      }
+      return this.loadWorkspace(tenantId);
+    },
+
+    async loadWorkspace(tenantId) {
+      const uid = requireUid();
+      const tid = assertValidId(tenantId, 'tenantId');
+      const memberPath = `tenants/${tid}/users/${uid}`;
+      let memSnap;
+      try {
+        memSnap = await getDoc(doc(db, 'tenants', tid, 'users', uid));
+      } catch (err) {
+        const code = err?.code || '';
+        if (code === 'permission-denied') return null;
+        handleFirestoreError(auth, err, OperationType.GET, memberPath);
+      }
+      if (!memSnap.exists()) return null;
+      const membership = mapSnap(memSnap);
+      if (!membership.isActive) return null;
+
+      const tPath = `tenants/${tid}`;
+      try {
+        const tSnap = await getDoc(doc(db, 'tenants', tid));
+        if (!tSnap.exists()) return null;
+        return { tenant: mapSnap(tSnap), membership };
+      } catch (err) {
+        handleFirestoreError(auth, err, OperationType.GET, tPath);
+      }
+    },
+
+    async listMembers(tenantId) {
+      requireUid();
+      const tid = assertValidId(tenantId, 'tenantId');
+      const path = `tenants/${tid}/users`;
+      try {
+        const snap = await getDocs(query(collection(db, 'tenants', tid, 'users'), limit(50)));
+        return snap.docs.map(mapSnap);
+      } catch (err) {
+        handleFirestoreError(auth, err, OperationType.LIST, path);
+      }
+    },
+
+    async addMember(tenantId, { userId, email = '', displayName = '', role = 'member' }) {
+      const uid = requireUid();
+      const tid = assertValidId(tenantId, 'tenantId');
+      const targetUid = assertValidId(userId, 'userId');
+      if (targetUid === uid) {
+        throw new Error('Cannot overwrite your own membership record.');
+      }
+      if (!ASSIGNABLE_MEMBER_ROLES.includes(role)) {
+        throw new Error('Only "member" or "viewer" roles may be assigned.');
+      }
+      const path = `tenants/${tid}/users/${targetUid}`;
+      const payload = buildTenantUserPayload({
+        userId: targetUid,
+        tenantId: tid,
+        displayName,
+        email,
+        role,
+        isActive: true,
+        createdAt: serverTimestamp(),
+        updatedAt: serverTimestamp()
+      });
+      try {
+        await setDoc(doc(db, 'tenants', tid, 'users', targetUid), payload);
+        return { id: targetUid, ...payload };
+      } catch (err) {
+        handleFirestoreError(auth, err, OperationType.CREATE, path);
+      }
+    },
+
+    async updateMember(tenantId, userId, { role, isActive, displayName }) {
+      const uid = requireUid();
+      const tid = assertValidId(tenantId, 'tenantId');
+      const targetUid = assertValidId(userId, 'userId');
+      if (targetUid === uid && (role !== undefined || isActive !== undefined)) {
+        throw new Error('Cannot change your own role or active status.');
+      }
+      if (role !== undefined && !ASSIGNABLE_MEMBER_ROLES.includes(role)) {
+        throw new Error('Only "member" or "viewer" roles may be assigned.');
+      }
+      const patch = { updatedAt: serverTimestamp() };
+      if (role !== undefined) patch.role = role;
+      if (isActive !== undefined) patch.isActive = Boolean(isActive);
+      if (displayName !== undefined) patch.displayName = sanitizeBoundedString(displayName, MAX_DISPLAY_NAME_LEN);
+      const path = `tenants/${tid}/users/${targetUid}`;
+      try {
+        await updateDoc(doc(db, 'tenants', tid, 'users', targetUid), patch);
+      } catch (err) {
+        handleFirestoreError(auth, err, OperationType.UPDATE, path);
+      }
+    },
+
+    async listProjects(tenantId) {
+      requireUid();
+      const tid = assertValidId(tenantId, 'tenantId');
+      const path = `tenants/${tid}/projects`;
+      try {
+        const q = query(collection(db, 'tenants', tid, 'projects'), where('tenantId', '==', tid), limit(50));
+        const snap = await getDocs(q);
+        return snap.docs.map(mapSnap);
+      } catch (err) {
+        handleFirestoreError(auth, err, OperationType.LIST, path);
+      }
+    },
+
+    async createProject(tenantId, input) {
+      const uid = requireUid();
+      const tid = assertValidId(tenantId, 'tenantId');
+      const pid = generateSafeId('proj');
+      const path = `tenants/${tid}/projects/${pid}`;
+      const payload = buildProjectPayload({
+        tenantId: tid,
+        name: input.name,
+        state: input.state,
+        trade: input.trade,
+        valueBand: input.valueBand,
+        tier: input.tier,
+        status: 'active',
+        createdBy: uid,
+        createdAt: serverTimestamp(),
+        updatedAt: serverTimestamp()
+      });
+      try {
+        await setDoc(doc(db, 'tenants', tid, 'projects', pid), payload);
+        return { id: pid, ...payload };
+      } catch (err) {
+        handleFirestoreError(auth, err, OperationType.CREATE, path);
+      }
+    },
+
+    async listSubcontractors(tenantId, projectId) {
+      requireUid();
+      const tid = assertValidId(tenantId, 'tenantId');
+      const pid = assertValidId(projectId, 'projectId');
+      const path = `tenants/${tid}/projects/${pid}/subcontractors`;
+      try {
+        const q = query(
+          collection(db, 'tenants', tid, 'projects', pid, 'subcontractors'),
+          where('tenantId', '==', tid),
+          where('projectId', '==', pid),
+          limit(50)
+        );
+        const snap = await getDocs(q);
+        return snap.docs.map(mapSnap);
+      } catch (err) {
+        handleFirestoreError(auth, err, OperationType.LIST, path);
+      }
+    },
+
+    async createSubcontractor(tenantId, projectId, input) {
+      const uid = requireUid();
+      const tid = assertValidId(tenantId, 'tenantId');
+      const pid = assertValidId(projectId, 'projectId');
+      const sid = generateSafeId('sub');
+      const path = `tenants/${tid}/projects/${pid}/subcontractors/${sid}`;
+      const payload = buildSubcontractorPayload({
+        tenantId: tid,
+        projectId: pid,
+        name: input.name,
+        trade: input.trade,
+        tier: input.tier,
+        status: 'active',
+        latestVerdict: 'none',
+        createdBy: uid,
+        createdAt: serverTimestamp(),
+        updatedAt: serverTimestamp()
+      });
+      try {
+        await setDoc(doc(db, 'tenants', tid, 'projects', pid, 'subcontractors', sid), payload);
+        return { id: sid, ...payload };
+      } catch (err) {
+        handleFirestoreError(auth, err, OperationType.CREATE, path);
+      }
+    },
+
+    async saveAnalysisSummary(input) {
+      const uid = requireUid();
+      const id = generateSafeId('sum');
+      const payload = buildAnalysisSummaryPayload({
+        ...input,
+        createdBy: uid,
+        createdAt: serverTimestamp()
+      });
+      try {
+        const batch = writeBatch(db);
+        batch.set(doc(db, 'analysisSummaries', id), payload);
+        batch.update(
+          doc(db, 'tenants', payload.tenantId, 'projects', payload.projectId, 'subcontractors', payload.subId),
+          { latestVerdict: payload.verdict, updatedAt: serverTimestamp() }
+        );
+        await batch.commit();
+        return { id, ...payload };
+      } catch (err) {
+        handleFirestoreError(auth, err, OperationType.CREATE, `analysisSummaries/${id}`);
+      }
+    },
+
+    async listAnalysisSummaries(tenantId) {
+      requireUid();
+      const tid = assertValidId(tenantId, 'tenantId');
+      try {
+        const q = query(collection(db, 'analysisSummaries'), where('tenantId', '==', tid), limit(50));
+        const snap = await getDocs(q);
+        return snap.docs.map(mapSnap);
+      } catch (err) {
+        handleFirestoreError(auth, err, OperationType.LIST, 'analysisSummaries');
+      }
+    },
+
+    async saveReportMetadata(input) {
+      const uid = requireUid();
+      const id = generateSafeId('rpt');
+      const payload = buildReportMetadataPayload({
+        ...input,
+        createdBy: uid,
+        generatedAt: serverTimestamp()
+      });
+      try {
+        await setDoc(doc(db, 'reportMetadata', id), payload);
+        return { id, ...payload };
+      } catch (err) {
+        handleFirestoreError(auth, err, OperationType.CREATE, `reportMetadata/${id}`);
+      }
+    },
+
+    async listReportMetadata(tenantId) {
+      requireUid();
+      const tid = assertValidId(tenantId, 'tenantId');
+      try {
+        const q = query(collection(db, 'reportMetadata'), where('tenantId', '==', tid), limit(50));
+        const snap = await getDocs(q);
+        return snap.docs.map(mapSnap);
+      } catch (err) {
+        handleFirestoreError(auth, err, OperationType.LIST, 'reportMetadata');
+      }
+    },
+
+    async deleteProject(tenantId, projectId) {
+      requireUid();
+      const tid = assertValidId(tenantId, 'tenantId');
+      const pid = assertValidId(projectId, 'projectId');
+      try {
+        await deleteDoc(doc(db, 'tenants', tid, 'projects', pid));
+      } catch (err) {
+        handleFirestoreError(auth, err, OperationType.DELETE, `tenants/${tid}/projects/${pid}`);
+      }
+    }
+  };
+}
