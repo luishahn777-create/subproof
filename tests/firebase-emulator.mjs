@@ -1,0 +1,326 @@
+import assert from 'node:assert/strict';
+import { readFile } from 'node:fs/promises';
+import {
+  initializeTestEnvironment,
+  assertFails,
+  assertSucceeds
+} from '@firebase/rules-unit-testing';
+import {
+  collection,
+  doc,
+  getDoc,
+  getDocs,
+  limit,
+  query,
+  serverTimestamp,
+  setDoc,
+  updateDoc,
+  where,
+  writeBatch
+} from 'firebase/firestore';
+
+const PROJECT_ID = 'demo-subproof';
+const AUTH_HOST = process.env.FIREBASE_AUTH_EMULATOR_HOST || '127.0.0.1:9099';
+const FIRESTORE_HOST = process.env.FIRESTORE_EMULATOR_HOST || '127.0.0.1:8080';
+const API_KEY = 'fake-api-key';
+const PASSWORD = 'Initial-pass-123!';
+const RESET_PASSWORD = 'Reset-pass-456!';
+
+let env;
+let passed = 0;
+let failed = 0;
+
+async function test(name, fn) {
+  try {
+    await fn();
+    passed++;
+    console.log('PASS ' + name);
+  } catch (error) {
+    failed++;
+    console.error('FAIL ' + name + '\n  ' + (error?.stack || error));
+  }
+}
+
+async function authRequest(path, body) {
+  const response = await fetch(`http://${AUTH_HOST}/identitytoolkit.googleapis.com/v1/${path}?key=${API_KEY}`, {
+    method: 'POST',
+    headers: { 'content-type': 'application/json' },
+    body: JSON.stringify(body)
+  });
+  const data = await response.json();
+  assert.equal(response.ok, true, `${path} failed: ${JSON.stringify(data)}`);
+  return data;
+}
+
+async function authOobCodes() {
+  const response = await fetch(`http://${AUTH_HOST}/emulator/v1/projects/${PROJECT_ID}/oobCodes`);
+  assert.equal(response.ok, true, 'Could not read Auth Emulator OOB codes');
+  return (await response.json()).oobCodes || [];
+}
+
+function ownerDb() {
+  return env.authenticatedContext('owner_1', {
+    email: 'owner@example.test',
+    email_verified: true
+  }).firestore();
+}
+
+function userDb(uid, email, verified = true) {
+  return env.authenticatedContext(uid, {
+    email,
+    email_verified: verified
+  }).firestore();
+}
+
+async function seedTenant({ tenantId = 'ws_owner_1', ownerId = 'owner_1', extraUsers = [] } = {}) {
+  await env.withSecurityRulesDisabled(async context => {
+    const db = context.firestore();
+    const batch = writeBatch(db);
+    batch.set(doc(db, 'tenants', tenantId), {
+      name: 'Acme Builders',
+      ownerId,
+      isActive: true,
+      createdAt: new Date('2026-01-01T00:00:00Z'),
+      updatedAt: new Date('2026-01-01T00:00:00Z')
+    });
+    batch.set(doc(db, 'tenants', tenantId, 'users', ownerId), {
+      userId: ownerId, tenantId, displayName: 'Owner', email: 'owner@example.test',
+      role: 'owner', isActive: true,
+      createdAt: new Date('2026-01-01T00:00:00Z'),
+      updatedAt: new Date('2026-01-01T00:00:00Z')
+    });
+    for (const member of extraUsers) {
+      batch.set(doc(db, 'tenants', tenantId, 'users', member.uid), {
+        userId: member.uid, tenantId, displayName: member.uid, email: member.email,
+        role: member.role, isActive: member.active !== false,
+        createdAt: new Date('2026-01-01T00:00:00Z'),
+        updatedAt: new Date('2026-01-01T00:00:00Z')
+      });
+    }
+    batch.set(doc(db, 'tenants', tenantId, 'projects', 'proj_1'), {
+      tenantId, name: 'Tower A', state: 'TX', trade: 'Roofing', valueBand: 'b',
+      tier: 'p', status: 'active', createdBy: ownerId,
+      createdAt: new Date('2026-01-01T00:00:00Z'),
+      updatedAt: new Date('2026-01-01T00:00:00Z')
+    });
+    batch.set(doc(db, 'tenants', tenantId, 'projects', 'proj_1', 'subcontractors', 'sub_1'), {
+      tenantId, projectId: 'proj_1', name: 'Roofing Co', trade: 'Roofing',
+      tier: 'p', status: 'active', latestVerdict: 'none', createdBy: ownerId,
+      createdAt: new Date('2026-01-01T00:00:00Z'),
+      updatedAt: new Date('2026-01-01T00:00:00Z')
+    });
+    await batch.commit();
+  });
+}
+
+function validSummary() {
+  return {
+    tenantId: 'ws_owner_1',
+    projectId: 'proj_1',
+    subId: 'sub_1',
+    createdBy: 'owner_1',
+    verdict: 'needs_review',
+    confidence: 'high',
+    ocrUsed: false,
+    ocrMeanConfidence: null,
+    pageCount: 2,
+    pagesProcessed: 2,
+    truncated: false,
+    metrics: {
+      verifiedCount: 2, needsReviewCount: 1, gapCount: 0,
+      missingCount: 0, totalFindings: 3
+    },
+    jobSummary: { state: 'TX', trade: 'Roofing', valueBand: 'b', tier: 'p' },
+    createdAt: serverTimestamp()
+  };
+}
+
+function validReport() {
+  return {
+    tenantId: 'ws_owner_1',
+    projectId: 'proj_1',
+    subId: 'sub_1',
+    summaryId: '',
+    createdBy: 'owner_1',
+    filename: 'subproof-report.pdf',
+    reportSizeBytes: 12000,
+    pageCount: 2,
+    ocrUsed: false,
+    verdict: 'needs_review',
+    generatedAt: serverTimestamp()
+  };
+}
+
+async function runAuthEmulatorTests() {
+  const email = `m31-${Date.now()}@example.test`;
+  const created = await authRequest('accounts:signUp', {
+    email, password: PASSWORD, returnSecureToken: true
+  });
+  assert.ok(created.localId, 'Auth Emulator did not create a user');
+  assert.ok(created.idToken, 'Auth Emulator did not return an ID token');
+
+  const signedIn = await authRequest('accounts:signInWithPassword', {
+    email, password: PASSWORD, returnSecureToken: true
+  });
+  assert.equal(signedIn.localId, created.localId, 'Sign-in returned a different user');
+
+  await authRequest('accounts:sendOobCode', {
+    requestType: 'VERIFY_EMAIL', idToken: signedIn.idToken
+  });
+  const verifyCode = (await authOobCodes()).filter(x => x.email === email && x.requestType === 'VERIFY_EMAIL').at(-1)?.oobCode;
+  assert.ok(verifyCode, 'Verification OOB code was not created');
+  await authRequest('accounts:update', { oobCode: verifyCode, returnSecureToken: true });
+  const verified = await authRequest('accounts:lookup', { idToken: signedIn.idToken });
+  assert.equal(verified.users?.[0]?.emailVerified, true, 'Email verification did not persist');
+
+  await authRequest('accounts:sendOobCode', {
+    requestType: 'PASSWORD_RESET', email
+  });
+  const resetCode = (await authOobCodes()).filter(x => x.email === email && x.requestType === 'PASSWORD_RESET').at(-1)?.oobCode;
+  assert.ok(resetCode, 'Password-reset OOB code was not created');
+  await authRequest('accounts:resetPassword', { oobCode: resetCode, newPassword: RESET_PASSWORD });
+
+  const signedInWithNewPassword = await authRequest('accounts:signInWithPassword', {
+    email, password: RESET_PASSWORD, returnSecureToken: true
+  });
+  assert.equal(signedInWithNewPassword.localId, created.localId, 'Password reset changed user identity');
+
+  await authRequest('accounts:delete', { idToken: signedInWithNewPassword.idToken });
+}
+
+async function runFirestoreRulesTests() {
+  await test('verified user can atomically create tenant and initial owner membership', async () => {
+    const db = userDb('bootstrap_1', 'bootstrap@example.test');
+    const batch = writeBatch(db);
+    const tenantId = 'ws_bootstrap_1';
+    batch.set(doc(db, 'tenants', tenantId), {
+      name: 'Bootstrap Workspace', ownerId: 'bootstrap_1', isActive: true,
+      createdAt: serverTimestamp(), updatedAt: serverTimestamp()
+    });
+    batch.set(doc(db, 'tenants', tenantId, 'users', 'bootstrap_1'), {
+      userId: 'bootstrap_1', tenantId, displayName: 'Bootstrap', email: 'bootstrap@example.test',
+      role: 'owner', isActive: true, createdAt: serverTimestamp(), updatedAt: serverTimestamp()
+    });
+    await assertSucceeds(batch.commit());
+  });
+
+  await test('unverified user cannot bootstrap a cloud workspace', async () => {
+    const db = userDb('unverified_1', 'unverified@example.test', false);
+    const batch = writeBatch(db);
+    const tenantId = 'ws_unverified_1';
+    batch.set(doc(db, 'tenants', tenantId), {
+      name: 'Unverified Workspace', ownerId: 'unverified_1', isActive: true,
+      createdAt: serverTimestamp(), updatedAt: serverTimestamp()
+    });
+    batch.set(doc(db, 'tenants', tenantId, 'users', 'unverified_1'), {
+      userId: 'unverified_1', tenantId, displayName: 'Unverified', email: 'unverified@example.test',
+      role: 'owner', isActive: true, createdAt: serverTimestamp(), updatedAt: serverTimestamp()
+    });
+    await assertFails(batch.commit());
+  });
+
+  await test('owner can create projects; viewer can read but cannot write', async () => {
+    await seedTenant({ extraUsers: [{ uid: 'viewer_1', email: 'viewer@example.test', role: 'viewer' }] });
+    const owner = ownerDb();
+    await assertSucceeds(setDoc(doc(owner, 'tenants/ws_owner_1/projects/proj_2'), {
+      tenantId: 'ws_owner_1', name: 'Annex', state: 'TX', trade: 'Concrete',
+      valueBand: 'b', tier: 'p', status: 'active', createdBy: 'owner_1',
+      createdAt: serverTimestamp(), updatedAt: serverTimestamp()
+    }));
+    const viewer = userDb('viewer_1', 'viewer@example.test');
+    await assertSucceeds(getDoc(doc(viewer, 'tenants/ws_owner_1/projects/proj_1')));
+    await assertFails(setDoc(doc(viewer, 'tenants/ws_owner_1/projects/proj_3'), {
+      tenantId: 'ws_owner_1', name: 'Blocked', state: 'TX', trade: 'Concrete',
+      valueBand: 'b', tier: 'p', status: 'active', createdBy: 'viewer_1',
+      createdAt: serverTimestamp(), updatedAt: serverTimestamp()
+    }));
+  });
+
+  await test('users cannot read or write another tenant workspace', async () => {
+    await seedTenant();
+    await seedTenant({ tenantId: 'ws_other_2', ownerId: 'owner_2' });
+    const owner = ownerDb();
+    await assertFails(getDoc(doc(owner, 'tenants/ws_other_2')));
+    await assertFails(getDoc(doc(owner, 'tenants/ws_other_2/projects/proj_1')));
+    await assertFails(getDoc(doc(owner, 'tenants/ws_other_2/users/owner_2')));
+  });
+
+  await test('inactive membership loses project access', async () => {
+    await seedTenant({ extraUsers: [{ uid: 'inactive_1', email: 'inactive@example.test', role: 'member', active: false }] });
+    const inactive = userDb('inactive_1', 'inactive@example.test');
+    await assertFails(getDoc(doc(inactive, 'tenants/ws_owner_1/projects/proj_1')));
+  });
+
+  await test('member can create subcontractor; viewer cannot create one', async () => {
+    await seedTenant({ extraUsers: [
+      { uid: 'member_1', email: 'member@example.test', role: 'member' },
+      { uid: 'viewer_1', email: 'viewer@example.test', role: 'viewer' }
+    ] });
+    const member = userDb('member_1', 'member@example.test');
+    await assertSucceeds(setDoc(doc(member, 'tenants/ws_owner_1/projects/proj_1/subcontractors/sub_2'), {
+      tenantId: 'ws_owner_1', projectId: 'proj_1', name: 'Electrical Co',
+      trade: 'Electrical', tier: 'p', status: 'active', latestVerdict: 'none',
+      createdBy: 'member_1', createdAt: serverTimestamp(), updatedAt: serverTimestamp()
+    }));
+    const viewer = userDb('viewer_1', 'viewer@example.test');
+    await assertFails(setDoc(doc(viewer, 'tenants/ws_owner_1/projects/proj_1/subcontractors/sub_3'), {
+      tenantId: 'ws_owner_1', projectId: 'proj_1', name: 'Blocked Co',
+      trade: 'Electrical', tier: 'p', status: 'active', latestVerdict: 'none',
+      createdBy: 'viewer_1', createdAt: serverTimestamp(), updatedAt: serverTimestamp()
+    }));
+  });
+
+  await test('analysis summaries and report metadata are tenant-scoped, minimized, and immutable', async () => {
+    await seedTenant();
+    const owner = ownerDb();
+    const summaryRef = doc(owner, 'analysisSummaries', 'sum_1');
+    await assertSucceeds(setDoc(summaryRef, validSummary()));
+    await assertFails(updateDoc(summaryRef, { verdict: 'verified' }));
+    await assertFails(getDoc(doc(userDb('outsider_1', 'outsider@example.test'), 'analysisSummaries/sum_1')));
+
+    const dirty = { ...validSummary(), rawText: 'PRIVATE OCR CONTENT' };
+    await assertFails(setDoc(doc(owner, 'analysisSummaries', 'sum_dirty'), dirty));
+
+    await assertSucceeds(setDoc(doc(owner, 'reportMetadata', 'rpt_1'), validReport()));
+    await assertFails(updateDoc(doc(owner, 'reportMetadata', 'rpt_1'), { filename: 'changed.pdf' }));
+    await assertFails(getDoc(doc(userDb('outsider_1', 'outsider@example.test'), 'reportMetadata/rpt_1')));
+  });
+
+  await test('email and role management does not allow self-promotion to owner', async () => {
+    await seedTenant({ extraUsers: [{ uid: 'member_1', email: 'member@example.test', role: 'member' }] });
+    const member = userDb('member_1', 'member@example.test');
+    await assertFails(updateDoc(doc(member, 'tenants/ws_owner_1/users/member_1'), {
+      role: 'owner', updatedAt: serverTimestamp()
+    }));
+    const owner = ownerDb();
+    await assertFails(setDoc(doc(owner, 'tenants/ws_owner_1/users/attacker_1'), {
+      userId: 'attacker_1', tenantId: 'ws_owner_1', displayName: 'Attacker',
+      email: 'attacker@example.test', role: 'owner', isActive: true,
+      createdAt: serverTimestamp(), updatedAt: serverTimestamp()
+    }));
+  });
+
+  await test('tenant collection listing is denied; member listing is owner-scoped', async () => {
+    await seedTenant({ extraUsers: [{ uid: 'member_1', email: 'member@example.test', role: 'member' }] });
+    const owner = ownerDb();
+    await assertFails(getDocs(collection(owner, 'tenants')));
+    await assertSucceeds(getDocs(query(collection(owner, 'tenants/ws_owner_1/users'), limit(50))));
+    const member = userDb('member_1', 'member@example.test');
+    await assertFails(getDocs(query(collection(member, 'tenants/ws_owner_1/users'), where('role', '==', 'owner'))));
+  });
+}
+
+try {
+  const rules = await readFile(new URL('../firestore.rules', import.meta.url), 'utf8');
+  env = await initializeTestEnvironment({
+    projectId: PROJECT_ID,
+    firestore: { host: FIRESTORE_HOST.split(':')[0], port: Number(FIRESTORE_HOST.split(':')[1]), rules }
+  });
+  await test('Firebase Auth Emulator: sign-up, sign-in, email verification, and password reset', runAuthEmulatorTests);
+  await runFirestoreRulesTests();
+} finally {
+  if (env) await env.cleanup();
+}
+
+console.log(`\\nFirebase emulator tests: ${passed} passed, ${failed} failed`);
+if (failed) process.exitCode = 1;
