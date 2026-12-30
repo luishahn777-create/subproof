@@ -140,7 +140,7 @@ export async function initFirebase() {
 function buildClient(cfg, auth, db, authMod, fsMod, initialOffline) {
   const {
     collection, doc, getDoc, getDocs, setDoc, updateDoc, deleteDoc,
-    query, where, limit, serverTimestamp, writeBatch
+    query, where, orderBy, limit, serverTimestamp, writeBatch
   } = fsMod;
 
   function requireUid() {
@@ -472,7 +472,7 @@ function buildClient(cfg, auth, db, authMod, fsMod, initialOffline) {
       requireUid();
       const tid = assertValidId(tenantId, 'tenantId');
       try {
-        const q = query(collection(db, 'analysisSummaries'), where('tenantId', '==', tid), limit(50));
+        const q = query(collection(db, 'analysisSummaries'), where('tenantId', '==', tid), orderBy('createdAt', 'desc'), limit(50));
         const snap = await getDocs(q);
         return snap.docs.map(mapSnap);
       } catch (err) {
@@ -500,7 +500,7 @@ function buildClient(cfg, auth, db, authMod, fsMod, initialOffline) {
       requireUid();
       const tid = assertValidId(tenantId, 'tenantId');
       try {
-        const q = query(collection(db, 'reportMetadata'), where('tenantId', '==', tid), limit(50));
+        const q = query(collection(db, 'reportMetadata'), where('tenantId', '==', tid), orderBy('generatedAt', 'desc'), limit(50));
         const snap = await getDocs(q);
         return snap.docs.map(mapSnap);
       } catch (err) {
