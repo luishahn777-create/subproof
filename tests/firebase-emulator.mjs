@@ -245,6 +245,13 @@ async function runFirestoreRulesTests() {
     const member = userDb('member_1', 'member@example.test');
     await assertSucceeds(getDoc(doc(member, 'tenants/ws_owner_1/projects/proj_1')));
     await assertSucceeds(getDoc(doc(member, 'tenants/ws_owner_1/projects/proj_1/subcontractors/sub_1')));
+    await assertSucceeds(getDocs(query(collection(member, 'tenants/ws_owner_1/projects'), where('tenantId', '==', 'ws_owner_1'), where('assignedUserIds', 'array-contains', 'member_1'))));
+    await assertSucceeds(setDoc(doc(owner, 'analysisSummaries/sum_scoped'), validSummary()));
+    await assertSucceeds(setDoc(doc(owner, 'reportMetadata/rpt_scoped'), validReport()));
+    const scopedSummaries = await getDocs(query(collection(member, 'analysisSummaries'), where('tenantId', '==', 'ws_owner_1'), where('projectId', 'in', ['proj_1'])));
+    const scopedReports = await getDocs(query(collection(member, 'reportMetadata'), where('tenantId', '==', 'ws_owner_1'), where('projectId', 'in', ['proj_1'])));
+    assert.equal(scopedSummaries.size, 1);
+    assert.equal(scopedReports.size, 1);
     await assertFails(updateDoc(doc(member, 'tenants/ws_owner_1/projects/proj_1'), { assignedUserIds: ['owner_1'], updatedAt: serverTimestamp() }));
   });
 
