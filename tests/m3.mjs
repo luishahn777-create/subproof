@@ -25,6 +25,7 @@ import {
   TENANT_USER_KEYS,
   assertNoForbiddenDocumentContent,
   buildAnalysisSummaryPayload,
+  buildContractProfilePayload,
   buildProjectPayload,
   buildReportMetadataPayload,
   buildSubcontractorPayload,
@@ -165,6 +166,23 @@ await test('M3 schema: ID hardening, role allowlists, and strict key validation'
   assert.deepEqual(Object.keys(sub).sort(), [...SUB_KEYS].sort());
 });
 
+await test('M3 project contract profile: strict validation and durable tenant-scoped demo persistence', async () => {
+  const owner = createDemoClient({ uid: 'contract_owner_1', email: 'contract@example.com', displayName: 'Contract Owner' });
+  const ws = await owner.ensureDefaultWorkspace('Contract Workspace');
+  const project = await owner.createProject(ws.tenant.id, { name: 'Contract Job', state: 'TX', trade: 'Roofing', valueBand: 'b', tier: 'p' });
+  const profile = { enabled: true, source: 'Agreement Section 12.4', effectiveDate: '2026-11-01', limits: { glEach: 1000000, glAgg: 2000000, umb: 3000000 }, endorsements: ['ai', 'wos', 'pnc'] };
+  assert.deepEqual(buildContractProfilePayload(profile), profile);
+  assert.equal(buildContractProfilePayload(null), null);
+  assert.throws(() => buildContractProfilePayload({ ...profile, source: '' }));
+  assert.throws(() => buildContractProfilePayload({ ...profile, effectiveDate: '2026-02-31' }));
+  assert.throws(() => buildContractProfilePayload({ ...profile, endorsements: ['admin'] }));
+  await owner.saveProjectContractRequirements(ws.tenant.id, project.id, profile);
+  const reopened = createDemoClient({ uid: 'contract_owner_1', email: 'contract@example.com', displayName: 'Contract Owner' });
+  const projects = await reopened.listProjects(ws.tenant.id);
+  assert.deepEqual(projects.find(p => p.id === project.id).contractProfile, profile, 'profile must survive client recreation/reload');
+  const outsider = createDemoClient({ uid: 'contract_outsider_1', email: 'outsider@example.com' });
+  await assert.rejects(() => outsider.saveProjectContractRequirements(ws.tenant.id, project.id, profile));
+});
 await test('M3 data minimization: analysisSummaries stores ONLY verdict, confidence, and counts (never PDFs or OCR text)', () => {
   const req = Req.build({ state: 'TX', trade: 'Roofing', value: 'b', tier: 'p' });
   const cert = markOcrCert(X.fromText(sampleCertText), { pagesOcr: 1, meanConfidence: 81 });
