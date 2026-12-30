@@ -37,6 +37,7 @@ import {
   sanitizeFilenameForMeta
 } from '../js/cloud/schema.js';
 import { createDemoClient } from '../js/cloud/demo-store.js';
+import { getProjectJobSettings } from '../js/ui/workspace.js';
 
 const ROOT = resolve(new URL('..', import.meta.url).pathname);
 const NOW_DATE = new Date('2026-12-29T12:00:00Z');
@@ -164,6 +165,16 @@ await test('M3 schema: ID hardening, role allowlists, and strict key validation'
 
   const sub = buildSubcontractorPayload({ tenantId: 'ws_u1', projectId: 'p1', name: 'Sub 1', trade: 'Roofing', tier: 'p', createdBy: 'u1', createdAt: TS, updatedAt: TS });
   assert.deepEqual(Object.keys(sub).sort(), [...SUB_KEYS].sort());
+});
+
+await test('M3 project selection: restores all saved job settings from the selected project', () => {
+  assert.deepEqual(getProjectJobSettings({
+    state: 'CA', trade: 'Electrical', valueBand: 'c', tier: 's'
+  }), { state: 'CA', trade: 'Electrical', value: 'c', tier: 's' });
+  assert.deepEqual(getProjectJobSettings({
+    state: 'TX', trade: 'Roofing', valueBand: 'b', tier: 'p'
+  }), { state: 'TX', trade: 'Roofing', value: 'b', tier: 'p' });
+  assert.equal(getProjectJobSettings(null), null);
 });
 
 await test('M3 project contract profile: strict validation and durable tenant-scoped demo persistence', async () => {
