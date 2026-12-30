@@ -719,6 +719,7 @@ export function createWorkspaceController({ getJobMeta } = {}) {
       subSel.addEventListener('change', () => {
         selectedSubId = subSel.value;
         lastSavedSummaryId = '';
+        renderWorkspacePanels();
         emit();
       });
     }
