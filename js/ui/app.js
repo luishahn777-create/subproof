@@ -4,6 +4,7 @@ import { run } from '../engine/compare.js';
 import { render } from '../report/render.js';
 import { downloadReportPdf } from '../report/pdf-export.js';
 import { extractFromFile, MAX_PDF_BYTES, validatePdfSize } from '../io/pdf.js';
+import { validatePdfFile, sanitizePdfFilename } from '../io/file-security.js';
 import { DEFAULT_MAX_OCR_PAGES, needsOcr, markOcrCert } from '../io/ocr-core.js';
 import { runOcrOnFile } from '../io/ocr.js';
 import { createWorkspaceController } from './workspace.js';
@@ -274,23 +275,30 @@ async function startLocalOcr(file) {
   }
 }
 
-fileInput.addEventListener('change', () => {
+let fileSelectionVersion = 0;
+
+fileInput.addEventListener('change', async () => {
+  const version = ++fileSelectionVersion;
   cancelActiveOcr();
-  const has = fileInput.files.length > 0;
-  if (!has) {
+  const file = fileInput.files[0];
+  out.hidden = true;
+  out.innerHTML = '';
+  if (!file) {
     button.disabled = true;
     hint.textContent = DEFAULT_HINT;
     return;
   }
-  const f = fileInput.files[0];
-  const sizeCheck = validatePdfSize(f.size, MAX_PDF_BYTES);
-  if (!sizeCheck.ok) {
-    button.disabled = true;
-    hint.textContent = f.name + ' — ' + sizeCheck.error;
+
+  button.disabled = true;
+  hint.textContent = 'Checking selected PDF locally…';
+  const check = await validatePdfFile(file);
+  if (version !== fileSelectionVersion || fileInput.files[0] !== file) return;
+  if (!check.ok) {
+    hint.textContent = sanitizePdfFilename(file.name) + ' — ' + check.error;
     return;
   }
   button.disabled = false;
-  hint.textContent = f.name + ' — ' + Math.round(f.size / 1024) + ' KB';
+  hint.textContent = sanitizePdfFilename(file.name) + ' — ' + Math.round(file.size / 1024) + ' KB · validated locally';
 });
 
 button.addEventListener('click', async () => {
