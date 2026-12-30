@@ -34,6 +34,6 @@ assert.match(html, /\/js\/ui\/app\.js/);
 const config = JSON.parse(await readFile(join(DIST, 'firebase-applet-config.json'), 'utf8'));
 assert.ok(config && typeof config === 'object' && Object.keys(config).length > 0);
 for (const forbidden of ['node_modules', 'tests', '.git', 'server.js', 'package.json']) {
-  await assert.rejects(access(join(DIST, forbidden)), 'dist must not contain ' + forbidden);
+  await assert.rejects(access(join(DIST, forbidden)));
 }
 console.log('Cloudflare Pages static build: ' + REQUIRED.length + ' required assets verified, no server/tests/dependencies included.');
