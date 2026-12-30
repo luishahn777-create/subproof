@@ -48,6 +48,8 @@ jobs:
           DUMP=1 node tests/parser.mjs | tee parser.log
       - name: Build syntax check
         run: npm run build
+      - name: Cloudflare Pages static build
+        run: npm run test:static-build | tee static-build.log
       - name: Summary
         if: always()
         run: |
@@ -56,9 +58,16 @@ jobs:
             echo '## M2'; cat m2.log 2>/dev/null || echo 'no log';
             echo '## M3'; cat m3.log 2>/dev/null || echo 'no log';
             echo '## Packaging'; cat packaging.log 2>/dev/null || echo 'no log';
+            echo '## Cloudflare Pages static build'; cat static-build.log 2>/dev/null || echo 'no log';
             echo '## Tier B'; cat parser.log 2>/dev/null || echo 'no log'; } >> "$GITHUB_STEP_SUMMARY"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: logs
           path: '*.log'
+      - uses: actions/upload-artifact@v4
+        if: success()
+        with:
+          name: cloudflare-pages-dist
+          path: dist/
+          if-no-files-found: error
