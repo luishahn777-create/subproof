@@ -168,7 +168,7 @@ export function run(cert, req, opt = {}) {
   else if (ai === 'description_only') add('ai', 'Additional insured on GL', 'needs_review', 'In description only, not a coverage line.', null, 'certificate', 'inferred');
   else add('ai', 'Additional insured on GL', 'gap', 'Not shown.', null, 'certificate', 'unresolved');
 
-  if (req.limits.umb > 0) {
+  if (req.limits.umb > 0 && req.endorsements.some(e => e.id === 'ai_umb')) {
     const auUmb = F.aiUmb.value;
     if (auUmb === 'yes') add('ai_umb', 'Additional insured on umbrella', 'needs_review', 'Stated; umbrella endorsement not attached.', null, 'certificate', 'extracted');
     else if (auUmb === 'blanket') add('ai_umb', 'Additional insured on umbrella', 'needs_review', 'Blanket wording only.', null, 'certificate', 'inferred');
