@@ -28,7 +28,8 @@ export const ALLOWED_CONFIDENCES = Object.freeze(['high', 'medium', 'low', 'none
 
 export const TENANT_KEYS = Object.freeze(['name', 'ownerId', 'isActive', 'createdAt', 'updatedAt']);
 export const TENANT_USER_KEYS = Object.freeze(['userId', 'tenantId', 'displayName', 'email', 'role', 'isActive', 'createdAt', 'updatedAt']);
-export const PROJECT_KEYS = Object.freeze(['tenantId', 'name', 'state', 'trade', 'valueBand', 'tier', 'status', 'createdBy', 'createdAt', 'updatedAt']);
+export const PROJECT_KEYS = Object.freeze(['tenantId', 'name', 'state', 'trade', 'valueBand', 'tier', 'status', 'contractProfile', 'createdBy', 'createdAt', 'updatedAt']);
+export const ALLOWED_CONTRACT_ENDORSEMENTS = Object.freeze(['ai', 'ai_umb', 'wos', 'pnc', 'notice', 'wc', 'co', 'ppa']);
 export const SUB_KEYS = Object.freeze(['tenantId', 'projectId', 'name', 'trade', 'tier', 'status', 'latestVerdict', 'createdBy', 'createdAt', 'updatedAt']);
 export const SUMMARY_KEYS = Object.freeze([
   'tenantId', 'projectId', 'subId', 'createdBy',
@@ -223,7 +224,32 @@ export function buildTenantUserPayload({ userId, tenantId, displayName = '', ema
   return payload;
 }
 
-export function buildProjectPayload({ tenantId, name, state, trade, valueBand, tier, status = 'active', createdBy, createdAt, updatedAt }) {
+export function buildContractProfilePayload(profile) {
+  if (!profile || profile.enabled !== true) return null;
+  const source = sanitizeBoundedString(profile.source, 180);
+  if (!source) throw new Error('Contract reference is required.');
+  const effectiveDate = profile.effectiveDate || null;
+  if (effectiveDate !== null) {
+    const parsed = /^\\d{4}-\\d{2}-\\d{2}$/.test(effectiveDate) ? new Date(`${effectiveDate}T00:00:00Z`) : null;
+    if (!parsed || Number.isNaN(parsed.getTime()) || parsed.toISOString().slice(0, 10) !== effectiveDate) {
+      throw new Error('Contract effective date must be a real YYYY-MM-DD date.');
+    }
+  }
+  const limits = profile.limits || {};
+  const glEach = Number(limits.glEach);
+  const glAgg = Number(limits.glAgg);
+  const umb = limits.umb === '' || limits.umb === null || limits.umb === undefined ? 0 : Number(limits.umb);
+  if (!Number.isSafeInteger(glEach) || glEach <= 0 || glEach > 1000000000) throw new Error('GL each-occurrence limit must be a positive whole-dollar amount.');
+  if (!Number.isSafeInteger(glAgg) || glAgg <= 0 || glAgg > 1000000000) throw new Error('GL aggregate limit must be a positive whole-dollar amount.');
+  if (!Number.isSafeInteger(umb) || umb < 0 || umb > 1000000000) throw new Error('Umbrella limit must be zero or a positive whole-dollar amount.');
+  const endorsements = Array.isArray(profile.endorsements) ? [...new Set(profile.endorsements)] : [];
+  if (endorsements.some(id => !ALLOWED_CONTRACT_ENDORSEMENTS.includes(id))) throw new Error('Unknown contract endorsement requirement.');
+  const payload = { enabled: true, source, effectiveDate, limits: { glEach, glAgg, umb }, endorsements };
+  assertNoForbiddenDocumentContent(payload);
+  return payload;
+}
+
+export function buildProjectPayload({ tenantId, name, state, trade, valueBand, tier, status = 'active', contractProfile = null, createdBy, createdAt, updatedAt }) {
   if (!ALLOWED_STATES.includes(state)) throw new Error(`Invalid state: ${state}`);
   if (!ALLOWED_VALUE_BANDS.includes(valueBand)) throw new Error(`Invalid valueBand: ${valueBand}`);
   if (!ALLOWED_TIERS.includes(tier)) throw new Error(`Invalid tier: ${tier}`);
@@ -240,6 +266,7 @@ export function buildProjectPayload({ tenantId, name, state, trade, valueBand, t
     valueBand,
     tier,
     status,
+    contractProfile: buildContractProfilePayload(contractProfile),
     createdBy: assertValidId(createdBy, 'createdBy'),
     createdAt,
     updatedAt
