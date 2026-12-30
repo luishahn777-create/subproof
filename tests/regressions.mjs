@@ -3,6 +3,7 @@ import * as Req from '../js/engine/requirements.js';
 import * as X from '../js/engine/extract.js';
 import * as C from '../js/engine/compare.js';
 import * as Guard from '../js/engine/guard.js';
+import { render } from '../js/report/render.js';
 
 const NOW = new Date('2026-12-28T00:00:00Z');
 const baseCert = (overrides = {}) => [
@@ -791,8 +792,7 @@ test('contract requirements: user-supplied basis is clearly disclosed in report'
     }
   });
   const result = C.run(X.fromText(baseCert()), req, { now: NOW });
-  const { render } = await import('../js/report/render.js');
-  const html = render(result);
+    const html = render(result);
   assert.ok(html.includes('User-entered contract requirements'));
   assert.ok(html.includes('Subcontract § 14.2'));
   assert.ok(html.includes('not independently checked'));
