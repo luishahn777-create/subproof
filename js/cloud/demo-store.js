@@ -172,6 +172,7 @@ export function createDemoClient(user) {
       trade: input.trade,
       valueBand: input.valueBand,
       tier: input.tier,
+      contractProfile: input.contractProfile || null,
       status: 'active',
       createdBy: uid,
       createdAt: ts,
