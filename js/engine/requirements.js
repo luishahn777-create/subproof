@@ -13,7 +13,14 @@ export function validate(i) {
 
 export function build(i) {
   const errors = validate(i);
-  if (errors.length) return { errors, limits: null, endorsements: [] };
+  const metadata = {
+    basis: 'illustrative_example',
+    jurisdiction: typeof i?.state === 'string' ? i.state : null,
+    jurisdictionApplied: false,
+    source: null,
+    effectiveDate: null
+  };
+  if (errors.length) return { errors, limits: null, endorsements: [], metadata };
   const r = TRADES[i.trade]; let b;
   if (i.value === 'a') b = { glEach: 1e6, glAgg: 2e6, umb: 0 };
   else if (i.value === 'b') b = { glEach: 1e6, glAgg: 2e6, umb: 1e6 };
@@ -25,5 +32,5 @@ export function build(i) {
   if (b.umb > 0) e.splice(1, 0, {id:'ai_umb'});
   if (i.value === 'c' || i.value === 'd' || r > 0) e.push({id:'co'});
   if (r > 0) e.push({id:'ppa'});
-  return { errors: [], limits: b, endorsements: e };
+  return { errors: [], limits: b, endorsements: e, metadata };
 }
