@@ -16,6 +16,7 @@ import {
   deriveDefaultTenantId,
   generateSafeId,
   isRealFirebaseConfig,
+  isValidId,
   sanitizeBoundedString,
   MAX_DISPLAY_NAME_LEN
 } from './schema.js';
@@ -151,6 +152,96 @@ function buildClient(cfg, auth, db, authMod, fsMod, initialOffline) {
 
   function mapSnap(snap) {
     return { id: snap.id, ...snap.data() };
+  }
+
+  function toMillis(val) {
+    if (!val) return 0;
+    if (typeof val.toMillis === 'function') return val.toMillis();
+    if (val instanceof Date) return val.getTime();
+    if (typeof val === 'number') return val;
+    const ms = Date.parse(String(val));
+    return Number.isFinite(ms) ? ms : 0;
+  }
+
+  async function listScopedHistoryCollection(collectionName, timeField, tid, { size, cursor = null, projectIds = null }) {
+    if (Array.isArray(projectIds)) {
+      const uniqueIds = [...new Set(projectIds)];
+      if (uniqueIds.length === 0) return { items: [], nextCursor: null, hasMore: false };
+      if (uniqueIds.length > 30) throw new Error('A member can access at most 30 projects in one history query.');
+      for (const pid of uniqueIds) assertValidId(pid, 'projectId');
+
+      if (uniqueIds.length === 1) {
+        const constraints = [
+          where('tenantId', '==', tid),
+          where('projectId', '==', uniqueIds[0]),
+          orderBy(timeField, 'desc'),
+          orderBy(documentId(), 'desc')
+        ];
+        if (cursor) constraints.push(startAfter(cursor));
+        constraints.push(limit(size + 1));
+        const q = query(collection(db, collectionName), ...constraints);
+        const snap = await getDocs(q);
+        const hasMore = snap.docs.length > size;
+        const pageDocs = snap.docs.slice(0, size);
+        return {
+          items: pageDocs.map(mapSnap),
+          nextCursor: hasMore ? pageDocs[pageDocs.length - 1] : null,
+          hasMore
+        };
+      }
+
+      // Multi-project non-owner history: run per-project equality queries so Firestore Rules
+      // can statically verify project assignment with 2 doc lookups per query (no fragile `in` limit).
+      const prevByProject = cursor && cursor.mode === 'multi' && cursor.byProject ? cursor.byProject : {};
+      const snaps = await Promise.all(uniqueIds.map(pid => {
+        const constraints = [
+          where('tenantId', '==', tid),
+          where('projectId', '==', pid),
+          orderBy(timeField, 'desc'),
+          orderBy(documentId(), 'desc')
+        ];
+        if (prevByProject[pid]) constraints.push(startAfter(prevByProject[pid]));
+        constraints.push(limit(size + 1));
+        return getDocs(query(collection(db, collectionName), ...constraints)).then(snap => ({ pid, snap }));
+      }));
+
+      const merged = [];
+      for (const { pid, snap } of snaps) {
+        for (const docSnap of snap.docs) {
+          const item = mapSnap(docSnap);
+          merged.push({ pid, docSnap, item, ms: toMillis(item[timeField]) });
+        }
+      }
+      merged.sort((a, b) => (b.ms - a.ms) || String(b.item.id).localeCompare(String(a.item.id)));
+      const hasMore = merged.length > size;
+      const pageEntries = merged.slice(0, size);
+      const nextByProject = { ...prevByProject };
+      for (const entry of pageEntries) {
+        nextByProject[entry.pid] = entry.docSnap;
+      }
+      return {
+        items: pageEntries.map(e => e.item),
+        nextCursor: hasMore ? { mode: 'multi', byProject: nextByProject } : null,
+        hasMore
+      };
+    }
+
+    const constraints = [
+      where('tenantId', '==', tid),
+      orderBy(timeField, 'desc'),
+      orderBy(documentId(), 'desc')
+    ];
+    if (cursor) constraints.push(startAfter(cursor));
+    constraints.push(limit(size + 1));
+    const q = query(collection(db, collectionName), ...constraints);
+    const snap = await getDocs(q);
+    const hasMore = snap.docs.length > size;
+    const pageDocs = snap.docs.slice(0, size);
+    return {
+      items: pageDocs.map(mapSnap),
+      nextCursor: hasMore ? pageDocs[pageDocs.length - 1] : null,
+      hasMore
+    };
   }
 
   return {
@@ -494,25 +585,7 @@ function buildClient(cfg, auth, db, authMod, fsMod, initialOffline) {
       const tid = assertValidId(tenantId, 'tenantId');
       const size = Math.max(1, Math.min(50, Math.floor(Number(pageSize) || 20)));
       try {
-        if (Array.isArray(projectIds) && projectIds.length === 0) return { items: [], nextCursor: null, hasMore: false };
-        if (Array.isArray(projectIds) && projectIds.length > 30) throw new Error('A member can access at most 30 projects in one history query.');
-        const constraints = [
-          where('tenantId', '==', tid),
-          ...(Array.isArray(projectIds) ? [where('projectId', 'in', projectIds)] : []),
-          orderBy('createdAt', 'desc'),
-          orderBy(documentId(), 'desc')
-        ];
-        if (cursor) constraints.push(startAfter(cursor));
-        constraints.push(limit(size + 1));
-        const q = query(collection(db, 'analysisSummaries'), ...constraints);
-        const snap = await getDocs(q);
-        const hasMore = snap.docs.length > size;
-        const pageDocs = snap.docs.slice(0, size);
-        return {
-          items: pageDocs.map(mapSnap),
-          nextCursor: hasMore ? pageDocs[pageDocs.length - 1] : null,
-          hasMore
-        };
+        return await listScopedHistoryCollection('analysisSummaries', 'createdAt', tid, { size, cursor, projectIds });
       } catch (err) {
         handleFirestoreError(auth, err, OperationType.LIST, 'analysisSummaries');
       }
@@ -539,25 +612,7 @@ function buildClient(cfg, auth, db, authMod, fsMod, initialOffline) {
       const tid = assertValidId(tenantId, 'tenantId');
       const size = Math.max(1, Math.min(50, Math.floor(Number(pageSize) || 12)));
       try {
-        if (Array.isArray(projectIds) && projectIds.length === 0) return { items: [], nextCursor: null, hasMore: false };
-        if (Array.isArray(projectIds) && projectIds.length > 30) throw new Error('A member can access at most 30 projects in one history query.');
-        const constraints = [
-          where('tenantId', '==', tid),
-          ...(Array.isArray(projectIds) ? [where('projectId', 'in', projectIds)] : []),
-          orderBy('generatedAt', 'desc'),
-          orderBy(documentId(), 'desc')
-        ];
-        if (cursor) constraints.push(startAfter(cursor));
-        constraints.push(limit(size + 1));
-        const q = query(collection(db, 'reportMetadata'), ...constraints);
-        const snap = await getDocs(q);
-        const hasMore = snap.docs.length > size;
-        const pageDocs = snap.docs.slice(0, size);
-        return {
-          items: pageDocs.map(mapSnap),
-          nextCursor: hasMore ? pageDocs[pageDocs.length - 1] : null,
-          hasMore
-        };
+        return await listScopedHistoryCollection('reportMetadata', 'generatedAt', tid, { size, cursor, projectIds });
       } catch (err) {
         handleFirestoreError(auth, err, OperationType.LIST, 'reportMetadata');
       }

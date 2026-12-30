@@ -352,6 +352,25 @@ await test('M3 tenant isolation & RBAC in Local Demo Store (owner/member/viewer/
   assert.equal(await member.loadWorkspace(tid), null);
   assert.deepEqual(await member.listProjects(tid), []);
   await assert.rejects(() => member.createProject(tid, { name: 'Revoked', state: 'TX', trade: 'Roofing', valueBand: 'b', tier: 'p' }));
+
+  // Unassigned member cannot update contract requirements, read history, or link cross-project summaryId
+  await owner.addMember(tid, { userId: 'member_2', email: 'm2@x.com', displayName: 'Member 2', role: 'member' });
+  const projB = await owner.createProject(tid, { name: 'Gamma', state: 'TX', trade: 'Roofing', valueBand: 'b', tier: 'p' });
+  const subB = await owner.createSubcontractor(tid, projB.id, { name: 'Sub C', trade: 'Roofing', tier: 'p' });
+  const member2 = createDemoClient({ uid: 'member_2', email: 'm2@x.com', displayName: 'Member 2' });
+  await assert.rejects(() => member2.saveProjectContractRequirements(tid, proj.id, {
+    enabled: true, source: 'Agreement 1.1', effectiveDate: '2026-11-01',
+    limits: { glEach: 1000000, glAgg: 2000000, umb: 0 }, endorsements: ['ai']
+  }));
+  const unassignedHist = await member2.listAnalysisSummaries(tid, { projectIds: [proj.id] });
+  assert.equal(unassignedHist.items.length, 0);
+  const unassignedAllHist = await member2.listAnalysisSummaries(tid, { projectIds: null });
+  assert.equal(unassignedAllHist.items.length, 0);
+  await owner.updateProjectAccess(tid, projB.id, ['owner_1', 'member_2']);
+  await assert.rejects(() => member2.saveReportMetadata({
+    tenantId: tid, projectId: projB.id, subId: subB.id, summaryId: savedSum.id,
+    filename: 'cross-proj.pdf', reportSizeBytes: 1000, pageCount: 1, ocrUsed: false, verdict: result.verdict
+  }));
 });
 
 await test('M3 firestore.rules: enforces default deny, exact collections, active members, no self-owner/admin, immutability, and schema sync', async () => {
@@ -418,6 +437,15 @@ await test('M3 firestore.rules: enforces default deny, exact collections, active
     const src = await readFile(`${ROOT}/${rel}`, 'utf8');
     assert.equal(/firebase\/storage|firebase-storage|firebase-admin/i.test(src), false, `forbidden Storage/Admin import in ${rel}`);
   }
+
+  // PR #16 project-scoped security invariants
+  assert.ok(rules.includes('existing().assignedUserIds is list'), 'projects update must require existing assignedUserIds for non-owner editors');
+  assert.ok(rules.includes('request.auth.uid in resource.data.assignedUserIds'), 'projects list must enforce assignedUserIds for non-owners');
+  assert.ok(rules.includes('isTenantOwner(tenantId)\n            || request.auth.uid in resource.data.assignedUserIds'), 'projects list must preserve owner access including legacy records');
+  assert.ok(rules.includes('get(/databases/$(database)/documents/analysisSummaries/$(incoming().summaryId)).data.projectId == incoming().projectId'), 'reportMetadata create must enforce same projectId on summaryId');
+  assert.ok(rules.includes('get(/databases/$(database)/documents/analysisSummaries/$(incoming().summaryId)).data.subId == incoming().subId'), 'reportMetadata create must enforce same subId on summaryId');
+  assert.equal(fbSrc.includes("where('projectId', 'in',"), false, 'firebase-client must use per-project equality queries instead of `in` for rules-provable history queries');
+  assert.ok(/\bisValidId\b/.test(fbSrc.split('from \'./schema.js\'')[0]), 'firebase-client must import isValidId from schema.js');
 });
 
 await test('M3 integration: all ES module imports resolve to real exports and all UI element IDs exist', async () => {
@@ -469,10 +497,11 @@ await test('M3 history retrieval: cursor pagination returns every tenant record 
   const firebaseConfig = JSON.parse(await readFile(`${ROOT}/firebase.json`, 'utf8'));
   const indexes = JSON.parse(await readFile(`${ROOT}/firestore.indexes.json`, 'utf8'));
 
-  assert.ok(fbSrc.includes("orderBy('createdAt', 'desc')") && fbSrc.includes("orderBy(documentId(), 'desc')"), 'Firebase history must have deterministic newest-first ordering');
+  assert.ok(fbSrc.includes("orderBy(timeField, 'desc')") && fbSrc.includes("orderBy(documentId(), 'desc')"), 'Firebase history must have deterministic newest-first ordering');
   assert.ok(fbSrc.includes('startAfter(cursor)') && fbSrc.includes('limit(size + 1)'), 'Firebase history must fetch pages using a document cursor');
   assert.ok(fbSrc.includes('nextCursor: hasMore ? pageDocs[pageDocs.length - 1] : null'), 'Firebase must return the last page document as the next cursor');
-  assert.ok(fbSrc.includes("orderBy('generatedAt', 'desc')") && fbSrc.includes("orderBy(documentId(), 'desc')"), 'Firebase report history must have deterministic newest-first ordering');
+  assert.ok(fbSrc.includes("listScopedHistoryCollection('analysisSummaries', 'createdAt'"), 'Firebase analysis history must use shared scoped helper');
+  assert.ok(fbSrc.includes("listScopedHistoryCollection('reportMetadata', 'generatedAt'"), 'Firebase report history must use shared scoped helper');
   assert.ok(fbSrc.includes("handleFirestoreError(auth, err, OperationType.LIST, 'reportMetadata')") && fbSrc.includes('startAfter(cursor)'), 'Firebase report history must use cursor pagination');
   assert.ok(demoSrc.includes('nextCursor: hasMore && last') && demoSrc.includes('ordered.slice(Math.max(0, start)'), 'Local Demo must support the same cursor page contract');
   assert.ok(workspaceSrc.includes('data-load-more-summaries') && workspaceSrc.includes('pageSize: 20, cursor: summaryCursor'), 'Workspace must expose incremental analysis loading');

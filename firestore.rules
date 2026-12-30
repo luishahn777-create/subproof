@@ -74,12 +74,15 @@ service cloud.firestore {
       return isSignedIn()
         && isValidId(tid)
         && isValidId(pid)
-        && exists(memberPath(tid, request.auth.uid))
-        && get(memberPath(tid, request.auth.uid)).data.isActive == true
-        && exists(projectPath(tid, pid))
-        && (get(memberPath(tid, request.auth.uid)).data.role == 'owner'
-          || (get(projectPath(tid, pid)).data.assignedUserIds is list
-            && request.auth.uid in get(projectPath(tid, pid)).data.assignedUserIds));
+        && hasActiveMember(tid)
+        && (
+          isTenantOwner(tid)
+          || (
+            exists(projectPath(tid, pid))
+            && get(projectPath(tid, pid)).data.assignedUserIds is list
+            && request.auth.uid in get(projectPath(tid, pid)).data.assignedUserIds
+          )
+        );
     }
 
     // -------------------------------------------------------------------------
@@ -329,12 +332,15 @@ service cloud.firestore {
       // -----------------------------------------------------------------------
       match /projects/{projectId} {
         allow get: if isSignedIn() && isValidId(tenantId) && isValidId(projectId) && hasActiveMember(tenantId) && (memberRole(tenantId) == 'owner' || (resource.data.assignedUserIds is list && request.auth.uid in resource.data.assignedUserIds));
-        // Queries must prove assignment for every returned document. Project creators are included in assignedUserIds; owners retain direct get access for legacy records pending explicit migration.
+        // Owners may list all tenant projects (including legacy records without assignedUserIds);
+        // non-owner active members must prove assignment via array-contains on assignedUserIds.
         allow list: if isSignedIn()
-          && exists(memberPath(tenantId, request.auth.uid))
-          && get(memberPath(tenantId, request.auth.uid)).data.isActive == true
-          && resource.data.assignedUserIds is list
-          && request.auth.uid in resource.data.assignedUserIds;
+          && isValidId(tenantId)
+          && hasActiveMember(tenantId)
+          && (
+            isTenantOwner(tenantId)
+            || request.auth.uid in resource.data.assignedUserIds
+          );
 
         allow create: if isVerified()
           && isValidId(tenantId)
@@ -358,7 +364,15 @@ service cloud.firestore {
           && incoming().createdAt == existing().createdAt
           && incoming().updatedAt == request.time
           && incoming().diff(existing()).affectedKeys().hasOnly(['name', 'state', 'trade', 'valueBand', 'tier', 'status', 'contractProfile', 'assignedUserIds', 'updatedAt'])
-          && (isTenantOwner(tenantId) || (!incoming().diff(existing()).affectedKeys().hasAny(['assignedUserIds']) && isTenantEditor(tenantId)));
+          && (
+            isTenantOwner(tenantId)
+            || (
+              isTenantEditor(tenantId)
+              && existing().assignedUserIds is list
+              && request.auth.uid in existing().assignedUserIds
+              && !incoming().diff(existing()).affectedKeys().hasAny(['assignedUserIds'])
+            )
+          );
 
         allow delete: if isVerified()
           && isValidId(tenantId)
@@ -416,7 +430,10 @@ service cloud.firestore {
         && canAccessProject(existing().tenantId, existing().projectId);
 
       allow list: if isSignedIn()
-        && canAccessProject(existing().tenantId, existing().projectId);
+        && (
+          isTenantOwner(existing().tenantId)
+          || canAccessProject(existing().tenantId, existing().projectId)
+        );
 
       allow create: if isVerified()
         && isValidId(id)
@@ -431,7 +448,6 @@ service cloud.firestore {
 
       allow delete: if isVerified()
         && isValidId(id)
-        && canAccessProject(existing().tenantId, existing().projectId)
         && isTenantOwner(existing().tenantId);
     }
 
@@ -445,7 +461,10 @@ service cloud.firestore {
         && canAccessProject(existing().tenantId, existing().projectId);
 
       allow list: if isSignedIn()
-        && canAccessProject(existing().tenantId, existing().projectId);
+        && (
+          isTenantOwner(existing().tenantId)
+          || canAccessProject(existing().tenantId, existing().projectId)
+        );
 
       allow create: if isVerified()
         && isValidId(id)
@@ -454,14 +473,21 @@ service cloud.firestore {
         && incoming().generatedAt == request.time
         && exists(subPath(incoming().tenantId, incoming().projectId, incoming().subId))
         && canAccessProject(incoming().tenantId, incoming().projectId)
-        && (incoming().summaryId == '' || (exists(/databases/$(database)/documents/analysisSummaries/$(incoming().summaryId)) && get(/databases/$(database)/documents/analysisSummaries/$(incoming().summaryId)).data.tenantId == incoming().tenantId))
+        && (
+          incoming().summaryId == ''
+          || (
+            exists(/databases/$(database)/documents/analysisSummaries/$(incoming().summaryId))
+            && get(/databases/$(database)/documents/analysisSummaries/$(incoming().summaryId)).data.tenantId == incoming().tenantId
+            && get(/databases/$(database)/documents/analysisSummaries/$(incoming().summaryId)).data.projectId == incoming().projectId
+            && get(/databases/$(database)/documents/analysisSummaries/$(incoming().summaryId)).data.subId == incoming().subId
+          )
+        )
         && isTenantEditor(incoming().tenantId);
 
       allow update: if false;
 
       allow delete: if isVerified()
         && isValidId(id)
-        && canAccessProject(existing().tenantId, existing().projectId)
         && isTenantOwner(existing().tenantId);
     }
   }

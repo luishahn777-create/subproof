@@ -204,6 +204,9 @@ export function createDemoClient(user) {
     const key = `${tenantId}/${projectId}`;
     const project = store.projects[key];
     if (!project || project.tenantId !== tenantId) throw new Error('Project not found in this workspace.');
+    if (me.role !== 'owner' && (!Array.isArray(project.assignedUserIds) || !project.assignedUserIds.includes(uid))) {
+      throw new Error('Permission denied for this project.');
+    }
     const contractProfile = buildContractProfilePayload(profile);
     project.contractProfile = contractProfile;
     project.updatedAt = nowIso();
@@ -269,8 +272,17 @@ export function createDemoClient(user) {
     const me = store.users[`${tenantId}/${uid}`];
     if (!me || !me.isActive) return { items: [], nextCursor: null, hasMore: false };
     const size = Math.max(1, Math.min(50, Math.floor(Number(pageSize) || 20)));
+    const allowedProjectSet = me.role === 'owner'
+      ? null
+      : new Set(
+          Object.entries(store.projects)
+            .filter(([, p]) => p.tenantId === tenantId && Array.isArray(p.assignedUserIds) && p.assignedUserIds.includes(uid))
+            .map(([k]) => k.split('/')[1])
+        );
     const ordered = Object.entries(store.analysisSummaries)
-      .filter(([, s]) => s.tenantId === tenantId && (!Array.isArray(projectIds) || projectIds.includes(s.projectId)))
+      .filter(([, s]) => s.tenantId === tenantId
+        && (!allowedProjectSet || allowedProjectSet.has(s.projectId))
+        && (!Array.isArray(projectIds) || projectIds.includes(s.projectId)))
       .map(([id, s]) => ({ id, ...s }))
       .sort((a, b) => {
         const byDate = String(b.createdAt).localeCompare(String(a.createdAt));
@@ -302,8 +314,8 @@ export function createDemoClient(user) {
     if (!store.subcontractors[subKey]) throw new Error('Parent subcontractor not found.');
     if (data.summaryId) {
       const refSummary = store.analysisSummaries[data.summaryId];
-      if (!refSummary || refSummary.tenantId !== data.tenantId) {
-        throw new Error('Permission denied: referenced summary not found in this tenant.');
+      if (!refSummary || refSummary.tenantId !== data.tenantId || refSummary.projectId !== data.projectId || refSummary.subId !== data.subId) {
+        throw new Error('Permission denied: referenced summary does not belong to this tenant, project, and subcontractor.');
       }
     }
     store.reportMetadata[id] = data;
@@ -316,8 +328,17 @@ export function createDemoClient(user) {
     const me = store.users[`${tenantId}/${uid}`];
     if (!me || !me.isActive) return { items: [], nextCursor: null, hasMore: false };
     const size = Math.max(1, Math.min(50, Math.floor(Number(pageSize) || 12)));
+    const allowedProjectSet = me.role === 'owner'
+      ? null
+      : new Set(
+          Object.entries(store.projects)
+            .filter(([, p]) => p.tenantId === tenantId && Array.isArray(p.assignedUserIds) && p.assignedUserIds.includes(uid))
+            .map(([k]) => k.split('/')[1])
+        );
     const ordered = Object.entries(store.reportMetadata)
-      .filter(([, r]) => r.tenantId === tenantId && (!Array.isArray(projectIds) || projectIds.includes(r.projectId)))
+      .filter(([, r]) => r.tenantId === tenantId
+        && (!allowedProjectSet || allowedProjectSet.has(r.projectId))
+        && (!Array.isArray(projectIds) || projectIds.includes(r.projectId)))
       .map(([id, r]) => ({ id, ...r }))
       .sort((a, b) => {
         const byDate = String(b.generatedAt).localeCompare(String(a.generatedAt));
