@@ -241,6 +241,20 @@ export function createWorkspaceController({ getJobMeta } = {}) {
               <div class="ws-row-actions">${roleControls}</div>
             </div>`;
           }).join('');
+          listEl.insertAdjacentHTML('beforeend', `<h4>Project access</h4>${projects.map(p => {
+            const assigned = Array.isArray(p.assignedUserIds) ? p.assignedUserIds : [p.createdBy];
+            return `<label class="ws-project-access">${esc(p.name)}<select multiple class="ws-inline-sel" data-project-assignees="${esc(p.id)}" aria-label="Members with access to ${esc(p.name)}">${members.filter(m => m.isActive).map(m => `<option value="${esc(m.userId)}"${assigned.includes(m.userId) ? ' selected' : ''}>${esc(m.displayName || m.userId)} (${esc(m.role)})</option>`).join('')}</select><span class="ws-sub">Hold Ctrl/Cmd to select multiple members. Project creator must remain selected.</span></label>`;
+          }).join('')}`);
+          listEl.querySelectorAll('[data-project-assignees]').forEach(sel => {
+            sel.addEventListener('change', async () => {
+              const projectId = sel.getAttribute('data-project-assignees');
+              const project = projects.find(p => p.id === projectId);
+              const selected = [...sel.selectedOptions].map(o => o.value);
+              if (project?.createdBy && !selected.includes(project.createdBy)) selected.push(project.createdBy);
+              try { await activeClient.updateProjectAccess(currentTenant.id, projectId, selected); await refreshTenantData(); setStatus('ws-msg', 'Project access updated.'); }
+              catch (err) { setStatus('ws-msg', err.message || 'Could not update project access.', true); renderWorkspacePanels(); }
+            });
+          });
 
           listEl.querySelectorAll('[data-member-role]').forEach(sel => {
             sel.addEventListener('change', async () => {
@@ -434,7 +448,7 @@ export function createWorkspaceController({ getJobMeta } = {}) {
     summaryLoading = true;
     renderWorkspacePanels();
     try {
-      const page = await activeClient.listAnalysisSummaries(currentTenant.id, { pageSize: 20, cursor: summaryCursor });
+      const page = await activeClient.listAnalysisSummaries(currentTenant.id, { pageSize: 20, cursor: summaryCursor, projectIds: currentMembership?.role === 'owner' ? null : projects.map(p => p.id) });
       const existing = new Set(summaries.map(item => item.id));
       summaries.push(...page.items.filter(item => !existing.has(item.id)));
       summaries.sort((a, b) => tsMs(b.createdAt) - tsMs(a.createdAt) || String(b.id).localeCompare(String(a.id)));
@@ -453,7 +467,7 @@ export function createWorkspaceController({ getJobMeta } = {}) {
     reportLoading = true;
     renderWorkspacePanels();
     try {
-      const page = await activeClient.listReportMetadata(currentTenant.id, { pageSize: 12, cursor: reportCursor });
+      const page = await activeClient.listReportMetadata(currentTenant.id, { pageSize: 12, cursor: reportCursor, projectIds: currentMembership?.role === 'owner' ? null : projects.map(p => p.id) });
       const existing = new Set(reportMetas.map(item => item.id));
       reportMetas.push(...page.items.filter(item => !existing.has(item.id)));
       reportMetas.sort((a, b) => tsMs(b.generatedAt) - tsMs(a.generatedAt) || String(b.id).localeCompare(String(a.id)));
@@ -475,11 +489,12 @@ export function createWorkspaceController({ getJobMeta } = {}) {
         selectedProjectId = projects[0]?.id || '';
       }
       applySelectedProjectContractProfile();
-      const summaryPage = await activeClient.listAnalysisSummaries(currentTenant.id, { pageSize: 20 });
+      const visibleProjectIds = currentMembership?.role === 'owner' ? null : projects.map(p => p.id);
+      const summaryPage = await activeClient.listAnalysisSummaries(currentTenant.id, { pageSize: 20, projectIds: visibleProjectIds });
       summaries = summaryPage.items;
       summaryCursor = summaryPage.nextCursor;
       summaryHasMore = Boolean(summaryPage.hasMore);
-      const reportPage = await activeClient.listReportMetadata(currentTenant.id, { pageSize: 12 });
+      const reportPage = await activeClient.listReportMetadata(currentTenant.id, { pageSize: 12, projectIds: visibleProjectIds });
       reportMetas = reportPage.items;
       reportCursor = reportPage.nextCursor;
       reportHasMore = Boolean(reportPage.hasMore);

@@ -8,9 +8,11 @@ import {
 import {
   collection,
   doc,
+  documentId,
   getDoc,
   getDocs,
   limit,
+  orderBy,
   query,
   serverTimestamp,
   setDoc,
@@ -99,7 +101,7 @@ async function seedTenant({ tenantId = 'ws_owner_1', ownerId = 'owner_1', extraU
     }
     batch.set(doc(db, 'tenants', tenantId, 'projects', 'proj_1'), {
       tenantId, name: 'Tower A', state: 'TX', trade: 'Roofing', valueBand: 'b',
-      tier: 'p', status: 'active', createdBy: ownerId,
+      tier: 'p', status: 'active', assignedUserIds: [ownerId], createdBy: ownerId,
       createdAt: new Date('2026-01-01T00:00:00Z'),
       updatedAt: new Date('2026-01-01T00:00:00Z')
     });
@@ -225,11 +227,11 @@ async function runFirestoreRulesTests() {
     const owner = ownerDb();
     await assertSucceeds(setDoc(doc(owner, 'tenants/ws_owner_1/projects/proj_2'), {
       tenantId: 'ws_owner_1', name: 'Annex', state: 'TX', trade: 'Concrete',
-      valueBand: 'b', tier: 'p', status: 'active', createdBy: 'owner_1',
+      valueBand: 'b', tier: 'p', status: 'active', assignedUserIds: ['owner_1'], createdBy: 'owner_1',
       createdAt: serverTimestamp(), updatedAt: serverTimestamp()
     }));
     const viewer = userDb('viewer_1', 'viewer@example.test');
-    await assertSucceeds(getDoc(doc(viewer, 'tenants/ws_owner_1/projects/proj_1')));
+    await assertFails(getDoc(doc(viewer, 'tenants/ws_owner_1/projects/proj_1')));
     await assertFails(setDoc(doc(viewer, 'tenants/ws_owner_1/projects/proj_3'), {
       tenantId: 'ws_owner_1', name: 'Blocked', state: 'TX', trade: 'Concrete',
       valueBand: 'b', tier: 'p', status: 'active', createdBy: 'viewer_1',
@@ -237,7 +239,114 @@ async function runFirestoreRulesTests() {
     }));
   });
 
-  await test('project contract requirements persist for editors and reject viewers, outsiders, and malformed data', async () => {
+  await test('project access is enforced for project, subcontractor, summary, report reads, revocation, and legacy records', async () => {
+    await seedTenant({ extraUsers: [
+      { uid: 'member_1', email: 'member@example.test', role: 'member' },
+      { uid: 'viewer_1', email: 'viewer@example.test', role: 'viewer' },
+      { uid: 'inactive_1', email: 'inactive@example.test', role: 'member', active: false }
+    ] });
+    // Seed a legacy project without assignedUserIds + a second assigned project for cross-project checks
+    await env.withSecurityRulesDisabled(async ctx => {
+      const db = ctx.firestore();
+      await setDoc(doc(db, 'tenants/ws_owner_1/projects/proj_legacy'), {
+        tenantId: 'ws_owner_1', name: 'Legacy Tower', state: 'TX', trade: 'Roofing',
+        valueBand: 'b', tier: 'p', status: 'active', createdBy: 'owner_1',
+        createdAt: new Date('2025-12-01T00:00:00Z'),
+        updatedAt: new Date('2025-12-01T00:00:00Z')
+      });
+      await setDoc(doc(db, 'tenants/ws_owner_1/projects/proj_2'), {
+        tenantId: 'ws_owner_1', name: 'Other Project', state: 'TX', trade: 'Concrete',
+        valueBand: 'b', tier: 'p', status: 'active', assignedUserIds: ['owner_1'], createdBy: 'owner_1',
+        createdAt: new Date('2026-01-02T00:00:00Z'),
+        updatedAt: new Date('2026-01-02T00:00:00Z')
+      });
+      await setDoc(doc(db, 'tenants/ws_owner_1/projects/proj_2/subcontractors/sub_2'), {
+        tenantId: 'ws_owner_1', projectId: 'proj_2', name: 'Concrete Co',
+        trade: 'Concrete', tier: 'p', status: 'active', latestVerdict: 'none', createdBy: 'owner_1',
+        createdAt: new Date('2026-01-02T00:00:00Z'),
+        updatedAt: new Date('2026-01-02T00:00:00Z')
+      });
+    });
+
+    const owner = ownerDb();
+    const member = userDb('member_1', 'member@example.test');
+    const viewer = userDb('viewer_1', 'viewer@example.test');
+    const inactive = userDb('inactive_1', 'inactive@example.test');
+    const projectRef = doc(owner, 'tenants/ws_owner_1/projects/proj_1');
+
+    // Owner can list all tenant projects including legacy project without assignedUserIds
+    const ownerProjects = await assertSucceeds(getDocs(query(collection(owner, 'tenants/ws_owner_1/projects'), where('tenantId', '==', 'ws_owner_1'), limit(50))));
+    assert.ok(ownerProjects.docs.some(d => d.id === 'proj_legacy'));
+    await assertSucceeds(getDoc(doc(owner, 'tenants/ws_owner_1/projects/proj_legacy')));
+
+    // Unassigned member and viewer cannot read legacy or unassigned projects, nor run unscoped/spoofed list queries
+    await assertFails(getDoc(doc(member, 'tenants/ws_owner_1/projects/proj_legacy')));
+    await assertFails(getDoc(doc(member, 'tenants/ws_owner_1/projects/proj_1')));
+    await assertFails(getDoc(doc(member, 'tenants/ws_owner_1/projects/proj_1/subcontractors/sub_1')));
+    await assertFails(getDocs(query(collection(member, 'tenants/ws_owner_1/projects'), where('tenantId', '==', 'ws_owner_1'), limit(50))));
+    await assertFails(getDocs(query(collection(member, 'tenants/ws_owner_1/projects'), where('tenantId', '==', 'ws_owner_1'), where('assignedUserIds', 'array-contains', 'owner_1'))));
+
+    // Seed summary & report on proj_1 and summary on proj_2
+    await assertSucceeds(setDoc(doc(owner, 'analysisSummaries/sum_scoped'), validSummary()));
+    await assertSucceeds(setDoc(doc(owner, 'analysisSummaries/sum_proj2'), { ...validSummary(), projectId: 'proj_2', subId: 'sub_2' }));
+    await assertSucceeds(setDoc(doc(owner, 'reportMetadata/rpt_scoped'), validReport()));
+
+    // Owner tenant-wide history queries succeed with deterministic orderBy
+    const ownerSummaries = await assertSucceeds(getDocs(query(collection(owner, 'analysisSummaries'), where('tenantId', '==', 'ws_owner_1'), orderBy('createdAt', 'desc'), orderBy(documentId(), 'desc'), limit(20))));
+    assert.equal(ownerSummaries.size, 2);
+    const ownerReports = await assertSucceeds(getDocs(query(collection(owner, 'reportMetadata'), where('tenantId', '==', 'ws_owner_1'), orderBy('generatedAt', 'desc'), orderBy(documentId(), 'desc'), limit(12))));
+    assert.equal(ownerReports.size, 1);
+
+    // Unassigned member cannot read or list analysisSummaries/reportMetadata
+    await assertFails(getDoc(doc(member, 'analysisSummaries/sum_scoped')));
+    await assertFails(getDocs(query(collection(member, 'analysisSummaries'), where('tenantId', '==', 'ws_owner_1'), orderBy('createdAt', 'desc'), orderBy(documentId(), 'desc'), limit(20))));
+    await assertFails(getDocs(query(collection(member, 'analysisSummaries'), where('tenantId', '==', 'ws_owner_1'), where('projectId', '==', 'proj_1'), orderBy('createdAt', 'desc'), orderBy(documentId(), 'desc'), limit(20))));
+    await assertFails(getDocs(query(collection(member, 'reportMetadata'), where('tenantId', '==', 'ws_owner_1'), where('projectId', '==', 'proj_1'), orderBy('generatedAt', 'desc'), orderBy(documentId(), 'desc'), limit(12))));
+
+    // Owner assigns member_1, viewer_1, and inactive_1 to proj_1
+    await assertSucceeds(updateDoc(projectRef, { assignedUserIds: ['owner_1', 'member_1', 'viewer_1', 'inactive_1'], updatedAt: serverTimestamp() }));
+
+    // Assigned member & viewer can read proj_1, sub_1, and per-project history with orderBy
+    await assertSucceeds(getDoc(doc(member, 'tenants/ws_owner_1/projects/proj_1')));
+    await assertSucceeds(getDoc(doc(member, 'tenants/ws_owner_1/projects/proj_1/subcontractors/sub_1')));
+    const memberProjects = await assertSucceeds(getDocs(query(collection(member, 'tenants/ws_owner_1/projects'), where('tenantId', '==', 'ws_owner_1'), where('assignedUserIds', 'array-contains', 'member_1'), limit(50))));
+    assert.equal(memberProjects.size, 1);
+    assert.equal(memberProjects.docs[0].id, 'proj_1');
+    const scopedSummaries = await assertSucceeds(getDocs(query(collection(member, 'analysisSummaries'), where('tenantId', '==', 'ws_owner_1'), where('projectId', '==', 'proj_1'), orderBy('createdAt', 'desc'), orderBy(documentId(), 'desc'), limit(20))));
+    const scopedReports = await assertSucceeds(getDocs(query(collection(member, 'reportMetadata'), where('tenantId', '==', 'ws_owner_1'), where('projectId', '==', 'proj_1'), orderBy('generatedAt', 'desc'), orderBy(documentId(), 'desc'), limit(12))));
+    assert.equal(scopedSummaries.size, 1);
+    assert.equal(scopedReports.size, 1);
+
+    // Assigned viewer can read proj_1 history but cannot create summary/report
+    await assertSucceeds(getDocs(query(collection(viewer, 'analysisSummaries'), where('tenantId', '==', 'ws_owner_1'), where('projectId', '==', 'proj_1'), orderBy('createdAt', 'desc'), orderBy(documentId(), 'desc'), limit(20))));
+    await assertFails(setDoc(doc(viewer, 'analysisSummaries/sum_viewer_bad'), { ...validSummary(), createdBy: 'viewer_1' }));
+    await assertFails(setDoc(doc(viewer, 'reportMetadata/rpt_viewer_bad'), { ...validReport(), createdBy: 'viewer_1' }));
+
+    // Assigned member still cannot access unassigned proj_2 or spoof proj_2's summaryId inside proj_1 reportMetadata
+    await assertFails(getDoc(doc(member, 'tenants/ws_owner_1/projects/proj_2')));
+    await assertFails(getDocs(query(collection(member, 'analysisSummaries'), where('tenantId', '==', 'ws_owner_1'), where('projectId', '==', 'proj_2'), orderBy('createdAt', 'desc'), orderBy(documentId(), 'desc'), limit(20))));
+    await assertFails(setDoc(doc(member, 'reportMetadata/rpt_cross_proj'), { ...validReport(), createdBy: 'member_1', summaryId: 'sum_proj2' }));
+
+    // Inactive user loses access even while listed in assignedUserIds
+    await assertFails(getDoc(doc(inactive, 'tenants/ws_owner_1/projects/proj_1')));
+    await assertFails(getDocs(query(collection(inactive, 'tenants/ws_owner_1/projects'), where('tenantId', '==', 'ws_owner_1'), where('assignedUserIds', 'array-contains', 'inactive_1'))));
+    await assertFails(getDocs(query(collection(inactive, 'analysisSummaries'), where('tenantId', '==', 'ws_owner_1'), where('projectId', '==', 'proj_1'), orderBy('createdAt', 'desc'), orderBy(documentId(), 'desc'), limit(20))));
+
+    // Assignment validation: non-owner cannot alter assignedUserIds; owner cannot empty it, drop creator, or exceed 30 entries
+    await assertFails(updateDoc(doc(member, 'tenants/ws_owner_1/projects/proj_1'), { assignedUserIds: ['owner_1'], updatedAt: serverTimestamp() }));
+    await assertFails(updateDoc(projectRef, { assignedUserIds: [], updatedAt: serverTimestamp() }));
+    await assertFails(updateDoc(projectRef, { assignedUserIds: ['member_1'], updatedAt: serverTimestamp() }));
+    await assertFails(updateDoc(projectRef, { assignedUserIds: ['owner_1', ...Array.from({ length: 30 }, (_, i) => `u_${i}`)], updatedAt: serverTimestamp() }));
+
+    // Revoking member_1 immediately removes project, subcontractor, summary, and report access
+    await assertSucceeds(updateDoc(projectRef, { assignedUserIds: ['owner_1', 'viewer_1'], updatedAt: serverTimestamp() }));
+    await assertFails(getDoc(doc(member, 'tenants/ws_owner_1/projects/proj_1')));
+    await assertFails(getDoc(doc(member, 'tenants/ws_owner_1/projects/proj_1/subcontractors/sub_1')));
+    await assertFails(getDocs(query(collection(member, 'analysisSummaries'), where('tenantId', '==', 'ws_owner_1'), where('projectId', '==', 'proj_1'), orderBy('createdAt', 'desc'), orderBy(documentId(), 'desc'), limit(20))));
+    await assertFails(getDocs(query(collection(member, 'reportMetadata'), where('tenantId', '==', 'ws_owner_1'), where('projectId', '==', 'proj_1'), orderBy('generatedAt', 'desc'), orderBy(documentId(), 'desc'), limit(12))));
+  });
+
+  await test('project contract requirements persist for assigned editors and reject unassigned editors, viewers, outsiders, and malformed data', async () => {
     await seedTenant({ extraUsers: [
       { uid: 'member_1', email: 'member@example.test', role: 'member' },
       { uid: 'viewer_1', email: 'viewer@example.test', role: 'viewer' }
@@ -252,10 +361,23 @@ async function runFirestoreRulesTests() {
     await assertSucceeds(updateDoc(projectRef, { contractProfile: profile, updatedAt: serverTimestamp() }));
     const stored = await getDoc(projectRef);
     assert.deepEqual(stored.data().contractProfile, profile);
+
+    // Unassigned member MUST be rejected from updating proj_1 contractProfile
     const member = userDb('member_1', 'member@example.test');
+    await assertFails(updateDoc(doc(member, 'tenants/ws_owner_1/projects/proj_1'), {
+      contractProfile: { ...profile, source: 'Unassigned edit' }, updatedAt: serverTimestamp()
+    }));
+
+    // Once assigned, member can update contractProfile (but still not assignedUserIds)
+    await assertSucceeds(updateDoc(projectRef, { assignedUserIds: ['owner_1', 'member_1', 'viewer_1'], updatedAt: serverTimestamp() }));
     await assertSucceeds(updateDoc(doc(member, 'tenants/ws_owner_1/projects/proj_1'), {
       contractProfile: { ...profile, source: 'Updated contract section' }, updatedAt: serverTimestamp()
     }));
+    await assertFails(updateDoc(doc(member, 'tenants/ws_owner_1/projects/proj_1'), {
+      assignedUserIds: ['owner_1'], updatedAt: serverTimestamp()
+    }));
+
+    // Assigned viewer and outsider remain rejected
     const viewer = userDb('viewer_1', 'viewer@example.test');
     await assertFails(updateDoc(doc(viewer, 'tenants/ws_owner_1/projects/proj_1'), {
       contractProfile: profile, updatedAt: serverTimestamp()
@@ -291,6 +413,7 @@ async function runFirestoreRulesTests() {
       { uid: 'viewer_1', email: 'viewer@example.test', role: 'viewer' }
     ] });
     const member = userDb('member_1', 'member@example.test');
+    await assertSucceeds(updateDoc(doc(ownerDb(), 'tenants/ws_owner_1/projects/proj_1'), { assignedUserIds: ['owner_1', 'member_1'], updatedAt: serverTimestamp() }));
     await assertSucceeds(setDoc(doc(member, 'tenants/ws_owner_1/projects/proj_1/subcontractors/sub_2'), {
       tenantId: 'ws_owner_1', projectId: 'proj_1', name: 'Electrical Co',
       trade: 'Electrical', tier: 'p', status: 'active', latestVerdict: 'none',
@@ -305,23 +428,64 @@ async function runFirestoreRulesTests() {
   });
 
   await test('analysis summaries and report metadata are tenant-scoped, minimized, and immutable', async () => {
-    await seedTenant();
+    await seedTenant({ extraUsers: [
+      { uid: 'member_1', email: 'member@example.test', role: 'member' },
+      { uid: 'member_unassigned', email: 'unassigned@example.test', role: 'member' },
+      { uid: 'viewer_1', email: 'viewer@example.test', role: 'viewer' }
+    ] });
     const owner = ownerDb();
+    const projectRef = doc(owner, 'tenants/ws_owner_1/projects/proj_1');
+    await assertSucceeds(updateDoc(projectRef, { assignedUserIds: ['owner_1', 'member_1', 'viewer_1'], updatedAt: serverTimestamp() }));
+    await assertSucceeds(setDoc(doc(owner, 'tenants/ws_owner_1/projects/proj_1/subcontractors/sub_other'), {
+      tenantId: 'ws_owner_1', projectId: 'proj_1', name: 'Other Sub',
+      trade: 'HVAC', tier: 'p', status: 'active', latestVerdict: 'none',
+      createdBy: 'owner_1', createdAt: serverTimestamp(), updatedAt: serverTimestamp()
+    }));
+
     const summaryRef = doc(owner, 'analysisSummaries', 'sum_1');
     await assertSucceeds(setDoc(summaryRef, validSummary()));
     await assertFails(updateDoc(summaryRef, { verdict: 'verified' }));
     await assertFails(getDoc(doc(userDb('outsider_1', 'outsider@example.test'), 'analysisSummaries/sum_1')));
+    await assertFails(getDoc(doc(userDb('member_unassigned', 'unassigned@example.test'), 'analysisSummaries/sum_1')));
 
+    // Missing required key and same-size swapped unknown key must both be rejected
     const dirty = { ...validSummary(), rawText: 'PRIVATE OCR CONTENT' };
     await assertFails(setDoc(doc(owner, 'analysisSummaries', 'sum_dirty'), dirty));
+    const missingKey = { ...validSummary() };
+    delete missingKey.contractProfileSnapshot;
+    await assertFails(setDoc(doc(owner, 'analysisSummaries', 'sum_missing_key'), missingKey));
+    const swappedKey = { ...missingKey, extraEvil: 'nope' };
+    await assertFails(setDoc(doc(owner, 'analysisSummaries', 'sum_swapped_key'), swappedKey));
+
     const invalidSnapshot = { ...validSummary(), contractProfileSnapshot: { enabled: true, source: 'Agreement', effectiveDate: null, limits: { glEach: -1, glAgg: 2000000, umb: 0 }, endorsements: ['ai'] } };
     await assertFails(setDoc(doc(owner, 'analysisSummaries', 'sum_bad_snapshot'), invalidSnapshot));
+
+    // Exact previously-failing case: owner creating analysisSummary with full contractProfileSnapshot
     const validSnapshot = { ...validSummary(), contractProfileSnapshot: { enabled: true, source: 'Agreement Section 12.4', effectiveDate: '2026-11-01', limits: { glEach: 1000000, glAgg: 2000000, umb: 3000000 }, endorsements: ['ai', 'wos'] } };
     await assertSucceeds(setDoc(doc(owner, 'analysisSummaries', 'sum_snapshot'), validSnapshot));
 
+    // Heavier branch: assigned member creating analysisSummary with full contractProfileSnapshot
+    const member = userDb('member_1', 'member@example.test');
+    const unassigned = userDb('member_unassigned', 'unassigned@example.test');
+    const viewer = userDb('viewer_1', 'viewer@example.test');
+    await assertSucceeds(setDoc(doc(member, 'analysisSummaries', 'sum_member_snapshot'), { ...validSnapshot, createdBy: 'member_1' }));
+    await assertFails(setDoc(doc(unassigned, 'analysisSummaries', 'sum_unassigned_snapshot'), { ...validSnapshot, createdBy: 'member_unassigned' }));
+    await assertFails(setDoc(doc(viewer, 'analysisSummaries', 'sum_viewer_snapshot'), { ...validSnapshot, createdBy: 'viewer_1' }));
+
+    // reportMetadata create (empty summaryId + valid linked summaryId + denied cases)
     await assertSucceeds(setDoc(doc(owner, 'reportMetadata', 'rpt_1'), validReport()));
+    await assertSucceeds(setDoc(doc(member, 'reportMetadata', 'rpt_linked'), { ...validReport(), createdBy: 'member_1', summaryId: 'sum_member_snapshot' }));
+    await assertFails(setDoc(doc(member, 'reportMetadata', 'rpt_missing_sum'), { ...validReport(), createdBy: 'member_1', summaryId: 'sum_does_not_exist' }));
+    await assertFails(setDoc(doc(member, 'reportMetadata', 'rpt_wrong_sub'), { ...validReport(), createdBy: 'member_1', subId: 'sub_other', summaryId: 'sum_member_snapshot' }));
+    const missingRptKey = { ...validReport(), createdBy: 'member_1' };
+    delete missingRptKey.verdict;
+    await assertFails(setDoc(doc(member, 'reportMetadata', 'rpt_missing_key'), missingRptKey));
+    await assertFails(setDoc(doc(unassigned, 'reportMetadata', 'rpt_unassigned'), { ...validReport(), createdBy: 'member_unassigned' }));
+    await assertFails(setDoc(doc(viewer, 'reportMetadata', 'rpt_viewer'), { ...validReport(), createdBy: 'viewer_1' }));
+
     await assertFails(updateDoc(doc(owner, 'reportMetadata', 'rpt_1'), { filename: 'changed.pdf' }));
     await assertFails(getDoc(doc(userDb('outsider_1', 'outsider@example.test'), 'reportMetadata/rpt_1')));
+    await assertFails(getDoc(doc(unassigned, 'reportMetadata/rpt_1')));
   });
 
   await test('email and role management does not allow self-promotion to owner', async () => {
