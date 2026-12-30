@@ -121,6 +121,10 @@
           "type": "string",
           "enum": ["p", "s"]
         },
+        "contractProfile": {
+          "type": ["object", "null"],
+          "description": "Optional minimized user-transcribed contract requirements. No contract text or uploaded documents are stored."
+        },
         "status": {
           "type": "string",
           "enum": ["active", "archived"]
