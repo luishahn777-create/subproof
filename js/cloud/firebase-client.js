@@ -384,7 +384,7 @@ function buildClient(cfg, auth, db, authMod, fsMod, initialOffline) {
     async saveProjectContractRequirements(tenantId, projectId, profile) {
       const tid = assertValidId(tenantId, 'tenantId');
       const pid = assertValidId(projectId, 'projectId');
-      const uid = requireUid();
+      requireUid();
       const contractProfile = buildContractProfilePayload(profile);
       const path = `tenants/${tid}/projects/${pid}`;
       try {
