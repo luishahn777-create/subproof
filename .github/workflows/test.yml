@@ -52,6 +52,8 @@ jobs:
         run: node tests/m3.mjs | tee m3.log
       - name: M5 legal catalog schema and safety validation
         run: npm run test:legal-catalog | tee legal-catalog.log
+      - name: M5 official legal source registry safety validation
+        run: npm run test:legal-source-registry | tee legal-source-registry.log
       - name: M3.1 Firebase Auth and Firestore emulator end-to-end tests
         run: npm run test:firebase-emulator | tee firebase-emulator.log
       - name: Deployment packaging and standalone server smoke test
@@ -72,6 +74,7 @@ jobs:
             echo '## M2'; cat m2.log 2>/dev/null || echo 'no log';
             echo '## M3'; cat m3.log 2>/dev/null || echo 'no log';
             echo '## M5 legal catalog'; cat legal-catalog.log 2>/dev/null || echo 'no log';
+            echo '## M5 legal source registry'; cat legal-source-registry.log 2>/dev/null || echo 'no log';
             echo '## M4.1 file security'; cat file-security.log 2>/dev/null || echo 'no log';
             echo '## M3.1 Firebase emulator'; cat firebase-emulator.log 2>/dev/null || echo 'no log';
             echo '## Packaging'; cat packaging.log 2>/dev/null || echo 'no log';
