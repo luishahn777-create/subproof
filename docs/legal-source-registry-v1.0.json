@@ -1,6 +1,6 @@
 {
   "title": "SubProof official legal source registry",
-  "version": "1.3.0-research",
+  "version": "1.4.0-research",
   "registry_status": "RESEARCH_ONLY_NOT_ENABLED",
   "review_policy": {
     "default_review_interval_days": 90,
@@ -395,15 +395,28 @@
       ],
       "review_state": "LINKED_NOT_FULL_TEXT_VALIDATED",
       "review_interval_days": 90,
-      "notes": "Keep DB/PFL proof separate from WC proof.",
-      "last_link_check_date": null,
-      "last_text_review_date": null,
+      "notes": "Official WCB page reviewed. Government State/municipal permits, licenses and contracts only; original issuance and renewals. ACORD forms are not acceptable. DB/PFL proof is separate from WC proof. DBL 30-day coverage threshold; PFL timing differs for permits and contracts. CE-200 eligibility needs cross-check against the current CE-200 page and 2026 WCB bulletin.",
+      "last_link_check_date": "2027-01-01",
+      "last_text_review_date": "2027-01-01",
       "effective_date": null,
-      "pinpoint_citation": null,
-      "reviewer": null,
-      "next_review_due": null,
+      "pinpoint_citation": "WCL §220(8)(a)-(b); forms DB-120.1, DB-155 and CE-200",
+      "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+      "next_review_due": "2027-04-01",
       "supersedes": null,
-      "review_events": []
+      "review_events": [
+        {
+          "event_type": "LINK_CHECK",
+          "date": "2027-01-01",
+          "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+          "note": "Opened the exact official New York source URL and confirmed issuing authority."
+        },
+        {
+          "event_type": "TEXT_REVIEW",
+          "date": "2027-01-01",
+          "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+          "note": "Read official statute or WCB guidance and recorded pinpoint provisions; AI-assisted research only."
+        }
+      ]
     },
     {
       "id": "NY-WCB-WC-PERMIT",
@@ -417,15 +430,28 @@
       ],
       "review_state": "LINKED_NOT_FULL_TEXT_VALIDATED",
       "review_interval_days": 90,
-      "notes": "Confirm currently accepted forms and applicant-specific eligibility.",
-      "last_link_check_date": null,
-      "last_text_review_date": null,
+      "notes": "Official WCB page reviewed. Government State/municipal permits, licenses and contracts only; ACORD forms not acceptable. Correct group self-insurance form name is SIG-105.2, not GSI-105.2. CE-200 cannot be used to prove exemption to a private business or carrier. Out-of-state CE-200 only where all work for the permit/license/contract is outside NY and no employees work in NY.",
+      "last_link_check_date": "2027-01-01",
+      "last_text_review_date": "2027-01-01",
       "effective_date": null,
-      "pinpoint_citation": null,
-      "reviewer": null,
-      "next_review_due": null,
+      "pinpoint_citation": "WCL §57; forms C-105.2, U-26.3, SI-12, SIG-105.2 and CE-200",
+      "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+      "next_review_due": "2027-04-01",
       "supersedes": null,
-      "review_events": []
+      "review_events": [
+        {
+          "event_type": "LINK_CHECK",
+          "date": "2027-01-01",
+          "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+          "note": "Opened the exact official New York source URL and confirmed issuing authority."
+        },
+        {
+          "event_type": "TEXT_REVIEW",
+          "date": "2027-01-01",
+          "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+          "note": "Read official statute or WCB guidance and recorded pinpoint provisions; AI-assisted research only."
+        }
+      ]
     },
     {
       "id": "NY-WCB-CE200",
@@ -439,15 +465,28 @@
       ],
       "review_state": "LINKED_NOT_FULL_TEXT_VALIDATED",
       "review_interval_days": 90,
-      "notes": "CE-200 is limited to the specified government process and eligible applicants.",
-      "last_link_check_date": null,
-      "last_text_review_date": null,
+      "notes": "Official WCB page reviewed. CE-200 is only for a government entity and the specified permit/license/contract; building permits are job-specific; unique number is verifiable; cannot respond to WCB noncompliance/penalties or prove exemption to another business/carrier. Page lists two entity categories, while other current WCB materials describe additional categories/30-day DBL rules; eligibility is INCOMPLETE pending reconciliation.",
+      "last_link_check_date": "2027-01-01",
+      "last_text_review_date": "2027-01-01",
       "effective_date": null,
-      "pinpoint_citation": null,
-      "reviewer": null,
-      "next_review_due": null,
+      "pinpoint_citation": "CE-200 scope, eligibility, certificate-specific validity and verification",
+      "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+      "next_review_due": "2027-04-01",
       "supersedes": null,
-      "review_events": []
+      "review_events": [
+        {
+          "event_type": "LINK_CHECK",
+          "date": "2027-01-01",
+          "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+          "note": "Opened the exact official New York source URL and confirmed issuing authority."
+        },
+        {
+          "event_type": "TEXT_REVIEW",
+          "date": "2027-01-01",
+          "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+          "note": "Read official statute or WCB guidance and recorded pinpoint provisions; AI-assisted research only."
+        }
+      ]
     },
     {
       "id": "NC-GS-97-19",
@@ -1168,6 +1207,468 @@
           "note": "Read current questions and eligibility statements, including RME, restricted classes and employees/HIS."
         }
       ]
+    },
+    {
+      "id": "NY-WCL-57",
+      "jurisdiction": "NY",
+      "authority": "New York State Senate / Open Legislation",
+      "instrument": "Workers' Compensation Law §57 — permits and contracts",
+      "source_type": "STATE_STATUTE",
+      "url": "https://www.nysenate.gov/legislation/laws/WKC/57",
+      "supports": [
+        "NY-PUBLIC-AGENCY-PROOF-001"
+      ],
+      "review_state": "LINKED_NOT_FULL_TEXT_VALIDATED",
+      "review_interval_days": 90,
+      "notes": "Official Senate text reviewed. Applies to State/municipal departments, boards, commissions and offices issuing permits or entering contracts for work involving employees in hazardous employment; proof of WC for all employees is required in a form satisfactory to the Chair. Not a blanket certificate rule for every private construction contract.",
+      "last_link_check_date": "2027-01-01",
+      "last_text_review_date": "2027-01-01",
+      "effective_date": null,
+      "pinpoint_citation": "WCL §57(1)-(2)",
+      "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+      "next_review_due": "2027-04-01",
+      "supersedes": null,
+      "review_events": [
+        {
+          "event_type": "LINK_CHECK",
+          "date": "2027-01-01",
+          "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+          "note": "Opened exact official source URL and confirmed issuing authority."
+        },
+        {
+          "event_type": "TEXT_REVIEW",
+          "date": "2027-01-01",
+          "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+          "note": "Read official statute or agency guidance; AI-assisted research only."
+        }
+      ]
+    },
+    {
+      "id": "NY-WCL-220",
+      "jurisdiction": "NY",
+      "authority": "New York State Senate / Open Legislation",
+      "instrument": "Workers' Compensation Law §220 — Disability and Paid Family Leave",
+      "source_type": "STATE_STATUTE",
+      "url": "https://www.nysenate.gov/legislation/laws/WKC/220",
+      "supports": [
+        "NY-PUBLIC-AGENCY-PROOF-001",
+        "NY-DB-PFL-30DAY-001"
+      ],
+      "review_state": "LINKED_NOT_FULL_TEXT_VALIDATED",
+      "review_interval_days": 90,
+      "notes": "Official current Senate text reviewed (revision 2026-05-29). Subdivision (8)(a) requires State/municipal permits/licenses to be issued only after DB and, after 2021-01-01, PFL coverage is secured. Subdivision (8)(b) applies to government contracts and requires PFL after 2018-01-01. Keep DB/PFL proof separate from WC proof.",
+      "last_link_check_date": "2027-01-01",
+      "last_text_review_date": "2027-01-01",
+      "effective_date": null,
+      "pinpoint_citation": "WCL §220(8)(a)-(b)",
+      "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+      "next_review_due": "2027-04-01",
+      "supersedes": null,
+      "review_events": [
+        {
+          "event_type": "LINK_CHECK",
+          "date": "2027-01-01",
+          "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+          "note": "Opened exact official source URL and confirmed issuing authority."
+        },
+        {
+          "event_type": "TEXT_REVIEW",
+          "date": "2027-01-01",
+          "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+          "note": "Read official statute or agency guidance; AI-assisted research only."
+        }
+      ]
+    },
+    {
+      "id": "NY-WCL-202",
+      "jurisdiction": "NY",
+      "authority": "New York State Senate / Open Legislation",
+      "instrument": "Workers' Compensation Law §202 — covered employer for DB/PFL",
+      "source_type": "STATE_STATUTE",
+      "url": "https://www.nysenate.gov/legislation/laws/WKC/202",
+      "supports": [
+        "NY-DB-PFL-30DAY-001",
+        "NY-CE200-ELIGIBILITY-001"
+      ],
+      "review_state": "LINKED_NOT_FULL_TEXT_VALIDATED",
+      "review_interval_days": 90,
+      "notes": "Official Senate text reviewed. A covered employer has one or more employees on each of at least 30 days in a calendar year; days need not be consecutive. Coverage begins after four weeks following the 30th day, subject to statutory successor/acquisition rules.",
+      "last_link_check_date": "2027-01-01",
+      "last_text_review_date": "2027-01-01",
+      "effective_date": null,
+      "pinpoint_citation": "WCL §202(1)-(5)",
+      "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+      "next_review_due": "2027-04-01",
+      "supersedes": null,
+      "review_events": [
+        {
+          "event_type": "LINK_CHECK",
+          "date": "2027-01-01",
+          "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+          "note": "Opened exact official source URL and confirmed issuing authority."
+        },
+        {
+          "event_type": "TEXT_REVIEW",
+          "date": "2027-01-01",
+          "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+          "note": "Read official statute or agency guidance; AI-assisted research only."
+        }
+      ]
+    },
+    {
+      "id": "NY-WCL-2",
+      "jurisdiction": "NY",
+      "authority": "New York State Senate / Open Legislation",
+      "instrument": "Workers' Compensation Law §2 — definitions, employer and construction employees",
+      "source_type": "STATE_STATUTE",
+      "url": "https://www.nysenate.gov/legislation/laws/WKC/2",
+      "supports": [
+        "NY-CONSTRUCTION-FAIR-PLAY-001"
+      ],
+      "review_state": "LINKED_NOT_FULL_TEXT_VALIDATED",
+      "review_interval_days": 90,
+      "notes": "Official Senate text reviewed. Defines employer/employee and includes construction services for a contractor where the presumption under Labor Law §861-c is not overcome. Construction includes repair, demolition, fabrication and alteration.",
+      "last_link_check_date": "2027-01-01",
+      "last_text_review_date": "2027-01-01",
+      "effective_date": null,
+      "pinpoint_citation": "WCL §2(3)-(5), (13)",
+      "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+      "next_review_due": "2027-04-01",
+      "supersedes": null,
+      "review_events": [
+        {
+          "event_type": "LINK_CHECK",
+          "date": "2027-01-01",
+          "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+          "note": "Opened exact official source URL and confirmed issuing authority."
+        },
+        {
+          "event_type": "TEXT_REVIEW",
+          "date": "2027-01-01",
+          "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+          "note": "Read official statute or agency guidance; AI-assisted research only."
+        }
+      ]
+    },
+    {
+      "id": "NY-LAB-861-C",
+      "jurisdiction": "NY",
+      "authority": "New York State Senate / Open Legislation",
+      "instrument": "Labor Law §861-c — Construction Industry Fair Play Act presumption",
+      "source_type": "STATE_STATUTE",
+      "url": "https://www.nysenate.gov/legislation/laws/LAB/861-C",
+      "supports": [
+        "NY-CONSTRUCTION-FAIR-PLAY-001"
+      ],
+      "review_state": "LINKED_NOT_FULL_TEXT_VALIDATED",
+      "review_interval_days": 90,
+      "notes": "Official Senate text reviewed. A person performing services for a construction contractor is presumed an employee unless the person is a separate business entity under subdivision (2) or meets all three individual independent-contractor criteria. The separate-business-entity route requires all twelve statutory factors.",
+      "last_link_check_date": "2027-01-01",
+      "last_text_review_date": "2027-01-01",
+      "effective_date": null,
+      "pinpoint_citation": "Labor Law §861-c(1)-(2)",
+      "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+      "next_review_due": "2027-04-01",
+      "supersedes": null,
+      "review_events": [
+        {
+          "event_type": "LINK_CHECK",
+          "date": "2027-01-01",
+          "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+          "note": "Opened exact official source URL and confirmed issuing authority."
+        },
+        {
+          "event_type": "TEXT_REVIEW",
+          "date": "2027-01-01",
+          "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+          "note": "Read official statute or agency guidance; AI-assisted research only."
+        }
+      ]
+    },
+    {
+      "id": "NY-WCB-C105",
+      "jurisdiction": "NY",
+      "authority": "New York Workers' Compensation Board",
+      "instrument": "Insurer instructions for C-105.2 / U-26.3",
+      "source_type": "OFFICIAL_AGENCY_GUIDANCE",
+      "url": "https://www.wcb.ny.gov/content/onlineforms/obtainC105.jsp",
+      "supports": [
+        "NY-PUBLIC-AGENCY-PROOF-001"
+      ],
+      "review_state": "LINKED_NOT_FULL_TEXT_VALIDATED",
+      "review_interval_days": 90,
+      "notes": "Official WCB page reviewed. C-105.2 may be issued only by private carriers licensed to write NY WC or their licensed NY agents; brokers are not authorized. NYSIF uses U-26.3. The policy must list NY in Item 3A.",
+      "last_link_check_date": "2027-01-01",
+      "last_text_review_date": "2027-01-01",
+      "effective_date": null,
+      "pinpoint_citation": "C-105.2 issuance overview and eligibility",
+      "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+      "next_review_due": "2027-04-01",
+      "supersedes": null,
+      "review_events": [
+        {
+          "event_type": "LINK_CHECK",
+          "date": "2027-01-01",
+          "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+          "note": "Opened exact official source URL and confirmed issuing authority."
+        },
+        {
+          "event_type": "TEXT_REVIEW",
+          "date": "2027-01-01",
+          "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+          "note": "Read official statute or agency guidance; AI-assisted research only."
+        }
+      ]
+    },
+    {
+      "id": "NY-WCB-DB120",
+      "jurisdiction": "NY",
+      "authority": "New York Workers' Compensation Board",
+      "instrument": "Insurer instructions for DB-120.1 / DB-155",
+      "source_type": "OFFICIAL_AGENCY_GUIDANCE",
+      "url": "https://www.wcb.ny.gov/content/onlineforms/obtainDB120-1.jsp",
+      "supports": [
+        "NY-PUBLIC-AGENCY-PROOF-001"
+      ],
+      "review_state": "LINKED_NOT_FULL_TEXT_VALIDATED",
+      "review_interval_days": 90,
+      "notes": "Official WCB page reviewed. DB-120.1 is issued by an insurer licensed to write NY statutory disability/PFL or its licensed agent with binding authority; brokers are not authorized. Self-insured employers use DB-155, issued only by the WCB Office of Self-Insurance.",
+      "last_link_check_date": "2027-01-01",
+      "last_text_review_date": "2027-01-01",
+      "effective_date": null,
+      "pinpoint_citation": "DB-120.1 and DB-155 issuance overview",
+      "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+      "next_review_due": "2027-04-01",
+      "supersedes": null,
+      "review_events": [
+        {
+          "event_type": "LINK_CHECK",
+          "date": "2027-01-01",
+          "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+          "note": "Opened exact official source URL and confirmed issuing authority."
+        },
+        {
+          "event_type": "TEXT_REVIEW",
+          "date": "2027-01-01",
+          "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+          "note": "Read official statute or agency guidance; AI-assisted research only."
+        }
+      ]
+    },
+    {
+      "id": "NY-WCB-WC-COVERAGE",
+      "jurisdiction": "NY",
+      "authority": "New York Workers' Compensation Board",
+      "instrument": "Workers' Compensation Coverage Requirements",
+      "source_type": "OFFICIAL_AGENCY_GUIDANCE",
+      "url": "https://apps.wcb.ny.gov/content/main/coverage-required-wc.jsp",
+      "supports": [
+        "NY-CONSTRUCTION-FAIR-PLAY-001",
+        "NY-OUT-OF-STATE-3C-001"
+      ],
+      "review_state": "LINKED_NOT_FULL_TEXT_VALIDATED",
+      "review_interval_days": 90,
+      "notes": "Official WCB page reviewed. Virtually all employers with employees need WC; construction workers are presumed employees under the Fair Play Act unless the statutory individual or separate-entity test is met. Out-of-state employers with workers/subcontractors working in NY generally need full NY coverage with NY in Item 3A. 3C is limited to infrequent meetings/travel scenarios.",
+      "last_link_check_date": "2027-01-01",
+      "last_text_review_date": "2027-01-01",
+      "effective_date": null,
+      "pinpoint_citation": "Coverage requirements; for-profit businesses; construction industry; PEO; out-of-state employers",
+      "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+      "next_review_due": "2027-04-01",
+      "supersedes": null,
+      "review_events": [
+        {
+          "event_type": "LINK_CHECK",
+          "date": "2027-01-01",
+          "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+          "note": "Opened exact official source URL and confirmed issuing authority."
+        },
+        {
+          "event_type": "TEXT_REVIEW",
+          "date": "2027-01-01",
+          "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+          "note": "Read official statute or agency guidance; AI-assisted research only."
+        }
+      ]
+    },
+    {
+      "id": "NY-WCB-DB-COVERAGE",
+      "jurisdiction": "NY",
+      "authority": "New York Workers' Compensation Board",
+      "instrument": "Disability and Paid Family Leave Benefits Coverage Requirements",
+      "source_type": "OFFICIAL_AGENCY_GUIDANCE",
+      "url": "https://www.wcb.ny.gov/content/main/coverage-required-db.jsp",
+      "supports": [
+        "NY-DB-PFL-30DAY-001",
+        "NY-CE200-ELIGIBILITY-001"
+      ],
+      "review_state": "LINKED_NOT_FULL_TEXT_VALIDATED",
+      "review_interval_days": 90,
+      "notes": "Official WCB page reviewed. DB/PFL coverage applies after one or more employees are employed on at least 30 days in a calendar year (nonconsecutive), with coverage after four weeks following the 30th day. Construction Fair Play Act presumption applies. CE-200 eligibility threshold needs reconciliation.",
+      "last_link_check_date": "2027-01-01",
+      "last_text_review_date": "2027-01-01",
+      "effective_date": null,
+      "pinpoint_citation": "WCL §202 threshold; out-of-state employers; construction Fair Play Act; business/entity exceptions",
+      "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+      "next_review_due": "2027-04-01",
+      "supersedes": null,
+      "review_events": [
+        {
+          "event_type": "LINK_CHECK",
+          "date": "2027-01-01",
+          "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+          "note": "Opened exact official source URL and confirmed issuing authority."
+        },
+        {
+          "event_type": "TEXT_REVIEW",
+          "date": "2027-01-01",
+          "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+          "note": "Read official statute or agency guidance; AI-assisted research only."
+        }
+      ]
+    },
+    {
+      "id": "NY-WCB-OUT-OF-STATE",
+      "jurisdiction": "NY",
+      "authority": "New York Workers' Compensation Board",
+      "instrument": "Out-of-State Employers coverage guidance",
+      "source_type": "OFFICIAL_AGENCY_GUIDANCE",
+      "url": "https://www.wcb.ny.gov/content/main/Employers/lp_out-of-state-employers.jsp",
+      "supports": [
+        "NY-OUT-OF-STATE-3C-001",
+        "NY-PUBLIC-AGENCY-PROOF-001"
+      ],
+      "review_state": "LINKED_NOT_FULL_TEXT_VALIDATED",
+      "review_interval_days": 90,
+      "notes": "Official WCB page reviewed. Out-of-state employers with employees or subcontractors working in NY generally require full statutory NY WC policy with NY in Item 3A. 3C applies only to infrequent meetings (not more than once per month) or travel through NY without stopping for work; if carrier is not NY-authorized, Form C-105.11 consent/jurisdiction filing is required.",
+      "last_link_check_date": "2027-01-01",
+      "last_text_review_date": "2027-01-01",
+      "effective_date": null,
+      "pinpoint_citation": "3C coverage; Item 3A; Form C-105.11",
+      "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+      "next_review_due": "2027-04-01",
+      "supersedes": null,
+      "review_events": [
+        {
+          "event_type": "LINK_CHECK",
+          "date": "2027-01-01",
+          "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+          "note": "Opened exact official source URL and confirmed issuing authority."
+        },
+        {
+          "event_type": "TEXT_REVIEW",
+          "date": "2027-01-01",
+          "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+          "note": "Read official statute or agency guidance; AI-assisted research only."
+        }
+      ]
+    },
+    {
+      "id": "NY-WCB-FAIR-PLAY",
+      "jurisdiction": "NY",
+      "authority": "New York Workers' Compensation Board",
+      "instrument": "Identifying an Independent Contractor — Construction Industry Fair Play Act",
+      "source_type": "OFFICIAL_AGENCY_GUIDANCE",
+      "url": "https://apps.wcb.ny.gov/content/main/Employers/identifying-independent-contractor.jsp",
+      "supports": [
+        "NY-CONSTRUCTION-FAIR-PLAY-001"
+      ],
+      "review_state": "LINKED_NOT_FULL_TEXT_VALIDATED",
+      "review_interval_days": 90,
+      "notes": "Official WCB guidance reviewed. For construction work, individual must satisfy all three tests; alternatively a separate business entity must satisfy all twelve factors. WCB says the presumption applies to WC, DB and PFL.",
+      "last_link_check_date": "2027-01-01",
+      "last_text_review_date": "2027-01-01",
+      "effective_date": null,
+      "pinpoint_citation": "Construction Industry Fair Play Act; effective for accidents on/after 2010-10-26",
+      "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+      "next_review_due": "2027-04-01",
+      "supersedes": null,
+      "review_events": [
+        {
+          "event_type": "LINK_CHECK",
+          "date": "2027-01-01",
+          "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+          "note": "Opened exact official source URL and confirmed issuing authority."
+        },
+        {
+          "event_type": "TEXT_REVIEW",
+          "date": "2027-01-01",
+          "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+          "note": "Read official statute or agency guidance; AI-assisted research only."
+        }
+      ]
+    },
+    {
+      "id": "NY-WCB-VIOLATIONS",
+      "jurisdiction": "NY",
+      "authority": "New York Workers' Compensation Board",
+      "instrument": "Violations of Workers' Compensation Law — liability, penalties, stop work and debarment",
+      "source_type": "OFFICIAL_AGENCY_GUIDANCE",
+      "url": "https://www.wcb.ny.gov/content/main/Employers/violations-wclaw.jsp",
+      "supports": [
+        "NY-PUBLIC-AGENCY-PROOF-001",
+        "NY-CONSTRUCTION-FAIR-PLAY-001"
+      ],
+      "review_state": "LINKED_NOT_FULL_TEXT_VALIDATED",
+      "review_interval_days": 90,
+      "notes": "Official WCB page reviewed. Penalties include up to $2,000 per 10-day period (subject to statutory payroll cap), criminal penalties by employee count, stop-work orders and debarment after specified convictions, fines/penalties or stop-work orders. Do not equate any lapse automatically with immediate debarment.",
+      "last_link_check_date": "2027-01-01",
+      "last_text_review_date": "2027-01-01",
+      "effective_date": null,
+      "pinpoint_citation": "WCL §§26, 52, 131, 141-a, 141-b; penalty and debarment sections",
+      "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+      "next_review_due": "2027-04-01",
+      "supersedes": null,
+      "review_events": [
+        {
+          "event_type": "LINK_CHECK",
+          "date": "2027-01-01",
+          "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+          "note": "Opened exact official source URL and confirmed issuing authority."
+        },
+        {
+          "event_type": "TEXT_REVIEW",
+          "date": "2027-01-01",
+          "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+          "note": "Read official statute or agency guidance; AI-assisted research only."
+        }
+      ]
+    },
+    {
+      "id": "NY-WCB-2026-BULLETIN",
+      "jurisdiction": "NY",
+      "authority": "New York Workers' Compensation Board",
+      "instrument": "Efficiency Enhancements: Issue 12 — Employer Edition (2026-11-06)",
+      "source_type": "OFFICIAL_AGENCY_GUIDANCE",
+      "url": "https://content.govdelivery.com/accounts/NYWCB/bulletins/430c83d",
+      "supports": [
+        "NY-CE200-ELIGIBILITY-001",
+        "NY-PUBLIC-AGENCY-PROOF-001"
+      ],
+      "review_state": "LINKED_NOT_FULL_TEXT_VALIDATED",
+      "review_interval_days": 90,
+      "notes": "Official WCB bulletin reviewed. It lists four general CE-200 categories (no NY employees; out-of-state all work outside NY; qualifying owner-occupied-homeowner GCs; certain public entities) and says any lapse results in debarment. These broad summaries conflict with the current CE-200 page (two categories) and WCB violations page (specific debarment triggers); do not automate either statement without reconciliation.",
+      "last_link_check_date": "2027-01-01",
+      "last_text_review_date": "2027-01-01",
+      "effective_date": null,
+      "pinpoint_citation": "November 6, 2026 bulletin, CE-200 categories and debarment summary",
+      "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+      "next_review_due": "2027-04-01",
+      "supersedes": null,
+      "review_events": [
+        {
+          "event_type": "LINK_CHECK",
+          "date": "2027-01-01",
+          "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+          "note": "Opened exact official source URL and confirmed issuing authority."
+        },
+        {
+          "event_type": "TEXT_REVIEW",
+          "date": "2027-01-01",
+          "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+          "note": "Read official statute or agency guidance; AI-assisted research only."
+        }
+      ]
     }
   ],
   "excluded_sources": [
@@ -1183,5 +1684,5 @@
     }
   ],
   "last_registry_updated": "2027-01-01",
-  "registry_note": "Registry maintenance date only; not a legal review date. California source review distinguishes current BPC §7125 through 2027 from the future version operative 2028-01-01; D-49 (legacy C-61 subcategory) is not C-49 Tree and Palm; CSLB's SB 291 exemption criteria remain proposals, not law. 13L-50 requires human review under Labor Code §3600.5; reported class codes are not proof of actual payroll classification."
+  "registry_note": "Registry maintenance date only; not a legal review date. New York review separates WCL §§57/220(8) government-issued permit/license/contract requirements from private contract terms; separates WC from DB/PFL; corrects SIG-105.2 form name; and records current WCB conflicts on CE-200 eligibility and debarment summaries. No automated legal decision is enabled."
 }
