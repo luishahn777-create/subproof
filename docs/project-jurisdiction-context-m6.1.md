@@ -1,0 +1,33 @@
+# M6.1 — Project jurisdiction context
+
+**Status:** Implemented in the canonical repository; legal rule activation remains disabled.  
+**Supported project state codes:** TX, FL, CA, NY, NC, GA, IL, OH, PA, WA, NJ, VA.
+
+## What this milestone changes
+
+- Project creation/editing can select any of the twelve state codes above.
+- Shared client schema validation uses the same allowlist.
+- Firebase blueprint project schema uses the same enum.
+- Firestore project and analysis-summary rules accept the same state codes.
+- Emulator tests verify that a researched state such as VA is accepted and an unsupported state such as AZ is rejected.
+- The UI displays an explicit note: project state is location metadata only.
+
+## What this milestone does not change
+
+- Selecting a state does **not** load or apply that state's legal rules.
+- No automatic statutory compliance verdict, insurance coverage determination or legal PASS/FAIL is generated.
+- The legal catalog and source registry remain research-only and human-review-only.
+- No live Firebase rules are deployed by this change.
+- No Cloudflare, R2, billing, customer document storage or production configuration is changed.
+
+## Adding another state later
+
+Update all of these together and test them:
+1. `ALLOWED_STATES` in `js/cloud/schema.js`.
+2. The project state enum in `firebase-blueprint.json`.
+3. Both project and analysis-summary state allowlists in `firestore.rules`.
+4. The state selector in `index.html`.
+5. Unit/schema tests and Firebase emulator tests.
+6. Legal source registry and research catalog only after the state's official sources have been reviewed.
+
+A state appearing in the project selector means only that the application can record that project location. It does not mean SubProof has complete or activated legal rules for that state.

@@ -227,10 +227,17 @@ async function runFirestoreRulesTests() {
     await seedTenant({ extraUsers: [{ uid: 'viewer_1', email: 'viewer@example.test', role: 'viewer' }] });
     const owner = ownerDb();
     await assertSucceeds(setDoc(doc(owner, 'tenants/ws_owner_1/projects/proj_2'), {
-      tenantId: 'ws_owner_1', name: 'Annex', state: 'TX', trade: 'Concrete',
+      tenantId: 'ws_owner_1', name: 'Annex', state: 'VA', trade: 'Concrete',
       valueBand: 'b', tier: 'p', status: 'active', assignedUserIds: ['owner_1'], createdBy: 'owner_1',
       createdAt: serverTimestamp(), updatedAt: serverTimestamp()
     }));
+    await assertFails(setDoc(doc(owner, 'tenants/ws_owner_1/projects/proj_az'), {
+      tenantId: 'ws_owner_1', name: 'Unsupported State', state: 'AZ', trade: 'Concrete',
+      valueBand: 'b', tier: 'p', status: 'active', assignedUserIds: ['owner_1'], createdBy: 'owner_1',
+      createdAt: serverTimestamp(), updatedAt: serverTimestamp()
+    }));
+    const summaryUnsupported = { ...validSummary(), jobSummary: { ...validSummary().jobSummary, state: 'AZ' } };
+    await assertFails(setDoc(doc(owner, 'analysisSummaries/summary_az'), summaryUnsupported));
     const viewer = userDb('viewer_1', 'viewer@example.test');
     await assertFails(getDoc(doc(viewer, 'tenants/ws_owner_1/projects/proj_1')));
     await assertFails(setDoc(doc(viewer, 'tenants/ws_owner_1/projects/proj_3'), {
@@ -288,7 +295,8 @@ async function runFirestoreRulesTests() {
     await assertFails(getDocs(query(collection(member, 'tenants/ws_owner_1/projects'), where('tenantId', '==', 'ws_owner_1'), where('assignedUserIds', 'array-contains', 'owner_1'))));
 
     // Seed summary & report on proj_1 and summary on proj_2
-    await assertSucceeds(setDoc(doc(owner, 'analysisSummaries/sum_scoped'), validSummary()));
+    const summaryVirginia = { ...validSummary(), jobSummary: { ...validSummary().jobSummary, state: 'VA' } };
+    await assertSucceeds(setDoc(doc(owner, 'analysisSummaries/sum_scoped'), summaryVirginia));
     await assertSucceeds(setDoc(doc(owner, 'analysisSummaries/sum_proj2'), { ...validSummary(), projectId: 'proj_2', subId: 'sub_2' }));
     await assertSucceeds(setDoc(doc(owner, 'reportMetadata/rpt_scoped'), validReport()));
 
