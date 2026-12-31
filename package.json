@@ -36,5 +36,16 @@
   },
   "engines": {
     "node": ">=24.12.0"
+  },
+  "overrides": {
+    "firebase-tools": {
+      "glob": "^15.0.20"
+    },
+    "exegesis": {
+      "glob": "^15.0.20"
+    },
+    "archiver-utils": {
+      "glob": "^15.0.20"
+    }
   }
 }
