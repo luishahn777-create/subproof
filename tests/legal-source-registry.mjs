@@ -75,6 +75,7 @@ assert.ok(registry.excluded_sources.some(item => item.topic.includes("Texas anti
 assert.equal(schema.properties.registry_status.const, "RESEARCH_ONLY_NOT_ENABLED");
 assert.equal(schema.properties.sources.items.properties.review_state.const, "LINKED_NOT_FULL_TEXT_VALIDATED");
 assert.ok(registry.sources.filter(source => source.id.startsWith("US-FAR-")).length >= 4);
+assert.ok(registry.sources.filter(source => source.source_type === "SECONDARY_LEGAL_REPRODUCTION").every(source => /secondary/i.test(source.notes)), "Secondary legal reproductions must be clearly labeled and not treated as official primary sources");
 assert.ok(registry.sources.filter(source => source.jurisdiction === "TX" && source.last_text_review_date === "2027-01-01").length >= 2);
 assert.ok(catalog.rules.some(rule => rule.id === "TX-LAB-406096-PUBLIC-CONSTRUCTION-001"));
 assert.ok(catalog.rules.find(rule => rule.id === "TX-INS-CH1811-COI-001").verified_facts.some(fact => fact.includes("§1811.154")));
