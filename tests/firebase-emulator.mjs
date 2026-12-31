@@ -813,7 +813,7 @@ async function runFirestoreRulesTests() {
     assert.equal((await assertSucceeds(listSubs(member1))).size, 1);
     await assertSucceeds(setDoc(doc(member1, 'tenants/ws_owner_1/projects/proj_1/subcontractors/sub_pr17_ok'), makeSub('member_1')));
     await assertSucceeds(updateDoc(doc(member1, 'tenants/ws_owner_1/projects/proj_1/subcontractors/sub_1'), { name: 'Roofing Co Updated', latestVerdict: 'needs_review', updatedAt: serverTimestamp() }));
-    await assertFails(updateDoc(doc(member1, 'tenants/ws_owner_1/projects/proj_1/subcontractors/sub_1'), { createdBy: 'owner_1', updatedAt: serverTimestamp() }));
+    await assertFails(updateDoc(doc(member1, 'tenants/ws_owner_1/projects/proj_1/subcontractors/sub_1'), { createdBy: 'member_1', updatedAt: serverTimestamp() }));
     await assertFails(updateDoc(doc(member1, 'tenants/ws_owner_1/projects/proj_1/subcontractors/sub_1'), { projectId: 'proj_2', updatedAt: serverTimestamp() }));
     await assertFails(setDoc(doc(member1, 'tenants/ws_owner_1/projects/proj_2/subcontractors/sub_pr17_p2'), makeSub('member_1', 'proj_2')));
     await assertFails(updateDoc(doc(member1, 'tenants/ws_owner_1/projects/proj_2/subcontractors/sub_2'), { name: 'Blocked P2', updatedAt: serverTimestamp() }));
