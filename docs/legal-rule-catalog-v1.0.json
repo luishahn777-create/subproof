@@ -1,6 +1,6 @@
 {
   "title": "SubProof U.S. Construction Insurance Rule Research Catalog",
-  "version": "1.0.5-research",
+  "version": "1.0.6-research",
   "catalog_status": "RESEARCH_ONLY_NOT_ENABLED",
   "last_reviewed": "2027-01-01",
   "safety_policy": {
@@ -293,26 +293,45 @@
       "id": "NC-WC-9719-CERTIFICATE-001",
       "jurisdiction": "NC",
       "status": "CONFIRMED",
-      "legal_classification": "STATE_LAW",
-      "applicability": "Principal, intermediate or subcontractor subletting work to a subcontractor under N.C. Gen. Stat. §97-19.",
+      "legal_classification": "STATE_STATUTE_AND_ADMINISTRATIVE_RULE",
+      "applicability": "Any principal contractor, intermediate contractor or subcontractor that sublets work to another subcontractor under N.C. Gen. Stat. §97-19, including downstream subcontracting chains.",
       "verified_facts": [
-        "The statute requires, before subletting the contract, a certificate issued by a workers' compensation insurance carrier, or for a self-insured subcontractor a certificate of compliance issued by the Department of Insurance.",
-        "The certificate must state that the subcontractor has complied with §97-93 for a specified term.",
-        "Obtaining the certificate before subletting protects the upstream contractor from the statutory liability described in §97-19 within the term specified by the certificate."
+        "N.C. Gen. Stat. §97-19 requires the upstream contractor to obtain from the subcontractor, or from the Industrial Commission, a certificate issued by a workers' compensation insurance carrier, or a certificate of compliance issued by the Department of Insurance to a self-insured subcontractor.",
+        "The certificate must state that the subcontractor has complied with G.S. 97-93 for a specified term. The statute does not prescribe a fixed 30-, 60- or 90-day certificate validity period; the protection applies only within the term specified by the certificate.",
+        "The certificate must be obtained at any time before subletting the contract. A promise in the subcontract to provide a certificate is not enough; the contractor must actually obtain it.",
+        "11 NCAC 23A .0301(f) clarifies that the §97-19 certificate of insurance may be issued by the insurance agent who procured the WC insurance on behalf of the subcontractor; the alternative for a self-insured subcontractor is a certificate of compliance issued by the Department of Insurance.",
+        "If the subcontractor knows that its policy has lapsed, been cancelled, not renewed, or that it no longer qualifies as self-insured, it must notify every contractor to whom it provided a certificate within 24 hours.",
+        "The statutory liability can extend through a subcontractor chain to employees of a sub-subcontractor where the upstream contractor failed to obtain the required certificate (Robertson v. Hagood Homes, Inc., 160 N.C. App. 137 (2003)).",
+        "A certificate for one separate and distinct contract does not automatically cover later separate contracts. One certificate may cover multiple houses/projects only where they are part of the same contract and the specified term covers the work (Robertson v. Hagood Homes).",
+        "Section 97-19 imposes upstream liability irrespective of whether the subcontractor regularly employs fewer than three employees, if an employee of that subcontractor is injured in the course of the subcontracted work and the statutory safe harbor is not met.",
+        "Section 97-19 provides additional safe harbors: no upstream liability if the subcontractor had a §97-93-compliant WC policy in effect on the injury date even if the certificate was not timely obtained; or if the policy expired/cancelled before injury but the contractor obtained the certificate before subletting and was unaware of the expiry/cancellation.",
+        "A generic ACORD certificate is not automatically sufficient or automatically invalid. It must be issued by the carrier or the insurance agent who procured the policy (or be the DOI self-insurance compliance certificate), state compliance with §97-93, identify the subcontractor and specify the term. The statute does not categorically prohibit ACORD by form number."
       ],
-      "validation": "Verify statutory issuer, compliance statement, specified term and that the certificate was obtained before subletting. An ordinary ACORD 25 is not presumed to satisfy §97-19.",
+      "validation": "Before any work is sublet, obtain and retain the actual certificate. Verify legal subcontractor identity, issuer (carrier or procuring agent; DOI for self-insured), explicit §97-93 compliance statement, specified term, and the subcontract date. Match the certificate to each separate contract. Re-verify policy status for the injury/work period; the NCIC online search is not proof and may lag 30 days. Human review is required for self-insurance, group funds, ACORD form sufficiency and contract scope.",
       "required_evidence": [
-        "Carrier-issued §97-19 certificate, or DOI certificate of compliance for a self-insured subcontractor",
-        "Subcontract award/execution date",
-        "Specified certificate term"
+        "Carrier-issued certificate of WC insurance, or certificate issued by the insurance agent who procured the subcontractor's policy under 11 NCAC 23A .0301(f).",
+        "For self-insured subcontractor: Department of Insurance certificate of compliance; do not substitute a generic NCIC search result.",
+        "The certificate must state that the subcontractor has complied with G.S. 97-93 for a specified term.",
+        "Subcontractor legal name and entity identity matching the subcontract and certificate.",
+        "Subcontract award/subletting date and the certificate receipt timestamp, proving actual receipt before subletting.",
+        "Specified certificate term and policy effective/expiration dates covering the work period.",
+        "For each distinct subcontract, a certificate matched to that contract; one certificate may cover multiple jobs only if they form one contract and the specified term covers them.",
+        "If self-insurance or group self-insurance is claimed, current DOI license/certificate and any required group fund membership evidence.",
+        "Any notice of lapse, cancellation, nonrenewal or loss of self-insured status; subcontractor's 24-hour notice to every contractor previously given a certificate."
       ],
       "human_review_required": true,
       "official_sources": [
-        "https://www.ncleg.gov/enactedlegislation/statutes/html/bysection/chapter_97/gs_97-19.html"
+        "https://www3.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_97/GS_97-19.html",
+        "https://reports.oah.state.nc.us/ncac/title%2011%20-%20insurance/chapter%2023%20-%20industrial%20commission/subchapter%20a/11%20ncac%2023a%20.0301.pdf",
+        "https://documents.ic.nc.gov/ncic/pages/court/987932.htm",
+        "https://www3.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_97/GS_97-93.html"
       ],
       "limitations": [
-        "Do not substitute site-entry date for the statute's before-subletting timing.",
-        "Do not use a generic COI as statutory proof without authoritative confirmation."
+        "The statute requires a specified term but does not set a standard number of days. Never invent a 30-day certificate expiry.",
+        "The agent must be the agent who procured the insurance under 11 NCAC 23A .0301(f); do not accept any broker-issued document without confirming the procuring-agent condition.",
+        "The statute's under-three-employee clause creates potential upstream liability; a subcontractor's small headcount is not a safe harbor for the principal contractor.",
+        "The NCIC online insurance search is not proof and may not reflect changes reported within the last 30 days.",
+        "The March 1, 2027 readoption of 11 NCAC 23A .0301 is proposed as of 2027-01-01; current rule remains operative until a final effective rule is confirmed."
       ]
     },
     {
@@ -538,6 +557,62 @@
       ],
       "limitations": [
         "Not applicable to construction-site work or other substantive work performed in New York."
+      ]
+    },
+    {
+      "id": "NC-WC-THREE-EMPLOYEE-001",
+      "jurisdiction": "NC",
+      "status": "CONFIRMED",
+      "legal_classification": "STATE_STATUTE",
+      "applicability": "Private employers in North Carolina under the Workers' Compensation Act, including construction businesses.",
+      "verified_facts": [
+        "N.C. Gen. Stat. §97-2(1) generally brings private employment within the Act when three or more employees are regularly employed in the same business or establishment; specified exceptions apply, including radiation work with one or more employees.",
+        "N.C. Gen. Stat. §97-13(b) generally excludes an employer regularly employing fewer than three employees in the same business within North Carolina, subject to statutory exceptions. An employer that voluntarily purchases WC insurance is presumed to have accepted the Act during the policy term.",
+        "Executive officers of corporations are generally employees and count toward the threshold unless specifically excluded from the insurance contract as permitted by §97-2.",
+        "Sole proprietors, partners and LLC members are not automatically counted as employees but may elect to be included if actively engaged in the business and the insurer is notified.",
+        "The three-employee threshold does not limit the separate upstream liability under §97-19; that liability expressly applies irrespective of whether the subcontractor regularly has fewer than three employees."
+      ],
+      "validation": "Determine actual employee count and status in the same business within NC, corporate officer exclusions, and any statutory exceptions. Do not apply the three-employee threshold to §97-19 upstream certificate liability.",
+      "required_evidence": [
+        "Payroll/employee roster",
+        "Corporate officer list and any policy exclusions",
+        "Sole proprietor/partner/LLC member elections",
+        "Work location and business entity information"
+      ],
+      "human_review_required": true,
+      "official_sources": [
+        "https://www3.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_97/GS_97-2.html",
+        "https://www3.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_97/GS_97-13.html",
+        "https://www.ic.nc.gov/workers-compensation-claims/bulletin"
+      ],
+      "limitations": [
+        "Employee status and whether persons are regularly employed in the same business require factual review."
+      ]
+    },
+    {
+      "id": "NC-WC-COVERAGE-SEARCH-001",
+      "jurisdiction": "NC",
+      "status": "CONFIRMED",
+      "legal_classification": "OFFICIAL_AGENCY_GUIDANCE",
+      "applicability": "Use of the North Carolina Industrial Commission Insurance Coverage Search System to check WC policy information.",
+      "verified_facts": [
+        "The NCIC Insurance Coverage Search System displays employer/carrier details, policy number, effective dates, cancellation dates and reinstatement dates.",
+        "NCIC expressly states that database information is not proof, evidence or verification of WC insurance.",
+        "The database may not reflect cancellations or reinstatements not yet reported or reported within the last 30 days; users must verify coverage with the employer and/or insurer."
+      ],
+      "validation": "Use the database only as a secondary cross-check. Obtain the actual carrier/procuring-agent certificate or DOI self-insurance certificate and verify current policy status directly.",
+      "required_evidence": [
+        "Actual certificate of insurance or DOI self-insurance compliance certificate",
+        "Policy schedule and effective dates",
+        "Direct carrier/employer confirmation when database status is unclear"
+      ],
+      "human_review_required": true,
+      "official_sources": [
+        "https://documents.ic.nc.gov/database.html",
+        "https://ccms.ic.nc.gov/insurancecoverage/inscov/inscoverageDisclaimer"
+      ],
+      "limitations": [
+        "A search result, even if it shows an active policy, is not legal proof of insurance."
       ]
     }
   ],
