@@ -1,6 +1,6 @@
 {
   "title": "SubProof official legal source registry",
-  "version": "2.0.0-research",
+  "version": "2.0.1-research",
   "registry_status": "RESEARCH_ONLY_NOT_ENABLED",
   "review_policy": {
     "default_review_interval_days": 90,
@@ -3765,7 +3765,7 @@
       "url": "https://www.tn.gov/workforce/injuries-at-work/employers/employers/wc-exemption-registry/exemption-registry-forms-and-faqs.html",
       "supports": [
         "TN-WC-EXEMPTION-REGISTRY-001",
-        "TN-WC-CONSTRUCTION-COVERAGE-001"
+        "TN-WC-COVERAGE-REQUIREMENTS-001"
       ],
       "review_state": "LINKED_NOT_FULL_TEXT_VALIDATED",
       "review_interval_days": 90,
@@ -3908,7 +3908,7 @@
       "source_type": "OFFICIAL_LEGISLATIVE_RECORD",
       "url": "https://wapp.capitol.tn.gov/apps/BillInfo/Default?BillNumber=SB3591&ga=106",
       "supports": [
-        "TN-WC-CONSTRUCTION-COVERAGE-001",
+        "TN-WC-COVERAGE-REQUIREMENTS-001",
         "TN-WC-EXEMPTION-REGISTRY-001",
         "TN-WC-STATUTORY-EMPLOYER-001",
         "TN-WC-COI-REQUIREMENT-001"
@@ -3946,7 +3946,7 @@
       "source_type": "STATE_STATUTE",
       "url": "https://www.capitol.tn.gov/Bills/107/Acts/Chapter_0422.pdf",
       "supports": [
-        "TN-WC-CONSTRUCTION-COVERAGE-001",
+        "TN-WC-COVERAGE-REQUIREMENTS-001",
         "TN-WC-EXEMPTION-REGISTRY-001"
       ],
       "review_state": "LINKED_NOT_FULL_TEXT_VALIDATED",
@@ -4160,7 +4160,7 @@
       "source_type": "SECONDARY_LEGAL_REPRODUCTION",
       "url": "https://law.justia.com/codes/tennessee/title-50/chapter-6/part-9/section-50-6-902/",
       "supports": [
-        "TN-WC-CONSTRUCTION-COVERAGE-001",
+        "TN-WC-COVERAGE-REQUIREMENTS-001",
         "TN-WC-I15-001",
         "TN-WC-EXEMPTION-REGISTRY-001"
       ],
