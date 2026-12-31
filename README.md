@@ -1,4 +1,4 @@
-# SubProof — implementation status (M1–M6.1 project jurisdiction context)
+# SubProof — implementation status (M1–M6.2 nationwide project location metadata)
 
 SubProof is a browser-based assistant for reviewing subcontractor Certificates of Insurance (ACORD 25) against configurable project requirements. It is an informational workflow tool, not legal advice and not a determination that an insurer will provide coverage.
 
@@ -37,11 +37,11 @@ SubProof is a browser-based assistant for reviewing subcontractor Certificates o
 - No cloud storage provider has been selected or connected. No upload endpoint, bucket, storage SDK, service credential, or production configuration has been added.
 - Until a provider and server-side authorization implementation are reviewed and tested, original PDFs must remain browser-local.
 
-### M6.1 — Project jurisdiction context (12 researched states)
-- Project state selection, shared schema validation, Firestore rules and the Firebase blueprint now support TX, FL, CA, NY, NC, GA, IL, OH, PA, WA, NJ and VA.
-- State is project metadata only. Selecting a state does not apply legal rules or generate a state-specific compliance decision; the legal catalog remains research-only and human-review-only.
+### M6.2 — Nationwide project location metadata (50 states + DC)
+- Project state selection, shared schema validation, Firestore rules and the Firebase blueprint support all 50 U.S. states plus the District of Columbia.
+- State is project metadata only. Selecting a state does not apply legal rules or generate a state-specific compliance decision. The legal research catalog currently covers 12 states and remains research-only and human-review-only.
 - The Firestore rules in this repository are source code only and have not been deployed to the live Firebase project.
-- Scope and future update checklist: [M6.1 project jurisdiction context](docs/project-jurisdiction-context-m6.1.md).
+- Scope and future update checklist: [M6.2 nationwide project location metadata](docs/project-jurisdiction-context-m6.2.md).
 
 ## Build and deploy
 
