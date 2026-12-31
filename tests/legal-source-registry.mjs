@@ -32,7 +32,8 @@ const reviewedOhioIds = new Set(["OH-ORC-4123-01", "OH-ORC-4123-35", "OH-ORC-412
 const reviewedPennsylvaniaIds = new Set(["PA-WCA-302", "PA-WCA-3042", "PA-WCA-305", "PA-DLI-EMPLOYER-INFO", "PA-DLI-EXCLUSIONS", "PA-DLI-EMPLOYEE-CLASSIFICATION", "PA-ACT72-2010", "PA-DLI-ACT72", "PA-DLI-ACT72-REPORT-2026", "PA-DLI-COVERAGE-SEARCH", "PA-DLI-SWIF-OBTAIN", "PA-DLI-SWIF-FAQ", "PA-DLI-COI-NOTICE-2009-02"]);
 const reviewedWashingtonIds = new Set(["WA-RCW-51-12-070","WA-RCW-51-08-070","WA-RCW-51-08-180","WA-RCW-51-08-181","WA-RCW-51-08-195","WA-RCW-51-12-020","WA-RCW-51-14-010","WA-RCW-51-14-020","WA-WAC-296-17-31004","WA-LNI-VERIFY","WA-LNI-TRACKING","WA-RCW-51-12-120","WA-RCW-18-27-030","WA-RCW-18-27-010","WA-RCW-18-27-020","WA-RCW-18-106-010","WA-RCW-18-106-400","WA-RCW-19-28-006","WA-RCW-19-28-041","WA-RCW-18-27-050"]);
 const reviewedNewJerseyIds = new Set(["NJ-DOL-EMPLOYER-REQ","NJ-DOL-WC-LAW-2023","NJ-DOL-EMPLOYER-GUIDE","NJ-DOL-EMPLOYER-FAQ","NJ-CRIB-POC","NJ-CRIB-FORM16","NJ-DOBI-FORM290"]);
-const linkOnlyRuleIds = new Set(["FL-RULE-69L-6-032", "FL-RULE-69L-6-032-TEXT", "FL-RULE-69L-6-019", "FL-RULE-69L-6-021", "NJ-SECONDARY-34-15-79-2025"]);
+const linkOnlyRuleIds = new Set(["FL-RULE-69L-6-032", "FL-RULE-69L-6-032-TEXT", "FL-RULE-69L-6-019", "FL-RULE-69L-6-021"]);
+const secondaryOnlyIds = new Set(["NJ-SECONDARY-34-15-79-2025"]);
 for (const source of registry.sources) {
   const url = new URL(source.url);
   assert.equal(url.protocol, "https:");
@@ -68,6 +69,14 @@ for (const source of registry.sources) {
     assert.equal(source.next_review_due, null);
     assert.deepEqual(source.review_events.map(event => event.event_type), ["LINK_CHECK"]);
     assert.match(source.notes, /operative (?:text|subsections)/i, "Explain that the official page did not expose operative rule text");
+  } else if (secondaryOnlyIds.has(source.id)) {
+    assert.equal(source.last_link_check_date, "2027-01-01");
+    assert.equal(source.last_text_review_date, null, "A secondary reproduction is not primary-source text validation");
+    assert.equal(source.reviewer, null);
+    assert.equal(source.next_review_due, null);
+    assert.deepEqual(source.review_events.map(event => event.event_type), ["LINK_CHECK"]);
+    assert.match(source.notes, /secondary/i);
+    assert.match(source.notes, /operative text/i);
   } else {
     assert.equal(source.last_link_check_date, null, "Do not claim a link check that has not been performed");
     assert.equal(source.last_text_review_date, null, "Do not claim full-text review that has not been performed");
