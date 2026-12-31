@@ -21,15 +21,28 @@
       ],
       "review_state": "LINKED_NOT_FULL_TEXT_VALIDATED",
       "review_interval_days": 90,
-      "notes": "Read with 28.307-2 and actual contract terms.",
-      "last_link_check_date": null,
-      "last_text_review_date": null,
-      "effective_date": null,
-      "pinpoint_citation": null,
-      "reviewer": null,
-      "next_review_due": null,
+      "notes": "Official current text reviewed. FAR 28.307 states that cost-reimbursement contracts, and subcontracts only when prime-contract terms are extended to them, ordinarily require the insurance types and minimums in 28.307-2. Not a universal fixed-price construction rule.",
+      "last_link_check_date": "2027-01-01",
+      "last_text_review_date": "2027-01-01",
+      "effective_date": "2026-03-13",
+      "pinpoint_citation": "FAR 28.307, sentence 1",
+      "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+      "next_review_due": "2027-04-01",
       "supersedes": null,
-      "review_events": []
+      "review_events": [
+        {
+          "event_type": "LINK_CHECK",
+          "date": "2027-01-01",
+          "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+          "note": "Opened the exact official Acquisition.gov URL; issuing authority and canonical page confirmed."
+        },
+        {
+          "event_type": "TEXT_REVIEW",
+          "date": "2027-01-01",
+          "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+          "note": "Read the operative official text and recorded the pinpoint citation; interpretation remains subject to qualified human legal review."
+        }
+      ]
     },
     {
       "id": "US-FAR-28-307-2",
@@ -43,15 +56,28 @@
       ],
       "review_state": "LINKED_NOT_FULL_TEXT_VALIDATED",
       "review_interval_days": 90,
-      "notes": "Do not infer CSL equivalence absent express authority.",
-      "last_link_check_date": null,
-      "last_text_review_date": null,
-      "effective_date": null,
-      "pinpoint_citation": null,
-      "reviewer": null,
-      "next_review_due": null,
+      "notes": "Official current text reviewed. Includes statutory WC compliance; EL at least $100,000 subject to monopolistic-fund exception; CGL bodily injury $500,000 per occurrence; auto coverage for all autos used with U.S. split limits $200,000/person BI, $500,000/occurrence BI, $20,000/occurrence PD. Property damage CGL only in agency-determined special circumstances. No $500,000 CSL equivalence stated.",
+      "last_link_check_date": "2027-01-01",
+      "last_text_review_date": "2027-01-01",
+      "effective_date": "2026-03-13",
+      "pinpoint_citation": "FAR 28.307-2(a)-(c)",
+      "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+      "next_review_due": "2027-04-01",
       "supersedes": null,
-      "review_events": []
+      "review_events": [
+        {
+          "event_type": "LINK_CHECK",
+          "date": "2027-01-01",
+          "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+          "note": "Opened the exact official Acquisition.gov URL; issuing authority and canonical page confirmed."
+        },
+        {
+          "event_type": "TEXT_REVIEW",
+          "date": "2027-01-01",
+          "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+          "note": "Read the operative official text and recorded the pinpoint citation; interpretation remains subject to qualified human legal review."
+        }
+      ]
     },
     {
       "id": "US-FAR-28-310",
@@ -65,15 +91,28 @@
       ],
       "review_state": "LINKED_NOT_FULL_TEXT_VALIDATED",
       "review_interval_days": 90,
-      "notes": "Determines prescription/scope for FAR 52.228-5.",
-      "last_link_check_date": null,
-      "last_text_review_date": null,
-      "effective_date": null,
-      "pinpoint_citation": null,
-      "reviewer": null,
-      "next_review_due": null,
+      "notes": "Official current text reviewed. For contemplated fixed-price contracts above the simplified acquisition threshold requiring work on a Government installation, clause 52.228-5 is prescribed, subject to the small-amount-of-work and all-work-outside-U.S./outlying-areas exceptions; CO may still insert it if in Government interest.",
+      "last_link_check_date": "2027-01-01",
+      "last_text_review_date": "2027-01-01",
+      "effective_date": "2026-03-13",
+      "pinpoint_citation": "FAR 28.310(a)-(b)",
+      "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+      "next_review_due": "2027-04-01",
       "supersedes": null,
-      "review_events": []
+      "review_events": [
+        {
+          "event_type": "LINK_CHECK",
+          "date": "2027-01-01",
+          "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+          "note": "Opened the exact official Acquisition.gov URL; issuing authority and canonical page confirmed."
+        },
+        {
+          "event_type": "TEXT_REVIEW",
+          "date": "2027-01-01",
+          "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+          "note": "Read the operative official text and recorded the pinpoint citation; interpretation remains subject to qualified human legal review."
+        }
+      ]
     },
     {
       "id": "US-FAR-52-228-5",
@@ -87,15 +126,28 @@
       ],
       "review_state": "LINKED_NOT_FULL_TEXT_VALIDATED",
       "review_interval_days": 90,
-      "notes": "Check actual prime clause and required subcontract flow-down.",
-      "last_link_check_date": null,
-      "last_text_review_date": null,
+      "notes": "Official current clause text reviewed; clause edition shown as Jan 1997. Requires insurance stated in contract schedule/elsewhere throughout performance; written notice to CO before work; cancellation/material-change endorsement with notice period at least the longer of applicable state-law period or 30 days; flow-down of clause substance only to subcontracts requiring work on a Government installation; retain subcontract proof and provide to CO on request. Current FAR page displays FAC 2026-01 effective 2026-03-13; that FAC date is not the clause's Jan 1997 edition date.",
+      "last_link_check_date": "2027-01-01",
+      "last_text_review_date": "2027-01-01",
       "effective_date": null,
-      "pinpoint_citation": null,
-      "reviewer": null,
-      "next_review_due": null,
+      "pinpoint_citation": "FAR 52.228-5(a)-(c); clause edition Jan 1997",
+      "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+      "next_review_due": "2027-04-01",
       "supersedes": null,
-      "review_events": []
+      "review_events": [
+        {
+          "event_type": "LINK_CHECK",
+          "date": "2027-01-01",
+          "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+          "note": "Opened the exact official Acquisition.gov URL; issuing authority and canonical page confirmed."
+        },
+        {
+          "event_type": "TEXT_REVIEW",
+          "date": "2027-01-01",
+          "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+          "note": "Read the operative official text and recorded the pinpoint citation; interpretation remains subject to qualified human legal review."
+        }
+      ]
     },
     {
       "id": "TX-INS-CH1811",
