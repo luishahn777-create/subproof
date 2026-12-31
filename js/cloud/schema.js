@@ -17,7 +17,7 @@ export const MAX_COUNT = 500;
 
 export const ALLOWED_ROLES = Object.freeze(['owner', 'member', 'viewer']);
 export const ASSIGNABLE_MEMBER_ROLES = Object.freeze(['member', 'viewer']);
-export const ALLOWED_STATES = Object.freeze(['TX', 'FL', 'CA', 'NY', 'NC', 'GA', 'IL', 'OH', 'PA', 'WA', 'NJ', 'VA']);
+export const ALLOWED_STATES = Object.freeze(['AL', 'AK', 'AZ', 'AR', 'CA', 'CO', 'CT', 'DE', 'DC', 'FL', 'GA', 'HI', 'ID', 'IL', 'IN', 'IA', 'KS', 'KY', 'LA', 'ME', 'MD', 'MA', 'MI', 'MN', 'MS', 'MO', 'MT', 'NE', 'NV', 'NH', 'NJ', 'NM', 'NY', 'NC', 'ND', 'OH', 'OK', 'OR', 'PA', 'RI', 'SC', 'SD', 'TN', 'TX', 'UT', 'VT', 'VA', 'WA', 'WV', 'WI', 'WY']);
 export const ALLOWED_VALUE_BANDS = Object.freeze(['a', 'b', 'c', 'd']);
 export const ALLOWED_TIERS = Object.freeze(['p', 's']);
 export const ALLOWED_PROJECT_STATUSES = Object.freeze(['active', 'archived']);

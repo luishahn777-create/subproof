@@ -178,8 +178,8 @@ await test('M3 project selection: restores all saved job settings from the selec
   assert.equal(getProjectJobSettings(null), null);
 });
 
-await test('M6.1 project jurisdiction context supports the twelve researched states without activating legal rules', () => {
-  const expectedStates = ["TX","FL","CA","NY","NC","GA","IL","OH","PA","WA","NJ","VA"];
+await test('M6.2 project location metadata supports all 50 states and DC while legal research remains limited', () => {
+  const expectedStates = ["AL","AK","AZ","AR","CA","CO","CT","DE","DC","FL","GA","HI","ID","IL","IN","IA","KS","KY","LA","ME","MD","MA","MI","MN","MS","MO","MT","NE","NV","NH","NJ","NM","NY","NC","ND","OH","OK","OR","PA","RI","SC","SD","TN","TX","UT","VT","VA","WA","WV","WI","WY"];
   assert.deepEqual(ALLOWED_STATES, expectedStates);
   for (const state of expectedStates) {
     const project = buildProjectPayload({
@@ -189,7 +189,7 @@ await test('M6.1 project jurisdiction context supports the twelve researched sta
     assert.equal(project.state, state);
   }
   assert.throws(() => buildProjectPayload({
-    tenantId: 'ws_u1', name: 'Unsupported State', state: 'AZ', trade: 'Roofing',
+    tenantId: 'ws_u1', name: 'Unsupported State', state: 'XX', trade: 'Roofing',
     valueBand: 'b', tier: 'p', createdBy: 'u1', createdAt: TS, updatedAt: TS
   }), /Invalid state/);
   assert.deepEqual(getProjectJobSettings({
