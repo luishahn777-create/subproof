@@ -35,7 +35,7 @@ Cloudflare Pages Git integration settings:
 - Framework preset: `None`.
 - Build command: `npm install --omit=dev && npm run build:static`.
 - Build output directory: `dist`.
-- Set the build environment variable `NODE_VERSION` to `20`.
+- Set the build environment variable `NODE_VERSION` to `24`.
 
 The pull request CI also runs `npm run test:static-build` and uploads the generated `dist/` directory as the `cloudflare-pages-dist` artifact. This validates the build output; it does not deploy the site or connect a Cloudflare account.
 
