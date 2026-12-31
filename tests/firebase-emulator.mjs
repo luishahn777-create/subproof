@@ -513,12 +513,6 @@ async function runFirestoreRulesTests() {
   });
 }
 
-try {
-  const rules = await readFile(new URL('../firestore.rules', import.meta.url), 'utf8');
-  env = await initializeTestEnvironment({
-    projectId: PROJECT_ID,
-    firestore: { host: FIRESTORE_HOST.split(':')[0], port: Number(FIRESTORE_HOST.split(':')[1]), rules }
-  });
   await test('reportMetadata rejects cross-tenant summaryId linkage even for dual-tenant members', async () => {
     await env.clearFirestore();
     await seedTenant({
