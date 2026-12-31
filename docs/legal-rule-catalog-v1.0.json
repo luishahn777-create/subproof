@@ -1,6 +1,6 @@
 {
   "title": "SubProof U.S. Construction Insurance Rule Research Catalog",
-  "version": "1.1.2-research",
+  "version": "1.1.3-research",
   "catalog_status": "RESEARCH_ONLY_NOT_ENABLED",
   "last_reviewed": "2027-01-01",
   "safety_policy": {
@@ -1690,6 +1690,184 @@
         "Subsection (4) is a separate injury-triggered rule for employers not subject to subsection (3); do not apply it as a blanket construction-contractor exemption.",
         "The 30-day temporary/incidental rule in subsections (8)-(9) concerns Washington employers' work outside Washington, not out-of-state subcontractors entering Washington.",
         "No automated legal PASS/FAIL or cross-state reciprocity conclusion is authorized."
+      ]
+    },
+    {
+      "id": "NJ-WC-EMPLOYER-COVERAGE-001",
+      "jurisdiction": "NJ",
+      "status": "CONFIRMED",
+      "legal_classification": "STATE_STATUTE_AND_AGENCY_GUIDANCE",
+      "applicability": "New Jersey employers not covered by federal workers' compensation programs, subject to statutory entity-specific owner exclusions and governmental-employer treatment.",
+      "verified_facts": [
+        "Official NJ DOL guidance says New Jersey employers not covered by federal programs must maintain workers' compensation coverage or receive approval for self-insurance.",
+        "The NJ DOL identifies entity-specific thresholds: a corporation must insure when one or more individuals, including corporate officers, perform services for prior, current or anticipated financial consideration; a partnership or LLC must insure when one or more individuals other than partners/members perform services for such consideration; a sole proprietorship must insure when one or more individuals other than the principal owner perform services for such consideration.",
+        "The DOL guidance says financial consideration includes cash and noncash remuneration such as products, services, shares/options, meals or lodging; it identifies no minimum payroll threshold for these entity categories.",
+        "Government agencies must provide workers' compensation benefits to employees but are not required to purchase insurance or obtain self-insurance approval; the DOL says they may use an insurance policy, pool or separate appropriation.",
+        "N.J.S.A. 34:15-71 and -72 require employers subject to the relevant compensation articles to make sufficient provision for complete payment of obligations to injured employees or dependents.",
+        "N.J.S.A. 34:15-78 requires an employer not operating under §34:15-77 to insure its liability with a stock company or mutual association authorized to write workers' compensation/employers' liability insurance in New Jersey. The insurer files the policy and endorsements with the Commissioner.",
+        "N.J.S.A. 34:15-77 permits an employer to apply to carry its own liability; the Commissioner must be satisfied as to financial ability and permanence of the business and issues a written order. Security may be required and the order may be revoked if ability to pay ceases.",
+        "Official DOBI Form 290 states that an application by one applicant does not cover its subsidiary corporations; each corporation seeking self-insured status must file its own application. An application is not the written approval order.",
+        "The DOL's entity summary is agency guidance; entity ownership, officer, partner/member and employee status must be determined from the actual facts and current law."
+      ],
+      "validation": "Identify entity type, all individuals performing services, financial consideration, owner/partner/member/officer status and any federal-program exclusion. Verify either a current policy issued by an insurer authorized in New Jersey or the Commissioner's current written self-insurance order naming the exact legal entity. Human review is required for entity/owner exclusions and governmental/federal coverage.",
+      "required_evidence": [
+        "Exact legal entity name, entity type, FEIN, address and business registration.",
+        "List of all individuals performing services and whether they receive prior/current/anticipated financial or noncash consideration.",
+        "For insured employer: policy declarations and insurer identity/authorization, policy number, effective/expiration dates and relevant endorsements.",
+        "For self-insured employer: current written order from the Commissioner under N.J.S.A. 34:15-77, not merely Form 290 or an application receipt.",
+        "For parent/subsidiary structures: separate approval/order for each corporation seeking self-insured status.",
+        "For a claimed federal or governmental exclusion: documentation of the applicable employer status and coverage arrangement."
+      ],
+      "human_review_required": true,
+      "official_sources": [
+        "https://nj.gov/labor/workerscompensation/employer-requirements/index.shtml",
+        "https://www.nj.gov/labor/workerscompensation/assets/PDFs/wc_law.pdf",
+        "https://www.nj.gov/dobi/division_insurance/pdfs/siwcappform290.pdf",
+        "https://www.nj.gov/labor/workerscompensation/get-support/faqs/employer-carrier-faqs.shtml"
+      ],
+      "limitations": [
+        "The entity-specific threshold is sourced from NJ DOL guidance; it is not a universal one-employee rule independent of entity type.",
+        "The DOL law compilation is revised March 16, 2023 and its foreword warns that the Revised Statutes and annual Pamphlet Laws are the official text; verify amendments before legal activation.",
+        "A self-insurance application or Form 290 does not prove approval. Require the current written order and match the exact legal entity.",
+        "The owner's exclusion for a sole proprietorship or partner/member does not exempt other employees.",
+        "No legal rule is activated; no automated coverage guarantee is authorized."
+      ]
+    },
+    {
+      "id": "NJ-WC-PRIME-CONTRACTOR-UNINSURED-SUBCONTRACTOR-001",
+      "jurisdiction": "NJ",
+      "status": "CONFIRMED",
+      "legal_classification": "STATE_STATUTE",
+      "applicability": "A contractor placing work with a subcontractor where the subcontractor fails to carry workers' compensation insurance required by the New Jersey Workers' Compensation Act.",
+      "verified_facts": [
+        "N.J.S.A. 34:15-79(a) states that any contractor placing work with a subcontractor becomes liable, if the subcontractor fails to carry required workers' compensation insurance, for any compensation that may be due an employee or the dependents of a deceased employee of the subcontractor. The contractor then has a right of action against the subcontractor for reimbursement.",
+        "This is statutory liability for compensation due to the subcontractor's employee/dependents; it is not a general premium-assessment rule, does not automatically make the subcontractor an insured under the prime's policy, and does not prove that the subcontractor itself has coverage.",
+        "N.J.S.A. 34:15-79(a) also makes misrepresentation of one or more employees as independent contractors an offense; knowing violations may be a crime of the fourth degree and are subject to stop-work orders under subsection (e).",
+        "Under §34:15-79(a), a corporate officer actively engaged in the corporate business may be liable for failure to secure the required protection.",
+        "Under §34:15-79(c), failure to produce proof of insurance or written self-insurance authorization at trial or upon written request by the Division creates a rebuttable presumption that the employer was uninsured for the time cited.",
+        "Under §34:15-79(d), failure to make required provision for at least 10 consecutive days may trigger penalties up to $5,000 for the first 10-day period and up to $5,000 for each additional 10-day period.",
+        "Under §34:15-79(e), after an investigation and knowing violation determination, the Director must issue a stop-work order no later than 72 hours after the determination for all business operations at every site where the violation occurred."
+      ],
+      "validation": "Obtain and verify the subcontractor's actual policy or current self-insurance order for the full work period. Identify the exact subcontractor entity and employees, project/work dates, and contract chain. If coverage is absent or uncertain, flag statutory prime-contractor liability exposure for human/legal review; do not mark the subcontractor as insured under the prime policy.",
+      "required_evidence": [
+        "Signed subcontract and project/jobsite work dates.",
+        "Subcontractor legal name and entity identity.",
+        "Subcontractor WC policy declarations, carrier, policy number and effective/expiration dates, or current Commissioner's self-insurance order.",
+        "Carrier confirmation for the specific entity and work period; verify any cancellation/replacement.",
+        "Employee/leased-worker roster and actual employer identity for the work.",
+        "Any Division written request for proof, stop-work order or coverage investigation."
+      ],
+      "human_review_required": true,
+      "official_sources": [
+        "https://www.nj.gov/labor/workerscompensation/assets/PDFs/wc_law.pdf",
+        "https://nj.gov/labor/workerscompensation/employer-requirements/index.shtml"
+      ],
+      "limitations": [
+        "This is not a general premium-assessment rule: the contractor's statutory liability is for compensation due to the subcontractor's employee/dependents; it is not a declaration that the subcontractor has insurance or that the prime's policy automatically covers the subcontractor.",
+        "Do not confuse this New Jersey compensation-liability rule with Washington's premium-liability rule under RCW 51.12.070.",
+        "The official NJ DOL law compilation is revised March 16, 2023 and contains an express foreword disclaimer; verify the current Revised Statutes and Pamphlet Laws before activating.",
+        "Misclassification, stop-work and penalty decisions are legal determinations; SubProof must not automatically declare a criminal violation."
+      ]
+    },
+    {
+      "id": "NJ-WC-PROOF-AND-VERIFICATION-001",
+      "jurisdiction": "NJ",
+      "status": "CONFIRMED",
+      "legal_classification": "STATE_STATUTE_AND_OFFICIAL_AGENCY_PRACTICE",
+      "applicability": "Proof of New Jersey workers' compensation coverage in the statutory contexts identified in N.J.S.A. 34:15-73, -79.1 and -80, and employer/contractor due diligence.",
+      "verified_facts": [
+        "N.J.S.A. 34:15-79.1 requires corporations, limited partnerships, LLCs, LLPs and other employers required to submit an annual report to include valid proof of workers' compensation coverage, if applicable, with the annual report.",
+        "Section 34:15-79.1(b) defines valid proof for that annual-report context as either (1) a current Commissioner order authorizing the employer to self-insure under §34:15-77, or (2) a letter from an insurance carrier or verification from the employer that includes the carrier name, policy number and date coverage commenced. This is not a universal statutory COI-to-general-contractor requirement.",
+        "N.J.S.A. 34:15-73 requires an employer to file proof of compliance with the Commissioner on prescribed forms when demanded personally or by registered mail; it is not a general requirement to provide a COI to every private project owner.",
+        "N.J.S.A. 34:15-80 requires employers to post and maintain a prescribed notice conspicuously at the workplace stating that compensation has been secured and naming the insurer, or stating that the employer qualified to carry its own liability.",
+        "NJCRIB Form 16-NJ A is the workplace posting notice. It identifies the insurer and coverage period; it is not an ACORD COI or policy endorsement.",
+        "N.J.S.A. 34:15-81 requires at least 10 days' written notice to the other party and filing with the Commissioner for cancellation of a covered contract, with at least 10 days after filing before cancellation is effective; replacement insurance has a statutory exception. This does not create automatic notice rights for every certificate holder or project owner.",
+        "NJCRIB's public Policy Coverage Search requires a Date of Accident in addition to Employer Name or Coverage ID. Its displayed current-as-of date was 12/30/2026 at review. It is useful for accident-date verification, not a prospective check that coverage will exist for a future project.",
+        "NJ DOL's Insurance Cross-Match Program periodically cross-matches agency databases and sends a letter/response form to employers identified as possibly uninsured. It is not a live real-time contractor coverage lookup."
+      ],
+      "validation": "For prospective project verification, inspect the actual policy declarations and obtain insurer confirmation for the named legal entity and entire work period, or obtain the current Commissioner's self-insurance order. Use Form 16-NJ A only as workplace-posting evidence. Use NJCRIB search only when an accident date is known. Keep annual-report proof under §34:15-79.1 distinct from private contract requirements.",
+      "required_evidence": [
+        "Current policy declarations/letter or employer verification showing carrier name, policy number, coverage commencement date and policy period.",
+        "Current Commissioner's self-insurance order for the exact employer, if self-insured.",
+        "Form 16-NJ A posting notice with insurer name and beginning/ending coverage dates, as supporting workplace evidence.",
+        "NJCRIB accident-date search result only where the date of accident is known.",
+        "For annual-report proof under §34:15-79.1: current self-insurance order or carrier letter/employer verification containing carrier name, policy number and coverage commencement date.",
+        "Any cancellation/replacement notices and evidence of continuous replacement coverage."
+      ],
+      "human_review_required": true,
+      "official_sources": [
+        "https://www.nj.gov/labor/workerscompensation/assets/PDFs/wc_law.pdf",
+        "https://nj.gov/labor/workerscompensation/employer-requirements/index.shtml",
+        "https://www.njcrib.com/PolicyCoverage/Search",
+        "https://www.njcrib.com/Search/ViewPDFByName?documentTitle=Form+16+NJ+A&extension=pdf&share=Forms"
+      ],
+      "limitations": [
+        "Section 34:15-79.1 proof applies to specified annual-report filings; do not expand it into a universal private-construction COI mandate.",
+        "Form 16-NJ A is a workplace posting notice, not a full policy, endorsement, certificate holder grant or universal pre-contract proof.",
+        "NJCRIB search requires an accident date and cannot verify prospective future coverage by itself.",
+        "The DOL cross-match program is periodic; it does not provide a real-time guarantee.",
+        "Section 34:15-81 cancellation notice is directed to the contracting parties and Commissioner under the statute; do not infer certificate-holder notice rights."
+      ]
+    },
+    {
+      "id": "NJ-WC-EMPLOYEE-CLASSIFICATION-001",
+      "jurisdiction": "NJ",
+      "status": "INCOMPLETE",
+      "legal_classification": "CASE_LAW_AND_OFFICIAL_AGENCY_GUIDANCE",
+      "applicability": "Whether an individual performing services for a New Jersey employer or subcontractor is an employee for Workers' Compensation Act purposes.",
+      "verified_facts": [
+        "The NJ DOL Employer Guide says the Workers' Compensation Act's employee definition is broader than the Internal Revenue Code and the Unemployment Compensation statute, and a contract or other agreement describing a person as an independent contractor is not binding.",
+        "The NJ DOL Employer Guide describes two judicial tests: the control test (right to supervise/control what is done and how) and the relative nature of the work test (whether the work is integral to the business and the worker's reliance on the business for income). The guide says if either or both tests are met, an employer-employee relationship is established.",
+        "N.J.S.A. 34:15-79(a) makes misrepresenting one or more employees as independent contractors an offense, with enhanced criminal consequences for knowing conduct and potential stop-work orders.",
+        "The DOL guide is agency guidance and does not provide the full current case-law test, factors, exceptions or application to every construction trade. The unemployment ABC test is not assumed to be the Workers' Compensation test."
+      ],
+      "validation": "Keep classification human-review-only. Collect the written contract, actual supervision/control, work integration, income dependence, business structure and operational facts; obtain qualified New Jersey legal review for disputed classification. Never decide from 1099, LLC, COI, license or contract label alone.",
+      "required_evidence": [
+        "Written agreement and actual instructions/supervision practices.",
+        "Work scope and whether the service is integral to the hirer's regular business.",
+        "Worker's income reliance and business independence facts.",
+        "Entity, payroll, tax and other relevant records, reviewed by a human.",
+        "Any prior NJ Division of Workers' Compensation or court determination."
+      ],
+      "human_review_required": true,
+      "official_sources": [
+        "https://www.nj.gov/labor/workerscompensation/assets/PDFs/Forms/WC-373.pdf",
+        "https://www.nj.gov/labor/workerscompensation/assets/PDFs/wc_law.pdf"
+      ],
+      "limitations": [
+        "Status remains INCOMPLETE pending review of controlling New Jersey workers' compensation case law and any current regulations interpreting employee status.",
+        "Do not import the Unemployment Compensation ABC test without specific authority applying it to the Workers' Compensation Act.",
+        "The agency guide is not a legal safe harbor or a deterministic multi-factor scoring algorithm."
+      ]
+    },
+    {
+      "id": "NJ-WC-OUT-OF-STATE-EMPLOYER-001",
+      "jurisdiction": "NJ",
+      "status": "INCOMPLETE",
+      "legal_classification": "STATE_STATUTE_AND_AGENCY_GUIDANCE",
+      "applicability": "Employers domiciled outside New Jersey whose workers perform services in New Jersey or whose contract of employment is entered into in New Jersey.",
+      "verified_facts": [
+        "Official NJ DOL guidance says even out-of-state employers may need New Jersey workers' compensation coverage if a contract of employment is entered into in New Jersey or if work is performed in New Jersey.",
+        "The DOL guidance does not fully specify all extraterritoriality tests, exceptions, temporary-work rules, home-state reciprocity or the effect of where the contract was made versus where work is performed.",
+        "No blanket acceptance of a home-state COI or out-of-state policy has been verified for all construction work in New Jersey."
+      ],
+      "validation": "Treat any out-of-state subcontractor as requiring human review. Determine employer domicile, where the employment contract was made, where each worker performs services, work dates and the policy's territorial/other-state provisions. Obtain carrier confirmation of New Jersey coverage or a qualified legal determination of an applicable exception.",
+      "required_evidence": [
+        "Employer domicile and entity identity.",
+        "Signed employment/subcontract agreements and place of contract formation.",
+        "New Jersey jobsite, work scope, payroll and dates.",
+        "Policy declarations and written carrier confirmation that New Jersey work and employees are covered, or current self-insurance approval.",
+        "Any statutory/case-law basis for a claimed home-state exemption or extraterritorial exception."
+      ],
+      "human_review_required": true,
+      "official_sources": [
+        "https://nj.gov/labor/workerscompensation/employer-requirements/index.shtml",
+        "https://www.nj.gov/labor/workerscompensation/assets/PDFs/wc_law.pdf"
+      ],
+      "limitations": [
+        "Status remains INCOMPLETE until New Jersey extraterritorial coverage statutes and controlling cases are reviewed in detail.",
+        "Do not infer reciprocity from another state's certificate or accept a COI without verifying New Jersey coverage.",
+        "No automated legal PASS/FAIL or coverage guarantee is authorized."
       ]
     }
   ],
