@@ -41,6 +41,7 @@ SubProof is a browser-based assistant for reviewing subcontractor Certificates o
 - Project state selection, shared schema validation, Firestore rules and the Firebase blueprint now support TX, FL, CA, NY, NC, GA, IL, OH, PA, WA, NJ and VA.
 - State is project metadata only. Selecting a state does not apply legal rules or generate a state-specific compliance decision; the legal catalog remains research-only and human-review-only.
 - The Firestore rules in this repository are source code only and have not been deployed to the live Firebase project.
+- Scope and future update checklist: [M6.1 project jurisdiction context](docs/project-jurisdiction-context-m6.1.md).
 
 ## Build and deploy
 
