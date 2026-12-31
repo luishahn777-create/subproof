@@ -298,7 +298,7 @@ export function createDemoClient(user) {
     const project = store.projects[`${tenantId}/${projectId}`];
     const key = `${tenantId}/${projectId}/${taskId}`;
     const existing = store.reviewTasks[key];
-    const canWrite = me?.isActive && (me.role === 'owner' || (me.role === 'member' && Array.isArray(project?.assignedUserIds) && project.assignedUserIds.includes(uid)));
+    const canWrite = me?.isActive && project && (me.role === 'owner' || (me.role === 'member' && Array.isArray(project.assignedUserIds) && project.assignedUserIds.includes(uid)));
     if (!canWrite || !existing) throw new Error('You do not have access to update this review task.');
     const safePatch = buildReviewTaskUpdatePayload(patch);
     const updated = { ...existing, ...safePatch, updatedBy: uid, updatedAt: nowIso() };
