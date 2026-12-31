@@ -152,6 +152,8 @@ const waOutOfState = catalog.rules.find(rule => rule.id === "WA-WC-OUT-OF-STATE-
 assert.equal(waCoverage.status, "CONFIRMED");
 assert.ok(waCoverage.verified_facts.some(fact => fact.includes("state fund or qualifying as a self-insurer")));
 assert.ok(waCoverage.verified_facts.some(fact => fact.includes("sole proprietors or partners")));
+assert.ok(waCoverage.verified_facts.some(fact => fact.includes("eight or fewer bona fide officers")));
+assert.ok(waCoverage.limitations.some(fact => fact.includes("RCW 18.27.050")));
 assert.equal(waPrime.status, "CONFIRMED");
 assert.ok(waPrime.verified_facts.some(fact => fact.includes("within one year before letting the contract")));
 assert.ok(waPrime.verified_facts.some(fact => fact.includes("four elements")));
