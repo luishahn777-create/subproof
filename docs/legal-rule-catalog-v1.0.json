@@ -185,7 +185,8 @@
         "SB 291 amended §7125.4 effective 2026-01-01: minimum civil penalty $10,000 per violation for a sole-owner licensee and $20,000 for a partnership/corporation/LLC/tribal business licensee found to employ workers without coverage; additional penalties for subsequent violations may total up to $30,000 per occurrence. A responsible qualifier may also face misdemeanor liability, and CSLB cannot renew/reinstate a violating license until current valid proof is provided.",
         "Section 7125.7, as amended effective 2026-01-01, requires CSLB by 2027-01-01 to establish a process including audit, proof or other evidence to verify no-employee exemption eligibility and report its proposed process to the Legislature. The Board packet approved for submission in June 2026 proposes individual-owner-only criteria, no RME/HIS, excludes C-49 as well as current restricted codes, requires attestation/business plan/fee and proposes audits. These are proposed policy criteria, not enacted eligibility law.",
         "The future version of §7125 is operative 2028-01-01. It removes the ordinary no-employee exemption and provides an exception for an employee-free joint venture under §7029; inactive licenses are separately exempt from filing. Unless amended before then, this changes the current 2027 exemption structure.",
-        "There is an unresolved conflict between the current CSLB webpage and Form 13L-50 itself: the webpage directs certain out-of-state licensees holding restricted classes and/or an RME to Form 13L-50, but the form's opening instructions say not to submit it if the license holds C-8/C-20/C-22/C-39/C-61/D-49 or has an RME. The form also contains an out-of-state checkbox in Section 2. Until CSLB clarifies this discrepancy, do not auto-accept or auto-reject the form; require human/legal review."
+        "There is an unresolved conflict between the current CSLB webpage and Form 13L-50 itself: the webpage directs certain out-of-state licensees holding restricted classes and/or an RME to Form 13L-50, but the form's opening instructions say not to submit it if the license holds C-8/C-20/C-22/C-39/C-61/D-49 or has an RME. The form also contains an out-of-state checkbox in Section 2. Until CSLB clarifies this discrepancy, do not auto-accept or auto-reject the form; require human/legal review.",
+        "CSLB's current Workers' Compensation Requirements webpage says the certificate must be received within 90 days of hire, but BPC §7125.1 and Form 13L-50 Section 3 state 90 days after the certificate's effective date. This wording conflict is unresolved; do not code a '90 days after hire' deadline as statutory law without qualified legal review."
       ],
       "validation": "Check CSLB's live license record and exact business name/license number. Determine the applicable version of §7125 by project/license date. Verify actual employee status and class code; do not treat D-49 as C-49 or C-61 generally. For 13L-50 cases, require the form, home-state certificate, evidence that the employee was hired outside California and that policy covers California work, and human confirmation of both reciprocity conditions under Labor Code §3600.5. Do not activate automatic legal pass/fail while 13L-50 scope and 2028 transition require legal review.",
       "required_evidence": [
@@ -210,7 +211,8 @@
         "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=BPC&sectionNum=7125.6",
         "https://web.cslb.ca.gov/Resources/GuidesAndPublications/2026/2026_CSLB_Law_Book.pdf",
         "https://web.cslb.ca.gov/Resources/GuidesAndPublications/DescriptionClassifications_ENG0525_ADA.pdf",
-        "https://cslb.ca.gov/Resources/BoardPackets/2026/June5MeetingPacket.pdf"
+        "https://cslb.ca.gov/Resources/BoardPackets/2026/June5MeetingPacket.pdf",
+        "https://cslb.ca.gov/OnlineServices/WebApplication/InteractivePDFs/WorkersCompensationExemption.aspx"
       ],
       "limitations": [
         "The out-of-state Form 13L-50 route is not a general waiver based solely on employee residence. It must be assessed against Labor Code §3600.5(b) conditions; the section contains no numeric day-count safe harbor.",
@@ -220,7 +222,8 @@
         "The 2028 operative version of §7125 is future-dated; do not apply it to a 2027 decision unless a later law changes the effective date.",
         "CSLB-reported workers' compensation classification codes are self-reported and are not verified by CSLB; they cannot prove actual payroll, work scope, employee status or coverage.",
         "The source review is AI-assisted and is not a substitute for qualified California legal counsel; 13L-50 and reciprocity decisions require human review.",
-        "Form 13L-50 contains an internal instruction conflict: its opening 'DO NOT SUBMIT' list includes the restricted classes and RME, while the current CSLB webpage directs some out-of-state licensees with those characteristics to the same form. Human/legal review is mandatory until CSLB clarifies."
+        "Form 13L-50 contains an internal instruction conflict: its opening 'DO NOT SUBMIT' list includes the restricted classes and RME, while the current CSLB webpage directs some out-of-state licensees with those characteristics to the same form. Human/legal review is mandatory until CSLB clarifies.",
+        "Deadline conflict: CSLB's webpage says 90 days from hire, while BPC §7125.1 and Form 13L-50 say 90 days after the certificate effective date. Treat the statute's wording as the legal rule, preserve the agency guidance discrepancy, and require human review before deadline automation."
       ]
     },
     {
