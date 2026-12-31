@@ -16,7 +16,7 @@ assert.equal(new Set(ids).size, ids.length, "Source IDs must be unique");
 const ruleIds = new Set(catalog.rules.map(rule => rule.id));
 const allowedHosts = new Set([
   "www.acquisition.gov", "acquisition.gov", "statutes.capitol.texas.gov",
-  "flrules.org", "www.flsenate.gov", "www.myfloridacfo.com",
+  "flrules.org", "www.flsenate.gov", "www.myfloridacfo.com", "myfloridacfo.com",
   "www.cslb.ca.gov", "www2.cslb.ca.gov", "cslb.ca.gov", "www.cslb.ca.gov", "web.cslb.ca.gov", "leginfo.legislature.ca.gov", "www.nysenate.gov", "nysenate.gov", "www.wcb.ny.gov",
   "apps.wcb.ny.gov", "content.govdelivery.com", "www.ncleg.gov", "www3.ncleg.gov", "reports.oah.state.nc.us", "www.ic.nc.gov", "ic.nc.gov", "documents.ic.nc.gov", "ccms.ic.nc.gov", "sbwc.georgia.gov", "oci.georgia.gov", "georgiacommons.org", "law.justia.com", "www.legis.ga.gov", "legis.ga.gov", "www.ilga.gov", "ilga.gov", "my.ilga.gov", "iwcc.illinois.gov", "labor.illinois.gov", "idoi.illinois.gov", "codes.ohio.gov", "www.bwc.ohio.gov", "www.ohioattorneygeneral.gov", "info.bwc.ohio.gov", "dam.assets.ohio.gov", "www.legis.state.pa.us", "www.pa.gov", "www.pacodeandbulletin.gov"
 ]);
@@ -30,7 +30,7 @@ const reviewedGeorgiaIds = new Set(["GA-SBWC-EMPLOYER", "GA-SBWC-FAQ", "GA-SBWC-
 const reviewedIllinoisIds = new Set(["IL-WCA-1", "IL-WCA-3", "IL-WCA-4", "IL-ECA-10", "IL-ADMIN-56-240", "IL-IWCC-COVERAGE-SEARCH", "IL-IWCC-INSURANCE-ABOUT", "IL-IDOL-ECA-FAQ", "IL-IDOL-ECA-OVERVIEW", "IL-DOI-BULLETIN-2025-22", "IL-IWCC-HANDBOOK", "IL-IDOL-ECA-POSTER"]);
 const reviewedOhioIds = new Set(["OH-ORC-4123-01", "OH-ORC-4123-35", "OH-ORC-4123-79", "OH-ORC-4123-83", "OH-ORC-3938", "OH-BWC-EMPLOYER-LOOKUP", "OH-BWC-CERTIFICATE-SAMPLE", "OH-BWC-MANAGING-COVERAGE", "OH-AG-FAQ"]);
 const reviewedPennsylvaniaIds = new Set(["PA-WCA-302", "PA-WCA-3042", "PA-WCA-305", "PA-DLI-EMPLOYER-INFO", "PA-DLI-EXCLUSIONS", "PA-DLI-EMPLOYEE-CLASSIFICATION", "PA-ACT72-2010", "PA-DLI-ACT72", "PA-DLI-ACT72-REPORT-2026", "PA-DLI-COVERAGE-SEARCH", "PA-DLI-SWIF-OBTAIN", "PA-DLI-SWIF-FAQ", "PA-DLI-COI-NOTICE-2009-02"]);
-const linkOnlyRuleIds = new Set(["FL-RULE-69L-6-032", "FL-RULE-69L-6-032-TEXT", "FL-RULE-69L-6-019"]);
+const linkOnlyRuleIds = new Set(["FL-RULE-69L-6-032", "FL-RULE-69L-6-032-TEXT", "FL-RULE-69L-6-019", "FL-RULE-69L-6-021"]);
 for (const source of registry.sources) {
   const url = new URL(source.url);
   assert.equal(url.protocol, "https:");
@@ -85,6 +85,18 @@ assert.ok(catalog.rules.find(rule => rule.id === "TX-INS-CH1811-COI-001").verifi
 assert.ok(catalog.rules.find(rule => rule.id === "FL-WC-SUBCONTRACTOR-EVIDENCE-001").status === "INCOMPLETE");
 assert.ok(catalog.rules.find(rule => rule.id === "FL-WC-SUBCONTRACTOR-EVIDENCE-001").verified_facts.some(fact => fact.includes("10 consecutive days OR no more than 25 total days")));
 assert.ok(catalog.rules.find(rule => rule.id === "FL-WC-SUBCONTRACTOR-EVIDENCE-001").limitations.some(fact => fact.includes("may be outdated")));
+const floridaRule = catalog.rules.find(rule => rule.id === "FL-WC-SUBCONTRACTOR-EVIDENCE-001");
+assert.ok(floridaRule.verified_facts.some(fact => fact.includes("§440.05(7)")));
+assert.ok(floridaRule.verified_facts.some(fact => fact.includes("Rule 69L-6.021")));
+assert.ok(floridaRule.verified_facts.some(fact => fact.includes("10 consecutive days OR no more than 25 total days")));
+assert.ok(floridaRule.limitations.some(fact => fact.includes("Rule 69L-6.032 official rule detail")));
+const flTradeRule = registry.sources.find(source => source.id === "FL-RULE-69L-6-021");
+assert.equal(flTradeRule.effective_date, "2011-10-11");
+assert.equal(flTradeRule.last_text_review_date, null);
+assert.equal(flTradeRule.reviewer, null);
+assert.deepEqual(flTradeRule.review_events.map(event => event.event_type), ["LINK_CHECK"]);
+assert.match(flTradeRule.notes, /operative classification schedule/i);
+assert.match(registry.sources.find(source => source.id === "FL-CFO-WC-FAQ").url, /b271f439-8ba3-46b7-aab5-0eb8ae1eeaa6/);
 assert.ok(catalog.rules.find(rule => rule.id === "CA-CSLB-WC-CLASS-001").status === "INCOMPLETE");
 assert.ok(catalog.rules.find(rule => rule.id === "CA-CSLB-WC-CLASS-001").verified_facts.some(fact => fact.includes("D-49") && fact.includes("C-49")));
 assert.ok(catalog.rules.find(rule => rule.id === "CA-CSLB-WC-CLASS-001").limitations.some(fact => fact.includes("proposals, not current law")));
