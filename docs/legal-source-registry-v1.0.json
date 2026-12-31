@@ -1,6 +1,6 @@
 {
   "title": "SubProof official legal source registry",
-  "version": "1.7.0-research",
+  "version": "1.7.1-research",
   "registry_status": "RESEARCH_ONLY_NOT_ENABLED",
   "review_policy": {
     "default_review_interval_days": 90,
@@ -2611,41 +2611,6 @@
       ]
     },
     {
-      "id": "IL-ECA-5",
-      "jurisdiction": "IL",
-      "authority": "Illinois General Assembly",
-      "instrument": "820 ILCS 185/5 — definitions and construction scope",
-      "source_type": "STATE_STATUTE",
-      "url": "https://www.ilga.gov/legislation/ilcs/documents/082001850K5.htm",
-      "supports": [
-        "IL-WC-EMPLOYEE-CLASSIFICATION-001"
-      ],
-      "review_state": "LINKED_NOT_FULL_TEXT_VALIDATED",
-      "review_interval_days": 90,
-      "notes": "Official ILGA statute reviewed. Construction includes broad building/repair/remediation/landscaping/demolition work and moving construction materials on or to/from job site. ECA applies to contractors and subcontractors in public and private construction.",
-      "last_link_check_date": "2027-01-01",
-      "last_text_review_date": "2027-01-01",
-      "effective_date": null,
-      "pinpoint_citation": "§5 definitions of construction, contractor and individual performing services",
-      "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
-      "next_review_due": "2027-04-01",
-      "supersedes": null,
-      "review_events": [
-        {
-          "event_type": "LINK_CHECK",
-          "date": "2027-01-01",
-          "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
-          "note": "Opened the official Illinois source URL and confirmed publisher/authority."
-        },
-        {
-          "event_type": "TEXT_REVIEW",
-          "date": "2027-01-01",
-          "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
-          "note": "Read current statute, administrative rule or official agency guidance and recorded pinpoint provisions. AI-assisted research only."
-        }
-      ]
-    },
-    {
       "id": "IL-ADMIN-56-240",
       "jurisdiction": "IL",
       "authority": "Illinois Joint Committee on Administrative Rules / ILGA",
@@ -2890,6 +2855,41 @@
           "date": "2027-01-01",
           "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
           "note": "Read current statute, administrative rule or official agency guidance and recorded pinpoint provisions. AI-assisted research only."
+        }
+      ]
+    },
+    {
+      "id": "IL-IDOL-ECA-POSTER",
+      "jurisdiction": "IL",
+      "authority": "Illinois Department of Labor",
+      "instrument": "Employee Classification Act — required construction-site poster",
+      "source_type": "OFFICIAL_AGENCY_GUIDANCE",
+      "url": "https://labor.illinois.gov/content/dam/soi/en/web/idol/employers/posters/eca/24_Employee%20Classifcation%20Act%203in1_NewLogo.pdf",
+      "supports": [
+        "IL-WC-EMPLOYEE-CLASSIFICATION-001"
+      ],
+      "review_state": "LINKED_NOT_FULL_TEXT_VALIDATED",
+      "review_interval_days": 90,
+      "notes": "Official IDOL poster reviewed. States construction contractors with one or more individuals not classified as employees must post the ECA notice at each jobsite and office; describes employee presumption and statutory criteria. Does not replace the statute.",
+      "last_link_check_date": "2027-01-01",
+      "last_text_review_date": "2027-01-01",
+      "effective_date": null,
+      "pinpoint_citation": "ECA poster, English page 1",
+      "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+      "next_review_due": "2027-04-01",
+      "supersedes": null,
+      "review_events": [
+        {
+          "event_type": "LINK_CHECK",
+          "date": "2027-01-01",
+          "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+          "note": "Opened official IDOL PDF poster."
+        },
+        {
+          "event_type": "TEXT_REVIEW",
+          "date": "2027-01-01",
+          "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+          "note": "Read poster statements on employee presumption and mandatory posting."
         }
       ]
     }
