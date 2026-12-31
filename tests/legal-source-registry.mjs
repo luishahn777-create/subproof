@@ -23,7 +23,7 @@ const allowedHosts = new Set([
 const reviewedFederalIds = new Set(["US-FAR-28-307", "US-FAR-28-307-2", "US-FAR-28-310", "US-FAR-52-228-5"]);
 const reviewedTexasIds = new Set(["TX-INS-CH1811", "TX-LAB-CH406"]);
 const reviewedFloridaIds = new Set(["FL-STAT-44010", "FL-STAT-440094", "FL-STAT-44002", "FL-STAT-44005", "FL-CFO-COVERAGE", "FL-CFO-WC-FAQ", "FL-CFO-EXEMPT-CONSTRUCTION", "FL-CFO-RECIPROCITY-LIST"]);
-const reviewedCaliforniaIds = new Set(["CA-CSLB-WC", "CA-CSLB-13L50", "CA-BPC-7125", "CA-BPC-7125-1", "CA-BPC-7125-2", "CA-BPC-7125-4", "CA-BPC-7125-5", "CA-BPC-7125-6", "CA-BPC-7125-7", "CA-LAB-3600-5", "CA-CSLB-LAWBOOK-2026", "CA-CSLB-CLASS-DESCRIPTIONS", "CA-CSLB-SB291-REPORT"]);
+const reviewedCaliforniaIds = new Set(["CA-CSLB-WC", "CA-CSLB-13L50", "CA-BPC-7125", "CA-BPC-7125-1", "CA-BPC-7125-2", "CA-BPC-7125-4", "CA-BPC-7125-5", "CA-BPC-7125-6", "CA-BPC-7125-7", "CA-LAB-3600-5", "CA-CSLB-LAWBOOK-2026", "CA-CSLB-CLASS-DESCRIPTIONS", "CA-CSLB-SB291-REPORT", "CA-CSLB-ONLINE-EXEMPTION"]);
 const linkOnlyRuleIds = new Set(["FL-RULE-69L-6-032", "FL-RULE-69L-6-032-TEXT", "FL-RULE-69L-6-019"]);
 for (const source of registry.sources) {
   const url = new URL(source.url);
@@ -82,6 +82,7 @@ assert.ok(catalog.rules.find(rule => rule.id === "CA-CSLB-WC-CLASS-001").status 
 assert.ok(catalog.rules.find(rule => rule.id === "CA-CSLB-WC-CLASS-001").verified_facts.some(fact => fact.includes("D-49") && fact.includes("C-49")));
 assert.ok(catalog.rules.find(rule => rule.id === "CA-CSLB-WC-CLASS-001").limitations.some(fact => fact.includes("proposal, not current law")));
 assert.ok(catalog.rules.find(rule => rule.id === "CA-CSLB-WC-CLASS-001").limitations.some(fact => fact.includes("Form 13L-50 contains an internal instruction conflict")));
+assert.ok(catalog.rules.find(rule => rule.id === "CA-CSLB-WC-CLASS-001").limitations.some(fact => fact.includes("Deadline conflict")));
 assert.ok(catalog.rules.find(rule => rule.id === "CA-CSLB-WC-CLASS-001").verified_facts.some(fact => fact.includes("operative 2028-01-01")));
 assert.ok(catalog.rules.find(rule => rule.id === "CA-CSLB-WC-PENALTIES-001").verified_facts.some(fact => fact.includes("$10,000")));
 assert.ok(catalog.rules.find(rule => rule.id === "CA-CSLB-WC-CLASS-CODES-001").verified_facts.some(fact => fact.includes("not required to verify")));
