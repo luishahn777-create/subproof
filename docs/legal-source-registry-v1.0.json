@@ -1,6 +1,6 @@
 {
   "title": "SubProof official legal source registry",
-  "version": "1.10.0-research",
+  "version": "1.11.0-research",
   "registry_status": "RESEARCH_ONLY_NOT_ENABLED",
   "review_policy": {
     "default_review_interval_days": 90,
@@ -4423,6 +4423,287 @@
           "date": "2027-01-01",
           "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
           "note": "Read the current operative official text and recorded the pinpoint citation; interpretation remains subject to qualified human legal review."
+        }
+      ]
+    },
+    {
+      "id": "NJ-DOL-EMPLOYER-REQ",
+      "jurisdiction": "NJ",
+      "authority": "New Jersey Department of Labor and Workforce Development",
+      "instrument": "New Jersey DOL — Employer Requirements / Workers' Compensation Coverage",
+      "source_type": "OFFICIAL_AGENCY_GUIDANCE",
+      "url": "https://nj.gov/labor/workerscompensation/employer-requirements/index.shtml",
+      "supports": [
+        "NJ-WC-EMPLOYER-COVERAGE-001",
+        "NJ-WC-PROOF-AND-VERIFICATION-001",
+        "NJ-WC-OUT-OF-STATE-EMPLOYER-001"
+      ],
+      "review_state": "LINKED_NOT_FULL_TEXT_VALIDATED",
+      "review_interval_days": 90,
+      "notes": "Current official NJ DOL page reviewed. Describes entity-specific coverage triggers, stock/mutual insurance or approved self-insurance, out-of-state employer caution, periodic insurance cross-match, and workplace posting notice. The page is agency guidance, not a substitute for statute/case law.",
+      "last_link_check_date": "2027-01-01",
+      "last_text_review_date": "2027-01-01",
+      "effective_date": null,
+      "pinpoint_citation": "Overview; Who must be insured; How to obtain coverage; Insurance Cross-Match Program; Posting notice of insurance",
+      "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+      "next_review_due": "2027-04-01",
+      "supersedes": null,
+      "review_events": [
+        {
+          "event_type": "LINK_CHECK",
+          "date": "2027-01-01",
+          "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+          "note": "Opened the official New Jersey source URL and confirmed the issuing authority and canonical page."
+        },
+        {
+          "event_type": "TEXT_REVIEW",
+          "date": "2027-01-01",
+          "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+          "note": "Read the current available official page/form or agency compilation and recorded the pinpoint citation; compilation/guidance limitations are documented."
+        }
+      ]
+    },
+    {
+      "id": "NJ-DOL-WC-LAW-2023",
+      "jurisdiction": "NJ",
+      "authority": "New Jersey Department of Labor and Workforce Development",
+      "instrument": "New Jersey DOL — Workers' Compensation Law compilation (rev. 2023-03-16)",
+      "source_type": "STATE_STATUTE",
+      "url": "https://www.nj.gov/labor/workerscompensation/assets/PDFs/wc_law.pdf",
+      "supports": [
+        "NJ-WC-EMPLOYER-COVERAGE-001",
+        "NJ-WC-PRIME-CONTRACTOR-UNINSURED-SUBCONTRACTOR-001",
+        "NJ-WC-PROOF-AND-VERIFICATION-001"
+      ],
+      "review_state": "LINKED_NOT_FULL_TEXT_VALIDATED",
+      "review_interval_days": 90,
+      "notes": "Official NJ DOL statutory compilation, revision date March 16, 2023, read directly. Its foreword expressly says official statutory text is in the Revised Statutes and annual Pamphlet Laws, and compilation errors cannot be used as a basis for action. Use as an agency compilation and cross-check current session laws before legal activation.",
+      "last_link_check_date": "2027-01-01",
+      "last_text_review_date": "2027-01-01",
+      "effective_date": null,
+      "pinpoint_citation": "N.J.S.A. 34:15-71 to -81, especially §§34:15-77, -78, -79(a),(c)-(e), -79.1, -80, -81",
+      "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+      "next_review_due": "2027-04-01",
+      "supersedes": null,
+      "review_events": [
+        {
+          "event_type": "LINK_CHECK",
+          "date": "2027-01-01",
+          "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+          "note": "Opened the official New Jersey source URL and confirmed the issuing authority and canonical page."
+        },
+        {
+          "event_type": "TEXT_REVIEW",
+          "date": "2027-01-01",
+          "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+          "note": "Read the current available official page/form or agency compilation and recorded the pinpoint citation; compilation/guidance limitations are documented."
+        }
+      ]
+    },
+    {
+      "id": "NJ-DOL-EMPLOYER-GUIDE",
+      "jurisdiction": "NJ",
+      "authority": "New Jersey Department of Labor and Workforce Development",
+      "instrument": "New Jersey DOL — An Employer's Guide to Workers' Compensation in New Jersey",
+      "source_type": "OFFICIAL_AGENCY_GUIDANCE",
+      "url": "https://www.nj.gov/labor/workerscompensation/assets/PDFs/Forms/WC-373.pdf",
+      "supports": [
+        "NJ-WC-EMPLOYEE-CLASSIFICATION-001",
+        "NJ-WC-EMPLOYER-COVERAGE-001"
+      ],
+      "review_state": "LINKED_NOT_FULL_TEXT_VALIDATED",
+      "review_interval_days": 90,
+      "notes": "Official NJ DOL employer guide reviewed. It says NJ's employee definition is broader than IRS/unemployment and describes the control and relative-nature-of-work tests. No current revision date was visible in the reviewed copy; use as agency guidance only and do not automate worker classification from this summary.",
+      "last_link_check_date": "2027-01-01",
+      "last_text_review_date": "2027-01-01",
+      "effective_date": null,
+      "pinpoint_citation": "Insurance Requirements; Definition of Employee; control test; relative nature of the work test",
+      "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+      "next_review_due": "2027-04-01",
+      "supersedes": null,
+      "review_events": [
+        {
+          "event_type": "LINK_CHECK",
+          "date": "2027-01-01",
+          "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+          "note": "Opened the official New Jersey source URL and confirmed the issuing authority and canonical page."
+        },
+        {
+          "event_type": "TEXT_REVIEW",
+          "date": "2027-01-01",
+          "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+          "note": "Read the current available official page/form or agency compilation and recorded the pinpoint citation; compilation/guidance limitations are documented."
+        }
+      ]
+    },
+    {
+      "id": "NJ-DOL-EMPLOYER-FAQ",
+      "jurisdiction": "NJ",
+      "authority": "New Jersey Department of Labor and Workforce Development",
+      "instrument": "New Jersey DOL — Workers' Compensation FAQs for Employers / Insurance Carriers",
+      "source_type": "OFFICIAL_AGENCY_GUIDANCE",
+      "url": "https://www.nj.gov/labor/workerscompensation/get-support/faqs/employer-carrier-faqs.shtml",
+      "supports": [
+        "NJ-WC-EMPLOYER-COVERAGE-001",
+        "NJ-WC-PRIME-CONTRACTOR-UNINSURED-SUBCONTRACTOR-001"
+      ],
+      "review_state": "LINKED_NOT_FULL_TEXT_VALIDATED",
+      "review_interval_days": 90,
+      "notes": "Current official NJ DOL FAQ reviewed. Describes the Uninsured Employers Fund, penalties for failure to insure, and the requirement for Department of Banking and Insurance approval of self-insurance.",
+      "last_link_check_date": "2027-01-01",
+      "last_text_review_date": "2027-01-01",
+      "effective_date": null,
+      "pinpoint_citation": "Uninsured Employers Fund; penalties for failure to insure; self-insurance approval",
+      "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+      "next_review_due": "2027-04-01",
+      "supersedes": null,
+      "review_events": [
+        {
+          "event_type": "LINK_CHECK",
+          "date": "2027-01-01",
+          "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+          "note": "Opened the official New Jersey source URL and confirmed the issuing authority and canonical page."
+        },
+        {
+          "event_type": "TEXT_REVIEW",
+          "date": "2027-01-01",
+          "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+          "note": "Read the current available official page/form or agency compilation and recorded the pinpoint citation; compilation/guidance limitations are documented."
+        }
+      ]
+    },
+    {
+      "id": "NJ-CRIB-POC",
+      "jurisdiction": "NJ",
+      "authority": "New Jersey Department of Labor and Workforce Development",
+      "instrument": "New Jersey Compensation Rating & Inspection Bureau — Policy Coverage Search",
+      "source_type": "OFFICIAL_AGENCY_GUIDANCE",
+      "url": "https://www.njcrib.com/PolicyCoverage/Search",
+      "supports": [
+        "NJ-WC-PROOF-AND-VERIFICATION-001"
+      ],
+      "review_state": "LINKED_NOT_FULL_TEXT_VALIDATED",
+      "review_interval_days": 90,
+      "notes": "NJCRIB search page reviewed; it displays a 'Date Current as of' stamp (12/30/2026 at review) and requires a date of accident for both search paths. It is an accident-date coverage search, not a general pre-contract lookup proving coverage for future work.",
+      "last_link_check_date": "2027-01-01",
+      "last_text_review_date": "2027-01-01",
+      "effective_date": null,
+      "pinpoint_citation": "Required fields: Employer Name and Date of Accident, or Coverage ID and Date of Accident",
+      "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+      "next_review_due": "2027-04-01",
+      "supersedes": null,
+      "review_events": [
+        {
+          "event_type": "LINK_CHECK",
+          "date": "2027-01-01",
+          "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+          "note": "Opened the official New Jersey source URL and confirmed the issuing authority and canonical page."
+        },
+        {
+          "event_type": "TEXT_REVIEW",
+          "date": "2027-01-01",
+          "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+          "note": "Read the current available official page/form or agency compilation and recorded the pinpoint citation; compilation/guidance limitations are documented."
+        }
+      ]
+    },
+    {
+      "id": "NJ-CRIB-FORM16",
+      "jurisdiction": "NJ",
+      "authority": "New Jersey Department of Labor and Workforce Development",
+      "instrument": "New Jersey Compensation Rating & Inspection Bureau — Form 16-NJ A Posting Notice",
+      "source_type": "OFFICIAL_AGENCY_FORM",
+      "url": "https://www.njcrib.com/Search/ViewPDFByName?documentTitle=Form+16+NJ+A&extension=pdf&share=Forms",
+      "supports": [
+        "NJ-WC-PROOF-AND-VERIFICATION-001"
+      ],
+      "review_state": "LINKED_NOT_FULL_TEXT_VALIDATED",
+      "review_interval_days": 90,
+      "notes": "Official NJCRIB posting notice form reviewed. It is the employer's conspicuous workplace notice stating the insurer and coverage period; it is not an ACORD COI or a universal certificate to a general contractor.",
+      "last_link_check_date": "2027-01-01",
+      "last_text_review_date": "2027-01-01",
+      "effective_date": null,
+      "pinpoint_citation": "Form 16-NJ A; employer posting notice; insurer name and coverage period",
+      "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+      "next_review_due": "2027-04-01",
+      "supersedes": null,
+      "review_events": [
+        {
+          "event_type": "LINK_CHECK",
+          "date": "2027-01-01",
+          "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+          "note": "Opened the official New Jersey source URL and confirmed the issuing authority and canonical page."
+        },
+        {
+          "event_type": "TEXT_REVIEW",
+          "date": "2027-01-01",
+          "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+          "note": "Read the current available official page/form or agency compilation and recorded the pinpoint citation; compilation/guidance limitations are documented."
+        }
+      ]
+    },
+    {
+      "id": "NJ-DOBI-FORM290",
+      "jurisdiction": "NJ",
+      "authority": "New Jersey Department of Labor and Workforce Development",
+      "instrument": "New Jersey Department of Banking and Insurance — Form 290 Self-Insurance Application",
+      "source_type": "OFFICIAL_AGENCY_FORM",
+      "url": "https://www.nj.gov/dobi/division_insurance/pdfs/siwcappform290.pdf",
+      "supports": [
+        "NJ-WC-EMPLOYER-COVERAGE-001",
+        "NJ-WC-PROOF-AND-VERIFICATION-001"
+      ],
+      "review_state": "LINKED_NOT_FULL_TEXT_VALIDATED",
+      "review_interval_days": 90,
+      "notes": "Official DOBI Form 290 reviewed. It states a self-insurance application does not cover subsidiary corporations and each corporation seeking self-insured status must file its own application. The application itself is not proof of approval; require the Commissioner's current written order.",
+      "last_link_check_date": "2027-01-01",
+      "last_text_review_date": "2027-01-01",
+      "effective_date": null,
+      "pinpoint_citation": "Form 290; application under N.J.S.A. 34:15-77; applicant and subsidiary information",
+      "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+      "next_review_due": "2027-04-01",
+      "supersedes": null,
+      "review_events": [
+        {
+          "event_type": "LINK_CHECK",
+          "date": "2027-01-01",
+          "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+          "note": "Opened the official New Jersey source URL and confirmed the issuing authority and canonical page."
+        },
+        {
+          "event_type": "TEXT_REVIEW",
+          "date": "2027-01-01",
+          "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+          "note": "Read the current available official page/form or agency compilation and recorded the pinpoint citation; compilation/guidance limitations are documented."
+        }
+      ]
+    },
+    {
+      "id": "NJ-SECONDARY-34-15-79-2025",
+      "jurisdiction": "NJ",
+      "authority": "Justia",
+      "instrument": "2025 New Jersey Revised Statutes §34:15-79 — secondary cross-check",
+      "source_type": "SECONDARY_LEGAL_REPRODUCTION",
+      "url": "https://law.justia.com/codes/new-jersey/title-34/section-34-15-79/",
+      "supports": [
+        "NJ-WC-PRIME-CONTRACTOR-UNINSURED-SUBCONTRACTOR-001"
+      ],
+      "review_state": "LINKED_NOT_FULL_TEXT_VALIDATED",
+      "review_interval_days": 90,
+      "notes": "Secondary reproduction only. It matches the NJ DOL compilation on the subcontractor-liability text and amendment history, but Justia expressly disclaims that it is the official or most recent text. Never use it as the sole legal authority.",
+      "last_link_check_date": "2027-01-01",
+      "last_text_review_date": null,
+      "effective_date": null,
+      "pinpoint_citation": "2025 NJ Rev. Stat. §34:15-79(a)-(f)",
+      "reviewer": null,
+      "next_review_due": null,
+      "supersedes": null,
+      "review_events": [
+        {
+          "event_type": "LINK_CHECK",
+          "date": "2027-01-01",
+          "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+          "note": "Opened the secondary reproduction only as a cross-check; it is not an authoritative legal source."
         }
       ]
     }
