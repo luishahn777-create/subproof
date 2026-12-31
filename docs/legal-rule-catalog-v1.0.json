@@ -1885,7 +1885,10 @@
         "Corporate executive officers and LLC managers are employees under §65.2-101(1)(h). Under §65.2-300 and VWC Form 16A guidance, an eligible officer/manager may reject coverage for injury/death by accident, but not occupational disease, by filing the required notice with the employer and Commission. Section 65.2-101(2)(h) contains a limited rule for a non-regularly-paid executive officer who rejects coverage when counting the three-employee threshold.",
         "Section 65.2-305 provides that an employer that voluntarily takes a WC policy or qualifies as a self-insurer becomes subject to the Act regardless of employee count; covered employees are subject to the Act during the insurance period, subject to executive-officer rejection.",
         "Section 65.2-800 requires every employer subject to Title 65.2 to insure payment of compensation. Virginia has no State Fund; §65.2-801 permits an authorized commercial insurer, individual self-insurance, licensed group self-insurance association, local-government group self-insurance pool, or a qualifying PEO arrangement.",
-        "Individual self-insurance requires Commission certification of solvency/financial ability and may require security under §65.2-801, §65.2-808 and 16VAC30-80-20."
+        "Individual self-insurance requires Commission certification of solvency/financial ability and may require security under §65.2-801, §65.2-808 and 16VAC30-80-20.",
+        "Section 65.2-101(1)(o) separately permits an independent contractor of an employer subject to Title 65.2 to elect coverage if the contractor agrees and, unless the employer is self-insured, the employer's insurer agrees in writing. The elected contractor is treated as an employee for coverage, but the contractor's own employees do not thereby become employees of the principal.",
+        "Section 65.2-101(2)(h) excludes employers with fewer than three employees in the same business, except underground coal mines; subsection (2)(g) has a separate farm/horticultural threshold of more than three full-time employees.",
+        "There is a narrow threshold-count exception in §65.2-101(2)(h) for an executive officer not paid salary or wages regularly at an agreed amount who rejects coverage under §65.2-300. VWC's FAQ generally says officers/managers count even without regular work or salary but does not explain this statutory threshold exception; do not automate the edge case."
       ],
       "validation": "Count the employer's own statutory employees plus qualifying subcontractor employees in the same trade/business or fulfilling the contract. Count regardless of whether a subcontractor has its own policy. Identify statutory exclusions, owner elections and approved officer/manager rejections. Verify the employer's own commercial policy, self-insurance certificate, group self-insurance status, pool or PEO arrangement. Human review is required for employee count, entity/owner status and exceptions.",
       "required_evidence": [
@@ -1895,7 +1898,9 @@
         "For commercial insurance: binder, declarations page or information page showing insurer, named insured, policy number and policy period.",
         "For individual self-insurance: current Commission certificate under §65.2-808; for group association/pool/PEO, current membership/contract and coverage evidence.",
         "For sole proprietor/partner/single-member LLC inclusion: insurer notification/election evidence.",
-        "For executive officer/LLC manager rejection: approved Form 16A, appointment/election records, current policy and Commission/insurer notices."
+        "For executive officer/LLC manager rejection: approved Form 16A, appointment/election records, current policy and Commission/insurer notices.",
+        "For an independent contractor elected into coverage under §65.2-101(1)(o): the contractor's written agreement to inclusion and, unless the employer is self-insured, the insurer's written agreement.",
+        "For a prior officer/manager rejection later revoked: approved Form 17A and its filing/delivery date; do not assume coverage for injuries occurring within the statutory five-day period after notice."
       ],
       "human_review_required": true,
       "official_sources": [
@@ -1908,14 +1913,16 @@
         "https://law.lis.virginia.gov/admincode/title16/agency30/chapter80/section20/",
         "https://workcomp.virginia.gov/content/insurance-department",
         "https://workcomp.virginia.gov/contractor-information",
-        "https://workcomp.virginia.gov/employer-faqs"
+        "https://workcomp.virginia.gov/employer-faqs",
+        "https://workcomp.virginia.gov/forms/notice-terminating-prior-rejection-coverage-form-17a"
       ],
       "limitations": [
         "The three-employee threshold is a statutory threshold with detailed employee exclusions; do not use a raw headcount without checking statutory employee status.",
         "Subcontractor employees count toward the prime's threshold under current VWC guidance even if the subcontractor has its own coverage. This is distinct from whether the prime is charged audit premium for the subcontractor.",
         "A sole proprietor/partner/single-member LLC owner may elect inclusion; ownership alone does not establish coverage.",
         "Executive officer/LLC-manager rejection is a specific filing, not a general waiver or exemption for all owners.",
-        "No legal rule is activated; coverage and statutory employee count remain human-review-only."
+        "No legal rule is activated; coverage and statutory employee count remain human-review-only.",
+        "The VWC FAQ's general statement that officers count even without regular salary must be reconciled with the narrow §65.2-101(2)(h) threshold-count exception for an officer who is not regularly paid at an agreed amount and rejects under §65.2-300. Require human review."
       ]
     },
     {
@@ -1968,7 +1975,8 @@
         "Form 61A is a signed Certificate of Workers' Compensation Insurance submitted by a contractor to the Office of the Commissioner of the Revenue for the locality where a business license is sought under §§65.2-800 and 58.1-3714. It is not a universal certificate required to be delivered to every private GC.",
         "Form 16A is a rejection-of-coverage filing for an eligible executive officer or LLC manager; it is not evidence that the business has no WC obligation and not a sole-proprietor exemption.",
         "For individual self-insurers, the Commission certificate under §65.2-808 is the evidence of approved self-insurance; the certificate period is fixed by the Commission and may be revoked after at least 30 days' notice and hearing.",
-        "Virginia's insurance options include commercial insurer, individual self-insurer, group self-insurance association, local-government group self-insurance pool and qualifying PEO arrangement; a search result missing a self-insured employer does not establish noncoverage."
+        "Virginia's insurance options include commercial insurer, individual self-insurer, group self-insurance association, local-government group self-insurance pool and qualifying PEO arrangement; a search result missing a self-insured employer does not establish noncoverage.",
+        "VWC Form 17A revokes a prior Form 16A rejection; VWC says coverage is not extended for injuries occurring within five days of giving the revocation notice under §65.2-300."
       ],
       "validation": "Use the Commission's public search for commercial coverage by business name/FEIN, then inspect binder/declarations/information page for named insured and policy period. For self-insurance, group self-insurance, pools or PEO arrangements, verify the current certificate/membership/contract separately with VWC. Do not rely on a COI alone when responding to the Commission's proof request. Human review is required.",
       "required_evidence": [
@@ -1978,7 +1986,8 @@
         "For group self-insurance or local-government pool: current membership and coverage confirmation.",
         "For PEO: PEO registration, service agreement and policy evidence showing which coemployees are covered; client company policy for employees not covered by the PEO.",
         "Form 61A only where the local business-license filing context applies.",
-        "Form 16A/17A only for executive-officer/manager rejection or reinstatement, not as a general exemption."
+        "Form 16A/17A only for executive-officer/manager rejection or reinstatement, not as a general exemption.",
+        "For revocation of a prior rejection: approved Form 17A, Commission notification and exact notice/delivery date; account for the five-day statutory limitation."
       ],
       "human_review_required": true,
       "official_sources": [
@@ -1987,7 +1996,8 @@
         "https://workcomp.virginia.gov/forms/certificate-workers-compensation-insurance-form-61a",
         "https://workcomp.virginia.gov/forms/rejection-coverage-form-16a",
         "https://law.lis.virginia.gov/vacode/title65.2/chapter8/section65.2-801/",
-        "https://law.lis.virginia.gov/vacode/title65.2/chapter8/section65.2-808/"
+        "https://law.lis.virginia.gov/vacode/title65.2/chapter8/section65.2-808/",
+        "https://workcomp.virginia.gov/forms/notice-terminating-prior-rejection-coverage-form-17a"
       ],
       "limitations": [
         "VWC's public search does not show individual or group self-insurers; absence from the search is not proof of no coverage.",
