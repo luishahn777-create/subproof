@@ -1,4 +1,4 @@
-# SubProof — implementation status (M1–M4.2 plus legal research catalog)
+# SubProof — implementation status (M1–M4.2 plus M5 legal source registry)
 
 SubProof is a browser-based assistant for reviewing subcontractor Certificates of Insurance (ACORD 25) against configurable project requirements. It is an informational workflow tool, not legal advice and not a determination that an insurer will provide coverage.
 
@@ -32,7 +32,7 @@ SubProof is a browser-based assistant for reviewing subcontractor Certificates o
 ### M4.2 — Private document storage architecture (design only)
 - A provider-neutral security and API design is documented in [docs/M4-private-document-storage-design.md](docs/M4-private-document-storage-design.md).
 - The current provider evaluation and conditional recommendation are documented in [docs/M4-storage-provider-decision.md](docs/M4-storage-provider-decision.md).
-- A conservative, research-only legal catalog covering federal requirements and five states is available at [docs/legal-rule-catalog-v1.0.json](docs/legal-rule-catalog-v1.0.json). It is not connected to the application decision engine; unresolved legal questions remain human-review-only.
+- A conservative, research-only legal catalog covering federal requirements and five states is available at [docs/legal-rule-catalog-v1.0.json](docs/legal-rule-catalog-v1.0.json). The linked official source inventory and per-source review queue are in [docs/legal-source-registry-v1.0.json](docs/legal-source-registry-v1.0.json), with the process in [docs/legal-source-review-workflow.md](docs/legal-source-review-workflow.md). Sources are not treated as full-text verified merely because a URL is recorded. These files are not connected to the application decision engine; unresolved legal questions remain human-review-only.
 - No cloud storage provider has been selected or connected. No upload endpoint, bucket, storage SDK, service credential, or production configuration has been added.
 - Until a provider and server-side authorization implementation are reviewed and tested, original PDFs must remain browser-local.
 

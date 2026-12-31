@@ -8,7 +8,9 @@ const schema = JSON.parse(fs.readFileSync("docs/schemas/legal-source-registry.sc
 assert.equal(registry.registry_status, "RESEARCH_ONLY_NOT_ENABLED");
 assert.equal(registry.review_policy.no_automated_legal_conclusion, true);
 assert.equal(registry.review_policy.require_human_legal_approval_before_rule_activation, true);
-assert.ok(registry.sources.length >= 10, "Expected official source registry coverage for current jurisdictions");
+assert.ok(registry.last_registry_updated, "Registry maintenance date is required");
+assert.match(registry.registry_note, /not a legal review date/i);
+assert.ok(registry.sources.length >= 10);
 const ids = registry.sources.map(source => source.id);
 assert.equal(new Set(ids).size, ids.length, "Source IDs must be unique");
 const ruleIds = new Set(catalog.rules.map(rule => rule.id));
@@ -25,10 +27,18 @@ for (const source of registry.sources) {
   assert.ok(source.supports.length > 0);
   for (const ruleId of source.supports) assert.ok(ruleIds.has(ruleId), `Unknown rule reference: ${ruleId}`);
   assert.ok(source.review_interval_days > 0);
+  assert.equal(source.last_link_check_date, null, "Do not claim a link check that has not been performed");
+  assert.equal(source.last_text_review_date, null, "Do not claim full-text review that has not been performed");
+  assert.equal(source.effective_date, null);
+  assert.equal(source.pinpoint_citation, null);
+  assert.equal(source.reviewer, null);
+  assert.equal(source.next_review_due, null);
+  assert.deepEqual(source.review_events, []);
 }
 assert.ok(registry.excluded_sources.some(item => item.topic.includes("ISO") && item.status === "UNVERIFIED"));
 assert.ok(registry.excluded_sources.some(item => item.topic.includes("Texas anti-indemnity") && item.status === "UNVERIFIED"));
 assert.equal(schema.properties.registry_status.const, "RESEARCH_ONLY_NOT_ENABLED");
 assert.equal(schema.properties.sources.items.properties.review_state.const, "LINKED_NOT_FULL_TEXT_VALIDATED");
+assert.equal(schema.properties.sources.items.properties.last_text_review_date.type.includes("null"), true);
 assert.equal(schema.properties.review_policy.properties.require_human_legal_approval_before_rule_activation.const, true);
-console.log(`M5 source registry: ${registry.sources.length} official source records; IDs, HTTPS hosts, rule links and human-review safeguards passed.`);
+console.log(`M5 source review queue: ${registry.sources.length} sources; review metadata, empty audit trail and human-review safeguards passed.`);

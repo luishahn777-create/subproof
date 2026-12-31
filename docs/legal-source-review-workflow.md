@@ -43,3 +43,14 @@ For each source record maintain: stable ID; issuing authority; jurisdiction; ins
 - ISO proprietary endorsement wording is not verified by public source links in this registry.
 - Texas anti-indemnity application is contract/project-specific and remains unresolved.
 - No registry entry authorizes an automated coverage, compliance, or legal conclusion.
+
+
+## Operational review queue (current registry)
+The registry distinguishes a registry-maintenance date from legal review dates. A source record with null `last_link_check_date`, `last_text_review_date`, `effective_date`, `pinpoint_citation`, `reviewer` and `next_review_due` is intentionally pending; do not fill these fields from a URL title, search snippet, or assumption.
+
+When a review is actually performed:
+- Add a dated `review_events` entry with event type, reviewer and concise note.
+- Set `last_link_check_date` only after opening the exact URL and confirming the issuing authority.
+- Set `last_text_review_date`, `effective_date` and `pinpoint_citation` only after reading the operative official text and checking amendments.
+- Set `reviewer` and `next_review_due` only when a named reviewer and a justified due date exist.
+- Keep the state at `LINKED_NOT_FULL_TEXT_VALIDATED` until the full-text and legal review gates are met. Do not mark the source legally approved merely because the link opens.

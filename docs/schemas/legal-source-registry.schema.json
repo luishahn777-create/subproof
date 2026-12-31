@@ -7,10 +7,11 @@
     "title",
     "version",
     "registry_status",
-    "last_reviewed",
     "review_policy",
     "sources",
-    "excluded_sources"
+    "excluded_sources",
+    "last_registry_updated",
+    "registry_note"
   ],
   "properties": {
     "title": {
@@ -23,10 +24,6 @@
     },
     "registry_status": {
       "const": "RESEARCH_ONLY_NOT_ENABLED"
-    },
-    "last_reviewed": {
-      "type": "string",
-      "format": "date"
     },
     "review_policy": {
       "type": "object",
@@ -70,7 +67,15 @@
           "supports",
           "review_state",
           "review_interval_days",
-          "notes"
+          "notes",
+          "last_link_check_date",
+          "last_text_review_date",
+          "effective_date",
+          "pinpoint_citation",
+          "reviewer",
+          "next_review_due",
+          "supersedes",
+          "review_events"
         ],
         "properties": {
           "id": {
@@ -121,6 +126,88 @@
           "notes": {
             "type": "string",
             "minLength": 1
+          },
+          "last_link_check_date": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date"
+          },
+          "last_text_review_date": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date"
+          },
+          "effective_date": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date"
+          },
+          "next_review_due": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date"
+          },
+          "pinpoint_citation": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "reviewer": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "supersedes": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "review_events": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "event_type",
+                "date",
+                "reviewer",
+                "note"
+              ],
+              "properties": {
+                "event_type": {
+                  "enum": [
+                    "LINK_CHECK",
+                    "TEXT_REVIEW",
+                    "LEGAL_REVIEW",
+                    "APPROVAL",
+                    "RETIREMENT"
+                  ]
+                },
+                "date": {
+                  "type": "string",
+                  "format": "date"
+                },
+                "reviewer": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "note": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              }
+            }
           }
         }
       }
@@ -147,6 +234,14 @@
           }
         }
       }
+    },
+    "last_registry_updated": {
+      "type": "string",
+      "format": "date"
+    },
+    "registry_note": {
+      "type": "string",
+      "minLength": 1
     }
   }
 }

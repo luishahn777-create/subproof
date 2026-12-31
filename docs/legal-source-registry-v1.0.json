@@ -1,8 +1,7 @@
 {
   "title": "SubProof official legal source registry",
-  "version": "1.0.0-research",
+  "version": "1.1.0-research",
   "registry_status": "RESEARCH_ONLY_NOT_ENABLED",
-  "last_reviewed": "2027-01-01",
   "review_policy": {
     "default_review_interval_days": 90,
     "status_meaning": "LINKED_NOT_FULL_TEXT_VALIDATED means the URL is recorded as an official source candidate; it does not mean every proposition in the linked rule has been legally verified.",
@@ -22,7 +21,15 @@
       ],
       "review_state": "LINKED_NOT_FULL_TEXT_VALIDATED",
       "review_interval_days": 90,
-      "notes": "Read with 28.307-2 and actual contract terms."
+      "notes": "Read with 28.307-2 and actual contract terms.",
+      "last_link_check_date": null,
+      "last_text_review_date": null,
+      "effective_date": null,
+      "pinpoint_citation": null,
+      "reviewer": null,
+      "next_review_due": null,
+      "supersedes": null,
+      "review_events": []
     },
     {
       "id": "US-FAR-28-307-2",
@@ -36,7 +43,15 @@
       ],
       "review_state": "LINKED_NOT_FULL_TEXT_VALIDATED",
       "review_interval_days": 90,
-      "notes": "Do not infer CSL equivalence absent express authority."
+      "notes": "Do not infer CSL equivalence absent express authority.",
+      "last_link_check_date": null,
+      "last_text_review_date": null,
+      "effective_date": null,
+      "pinpoint_citation": null,
+      "reviewer": null,
+      "next_review_due": null,
+      "supersedes": null,
+      "review_events": []
     },
     {
       "id": "US-FAR-28-310",
@@ -50,7 +65,15 @@
       ],
       "review_state": "LINKED_NOT_FULL_TEXT_VALIDATED",
       "review_interval_days": 90,
-      "notes": "Determines prescription/scope for FAR 52.228-5."
+      "notes": "Determines prescription/scope for FAR 52.228-5.",
+      "last_link_check_date": null,
+      "last_text_review_date": null,
+      "effective_date": null,
+      "pinpoint_citation": null,
+      "reviewer": null,
+      "next_review_due": null,
+      "supersedes": null,
+      "review_events": []
     },
     {
       "id": "US-FAR-52-228-5",
@@ -64,7 +87,15 @@
       ],
       "review_state": "LINKED_NOT_FULL_TEXT_VALIDATED",
       "review_interval_days": 90,
-      "notes": "Check actual prime clause and required subcontract flow-down."
+      "notes": "Check actual prime clause and required subcontract flow-down.",
+      "last_link_check_date": null,
+      "last_text_review_date": null,
+      "effective_date": null,
+      "pinpoint_citation": null,
+      "reviewer": null,
+      "next_review_due": null,
+      "supersedes": null,
+      "review_events": []
     },
     {
       "id": "TX-INS-CH1811",
@@ -78,7 +109,15 @@
       ],
       "review_state": "LINKED_NOT_FULL_TEXT_VALIDATED",
       "review_interval_days": 90,
-      "notes": "Use exact section text; do not infer universal cancellation notice periods."
+      "notes": "Use exact section text; do not infer universal cancellation notice periods.",
+      "last_link_check_date": null,
+      "last_text_review_date": null,
+      "effective_date": null,
+      "pinpoint_citation": null,
+      "reviewer": null,
+      "next_review_due": null,
+      "supersedes": null,
+      "review_events": []
     },
     {
       "id": "TX-LAB-CH406",
@@ -92,7 +131,15 @@
       ],
       "review_state": "LINKED_NOT_FULL_TEXT_VALIDATED",
       "review_interval_days": 90,
-      "notes": "Review subsections and amendments, including narrow subsection (h) context."
+      "notes": "Review subsections and amendments, including narrow subsection (h) context.",
+      "last_link_check_date": null,
+      "last_text_review_date": null,
+      "effective_date": null,
+      "pinpoint_citation": null,
+      "reviewer": null,
+      "next_review_due": null,
+      "supersedes": null,
+      "review_events": []
     },
     {
       "id": "FL-RULE-69L-6-032",
@@ -106,7 +153,15 @@
       ],
       "review_state": "LINKED_NOT_FULL_TEXT_VALIDATED",
       "review_interval_days": 90,
-      "notes": "Confirm current adopted rule text and effective date."
+      "notes": "Confirm current adopted rule text and effective date.",
+      "last_link_check_date": null,
+      "last_text_review_date": null,
+      "effective_date": null,
+      "pinpoint_citation": null,
+      "reviewer": null,
+      "next_review_due": null,
+      "supersedes": null,
+      "review_events": []
     },
     {
       "id": "FL-RULE-69L-6-032-TEXT",
@@ -120,7 +175,15 @@
       ],
       "review_state": "LINKED_NOT_FULL_TEXT_VALIDATED",
       "review_interval_days": 90,
-      "notes": "Compare against current codified rule before approval."
+      "notes": "Compare against current codified rule before approval.",
+      "last_link_check_date": null,
+      "last_text_review_date": null,
+      "effective_date": null,
+      "pinpoint_citation": null,
+      "reviewer": null,
+      "next_review_due": null,
+      "supersedes": null,
+      "review_events": []
     },
     {
       "id": "FL-CFO-WC-FAQ",
@@ -134,7 +197,15 @@
       ],
       "review_state": "LINKED_NOT_FULL_TEXT_VALIDATED",
       "review_interval_days": 90,
-      "notes": "Agency guidance supports evidence methods; statute/rule controls if conflict."
+      "notes": "Agency guidance supports evidence methods; statute/rule controls if conflict.",
+      "last_link_check_date": null,
+      "last_text_review_date": null,
+      "effective_date": null,
+      "pinpoint_citation": null,
+      "reviewer": null,
+      "next_review_due": null,
+      "supersedes": null,
+      "review_events": []
     },
     {
       "id": "CA-CSLB-WC",
@@ -148,7 +219,15 @@
       ],
       "review_state": "LINKED_NOT_FULL_TEXT_VALIDATED",
       "review_interval_days": 90,
-      "notes": "Verify current class-specific exemption rules and license status."
+      "notes": "Verify current class-specific exemption rules and license status.",
+      "last_link_check_date": null,
+      "last_text_review_date": null,
+      "effective_date": null,
+      "pinpoint_citation": null,
+      "reviewer": null,
+      "next_review_due": null,
+      "supersedes": null,
+      "review_events": []
     },
     {
       "id": "CA-CSLB-13L50",
@@ -162,7 +241,15 @@
       ],
       "review_state": "LINKED_NOT_FULL_TEXT_VALIDATED",
       "review_interval_days": 90,
-      "notes": "Read current form instructions; do not generalize its narrow eligibility."
+      "notes": "Read current form instructions; do not generalize its narrow eligibility.",
+      "last_link_check_date": null,
+      "last_text_review_date": null,
+      "effective_date": null,
+      "pinpoint_citation": null,
+      "reviewer": null,
+      "next_review_due": null,
+      "supersedes": null,
+      "review_events": []
     },
     {
       "id": "NY-WCB-DB-PERMIT",
@@ -176,7 +263,15 @@
       ],
       "review_state": "LINKED_NOT_FULL_TEXT_VALIDATED",
       "review_interval_days": 90,
-      "notes": "Keep DB/PFL proof separate from WC proof."
+      "notes": "Keep DB/PFL proof separate from WC proof.",
+      "last_link_check_date": null,
+      "last_text_review_date": null,
+      "effective_date": null,
+      "pinpoint_citation": null,
+      "reviewer": null,
+      "next_review_due": null,
+      "supersedes": null,
+      "review_events": []
     },
     {
       "id": "NY-WCB-WC-PERMIT",
@@ -190,7 +285,15 @@
       ],
       "review_state": "LINKED_NOT_FULL_TEXT_VALIDATED",
       "review_interval_days": 90,
-      "notes": "Confirm currently accepted forms and applicant-specific eligibility."
+      "notes": "Confirm currently accepted forms and applicant-specific eligibility.",
+      "last_link_check_date": null,
+      "last_text_review_date": null,
+      "effective_date": null,
+      "pinpoint_citation": null,
+      "reviewer": null,
+      "next_review_due": null,
+      "supersedes": null,
+      "review_events": []
     },
     {
       "id": "NY-WCB-CE200",
@@ -204,7 +307,15 @@
       ],
       "review_state": "LINKED_NOT_FULL_TEXT_VALIDATED",
       "review_interval_days": 90,
-      "notes": "CE-200 is limited to the specified government process and eligible applicants."
+      "notes": "CE-200 is limited to the specified government process and eligible applicants.",
+      "last_link_check_date": null,
+      "last_text_review_date": null,
+      "effective_date": null,
+      "pinpoint_citation": null,
+      "reviewer": null,
+      "next_review_due": null,
+      "supersedes": null,
+      "review_events": []
     },
     {
       "id": "NC-GS-97-19",
@@ -218,7 +329,15 @@
       ],
       "review_state": "LINKED_NOT_FULL_TEXT_VALIDATED",
       "review_interval_days": 90,
-      "notes": "Check exact issuer, statement, term and before-subletting timing."
+      "notes": "Check exact issuer, statement, term and before-subletting timing.",
+      "last_link_check_date": null,
+      "last_text_review_date": null,
+      "effective_date": null,
+      "pinpoint_citation": null,
+      "reviewer": null,
+      "next_review_due": null,
+      "supersedes": null,
+      "review_events": []
     }
   ],
   "excluded_sources": [
@@ -232,5 +351,7 @@
       "reason": "Requires project/contract-specific legal analysis and authoritative Chapter 151 review.",
       "status": "UNVERIFIED"
     }
-  ]
+  ],
+  "last_registry_updated": "2027-01-01",
+  "registry_note": "Registry maintenance date only; it is not a legal review date. Individual source review dates are recorded per source and remain null until actually performed."
 }
