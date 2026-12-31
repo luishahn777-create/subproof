@@ -90,7 +90,7 @@ assert.ok(catalog.rules.find(rule => rule.id === "CA-CSLB-WC-CLASS-CODES-001").v
 assert.ok(catalog.rules.find(rule => rule.id === "NY-PUBLIC-AGENCY-PROOF-001").status === "INCOMPLETE");
 assert.ok(catalog.rules.find(rule => rule.id === "NY-PUBLIC-AGENCY-PROOF-001").verified_facts.some(fact => fact.includes("SIG-105.2")));
 assert.ok(catalog.rules.find(rule => rule.id === "NY-DB-PFL-30DAY-001").verified_facts.some(fact => fact.includes("30 days need not be consecutive")));
-assert.ok(catalog.rules.find(rule => rule.id === "NY-CONSTRUCTION-FAIR-PLAY-001").verified_facts.some(fact => fact.includes("all twelve")));
+assert.ok(catalog.rules.find(rule => rule.id === "NY-CONSTRUCTION-FAIR-PLAY-001").verified_facts.some(fact => fact.includes("twelve statutory factors")));
 assert.ok(catalog.rules.find(rule => rule.id === "NY-CE200-ELIGIBILITY-001").status === "INCOMPLETE");
 assert.ok(catalog.rules.find(rule => rule.id === "NY-OUT-OF-STATE-3C-001").verified_facts.some(fact => fact.includes("not more than once per month")));
 assert.equal(schema.properties.sources.items.properties.last_text_review_date.type.includes("null"), true);
