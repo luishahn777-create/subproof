@@ -19,7 +19,8 @@
     "build:static": "node scripts/build-static.mjs",
     "test:static-build": "node tests/static-build.mjs",
     "test:file-security": "node tests/file-security.mjs",
-    "test:legal-catalog": "node tests/legal-catalog.mjs"
+    "test:legal-catalog": "node tests/legal-catalog.mjs",
+    "test:legal-source-registry": "node tests/legal-source-registry.mjs"
   },
   "dependencies": {
     "@tesseract.js-data/eng": "^1.0.0",

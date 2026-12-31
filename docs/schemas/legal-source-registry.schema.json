@@ -1,0 +1,152 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "SubProof legal source registry",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "title",
+    "version",
+    "registry_status",
+    "last_reviewed",
+    "review_policy",
+    "sources",
+    "excluded_sources"
+  ],
+  "properties": {
+    "title": {
+      "type": "string",
+      "minLength": 1
+    },
+    "version": {
+      "type": "string",
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+-research$"
+    },
+    "registry_status": {
+      "const": "RESEARCH_ONLY_NOT_ENABLED"
+    },
+    "last_reviewed": {
+      "type": "string",
+      "format": "date"
+    },
+    "review_policy": {
+      "type": "object",
+      "required": [
+        "default_review_interval_days",
+        "status_meaning",
+        "no_automated_legal_conclusion",
+        "require_human_legal_approval_before_rule_activation"
+      ],
+      "properties": {
+        "default_review_interval_days": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "status_meaning": {
+          "type": "string",
+          "minLength": 1
+        },
+        "no_automated_legal_conclusion": {
+          "const": true
+        },
+        "require_human_legal_approval_before_rule_activation": {
+          "const": true
+        }
+      },
+      "additionalProperties": false
+    },
+    "sources": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "jurisdiction",
+          "authority",
+          "instrument",
+          "source_type",
+          "url",
+          "supports",
+          "review_state",
+          "review_interval_days",
+          "notes"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[A-Z0-9-]+$"
+          },
+          "jurisdiction": {
+            "type": "string",
+            "minLength": 2
+          },
+          "authority": {
+            "type": "string",
+            "minLength": 1
+          },
+          "instrument": {
+            "type": "string",
+            "minLength": 1
+          },
+          "source_type": {
+            "enum": [
+              "FEDERAL_REGULATION",
+              "FEDERAL_CONTRACT_CLAUSE",
+              "STATE_STATUTE",
+              "STATE_REGULATION",
+              "OFFICIAL_AGENCY_GUIDANCE",
+              "OFFICIAL_AGENCY_FORM"
+            ]
+          },
+          "url": {
+            "type": "string",
+            "format": "uri",
+            "pattern": "^https://"
+          },
+          "supports": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "string"
+            }
+          },
+          "review_state": {
+            "const": "LINKED_NOT_FULL_TEXT_VALIDATED"
+          },
+          "review_interval_days": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "notes": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    },
+    "excluded_sources": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "topic",
+          "reason",
+          "status"
+        ],
+        "properties": {
+          "topic": {
+            "type": "string"
+          },
+          "reason": {
+            "type": "string"
+          },
+          "status": {
+            "const": "UNVERIFIED"
+          }
+        }
+      }
+    }
+  }
+}
