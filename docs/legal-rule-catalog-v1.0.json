@@ -1,6 +1,6 @@
 {
   "title": "SubProof U.S. Construction Insurance Rule Research Catalog",
-  "version": "1.1.3-research",
+  "version": "1.1.4-research",
   "catalog_status": "RESEARCH_ONLY_NOT_ENABLED",
   "last_reviewed": "2027-01-01",
   "safety_policy": {
@@ -1868,6 +1868,209 @@
         "Status remains INCOMPLETE until New Jersey extraterritorial coverage statutes and controlling cases are reviewed in detail.",
         "Do not infer reciprocity from another state's certificate or accept a COI without verifying New Jersey coverage.",
         "No automated legal PASS/FAIL or coverage guarantee is authorized."
+      ]
+    },
+    {
+      "id": "VA-WC-EMPLOYER-COVERAGE-THRESHOLD-001",
+      "jurisdiction": "VA",
+      "status": "CONFIRMED",
+      "legal_classification": "STATE_STATUTE_AND_OFFICIAL_AGENCY_GUIDANCE",
+      "applicability": "Employers regularly employing three or more statutory employees in the same business in Virginia, including qualifying subcontractor employees; voluntary coverage can bring smaller employers under Title 65.2.",
+      "verified_facts": [
+        "Virginia Code §65.2-101(2)(h) excludes employees of an employer that regularly has fewer than three employees in the same business within Virginia, subject to statutory exceptions. VWC describes the threshold as more than two part-time or full-time employees (three or more).",
+        "VWC guidance states that when a contractor hires subcontractors to perform the same trade/business/occupation or fulfill a contract, the subcontractors' employees are included in the contractor's employee count, regardless of whether those subcontractors have their own WC coverage. If the combined total exceeds two, the contractor must carry its own policy.",
+        "VWC says employee status is broad and includes part-time, full-time, seasonal and temporary workers, minors, aliens, working family members, executive officers and LLC managers. Section 65.2-101 also contains specific exclusions, including casual and domestic employees and farm/horticultural laborers subject to a separate threshold.",
+        "Section 65.2-101(1)(n) allows a sole proprietor, one-shareholder stock-corporation shareholder, single-member LLC member or all partners to elect inclusion if the insurer is notified. These owners are not automatically included solely by their ownership status.",
+        "VWC says a sole proprietor with no employees and no subcontractors is not required to carry coverage and Virginia does not issue a waiver/exemption form for a business not required to insure.",
+        "Corporate executive officers and LLC managers are employees under §65.2-101(1)(h). Under §65.2-300 and VWC Form 16A guidance, an eligible officer/manager may reject coverage for injury/death by accident, but not occupational disease, by filing the required notice with the employer and Commission. Section 65.2-101(2)(h) contains a limited rule for a non-regularly-paid executive officer who rejects coverage when counting the three-employee threshold.",
+        "Section 65.2-305 provides that an employer that voluntarily takes a WC policy or qualifies as a self-insurer becomes subject to the Act regardless of employee count; covered employees are subject to the Act during the insurance period, subject to executive-officer rejection.",
+        "Section 65.2-800 requires every employer subject to Title 65.2 to insure payment of compensation. Virginia has no State Fund; §65.2-801 permits an authorized commercial insurer, individual self-insurance, licensed group self-insurance association, local-government group self-insurance pool, or a qualifying PEO arrangement.",
+        "Individual self-insurance requires Commission certification of solvency/financial ability and may require security under §65.2-801, §65.2-808 and 16VAC30-80-20.",
+        "Section 65.2-101(1)(o) separately permits an independent contractor of an employer subject to Title 65.2 to elect coverage if the contractor agrees and, unless the employer is self-insured, the employer's insurer agrees in writing. The elected contractor is treated as an employee for coverage, but the contractor's own employees do not thereby become employees of the principal.",
+        "Section 65.2-101(2)(h) excludes employers with fewer than three employees in the same business, except underground coal mines; subsection (2)(g) has a separate farm/horticultural threshold of more than three full-time employees.",
+        "There is a narrow threshold-count exception in §65.2-101(2)(h) for an executive officer not paid salary or wages regularly at an agreed amount who rejects coverage under §65.2-300. VWC's FAQ generally says officers/managers count even without regular work or salary but does not explain this statutory threshold exception; do not automate the edge case."
+      ],
+      "validation": "Count the employer's own statutory employees plus qualifying subcontractor employees in the same trade/business or fulfilling the contract. Count regardless of whether a subcontractor has its own policy. Identify statutory exclusions, owner elections and approved officer/manager rejections. Verify the employer's own commercial policy, self-insurance certificate, group self-insurance status, pool or PEO arrangement. Human review is required for employee count, entity/owner status and exceptions.",
+      "required_evidence": [
+        "Employer legal name, FEIN, entity type and Virginia work locations.",
+        "Roster of the employer's employees and all subcontractor employees performing work in the same trade/business or fulfilling the contract, including part-time/seasonal/temporary staff.",
+        "Each subcontractor's legal identity, actual work scope and coverage evidence; coverage does not remove its employees from the prime's statutory count.",
+        "For commercial insurance: binder, declarations page or information page showing insurer, named insured, policy number and policy period.",
+        "For individual self-insurance: current Commission certificate under §65.2-808; for group association/pool/PEO, current membership/contract and coverage evidence.",
+        "For sole proprietor/partner/single-member LLC inclusion: insurer notification/election evidence.",
+        "For executive officer/LLC manager rejection: approved Form 16A, appointment/election records, current policy and Commission/insurer notices.",
+        "For an independent contractor elected into coverage under §65.2-101(1)(o): the contractor's written agreement to inclusion and, unless the employer is self-insured, the insurer's written agreement.",
+        "For a prior officer/manager rejection later revoked: approved Form 17A and its filing/delivery date; do not assume coverage for injuries occurring within the statutory five-day period after notice."
+      ],
+      "human_review_required": true,
+      "official_sources": [
+        "https://law.lis.virginia.gov/vacode/title65.2/chapter1/section65.2-101/",
+        "https://law.lis.virginia.gov/vacode/title65.2/chapter3/section65.2-300/",
+        "https://law.lis.virginia.gov/vacode/title65.2/chapter3/section65.2-305/",
+        "https://law.lis.virginia.gov/vacode/title65.2/chapter8/section65.2-800/",
+        "https://law.lis.virginia.gov/vacode/title65.2/chapter8/section65.2-801/",
+        "https://law.lis.virginia.gov/vacode/title65.2/chapter8/section65.2-808/",
+        "https://law.lis.virginia.gov/admincode/title16/agency30/chapter80/section20/",
+        "https://workcomp.virginia.gov/content/insurance-department",
+        "https://workcomp.virginia.gov/contractor-information",
+        "https://workcomp.virginia.gov/employer-faqs",
+        "https://workcomp.virginia.gov/forms/notice-terminating-prior-rejection-coverage-form-17a"
+      ],
+      "limitations": [
+        "The three-employee threshold is a statutory threshold with detailed employee exclusions; do not use a raw headcount without checking statutory employee status.",
+        "Subcontractor employees count toward the prime's threshold under current VWC guidance even if the subcontractor has its own coverage. This is distinct from whether the prime is charged audit premium for the subcontractor.",
+        "A sole proprietor/partner/single-member LLC owner may elect inclusion; ownership alone does not establish coverage.",
+        "Executive officer/LLC-manager rejection is a specific filing, not a general waiver or exemption for all owners.",
+        "No legal rule is activated; coverage and statutory employee count remain human-review-only.",
+        "The VWC FAQ's general statement that officers count even without regular salary must be reconciled with the narrow §65.2-101(2)(h) threshold-count exception for an officer who is not regularly paid at an agreed amount and rejects under §65.2-300. Require human review."
+      ]
+    },
+    {
+      "id": "VA-WC-STATUTORY-EMPLOYER-SUBCONTRACTOR-001",
+      "jurisdiction": "VA",
+      "status": "CONFIRMED",
+      "legal_classification": "STATE_STATUTE",
+      "applicability": "Owners and contractors that subcontract all or part of work within the scope of §65.2-302, including qualifying subcontractor tiers.",
+      "verified_facts": [
+        "Under §65.2-302(A), when an owner undertakes work that is part of the owner's trade, business or occupation and contracts with a subcontractor to perform all or part of it, the owner is liable to pay compensation to any worker employed in that work as if immediately employed by the owner.",
+        "Under §65.2-302(B), when a contractor undertakes work for another person that is not part of that other person's trade, business or occupation and subcontracts all or part of the work, the contractor is liable to pay compensation to workers employed in that work as if immediately employed by the contractor.",
+        "Under §65.2-302(C), the statutory-employer liability extends when a subcontractor further subcontracts work.",
+        "Section 65.2-302(D) contains a specific exception for a person managing real property as an agent where the person did not engage in, and had no employees engaged in, the same trade/business/occupation as the injured worker and did not seek or obtain profit from those services.",
+        "Section 65.2-303 permits a worker to recover from the subcontractor instead of the principal contractor, but the worker may not collect from both; when the claim is against the owner/contractor, compensation is calculated using the worker's earnings under the immediate subcontractor.",
+        "Section 65.2-304 gives a principal contractor an indemnity right against a person independently liable or an intermediate contractor and permits joining the subcontractor/intermediate contractor in the action.",
+        "This is statutory-employer liability under the Act; it is not an automatic policy extension or proof that the subcontractor has its own WC insurance. VWC separately says the prime should maintain subcontractor proof to avoid insurer audit premium."
+      ],
+      "validation": "Map the full contracting chain and actual work. Determine whether the owner/contractor's work falls within the statutory trade/business/occupation tests and whether the property-management exception could apply. Record the immediate employer and wages. Human/legal review is required; do not infer coverage from the prime's COI.",
+      "required_evidence": [
+        "Prime contract and every subcontract/sub-subcontract, including actual scope and jobsite.",
+        "Description of the owner's, contractor's and each subcontractor's ordinary trade/business/occupation.",
+        "Employee roster and immediate employer for each worker.",
+        "Subcontractor policy or self-insurance evidence for the work period; proof helps prevent audit premium but does not erase the statutory-employer analysis.",
+        "For a claimed property-management exception: agency relationship, business activities, employee trades and evidence of whether the manager sought/received profit from the trade services."
+      ],
+      "human_review_required": true,
+      "official_sources": [
+        "https://law.lis.virginia.gov/vacode/title65.2/chapter3/section65.2-302/",
+        "https://law.lis.virginia.gov/vacode/title65.2/chapter3/section65.2-303/",
+        "https://law.lis.virginia.gov/vacode/title65.2/chapter3/section65.2-304/",
+        "https://workcomp.virginia.gov/contractor-information"
+      ],
+      "limitations": [
+        "The statutory-employer relationship depends on the work/trade/business tests in §65.2-302 and its property-management exception; do not treat every vendor contract as automatically covered.",
+        "A worker may not collect from both subcontractor and principal contractor under §65.2-303.",
+        "The prime's statutory liability is not a declaration that the subcontractor is insured under the prime's policy.",
+        "No automated legal PASS/FAIL is authorized."
+      ]
+    },
+    {
+      "id": "VA-WC-PROOF-AND-VERIFICATION-001",
+      "jurisdiction": "VA",
+      "status": "CONFIRMED",
+      "legal_classification": "STATE_STATUTE_AND_OFFICIAL_AGENCY_PRACTICE",
+      "applicability": "Verifying commercial, self-insured, group self-insured, local-government pool and PEO WC coverage for Virginia employers and subcontractors.",
+      "verified_facts": [
+        "VWC Employer FAQs say that when responding to a Commission cancellation/proof request, the Commission accepts a binder, Declaration Page or Information Page and does not accept a Certificate of Insurance as proof because it lacks sufficient information. This statement concerns proof to the Commission; it is not a blanket prohibition on private parties accepting COIs as summaries.",
+        "VWC's public Insurance Coverage Search permits lookup by business name or FEIN but covers commercial insurance only and does not display individual or group self-insured employers. VWC directs users to contact its Insurance Department to check self-insurance.",
+        "VWC says a contractor should obtain and maintain proof of coverage for every subcontractor hired; if valid proof is provided at audit, the subcontractor may not be charged as additional premium exposure, while missing/invalid proof may cause audit premium.",
+        "Form 61A is a signed Certificate of Workers' Compensation Insurance submitted by a contractor to the Office of the Commissioner of the Revenue for the locality where a business license is sought under §§65.2-800 and 58.1-3714. It is not a universal certificate required to be delivered to every private GC.",
+        "Form 16A is a rejection-of-coverage filing for an eligible executive officer or LLC manager; it is not evidence that the business has no WC obligation and not a sole-proprietor exemption.",
+        "For individual self-insurers, the Commission certificate under §65.2-808 is the evidence of approved self-insurance; the certificate period is fixed by the Commission and may be revoked after at least 30 days' notice and hearing.",
+        "Virginia's insurance options include commercial insurer, individual self-insurer, group self-insurance association, local-government group self-insurance pool and qualifying PEO arrangement; a search result missing a self-insured employer does not establish noncoverage.",
+        "VWC Form 17A revokes a prior Form 16A rejection; VWC says coverage is not extended for injuries occurring within five days of giving the revocation notice under §65.2-300."
+      ],
+      "validation": "Use the Commission's public search for commercial coverage by business name/FEIN, then inspect binder/declarations/information page for named insured and policy period. For self-insurance, group self-insurance, pools or PEO arrangements, verify the current certificate/membership/contract separately with VWC. Do not rely on a COI alone when responding to the Commission's proof request. Human review is required.",
+      "required_evidence": [
+        "Employer legal name and FEIN, matched exactly to the coverage search.",
+        "Commercial coverage search result and current binder, Declaration Page or Information Page showing carrier, named insured, policy number and dates.",
+        "For individual self-insurance: current VWC certificate and validity period.",
+        "For group self-insurance or local-government pool: current membership and coverage confirmation.",
+        "For PEO: PEO registration, service agreement and policy evidence showing which coemployees are covered; client company policy for employees not covered by the PEO.",
+        "Form 61A only where the local business-license filing context applies.",
+        "Form 16A/17A only for executive-officer/manager rejection or reinstatement, not as a general exemption.",
+        "For revocation of a prior rejection: approved Form 17A, Commission notification and exact notice/delivery date; account for the five-day statutory limitation."
+      ],
+      "human_review_required": true,
+      "official_sources": [
+        "https://workcomp.virginia.gov/employer-faqs",
+        "https://www.ewccv.com/cvs/",
+        "https://workcomp.virginia.gov/forms/certificate-workers-compensation-insurance-form-61a",
+        "https://workcomp.virginia.gov/forms/rejection-coverage-form-16a",
+        "https://law.lis.virginia.gov/vacode/title65.2/chapter8/section65.2-801/",
+        "https://law.lis.virginia.gov/vacode/title65.2/chapter8/section65.2-808/",
+        "https://workcomp.virginia.gov/forms/notice-terminating-prior-rejection-coverage-form-17a"
+      ],
+      "limitations": [
+        "VWC's public search does not show individual or group self-insurers; absence from the search is not proof of no coverage.",
+        "VWC's statement that it does not accept COIs applies to proof submitted to the Commission in its process; do not generalize it into a universal private-contract rule.",
+        "Form 61A is for the local Commissioner of Revenue business-license process, not a universal subcontractor certificate.",
+        "A Form 16A rejection is specific to eligible executive officers/LLC managers and does not remove the employer's general coverage duty.",
+        "No coverage guarantee or automated legal PASS/FAIL is authorized."
+      ]
+    },
+    {
+      "id": "VA-WC-OUT-OF-STATE-EMPLOYER-001",
+      "jurisdiction": "VA",
+      "status": "CONFIRMED",
+      "legal_classification": "STATE_STATUTE_AND_OFFICIAL_AGENCY_GUIDANCE",
+      "applicability": "Employers domiciled outside Virginia that perform or subcontract work in Virginia, including temporary/seasonal work, and Virginia employers whose workers are injured outside Virginia.",
+      "verified_facts": [
+        "Current VWC Employer FAQs say Virginia WC coverage is required for work performed or subcontracted in Virginia even if the work is temporary, and Virginia has no reciprocity with any other state.",
+        "VWC guidance says an out-of-state policy must list Virginia in Item 3A (states where the employer has known exposure); listing Virginia only in Item 3C is insufficient for work performed in Virginia.",
+        "VWC guidance says only an insurer licensed in Virginia may write Virginia WC coverage. If the out-of-state carrier is not licensed in Virginia, a separate Virginia WC policy is required; an out-of-state policy alone is not enough.",
+        "The 2014 VWC Across State Lines document identifies Virginia Amendatory Endorsement WC 45 06 02 as a way to add Virginia to Item 3A when the existing carrier is Virginia-licensed. Treat that form code as historical and confirm the current endorsement edition with the carrier; current VWC FAQs independently confirm the Item 3A/3C distinction and no reciprocity.",
+        "Section 65.2-508 covers a Virginia employee injured outside the Commonwealth if the employment contract was made in Virginia and the employer's place of business is in Virginia, unless the contract expressly provides for service exclusively outside Virginia. If the employee receives compensation/damages under another state's law, total recovery may not exceed Virginia compensation."
+      ],
+      "validation": "For an out-of-state employer working in Virginia, verify Virginia exposure in Item 3A, the insurer's Virginia authorization, or a separate Virginia policy. Do not accept Item 3C alone or assume reciprocity. For a Virginia employer's out-of-state injury, assess §65.2-508 and the other jurisdiction's coverage law. Human review is required.",
+      "required_evidence": [
+        "Employer domicile, FEIN, contract and work locations/dates in Virginia.",
+        "Policy declarations showing Item 3A includes Virginia and the carrier is authorized in Virginia, or a separate Virginia WC policy.",
+        "Current carrier confirmation and policy period for all work performed/subcontracted in Virginia.",
+        "For claims outside Virginia: employment contract formation location, employer place of business, any express exclusive-out-of-state service clause and other-state compensation records."
+      ],
+      "human_review_required": true,
+      "official_sources": [
+        "https://workcomp.virginia.gov/employer-faqs",
+        "https://workcomp.virginia.gov/content/insurance-department",
+        "https://workcomp.virginia.gov/documents/across-state-lines-insurance-coverage",
+        "https://law.lis.virginia.gov/vacode/title65.2/chapter5/section65.2-508/"
+      ],
+      "limitations": [
+        "The 2014 Across State Lines document is historical; current FAQ corroborates no reciprocity and Item 3A/3C but the current endorsement form code must be confirmed.",
+        "No home-state reciprocity exemption has been identified by VWC; do not assume one.",
+        "This rule concerns Virginia coverage and does not establish that the policy meets another state's requirements for work outside Virginia.",
+        "No automated legal PASS/FAIL or coverage guarantee is authorized."
+      ]
+    },
+    {
+      "id": "VA-WC-EMPLOYEE-CLASSIFICATION-001",
+      "jurisdiction": "VA",
+      "status": "INCOMPLETE",
+      "legal_classification": "COMMON_LAW_AND_OFFICIAL_AGENCY_GUIDANCE",
+      "applicability": "Whether an individual providing services to a Virginia employer/contractor is an employee or independent contractor for workers' compensation purposes.",
+      "verified_facts": [
+        "VWC Employer FAQs say that labeling a worker an independent contractor or paying on a 1099 does not determine employment status; common-law principles govern.",
+        "VWC describes four factors: whether the person is selected, can be dismissed, earns pay/wages, and whether control is exercised over the means and method of work. VWC says control over means/method receives the greatest weight.",
+        "Section 65.2-101 defines employee broadly and includes persons under a contract of hire; §65.2-302 may create statutory-employer exposure for qualifying subcontracted work.",
+        "The reviewed VWC FAQ is a summary and does not set out all controlling Virginia appellate cases, exceptions or trade-specific applications. This rule remains incomplete."
+      ],
+      "validation": "Keep worker classification human-review-only. Collect the written contract, actual supervision/control, selection/dismissal rights, remuneration, business independence and work scope. Do not decide from 1099, LLC, COI, license or contract label alone. Obtain qualified Virginia legal review for disputed status.",
+      "required_evidence": [
+        "Written agreement and actual instructions/supervision practices.",
+        "Who selects, can dismiss and controls means/method of work.",
+        "Payment/remuneration and payroll/tax records.",
+        "Business structure, equipment, worksite, scope and integration into the contractor's trade/business.",
+        "Subcontract chain and actual workers performing the work."
+      ],
+      "human_review_required": true,
+      "official_sources": [
+        "https://workcomp.virginia.gov/employer-faqs",
+        "https://law.lis.virginia.gov/vacode/title65.2/chapter1/section65.2-101/",
+        "https://law.lis.virginia.gov/vacode/title65.2/chapter3/section65.2-302/"
+      ],
+      "limitations": [
+        "Status remains INCOMPLETE pending review of controlling Virginia appellate decisions and complete common-law factor analysis.",
+        "Do not import the unemployment ABC test or infer independent-contractor status from a 1099/COI.",
+        "No automated legal classification is authorized."
       ]
     }
   ],

@@ -1,6 +1,6 @@
 {
   "title": "SubProof official legal source registry",
-  "version": "1.11.0-research",
+  "version": "1.12.0-research",
   "registry_status": "RESEARCH_ONLY_NOT_ENABLED",
   "review_policy": {
     "default_review_interval_days": 90,
@@ -4704,6 +4704,758 @@
           "date": "2027-01-01",
           "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
           "note": "Opened the secondary reproduction only as a cross-check; it is not an authoritative legal source."
+        }
+      ]
+    },
+    {
+      "id": "VA-RCW-65-2-101",
+      "jurisdiction": "VA",
+      "authority": "Code of Virginia / Legislative Automated Systems",
+      "instrument": "Code of Virginia §65.2-101 — Definitions",
+      "source_type": "STATE_STATUTE",
+      "url": "https://law.lis.virginia.gov/vacode/title65.2/chapter1/section65.2-101/",
+      "supports": [
+        "VA-WC-EMPLOYER-COVERAGE-THRESHOLD-001",
+        "VA-WC-EMPLOYEE-CLASSIFICATION-001"
+      ],
+      "review_state": "LINKED_NOT_FULL_TEXT_VALIDATED",
+      "review_interval_days": 90,
+      "notes": "Current official Code text reviewed (page updated 11/3/2026). Defines employee broadly; excludes employment by a person regularly employing fewer than three employees in the same business, subject to exceptions; allows specified sole proprietors/partners/single-owner entities to elect coverage; includes corporate officers and LLC managers, subject to rejection/exclusion provisions.",
+      "last_link_check_date": "2027-01-01",
+      "last_text_review_date": "2027-01-01",
+      "effective_date": null,
+      "pinpoint_citation": "§§(1)(a), (1)(h), (1)(n)-(o), (2)(e)-(h)",
+      "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+      "next_review_due": "2027-04-01",
+      "supersedes": null,
+      "review_events": [
+        {
+          "event_type": "LINK_CHECK",
+          "date": "2027-01-01",
+          "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+          "note": "Opened the exact official Virginia source URL and confirmed issuing authority and canonical page."
+        },
+        {
+          "event_type": "TEXT_REVIEW",
+          "date": "2027-01-01",
+          "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+          "note": "Read the current available official statute, regulation, agency page or form and recorded the pinpoint citation; interpretation remains human-review-only."
+        }
+      ]
+    },
+    {
+      "id": "VA-RCW-65-2-300",
+      "jurisdiction": "VA",
+      "authority": "Code of Virginia / Legislative Automated Systems",
+      "instrument": "Code of Virginia §65.2-300 — Presumption of acceptance; executive-officer rejection",
+      "source_type": "STATE_STATUTE",
+      "url": "https://law.lis.virginia.gov/vacode/title65.2/chapter3/section65.2-300/",
+      "supports": [
+        "VA-WC-EMPLOYER-COVERAGE-THRESHOLD-001",
+        "VA-WC-PROOF-AND-VERIFICATION-001"
+      ],
+      "review_state": "LINKED_NOT_FULL_TEXT_VALIDATED",
+      "review_interval_days": 90,
+      "notes": "Current official Code text reviewed (page updated 10/8/2026). Executive officer may reject coverage for injury/death by accident, but not occupational disease, by prior notice to employer and filing with the Commission; effective date is the later of policy inception or delivery of notice.",
+      "last_link_check_date": "2027-01-01",
+      "last_text_review_date": "2027-01-01",
+      "effective_date": null,
+      "pinpoint_citation": "§§A-D",
+      "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+      "next_review_due": "2027-04-01",
+      "supersedes": null,
+      "review_events": [
+        {
+          "event_type": "LINK_CHECK",
+          "date": "2027-01-01",
+          "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+          "note": "Opened the exact official Virginia source URL and confirmed issuing authority and canonical page."
+        },
+        {
+          "event_type": "TEXT_REVIEW",
+          "date": "2027-01-01",
+          "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+          "note": "Read the current available official statute, regulation, agency page or form and recorded the pinpoint citation; interpretation remains human-review-only."
+        }
+      ]
+    },
+    {
+      "id": "VA-RCW-65-2-302",
+      "jurisdiction": "VA",
+      "authority": "Code of Virginia / Legislative Automated Systems",
+      "instrument": "Code of Virginia §65.2-302 — Statutory employer",
+      "source_type": "STATE_STATUTE",
+      "url": "https://law.lis.virginia.gov/vacode/title65.2/chapter3/section65.2-302/",
+      "supports": [
+        "VA-WC-STATUTORY-EMPLOYER-SUBCONTRACTOR-001",
+        "VA-WC-EMPLOYER-COVERAGE-THRESHOLD-001"
+      ],
+      "review_state": "LINKED_NOT_FULL_TEXT_VALIDATED",
+      "review_interval_days": 90,
+      "notes": "Current official Code text reviewed (page updated 12/31/2026). Imposes statutory-employer compensation liability on an owner or contractor for workers employed in qualifying contracted work, extends through subcontractor tiers, and includes a narrow property-management exception in subsection D.",
+      "last_link_check_date": "2027-01-01",
+      "last_text_review_date": "2027-01-01",
+      "effective_date": null,
+      "pinpoint_citation": "§§A-D",
+      "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+      "next_review_due": "2027-04-01",
+      "supersedes": null,
+      "review_events": [
+        {
+          "event_type": "LINK_CHECK",
+          "date": "2027-01-01",
+          "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+          "note": "Opened the exact official Virginia source URL and confirmed issuing authority and canonical page."
+        },
+        {
+          "event_type": "TEXT_REVIEW",
+          "date": "2027-01-01",
+          "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+          "note": "Read the current available official statute, regulation, agency page or form and recorded the pinpoint citation; interpretation remains human-review-only."
+        }
+      ]
+    },
+    {
+      "id": "VA-RCW-65-2-303",
+      "jurisdiction": "VA",
+      "authority": "Code of Virginia / Legislative Automated Systems",
+      "instrument": "Code of Virginia §65.2-303 — Recovery from subcontractor; proceedings against owner/contractor",
+      "source_type": "STATE_STATUTE",
+      "url": "https://law.lis.virginia.gov/vacode/title65.2/chapter3/section65.2-303/",
+      "supports": [
+        "VA-WC-STATUTORY-EMPLOYER-SUBCONTRACTOR-001"
+      ],
+      "review_state": "LINKED_NOT_FULL_TEXT_VALIDATED",
+      "review_interval_days": 90,
+      "notes": "Current official Code text reviewed (page updated 12/31/2026). Worker may recover compensation from subcontractor instead of principal contractor, but may not collect from both; if claim proceeds against owner/contractor, compensation is calculated using earnings from immediate subcontractor.",
+      "last_link_check_date": "2027-01-01",
+      "last_text_review_date": "2027-01-01",
+      "effective_date": null,
+      "pinpoint_citation": "§§A-B",
+      "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+      "next_review_due": "2027-04-01",
+      "supersedes": null,
+      "review_events": [
+        {
+          "event_type": "LINK_CHECK",
+          "date": "2027-01-01",
+          "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+          "note": "Opened the exact official Virginia source URL and confirmed issuing authority and canonical page."
+        },
+        {
+          "event_type": "TEXT_REVIEW",
+          "date": "2027-01-01",
+          "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+          "note": "Read the current available official statute, regulation, agency page or form and recorded the pinpoint citation; interpretation remains human-review-only."
+        }
+      ]
+    },
+    {
+      "id": "VA-RCW-65-2-304",
+      "jurisdiction": "VA",
+      "authority": "Code of Virginia / Legislative Automated Systems",
+      "instrument": "Code of Virginia §65.2-304 — Indemnity of principal from subcontractor",
+      "source_type": "STATE_STATUTE",
+      "url": "https://law.lis.virginia.gov/vacode/title65.2/chapter3/section65.2-304/",
+      "supports": [
+        "VA-WC-STATUTORY-EMPLOYER-SUBCONTRACTOR-001"
+      ],
+      "review_state": "LINKED_NOT_FULL_TEXT_VALIDATED",
+      "review_interval_days": 90,
+      "notes": "Current official Code text reviewed (page updated 4/21/2026). Principal contractor liable under §§65.2-302/-303 is entitled to indemnity from a person independently liable or an intermediate contractor and may join subcontractor/intermediate contractor in the action.",
+      "last_link_check_date": "2027-01-01",
+      "last_text_review_date": "2027-01-01",
+      "effective_date": null,
+      "pinpoint_citation": "§§1-2",
+      "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+      "next_review_due": "2027-04-01",
+      "supersedes": null,
+      "review_events": [
+        {
+          "event_type": "LINK_CHECK",
+          "date": "2027-01-01",
+          "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+          "note": "Opened the exact official Virginia source URL and confirmed issuing authority and canonical page."
+        },
+        {
+          "event_type": "TEXT_REVIEW",
+          "date": "2027-01-01",
+          "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+          "note": "Read the current available official statute, regulation, agency page or form and recorded the pinpoint citation; interpretation remains human-review-only."
+        }
+      ]
+    },
+    {
+      "id": "VA-RCW-65-2-305",
+      "jurisdiction": "VA",
+      "authority": "Code of Virginia / Legislative Automated Systems",
+      "instrument": "Code of Virginia §65.2-305 — Voluntary subjection; effect of insurance",
+      "source_type": "STATE_STATUTE",
+      "url": "https://law.lis.virginia.gov/vacode/title65.2/chapter3/section65.2-305/",
+      "supports": [
+        "VA-WC-EMPLOYER-COVERAGE-THRESHOLD-001"
+      ],
+      "review_state": "LINKED_NOT_FULL_TEXT_VALIDATED",
+      "review_interval_days": 90,
+      "notes": "Current official Code text reviewed (page updated 9/20/2026). Employers not otherwise subject may elect coverage; an employer taking a WC policy or qualifying as self-insurer is subject to the Act regardless of employee count and covered employees are subject, except executive officers may reject under §65.2-300.",
+      "last_link_check_date": "2027-01-01",
+      "last_text_review_date": "2027-01-01",
+      "effective_date": null,
+      "pinpoint_citation": "§§A-B",
+      "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+      "next_review_due": "2027-04-01",
+      "supersedes": null,
+      "review_events": [
+        {
+          "event_type": "LINK_CHECK",
+          "date": "2027-01-01",
+          "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+          "note": "Opened the exact official Virginia source URL and confirmed issuing authority and canonical page."
+        },
+        {
+          "event_type": "TEXT_REVIEW",
+          "date": "2027-01-01",
+          "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+          "note": "Read the current available official statute, regulation, agency page or form and recorded the pinpoint citation; interpretation remains human-review-only."
+        }
+      ]
+    },
+    {
+      "id": "VA-RCW-65-2-508",
+      "jurisdiction": "VA",
+      "authority": "Code of Virginia / Legislative Automated Systems",
+      "instrument": "Code of Virginia §65.2-508 — Foreign injuries",
+      "source_type": "STATE_STATUTE",
+      "url": "https://law.lis.virginia.gov/vacode/title65.2/chapter5/section65.2-508/",
+      "supports": [
+        "VA-WC-OUT-OF-STATE-EMPLOYER-001"
+      ],
+      "review_state": "LINKED_NOT_FULL_TEXT_VALIDATED",
+      "review_interval_days": 90,
+      "notes": "Current official Code text reviewed. Virginia compensation may cover an employee injured outside Virginia if the employment contract was made in Virginia and employer's place of business is in Virginia, unless the contract expressly provides for service exclusively outside Virginia; compensation/damages under another state's law are credited to prevent total recovery exceeding Virginia benefits.",
+      "last_link_check_date": "2027-01-01",
+      "last_text_review_date": "2027-01-01",
+      "effective_date": null,
+      "pinpoint_citation": "§§A-B",
+      "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+      "next_review_due": "2027-04-01",
+      "supersedes": null,
+      "review_events": [
+        {
+          "event_type": "LINK_CHECK",
+          "date": "2027-01-01",
+          "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+          "note": "Opened the exact official Virginia source URL and confirmed issuing authority and canonical page."
+        },
+        {
+          "event_type": "TEXT_REVIEW",
+          "date": "2027-01-01",
+          "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+          "note": "Read the current available official statute, regulation, agency page or form and recorded the pinpoint citation; interpretation remains human-review-only."
+        }
+      ]
+    },
+    {
+      "id": "VA-RCW-65-2-800",
+      "jurisdiction": "VA",
+      "authority": "Code of Virginia / Legislative Automated Systems",
+      "instrument": "Code of Virginia §65.2-800 — Duty to insure",
+      "source_type": "STATE_STATUTE",
+      "url": "https://law.lis.virginia.gov/vacode/title65.2/chapter8/section65.2-800/",
+      "supports": [
+        "VA-WC-EMPLOYER-COVERAGE-THRESHOLD-001",
+        "VA-WC-PROOF-AND-VERIFICATION-001"
+      ],
+      "review_state": "LINKED_NOT_FULL_TEXT_VALIDATED",
+      "review_interval_days": 90,
+      "notes": "Current official Code text reviewed (page updated 12/21/2026). Every employer subject to Title 65.2 must insure payment of compensation in the manner provided by Chapter 8.",
+      "last_link_check_date": "2027-01-01",
+      "last_text_review_date": "2027-01-01",
+      "effective_date": null,
+      "pinpoint_citation": "§§A-C",
+      "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+      "next_review_due": "2027-04-01",
+      "supersedes": null,
+      "review_events": [
+        {
+          "event_type": "LINK_CHECK",
+          "date": "2027-01-01",
+          "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+          "note": "Opened the exact official Virginia source URL and confirmed issuing authority and canonical page."
+        },
+        {
+          "event_type": "TEXT_REVIEW",
+          "date": "2027-01-01",
+          "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+          "note": "Read the current available official statute, regulation, agency page or form and recorded the pinpoint citation; interpretation remains human-review-only."
+        }
+      ]
+    },
+    {
+      "id": "VA-RCW-65-2-801",
+      "jurisdiction": "VA",
+      "authority": "Code of Virginia / Legislative Automated Systems",
+      "instrument": "Code of Virginia §65.2-801 — Insurance or proof of financial ability",
+      "source_type": "STATE_STATUTE",
+      "url": "https://law.lis.virginia.gov/vacode/title65.2/chapter8/section65.2-801/",
+      "supports": [
+        "VA-WC-EMPLOYER-COVERAGE-THRESHOLD-001",
+        "VA-WC-PROOF-AND-VERIFICATION-001"
+      ],
+      "review_state": "LINKED_NOT_FULL_TEXT_VALIDATED",
+      "review_interval_days": 90,
+      "notes": "Current official Code text reviewed (page updated 7/23/2026). Permitted methods include authorized commercial insurer, Commission-certified individual self-insurer, licensed group self-insurance association, local-government group self-insurance pool, or PEO arrangement with voluntary-market WC insurance. Self-insurance requires solvency/financial ability and may require security.",
+      "last_link_check_date": "2027-01-01",
+      "last_text_review_date": "2027-01-01",
+      "effective_date": null,
+      "pinpoint_citation": "§§A-B",
+      "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+      "next_review_due": "2027-04-01",
+      "supersedes": null,
+      "review_events": [
+        {
+          "event_type": "LINK_CHECK",
+          "date": "2027-01-01",
+          "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+          "note": "Opened the exact official Virginia source URL and confirmed issuing authority and canonical page."
+        },
+        {
+          "event_type": "TEXT_REVIEW",
+          "date": "2027-01-01",
+          "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+          "note": "Read the current available official statute, regulation, agency page or form and recorded the pinpoint citation; interpretation remains human-review-only."
+        }
+      ]
+    },
+    {
+      "id": "VA-RCW-65-2-805",
+      "jurisdiction": "VA",
+      "authority": "Code of Virginia / Legislative Automated Systems",
+      "instrument": "Code of Virginia §65.2-805 — Civil penalty for failure to insure",
+      "source_type": "STATE_STATUTE",
+      "url": "https://law.lis.virginia.gov/vacode/title65.2/chapter8/section65.2-805/",
+      "supports": [
+        "VA-WC-EMPLOYER-COVERAGE-THRESHOLD-001"
+      ],
+      "review_state": "LINKED_NOT_FULL_TEXT_VALIDATED",
+      "review_interval_days": 90,
+      "notes": "Current official Code text reviewed (page updated 12/26/2026). Civil penalty up to $250 per day, maximum $50,000; employer also exposed to employee civil action and limited defenses; continued noncompliance after 15 days' certified written notice may lead to cease-and-desist order.",
+      "last_link_check_date": "2027-01-01",
+      "last_text_review_date": "2027-01-01",
+      "effective_date": null,
+      "pinpoint_citation": "§§A-D",
+      "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+      "next_review_due": "2027-04-01",
+      "supersedes": null,
+      "review_events": [
+        {
+          "event_type": "LINK_CHECK",
+          "date": "2027-01-01",
+          "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+          "note": "Opened the exact official Virginia source URL and confirmed issuing authority and canonical page."
+        },
+        {
+          "event_type": "TEXT_REVIEW",
+          "date": "2027-01-01",
+          "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+          "note": "Read the current available official statute, regulation, agency page or form and recorded the pinpoint citation; interpretation remains human-review-only."
+        }
+      ]
+    },
+    {
+      "id": "VA-RCW-65-2-806",
+      "jurisdiction": "VA",
+      "authority": "Code of Virginia / Legislative Automated Systems",
+      "instrument": "Code of Virginia §65.2-806 — Criminal penalties",
+      "source_type": "STATE_STATUTE",
+      "url": "https://law.lis.virginia.gov/vacode/title65.2/chapter8/section65.2-806/",
+      "supports": [
+        "VA-WC-EMPLOYER-COVERAGE-THRESHOLD-001"
+      ],
+      "review_state": "LINKED_NOT_FULL_TEXT_VALIDATED",
+      "review_interval_days": 90,
+      "notes": "Current official Code text reviewed (page updated 9/3/2026). Employer who knowingly and intentionally fails to comply with §65.2-800 or §65.2-804 commits a Class 2 misdemeanor.",
+      "last_link_check_date": "2027-01-01",
+      "last_text_review_date": "2027-01-01",
+      "effective_date": null,
+      "pinpoint_citation": "§65.2-806",
+      "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+      "next_review_due": "2027-04-01",
+      "supersedes": null,
+      "review_events": [
+        {
+          "event_type": "LINK_CHECK",
+          "date": "2027-01-01",
+          "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+          "note": "Opened the exact official Virginia source URL and confirmed issuing authority and canonical page."
+        },
+        {
+          "event_type": "TEXT_REVIEW",
+          "date": "2027-01-01",
+          "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+          "note": "Read the current available official statute, regulation, agency page or form and recorded the pinpoint citation; interpretation remains human-review-only."
+        }
+      ]
+    },
+    {
+      "id": "VA-RCW-65-2-808",
+      "jurisdiction": "VA",
+      "authority": "Code of Virginia / Legislative Automated Systems",
+      "instrument": "Code of Virginia §65.2-808 — Self-insurance certificate",
+      "source_type": "STATE_STATUTE",
+      "url": "https://law.lis.virginia.gov/vacode/title65.2/chapter8/section65.2-808/",
+      "supports": [
+        "VA-WC-EMPLOYER-COVERAGE-THRESHOLD-001",
+        "VA-WC-PROOF-AND-VERIFICATION-001"
+      ],
+      "review_state": "LINKED_NOT_FULL_TEXT_VALIDATED",
+      "review_interval_days": 90,
+      "notes": "Current official Code text reviewed (page updated 2/28/2025). Commission issues a self-insurance certificate for a period fixed by the Commission; it may revoke the certificate after at least 30 days' notice and hearing.",
+      "last_link_check_date": "2027-01-01",
+      "last_text_review_date": "2027-01-01",
+      "effective_date": null,
+      "pinpoint_citation": "§65.2-808",
+      "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+      "next_review_due": "2027-04-01",
+      "supersedes": null,
+      "review_events": [
+        {
+          "event_type": "LINK_CHECK",
+          "date": "2027-01-01",
+          "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+          "note": "Opened the exact official Virginia source URL and confirmed issuing authority and canonical page."
+        },
+        {
+          "event_type": "TEXT_REVIEW",
+          "date": "2027-01-01",
+          "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+          "note": "Read the current available official statute, regulation, agency page or form and recorded the pinpoint citation; interpretation remains human-review-only."
+        }
+      ]
+    },
+    {
+      "id": "VA-VAC-16VAC30-80-20",
+      "jurisdiction": "VA",
+      "authority": "Virginia Administrative Code / Department of Labor and Industry",
+      "instrument": "16VAC30-80-20 — Requirements for individual self-insurance",
+      "source_type": "STATE_REGULATION",
+      "url": "https://law.lis.virginia.gov/admincode/title16/agency30/chapter80/section20/",
+      "supports": [
+        "VA-WC-EMPLOYER-COVERAGE-THRESHOLD-001",
+        "VA-WC-PROOF-AND-VERIFICATION-001"
+      ],
+      "review_state": "LINKED_NOT_FULL_TEXT_VALIDATED",
+      "review_interval_days": 90,
+      "notes": "Current official Virginia Administrative Code text reviewed (page updated 10/26/2026). Individual self-insurance requires Commission assessment/certification of solvency, financial ability and capacity to pay; certificate may be revoked after notice and hearing.",
+      "last_link_check_date": "2027-01-01",
+      "last_text_review_date": "2027-01-01",
+      "effective_date": null,
+      "pinpoint_citation": "§§A-B",
+      "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+      "next_review_due": "2027-04-01",
+      "supersedes": null,
+      "review_events": [
+        {
+          "event_type": "LINK_CHECK",
+          "date": "2027-01-01",
+          "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+          "note": "Opened the exact official Virginia source URL and confirmed issuing authority and canonical page."
+        },
+        {
+          "event_type": "TEXT_REVIEW",
+          "date": "2027-01-01",
+          "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+          "note": "Read the current available official statute, regulation, agency page or form and recorded the pinpoint citation; interpretation remains human-review-only."
+        }
+      ]
+    },
+    {
+      "id": "VA-VWC-INSURANCE-DEPT",
+      "jurisdiction": "VA",
+      "authority": "Commonwealth of Virginia / Virginia Workers' Compensation Commission",
+      "instrument": "Virginia Workers' Compensation Commission — Insurance Department",
+      "source_type": "OFFICIAL_AGENCY_GUIDANCE",
+      "url": "https://workcomp.virginia.gov/content/insurance-department",
+      "supports": [
+        "VA-WC-EMPLOYER-COVERAGE-THRESHOLD-001",
+        "VA-WC-PROOF-AND-VERIFICATION-001",
+        "VA-WC-OUT-OF-STATE-EMPLOYER-001"
+      ],
+      "review_state": "LINKED_NOT_FULL_TEXT_VALIDATED",
+      "review_interval_days": 90,
+      "notes": "Current official VWC page reviewed. States that businesses with more than two employees generally must carry coverage; subcontractor employees count regardless of their own coverage; employee definition includes part-time/seasonal/temporary workers, officers and LLC managers; Virginia has no State Fund and lists commercial, self-insurance, group self-insurance and PEO options.",
+      "last_link_check_date": "2027-01-01",
+      "last_text_review_date": "2027-01-01",
+      "effective_date": null,
+      "pinpoint_citation": "Coverage Provisions; How to Insure; State Fund statement",
+      "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+      "next_review_due": "2027-04-01",
+      "supersedes": null,
+      "review_events": [
+        {
+          "event_type": "LINK_CHECK",
+          "date": "2027-01-01",
+          "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+          "note": "Opened the exact official Virginia source URL and confirmed issuing authority and canonical page."
+        },
+        {
+          "event_type": "TEXT_REVIEW",
+          "date": "2027-01-01",
+          "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+          "note": "Read the current available official statute, regulation, agency page or form and recorded the pinpoint citation; interpretation remains human-review-only."
+        }
+      ]
+    },
+    {
+      "id": "VA-VWC-CONTRACTOR-INFO",
+      "jurisdiction": "VA",
+      "authority": "Commonwealth of Virginia / Virginia Workers' Compensation Commission",
+      "instrument": "Virginia Workers' Compensation Commission — Contractor Information",
+      "source_type": "OFFICIAL_AGENCY_GUIDANCE",
+      "url": "https://workcomp.virginia.gov/contractor-information",
+      "supports": [
+        "VA-WC-EMPLOYER-COVERAGE-THRESHOLD-001",
+        "VA-WC-STATUTORY-EMPLOYER-SUBCONTRACTOR-001",
+        "VA-WC-PROOF-AND-VERIFICATION-001"
+      ],
+      "review_state": "LINKED_NOT_FULL_TEXT_VALIDATED",
+      "review_interval_days": 90,
+      "notes": "Current official VWC contractor page reviewed. Gives a numerical example showing contractor and subcontractor employees are added together; the prime needs its own policy at three or more statutory employees even if subs have coverage; recommends maintaining sub proof to avoid audit premium.",
+      "last_link_check_date": "2027-01-01",
+      "last_text_review_date": "2027-01-01",
+      "effective_date": null,
+      "pinpoint_citation": "Virginia Coverage Requirements; Contractor Liability; Voluntary Coverage",
+      "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+      "next_review_due": "2027-04-01",
+      "supersedes": null,
+      "review_events": [
+        {
+          "event_type": "LINK_CHECK",
+          "date": "2027-01-01",
+          "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+          "note": "Opened the exact official Virginia source URL and confirmed issuing authority and canonical page."
+        },
+        {
+          "event_type": "TEXT_REVIEW",
+          "date": "2027-01-01",
+          "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+          "note": "Read the current available official statute, regulation, agency page or form and recorded the pinpoint citation; interpretation remains human-review-only."
+        }
+      ]
+    },
+    {
+      "id": "VA-VWC-EMPLOYER-FAQ",
+      "jurisdiction": "VA",
+      "authority": "Commonwealth of Virginia / Virginia Workers' Compensation Commission",
+      "instrument": "Virginia Workers' Compensation Commission — Employer FAQs",
+      "source_type": "OFFICIAL_AGENCY_GUIDANCE",
+      "url": "https://workcomp.virginia.gov/employer-faqs",
+      "supports": [
+        "VA-WC-EMPLOYER-COVERAGE-THRESHOLD-001",
+        "VA-WC-STATUTORY-EMPLOYER-SUBCONTRACTOR-001",
+        "VA-WC-PROOF-AND-VERIFICATION-001",
+        "VA-WC-EMPLOYEE-CLASSIFICATION-001",
+        "VA-WC-OUT-OF-STATE-EMPLOYER-001"
+      ],
+      "review_state": "LINKED_NOT_FULL_TEXT_VALIDATED",
+      "review_interval_days": 90,
+      "notes": "Current official VWC FAQ reviewed (no page revision date visible). States 3+ threshold, subcontractor count, common-law control factors, officer/LLC-manager rejection, proof documents accepted by Commission, COI rejection for Commission proof, coverage search limits, no reciprocity and Item 3A/3C rule.",
+      "last_link_check_date": "2027-01-01",
+      "last_text_review_date": "2027-01-01",
+      "effective_date": null,
+      "pinpoint_citation": "Questions 1-4, 9, 11-18, 22-23, 27",
+      "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+      "next_review_due": "2027-04-01",
+      "supersedes": null,
+      "review_events": [
+        {
+          "event_type": "LINK_CHECK",
+          "date": "2027-01-01",
+          "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+          "note": "Opened the exact official Virginia source URL and confirmed issuing authority and canonical page."
+        },
+        {
+          "event_type": "TEXT_REVIEW",
+          "date": "2027-01-01",
+          "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+          "note": "Read the current available official statute, regulation, agency page or form and recorded the pinpoint citation; interpretation remains human-review-only."
+        }
+      ]
+    },
+    {
+      "id": "VA-VWC-COVERAGE-SEARCH",
+      "jurisdiction": "VA",
+      "authority": "Commonwealth of Virginia / Virginia Workers' Compensation Commission",
+      "instrument": "Virginia Workers' Compensation Commission — Insurance Coverage Search",
+      "source_type": "OFFICIAL_AGENCY_GUIDANCE",
+      "url": "https://www.ewccv.com/cvs/",
+      "supports": [
+        "VA-WC-PROOF-AND-VERIFICATION-001"
+      ],
+      "review_state": "LINKED_NOT_FULL_TEXT_VALIDATED",
+      "review_interval_days": 90,
+      "notes": "Official VWC-linked public search reviewed. VWC FAQ says the search covers commercial insurance only and does not display individual or group self-insured employers; contact the Commission to verify self-insurance.",
+      "last_link_check_date": "2027-01-01",
+      "last_text_review_date": "2027-01-01",
+      "effective_date": null,
+      "pinpoint_citation": "Public search by employer business name or FEIN",
+      "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+      "next_review_due": "2027-04-01",
+      "supersedes": null,
+      "review_events": [
+        {
+          "event_type": "LINK_CHECK",
+          "date": "2027-01-01",
+          "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+          "note": "Opened the exact official Virginia source URL and confirmed issuing authority and canonical page."
+        },
+        {
+          "event_type": "TEXT_REVIEW",
+          "date": "2027-01-01",
+          "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+          "note": "Read the current available official statute, regulation, agency page or form and recorded the pinpoint citation; interpretation remains human-review-only."
+        }
+      ]
+    },
+    {
+      "id": "VA-VWC-FORM-61A",
+      "jurisdiction": "VA",
+      "authority": "Commonwealth of Virginia / Virginia Workers' Compensation Commission",
+      "instrument": "Virginia Workers' Compensation Commission — Certificate of Workers' Compensation Insurance (Form 61A)",
+      "source_type": "OFFICIAL_AGENCY_FORM",
+      "url": "https://workcomp.virginia.gov/forms/certificate-workers-compensation-insurance-form-61a",
+      "supports": [
+        "VA-WC-PROOF-AND-VERIFICATION-001"
+      ],
+      "review_state": "LINKED_NOT_FULL_TEXT_VALIDATED",
+      "review_interval_days": 90,
+      "notes": "Official VWC form page reviewed. It states the signed insurance certification is provided by a contractor to the Office of the Commissioner of the Revenue for the locality where a business license is being sought; it is not a universal COI requirement for every private GC.",
+      "last_link_check_date": "2027-01-01",
+      "last_text_review_date": "2027-01-01",
+      "effective_date": null,
+      "pinpoint_citation": "Form 61A purpose statement",
+      "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+      "next_review_due": "2027-04-01",
+      "supersedes": null,
+      "review_events": [
+        {
+          "event_type": "LINK_CHECK",
+          "date": "2027-01-01",
+          "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+          "note": "Opened the exact official Virginia source URL and confirmed issuing authority and canonical page."
+        },
+        {
+          "event_type": "TEXT_REVIEW",
+          "date": "2027-01-01",
+          "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+          "note": "Read the current available official statute, regulation, agency page or form and recorded the pinpoint citation; interpretation remains human-review-only."
+        }
+      ]
+    },
+    {
+      "id": "VA-VWC-FORM-16A",
+      "jurisdiction": "VA",
+      "authority": "Commonwealth of Virginia / Virginia Workers' Compensation Commission",
+      "instrument": "Virginia Workers' Compensation Commission — Rejection of Coverage (Form 16A)",
+      "source_type": "OFFICIAL_AGENCY_FORM",
+      "url": "https://workcomp.virginia.gov/forms/rejection-coverage-form-16a",
+      "supports": [
+        "VA-WC-EMPLOYER-COVERAGE-THRESHOLD-001",
+        "VA-WC-PROOF-AND-VERIFICATION-001"
+      ],
+      "review_state": "LINKED_NOT_FULL_TEXT_VALIDATED",
+      "review_interval_days": 90,
+      "notes": "Official VWC form page reviewed. Only an eligible executive officer or an LLC manager elected/appointed under the entity's governing documents may reject coverage; directors, LLC members and chairmen are not eligible solely by title. Occupational-disease coverage cannot be rejected. Current policy, status evidence, signatures and Commission review/approval are required; the filing is not a general owner/subcontractor exemption.",
+      "last_link_check_date": "2027-01-01",
+      "last_text_review_date": "2027-01-01",
+      "effective_date": null,
+      "pinpoint_citation": "Eligibility; filing; effective date; required policy information",
+      "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+      "next_review_due": "2027-04-01",
+      "supersedes": null,
+      "review_events": [
+        {
+          "event_type": "LINK_CHECK",
+          "date": "2027-01-01",
+          "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+          "note": "Opened the exact official Virginia source URL and confirmed issuing authority and canonical page."
+        },
+        {
+          "event_type": "TEXT_REVIEW",
+          "date": "2027-01-01",
+          "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+          "note": "Read the current available official statute, regulation, agency page or form and recorded the pinpoint citation; interpretation remains human-review-only."
+        }
+      ]
+    },
+    {
+      "id": "VA-VWC-ACROSS-STATE-LINES",
+      "jurisdiction": "VA",
+      "authority": "Commonwealth of Virginia / Virginia Workers' Compensation Commission",
+      "instrument": "Virginia Workers' Compensation Commission — Across State Lines Insurance Coverage",
+      "source_type": "OFFICIAL_AGENCY_GUIDANCE",
+      "url": "https://workcomp.virginia.gov/documents/across-state-lines-insurance-coverage",
+      "supports": [
+        "VA-WC-OUT-OF-STATE-EMPLOYER-001"
+      ],
+      "review_state": "LINKED_NOT_FULL_TEXT_VALIDATED",
+      "review_interval_days": 90,
+      "notes": "Official VWC document dated 2014-07-01. It says Virginia coverage is required for work performed in Virginia, no reciprocity, Virginia must be listed in policy Item 3A (not 3C), and only a Virginia-licensed carrier may write Virginia coverage. Treat the endorsement code in this older document as historical; current VWC FAQs separately confirm no reciprocity and the Item 3A/3C distinction.",
+      "last_link_check_date": "2027-01-01",
+      "last_text_review_date": "2027-01-01",
+      "effective_date": null,
+      "pinpoint_citation": "2014-07-01 document; Virginia coverage; Item 3A/3C; no reciprocity",
+      "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+      "next_review_due": "2027-04-01",
+      "supersedes": null,
+      "review_events": [
+        {
+          "event_type": "LINK_CHECK",
+          "date": "2027-01-01",
+          "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+          "note": "Opened the exact official Virginia source URL and confirmed issuing authority and canonical page."
+        },
+        {
+          "event_type": "TEXT_REVIEW",
+          "date": "2027-01-01",
+          "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+          "note": "Read the current available official statute, regulation, agency page or form and recorded the pinpoint citation; interpretation remains human-review-only."
+        }
+      ]
+    },
+    {
+      "id": "VA-VWC-FORM-17A",
+      "jurisdiction": "VA",
+      "authority": "Virginia Workers' Compensation Commission",
+      "instrument": "Virginia Workers' Compensation Commission — Notice Terminating Prior Rejection of Coverage (Form 17A)",
+      "source_type": "OFFICIAL_AGENCY_FORM",
+      "url": "https://workcomp.virginia.gov/forms/notice-terminating-prior-rejection-coverage-form-17a",
+      "supports": [
+        "VA-WC-EMPLOYER-COVERAGE-THRESHOLD-001",
+        "VA-WC-PROOF-AND-VERIFICATION-001"
+      ],
+      "review_state": "LINKED_NOT_FULL_TEXT_VALIDATED",
+      "review_interval_days": 90,
+      "notes": "Official VWC form page reviewed. Form 17A revokes an officer/manager's prior Form 16A rejection and must be completed, given to employer and filed with Commission. VWC states coverage is not extended for injuries occurring within five days of giving the revocation notice, under §65.2-300.",
+      "last_link_check_date": "2027-01-01",
+      "last_text_review_date": "2027-01-01",
+      "effective_date": null,
+      "pinpoint_citation": "Form 17A description/instructions; §65.2-300 five-day limitation",
+      "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+      "next_review_due": "2027-04-01",
+      "supersedes": null,
+      "review_events": [
+        {
+          "event_type": "LINK_CHECK",
+          "date": "2027-01-01",
+          "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+          "note": "Opened official VWC Form 17A page and confirmed canonical source."
+        },
+        {
+          "event_type": "TEXT_REVIEW",
+          "date": "2027-01-01",
+          "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+          "note": "Read the form instructions, approval process and five-day coverage limitation."
         }
       ]
     }
