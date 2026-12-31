@@ -1,6 +1,6 @@
 {
   "title": "SubProof official legal source registry",
-  "version": "1.9.0-research",
+  "version": "1.9.1-research",
   "registry_status": "RESEARCH_ONLY_NOT_ENABLED",
   "review_policy": {
     "default_review_interval_days": 90,
@@ -3235,7 +3235,7 @@
       "notes": "Official PA General Assembly text reviewed. §302(a)-(b) impose statutory-employer liability for uninsured subcontractor employees and certain laborers/assistants on controlled premises. §302(d) prohibits subcontracting unless subcontractor first presents proof of insurance. §302(i) defines proof as COI or self-insurance certificate demonstrating current coverage and compliance with WC Act, Occupational Disease Act and Longshore Act where applicable. §302(e)-(g) cover municipal permits, public contracts, stop-work and immediate written cancellation/expiry notice. §302(j) excludes proof only where employer is exempted under §304.2.",
       "last_link_check_date": "2027-01-01",
       "last_text_review_date": "2027-01-01",
-      "effective_date": null,
+      "effective_date": "1993-07-02",
       "pinpoint_citation": "§302(a)-(b), (d)-(j)",
       "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
       "next_review_due": "2027-04-01",
@@ -3271,7 +3271,7 @@
       "notes": "Official PA General Assembly text reviewed. §304.2 is a narrow religious exemption: employer application, employee written waiver and affidavit of membership/adherence to a recognized religious sect opposing insurance benefits; DLI must grant exemption. This is the exemption expressly referenced in §302(j), not a blanket sole-proprietor exemption.",
       "last_link_check_date": "2027-01-01",
       "last_text_review_date": "2027-01-01",
-      "effective_date": null,
+      "effective_date": "1978-11-26",
       "pinpoint_citation": "§304.2(a)-(e)",
       "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
       "next_review_due": "2027-04-01",
