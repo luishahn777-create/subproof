@@ -1,6 +1,6 @@
 {
   "title": "SubProof official legal source registry",
-  "version": "1.2.0-research",
+  "version": "1.2.1-research",
   "registry_status": "RESEARCH_ONLY_NOT_ENABLED",
   "review_policy": {
     "default_review_interval_days": 90,
@@ -668,6 +668,76 @@
           "date": "2027-01-01",
           "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
           "note": "Read the operative official text; recorded the cited provisions. AI-assisted research only; qualified human legal review remains required."
+        }
+      ]
+    },
+    {
+      "id": "FL-STAT-44002",
+      "jurisdiction": "FL",
+      "authority": "Florida Legislature / Florida Senate",
+      "instrument": "Florida Statutes §440.02 (2026)",
+      "source_type": "STATE_STATUTE",
+      "url": "https://www.flsenate.gov/Laws/Statutes/2026/440.02",
+      "supports": [
+        "FL-WC-SUBCONTRACTOR-EVIDENCE-001"
+      ],
+      "review_state": "LINKED_NOT_FULL_TEXT_VALIDATED",
+      "review_interval_days": 90,
+      "notes": "Official 2026 statutory text read. Defines construction industry; includes a member owning at least 10% of an LLC within 'corporate officer'; treats construction subcontractors, construction independent contractors, sole proprietors and partners as employees for WC purposes, subject to valid exemption or secured coverage; construction private employment threshold is one or more employees.",
+      "last_link_check_date": "2027-01-01",
+      "last_text_review_date": "2027-01-01",
+      "effective_date": null,
+      "pinpoint_citation": "Fla. Stat. §440.02(10)-(11), (18)(b)-(c), (20)(b)(2)",
+      "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+      "next_review_due": "2027-04-01",
+      "supersedes": null,
+      "review_events": [
+        {
+          "event_type": "LINK_CHECK",
+          "date": "2027-01-01",
+          "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+          "note": "Opened the exact official Florida Senate statutory URL and confirmed publisher."
+        },
+        {
+          "event_type": "TEXT_REVIEW",
+          "date": "2027-01-01",
+          "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+          "note": "Read the operative 2026 Florida Statutes text and recorded pinpoint sections; AI-assisted research only."
+        }
+      ]
+    },
+    {
+      "id": "FL-STAT-44005",
+      "jurisdiction": "FL",
+      "authority": "Florida Legislature / Florida Senate",
+      "instrument": "Florida Statutes §440.05 (2026)",
+      "source_type": "STATE_STATUTE",
+      "url": "https://www.flsenate.gov/Laws/Statutes/2026/440.05",
+      "supports": [
+        "FL-WC-SUBCONTRACTOR-EVIDENCE-001"
+      ],
+      "review_state": "LINKED_NOT_FULL_TEXT_VALIDATED",
+      "review_interval_days": 90,
+      "notes": "Official 2026 statutory text read. Requires individual exemption filing and certification; certificate identifies the corporation, applies only to the named officer, is valid for two years after its effective date, and a new certificate is required for a new/different corporation not listed. Construction exemption renewal fee is $50.",
+      "last_link_check_date": "2027-01-01",
+      "last_text_review_date": "2027-01-01",
+      "effective_date": null,
+      "pinpoint_citation": "Fla. Stat. §440.05(3)-(6), (8), (10)-(13)",
+      "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+      "next_review_due": "2027-04-01",
+      "supersedes": null,
+      "review_events": [
+        {
+          "event_type": "LINK_CHECK",
+          "date": "2027-01-01",
+          "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+          "note": "Opened the exact official Florida Senate statutory URL and confirmed publisher."
+        },
+        {
+          "event_type": "TEXT_REVIEW",
+          "date": "2027-01-01",
+          "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+          "note": "Read the operative 2026 Florida Statutes text and recorded pinpoint sections; AI-assisted research only."
         }
       ]
     }
