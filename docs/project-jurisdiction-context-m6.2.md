@@ -1,6 +1,6 @@
 # M6.2 — Nationwide project location metadata
 
-**Status:** Implemented in the canonical repository; awaiting CI/merge.  
+This document records the M6.2 implementation and its boundaries.  
 **Project location codes:** all 50 U.S. states plus District of Columbia (51 codes).  
 **Legal research catalog:** 12 states only (TX, FL, CA, NY, NC, GA, IL, OH, PA, WA, NJ and VA).
 
