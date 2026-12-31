@@ -511,7 +511,6 @@ async function runFirestoreRulesTests() {
     const member = userDb('member_1', 'member@example.test');
     await assertFails(getDocs(query(collection(member, 'tenants/ws_owner_1/users'), where('role', '==', 'owner'))));
   });
-}
 
   await test('reportMetadata rejects cross-tenant summaryId linkage even for dual-tenant members', async () => {
     await env.clearFirestore();
