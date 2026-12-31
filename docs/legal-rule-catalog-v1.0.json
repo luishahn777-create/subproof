@@ -1,6 +1,6 @@
 {
   "title": "SubProof U.S. Construction Insurance Rule Research Catalog",
-  "version": "1.0.1-research",
+  "version": "1.0.2-research",
   "catalog_status": "RESEARCH_ONLY_NOT_ENABLED",
   "last_reviewed": "2027-01-01",
   "safety_policy": {
@@ -49,23 +49,29 @@
       "legal_classification": "STATE_LAW",
       "applicability": "Texas Insurance Code Chapter 1811 certificate-of-insurance rules.",
       "verified_facts": [
-        "A certificate cannot convey contractual rights to its holder beyond the policy or endorsement.",
-        "A certificate is not the insurance policy.",
-        "A person has a legal right to cancellation, nonrenewal or material-change notice only when named in the policy or endorsement and notice is required by the policy, endorsement or Texas law.",
-        "A certificate cannot alter notice terms required by the policy or Texas law."
+        "A properly executed and issued approved certificate confirms that the referenced policy has been issued or coverage has been bound (§1811.151); it is not itself the policy.",
+        "A certificate cannot alter, amend or extend policy coverage or terms, and cannot convey contractual rights to its holder (§1811.051).",
+        "A certificate does not amend or extend the policy and cannot confer new or additional rights beyond the referenced policy or an executed endorsement (§§1811.152-.153).",
+        "A certificate may not refer to legal or insurance requirements contained in another contract, including a construction or services contract (§1811.154).",
+        "A certificate holder's legal right to cancellation, nonrenewal or material-change notice requires that the person be named in the policy or endorsement and that notice be required by the policy, endorsement or Texas law (§1811.155).",
+        "Certificate forms must be filed; standard ACORD/AAIS/ISO forms are deemed approved when filed, subject to the Commissioner's authority to withdraw approval (§§1811.052, .101, .103)."
       ],
-      "validation": "Treat COI content as reported information only. Verify additional-insured and waiver status from the actual executed policy endorsement and its wording.",
+      "validation": "Use a COI as evidence that an approved certificate reports policy issuance or bound coverage, not as the policy or as proof of additional rights. Inspect the policy and executed endorsements for coverage, Additional Insured, waiver and notice rights. Do not rely on COI wording that references requirements from a construction/services contract.",
       "required_evidence": [
-        "Certificate",
-        "Policy declarations",
-        "Executed endorsement applicable to the named entity and operations"
+        "Certificate as informational evidence",
+        "Policy declarations and applicable coverage forms",
+        "Complete executed endorsements applicable to the named entity, operations and project",
+        "Policy/endorsement notice wording where notice rights are claimed"
       ],
       "human_review_required": true,
       "official_sources": [
         "https://statutes.capitol.texas.gov/Docs/IN/htm/IN.1811.htm"
       ],
       "limitations": [
-        "Do not impose a universal 30-day/10-day cancellation rule from §1811.155; it does not itself create such a blanket notice period."
+        "Do not impose a universal 30-day/10-day certificate-holder cancellation notice rule from §1811.155.",
+        "Labor Code §406.008's 30-day general and 10-day specified-exception notice is directed to DWC and the employer; it does not automatically grant the certificate holder notice rights.",
+        "A standard certificate form's deemed approval under §1811.103 occurs when filed and remains subject to withdrawal; do not assume an unfiled altered form is approved.",
+        "Human review is required for policy wording, endorsement scope and any claimed notice right."
       ]
     },
     {
@@ -73,24 +79,32 @@
       "jurisdiction": "TX",
       "status": "CONFIRMED",
       "legal_classification": "STATE_LAW",
-      "applicability": "Written election agreement under Texas Labor Code §406.123 where a general contractor elects to provide workers' compensation coverage to a subcontractor.",
+      "applicability": "A written election agreement under Texas Labor Code §406.123 where a general contractor elects to provide workers' compensation coverage to a subcontractor; this is not a general mandate that every private subcontractor be covered by the GC.",
       "verified_facts": [
-        "The general contractor must file a copy of the agreement with its workers' compensation carrier no later than the 10th day after contract execution.",
-        "If the general contractor is a certified self-insurer, the copy must be filed with the Division.",
-        "Failure to file as required is an administrative violation.",
-        "Subsection (h) provides a narrow oil-and-gas rule: an employee-free independent contractor performing work or services for an oil or gas well operator is treated like an independent contractor with employees and is not entitled to coverage under the general contractor's workers' compensation policy unless the parties enter an agreement under §406.123."
+        "A general contractor and subcontractor may enter a written agreement for the GC to provide workers' compensation coverage to the subcontractor and its employees (§406.123(a)).",
+        "The GC must file a copy with its workers' compensation carrier no later than the 10th day after the contract is executed; a certified self-insurer files with the Division (§406.123(f)).",
+        "Failure to file as required is an administrative violation (§406.123(g)).",
+        "Subsection (h) applies narrowly to an employee-free independent contractor performing work or services for an oil or gas well operator; absent an agreement under §406.123, that contractor is not entitled to coverage under the GC's WC policy.",
+        "Texas WC coverage is generally elective for private employers, subject to public employers and other statutory exceptions (§406.002(a)).",
+        "For public building/construction projects, each subcontractor must provide the GC a written certificate concerning WC coverage for its employees; the GC forwards it to the governmental entity (§406.096(a)-(c))."
       ],
-      "validation": "Check agreement execution date, filing recipient and evidence of timely filing. Do not treat a generic DWC form or an unstamped copy as proof of filing.",
+      "validation": "Determine whether the project is public or private, whether a §406.123 election agreement actually exists, the subcontractor's legal status, and whether §406.096 applies. For an elected agreement, check execution date, filing recipient and evidence of timely filing. Do not treat an unsigned form or a generic COI as proof of statutory filing.",
       "required_evidence": [
-        "Executed written agreement",
-        "Carrier filing acknowledgement or Division filing acknowledgement, as applicable"
+        "Executed §406.123 written agreement, if coverage is elected",
+        "Carrier filing acknowledgement or DWC filing acknowledgement for certified self-insurer",
+        "For public projects: written subcontractor coverage certificate delivered to GC and forwarded to governmental entity",
+        "Policy/declarations or self-insurance evidence supporting the coverage statement"
       ],
       "human_review_required": true,
       "official_sources": [
-        "https://statutes.capitol.texas.gov/Docs/LA/htm/LA.406.htm"
+        "https://statutes.capitol.texas.gov/Docs/LA/htm/LA.406.htm",
+        "https://www.tdi.texas.gov/WC/act/documents/act89.pdf"
       ],
       "limitations": [
-        "Subsection (h) is specific to an employee-free independent contractor performing work or services for an oil or gas well operator; do not extend it to all Texas construction subcontractors."
+        "Subsection (h) is specific to an employee-free independent contractor performing work or services for an oil or gas well operator; do not extend it to all Texas construction subcontractors.",
+        "Section 406.123 is an election/coverage arrangement and does not create a universal private-project subcontractor mandate.",
+        "Section 406.096 applies to governmental building/construction contracts and has its own certification chain; it must not be conflated with §406.123.",
+        "Section 406.008 cancellation/nonrenewal notice is sent to DWC and the employer, with 30-day general and 10-day specified exceptions; do not automatically map it to a certificate-holder notice right."
       ]
     },
     {
@@ -228,6 +242,36 @@
       "limitations": [
         "ISO proprietary form wording and edition differences have not been independently established by this catalog.",
         "Texas anti-indemnity application requires contract-specific legal review; no automatic coverage-gap calculation is authorized."
+      ]
+    },
+    {
+      "id": "TX-LAB-406096-PUBLIC-CONSTRUCTION-001",
+      "jurisdiction": "TX",
+      "status": "CONFIRMED",
+      "legal_classification": "STATE_LAW",
+      "applicability": "Texas governmental building or construction contracts and public projects within Texas Labor Code §406.096.",
+      "verified_facts": [
+        "A governmental entity entering a building or construction contract must require the contractor to certify in writing that it provides workers' compensation coverage for each employee of the contractor employed on the public project (§406.096(a)).",
+        "Each subcontractor on the public project must provide a certificate relating to coverage of its employees to the general contractor, who must provide that certificate to the governmental entity (§406.096(b)).",
+        "A contractor may provide coverage through a group plan or another method satisfactory to the governmental entity (§406.096(c)).",
+        "The statutory definition of building or construction includes erecting, preparing, remodeling, extending, repairing, demolishing and otherwise improving real property through similar activities (§406.096(e))."
+      ],
+      "validation": "Identify the governmental entity, public-project contract and affected employees. Inspect the subcontractor's written certificate and evidence of the coverage method accepted by the governmental entity. Human review is required for project scope and acceptable alternative coverage.",
+      "required_evidence": [
+        "Public prime contract or government project identifier",
+        "Subcontractor's written coverage certificate to the general contractor",
+        "Evidence of workers' compensation policy, authorized self-insurance, group plan or other method accepted by the governmental entity",
+        "Evidence the GC forwarded the subcontractor certificate to the governmental entity, where available"
+      ],
+      "human_review_required": true,
+      "official_sources": [
+        "https://statutes.capitol.texas.gov/Docs/LA/htm/LA.406.htm",
+        "https://www.tdi.texas.gov/WC/act/documents/act89.pdf"
+      ],
+      "limitations": [
+        "This is a public-project rule; do not apply it automatically to private construction contracts.",
+        "A COI alone may not establish that the statutory certificate was delivered through the required chain or that an alternative coverage method was accepted.",
+        "The statute addresses coverage for employees employed on the public project; it does not by itself establish every contractual requirement for independent owners or subcontractors."
       ]
     }
   ],
