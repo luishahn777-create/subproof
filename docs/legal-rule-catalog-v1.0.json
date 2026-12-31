@@ -1,5 +1,4 @@
 {
-  "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "SubProof U.S. Construction Insurance Rule Research Catalog",
   "version": "1.0.1-research",
   "catalog_status": "RESEARCH_ONLY_NOT_ENABLED",
@@ -238,5 +237,6 @@
     "New York WCL §57: downstream subcontractor obligations where a private project also requires a municipal building permit.",
     "Texas Chapter 151: project/contract-specific effect on indemnity and additional-insured insurance obligations.",
     "ISO CG 20 10, CG 20 37, CG 20 38, CG 20 39, CG 20 40, CG 20 01, CG 24 04 and WC 00 03 13: exact form titles, editions and wording."
-  ]
+  ],
+  "catalog_schema": "docs/schemas/legal-rule-catalog.schema.json"
 }
