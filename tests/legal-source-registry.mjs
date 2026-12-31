@@ -80,7 +80,7 @@ assert.ok(catalog.rules.find(rule => rule.id === "FL-WC-SUBCONTRACTOR-EVIDENCE-0
 assert.ok(catalog.rules.find(rule => rule.id === "FL-WC-SUBCONTRACTOR-EVIDENCE-001").limitations.some(fact => fact.includes("may be outdated")));
 assert.ok(catalog.rules.find(rule => rule.id === "CA-CSLB-WC-CLASS-001").status === "INCOMPLETE");
 assert.ok(catalog.rules.find(rule => rule.id === "CA-CSLB-WC-CLASS-001").verified_facts.some(fact => fact.includes("D-49") && fact.includes("C-49")));
-assert.ok(catalog.rules.find(rule => rule.id === "CA-CSLB-WC-CLASS-001").limitations.some(fact => fact.includes("proposal, not current law")));
+assert.ok(catalog.rules.find(rule => rule.id === "CA-CSLB-WC-CLASS-001").limitations.some(fact => fact.includes("proposals, not current law")));
 assert.ok(catalog.rules.find(rule => rule.id === "CA-CSLB-WC-CLASS-001").limitations.some(fact => fact.includes("Form 13L-50 contains an internal instruction conflict")));
 assert.ok(catalog.rules.find(rule => rule.id === "CA-CSLB-WC-CLASS-001").limitations.some(fact => fact.includes("Deadline conflict")));
 assert.ok(catalog.rules.find(rule => rule.id === "CA-CSLB-WC-CLASS-001").verified_facts.some(fact => fact.includes("operative 2028-01-01")));
