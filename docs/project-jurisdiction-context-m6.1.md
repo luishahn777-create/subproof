@@ -1,6 +1,6 @@
 # M6.1 — Project jurisdiction context
 
-**Status:** Implemented in source; awaiting CI/merge.  
+**Status:** Implemented in the canonical repository; legal rule activation remains disabled.  
 **Supported project state codes:** TX, FL, CA, NY, NC, GA, IL, OH, PA, WA, NJ, VA.
 
 ## What this milestone changes
