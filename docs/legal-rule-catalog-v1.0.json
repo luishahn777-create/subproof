@@ -1,6 +1,6 @@
 {
   "title": "SubProof U.S. Construction Insurance Rule Research Catalog",
-  "version": "1.0.7-research",
+  "version": "1.0.8-research",
   "catalog_status": "RESEARCH_ONLY_NOT_ENABLED",
   "last_reviewed": "2027-01-01",
   "safety_policy": {
@@ -768,6 +768,239 @@
       ],
       "limitations": [
         "Self-insurance approval and security are entity-specific; a certificate or letter should be validated directly with SBWC."
+      ]
+    },
+    {
+      "id": "IL-WC-STATUTORY-EMPLOYER-001",
+      "jurisdiction": "IL",
+      "status": "CONFIRMED",
+      "legal_classification": "STATE_STATUTE",
+      "applicability": "Illinois employers and principal/intermediate contractors in enterprises covered by 820 ILCS 305/3(1)-(2), including construction, excavating and electrical work.",
+      "verified_facts": [
+        "820 ILCS 305/1(a)(3) makes a person/business engaging in an enterprise under §3(1) or §3(2) liable for its own immediate employees and, if it directly or indirectly engages a contractor or subcontractor to do such work, liable for the employees of that contractor or subcontractor unless the contractor/subcontractor has insured with a company authorized under Illinois law or guaranteed its liability.",
+        "820 ILCS 305/3(1)-(2) includes erection, maintenance, removal, remodeling, alteration or demolition of structures and construction, excavating or electrical work; the Act applies automatically and without election to these covered enterprises.",
+        "The last paragraph of §1(a)(3) limits this statutory liability: it does not apply where the accident occurs elsewhere than on, in or about the immediate premises on which the principal contracted the work to be done.",
+        "A principal/contractor that pays compensation under §1(a)(3) may recover the amount from the contractor or subcontractor, as applicable.",
+        "The statutory condition is actual insurance with an Illinois-authorized insurer or a guarantee of liability. Section 1(a)(3) does not prescribe a certificate of insurance form, issuer, pre-subletting deadline, specified certificate term or COI safe harbor.",
+        "A COI may be required by a private subcontract, but it is evidence/contract administration; the statutory exception depends on the contractor/subcontractor having insured or guaranteed liability."
+      ],
+      "validation": "Identify whether the work falls under §3(1)-(2), the direct/indirect subcontract chain, whether the injury/work site is on/in/about the immediate premises, and whether the subcontractor's liability is actually insured with an Illinois-authorized carrier or guaranteed. Human review required for scope and premises facts.",
+      "required_evidence": [
+        "Prime contract and all subcontract tiers",
+        "Scope of work and project location",
+        "Actual WC policy/declarations and Illinois authorization of carrier",
+        "Coverage effective dates during work/injury period",
+        "Any approved guarantee/self-insurance arrangement"
+      ],
+      "human_review_required": true,
+      "official_sources": [
+        "https://www.ilga.gov/Documents/legislation/ilcs/documents/082003050K1.htm",
+        "https://ilga.gov/legislation/ilcs/fulltext?DocName=082003050K3"
+      ],
+      "limitations": [
+        "No statutory COI safe harbor or specified-term certificate rule was found in §1(a)(3); do not import NC §97-19 or GA guidance.",
+        "The premises limitation is statutory and must be applied to the specific injury location."
+      ]
+    },
+    {
+      "id": "IL-WC-EMPLOYEE-CLASSIFICATION-001",
+      "jurisdiction": "IL",
+      "status": "CONFIRMED",
+      "legal_classification": "STATE_STATUTE_AND_STATE_REGULATION",
+      "applicability": "Individuals and entities performing services for contractors in public or private construction in Illinois, including lower-tier subcontractors and movement of construction materials.",
+      "verified_facts": [
+        "820 ILCS 185/10(a)-(b) presumes an individual performing services for a construction contractor is an employee unless the contractor proves the individual is free from control/direction both by contract and in fact, the service is outside the contractor's usual course of services, and the individual is engaged in an independently established trade/business; alternatively, the individual may qualify as a legitimate sole proprietor or partnership under subsection (c).",
+        "Under §10(c), a sole proprietor/partnership must satisfy all twelve statutory factors to be deemed legitimate; failure to meet any factor means the individual is not a legitimate sole proprietor/partnership for the Act.",
+        "Under 56 Ill. Adm. Code 240.110, a bona fide corporation or LLC is not an 'individual performing services', but the Department assesses actual business operations, capitalization/assets, accounts, records/tax filings, good standing, employees, and appropriate WC/IDES registrations. An LLC/corporation label alone does not establish bona fide status.",
+        "The Employee Classification Act applies to public and private construction and includes moving construction-related materials on, to or from the job site.",
+        "Subcontractors and lower-tier contractors are subject to the ECA. Section 10(f) says a contractor is not liable under the ECA for a subcontractor's failure to properly classify persons; this does not remove separate statutory-employer liability under 820 ILCS 305/1(a)(3).",
+        "The ECA prohibits waiver of its rights; contractors may not induce or encourage an individual to waive ECA protections."
+      ],
+      "validation": "Use the ECA as a classification risk flag, not an automatic PASS. Collect evidence for all three individual factors, all twelve sole proprietor/partnership factors, or bona fide corporate/LLC operations under 56 Ill. Adm. Code 240.110. Human review required.",
+      "required_evidence": [
+        "Subcontract and scope of work",
+        "Control/direction in contract and actual practice",
+        "Whether service is outside usual course of contractor's services",
+        "Independent trade/business evidence",
+        "For sole prop/partnership, all 12 statutory factors",
+        "For corporation/LLC, capitalization, accounts, records, tax returns, good standing, employees and WC/IDES registration"
+      ],
+      "human_review_required": true,
+      "official_sources": [
+        "https://www.ilga.gov/Documents/legislation/ilcs/documents/082001850K10.htm",
+        "https://my.ilga.gov/agencies/JCAR/EntirePart?titlepart=05600240",
+        "https://labor.illinois.gov/faqs/ecafaq.html",
+        "https://labor.illinois.gov/laws-rules/conmed/employee-classification-act.html"
+      ],
+      "limitations": [
+        "Do not infer independent contractor status from an LLC/corporation name, FEIN, 1099, contract or COI alone.",
+        "ECA classification and Workers' Compensation Act statutory-employer liability are separate legal questions."
+      ]
+    },
+    {
+      "id": "IL-WC-COVERAGE-REQUIREMENTS-001",
+      "jurisdiction": "IL",
+      "status": "CONFIRMED",
+      "legal_classification": "STATE_STATUTE_AND_OFFICIAL_AGENCY_GUIDANCE",
+      "applicability": "Illinois employers and construction contractors; out-of-state employers with employees working in or employment localized in Illinois.",
+      "verified_facts": [
+        "Under 820 ILCS 305/3(1)-(2), construction, excavating and electrical work and specified structure work are automatically subject to the Workers' Compensation Act; there is no three-employee threshold for these listed construction enterprises.",
+        "IWCC states Illinois law requires WC for almost everyone hired, injured or whose employment is localized in Illinois. Sole proprietors, business partners, corporate officers and LLC members may exempt themselves under applicable law; sole proprietors/partners may elect coverage.",
+        "Only a WC policy from a carrier authorized to write WC in Illinois fulfills the insurance requirement; group health, occupational disability, general liability or property insurance is not a substitute.",
+        "An employer subject to the Act must insure its entire liability with an authorized carrier, be approved as a self-insurer, or make another provision satisfactory to IWCC under §4(a). Group WC pools are separately regulated and do not relieve the employer of Act obligations.",
+        "Out-of-state employers are subject to Illinois coverage where employment results in injury in Illinois, work is principally localized in Illinois, or the contract of hire was made in Illinois. IWCC guidance says any work performed in Illinois by an out-of-state company requires a policy including Illinois coverage."
+      ],
+      "validation": "Check the work category under §3, employee status and location, authorized carrier, and policy's Illinois coverage. For out-of-state work, route 3A/3C policy treatment to the separate human-review rule.",
+      "required_evidence": [
+        "Employer and entity details",
+        "Employee roster and work localization",
+        "WC policy/declarations and carrier authorization",
+        "Illinois coverage designation and policy conditions",
+        "IWCC self-insurance approval or group-pool evidence where applicable"
+      ],
+      "human_review_required": true,
+      "official_sources": [
+        "https://ilga.gov/legislation/ilcs/fulltext?DocName=082003050K3",
+        "https://www.ilga.gov/Documents/legislation/ilcs/documents/082003050K4.htm",
+        "https://iwcc.illinois.gov/about/insurance.html"
+      ],
+      "limitations": [
+        "The statute contains specific exceptions and election rules; 'almost everyone' is the IWCC summary, not an exception-free universal rule."
+      ]
+    },
+    {
+      "id": "IL-WC-CERTIFICATE-TO-COMMISSION-001",
+      "jurisdiction": "IL",
+      "status": "CONFIRMED",
+      "legal_classification": "STATE_STATUTE",
+      "applicability": "Illinois WC insurers and employers with policies subject to 820 ILCS 305/4(a), plus employee-leasing companies under §4(a-2).",
+      "verified_facts": [
+        "Under §4(a), the insurance carrier must deliver a certificate of compliance to the Illinois Workers' Compensation Commission within five days after the effective date of the policy.",
+        "No further certificate need be filed with IWCC if the insurance is renewed, extended or otherwise continued by the same carrier.",
+        "This is a carrier-to-IWCC statutory filing, not a subcontractor-to-general-contractor certificate and not a statutory COI safe harbor for private subcontracting.",
+        "A separate rule under §4(a-2) requires an employee-leasing company to provide IWCC (or its designee) client-company identity/status information and a certificate of insurance coverage document specifying client rights/obligations and coverage inception/termination dates; this is a PEO/ELC-specific requirement, not a general subcontractor rule."
+      ],
+      "validation": "Do not confuse the carrier's filing with IWCC with a COI delivered to a GC. For an employee-leasing arrangement, inspect the master policy schedule, client company FEIN/job location and client-specific certificate.",
+      "required_evidence": [
+        "Policy effective date and insurer",
+        "IWCC certificate of compliance filing evidence if required",
+        "For ELC: client company name/FEIN/job location schedule and client-specific certificate with dates"
+      ],
+      "human_review_required": true,
+      "official_sources": [
+        "https://ilga.gov/documents/legislation/ilcs/documents/082003050K4.htm"
+      ],
+      "limitations": [
+        "The five-day certificate filing obligation is imposed on the insurer to the Commission; it is not a certificate validity period or a subcontractor-to-GC deadline."
+      ]
+    },
+    {
+      "id": "IL-WC-OUT-OF-STATE-3A-3C-001",
+      "jurisdiction": "IL",
+      "status": "INCOMPLETE",
+      "legal_classification": "OFFICIAL_AGENCY_GUIDANCE_AND_POLICY",
+      "applicability": "Out-of-state employers and construction contractors performing work in Illinois.",
+      "verified_facts": [
+        "IWCC guidance says out-of-state employers whose employees work in Illinois must have a WC policy that includes Illinois coverage; employment may be covered where injury occurs in Illinois, work is principally localized in Illinois, or contract of hire was made in Illinois.",
+        "Illinois DOI Bulletin 2025-22 explains that Item 3A is primary-state coverage; Item 3C is other-states coverage for intermittent activity subject to policy conditions. Whether 3C is sufficient for a particular claim depends on facts and whether the employer/carrier complied with policy conditions.",
+        "The DOI bulletin warns that a carrier may deny a claim where Illinois is only in Item 3C or policy conditions were not followed, leaving the employer responsible and potentially uninsured.",
+        "For qualifying building/construction employers, §4(a-1) separately requires premium rates based on the Illinois project situs when §1(a)(3) applies or the employer is a group self-insurance pool member."
+      ],
+      "validation": "Do not automatically accept Item 3C for construction work in Illinois. Prefer evidence that Illinois is listed in Item 3A and route any 3C-only policy to human review with the carrier and counsel.",
+      "required_evidence": [
+        "Policy information page showing Illinois Item 3A or 3C",
+        "Carrier confirmation of coverage for the specific Illinois work/project",
+        "Policy conditions for intermittent operations and notice to carrier",
+        "Construction work location and situs premium basis"
+      ],
+      "human_review_required": true,
+      "official_sources": [
+        "https://iwcc.illinois.gov/about/insurance.html",
+        "https://idoi.illinois.gov/content/dam/soi/en/web/insurance/companies/companybulletins/CB2025-22.pdf",
+        "https://ilga.gov/documents/legislation/ilcs/documents/082003050K4.htm"
+      ],
+      "limitations": [
+        "The DOI bulletin states 3C sufficiency is fact-specific; no blanket safe harbor or universal 3A/3C rule is asserted here."
+      ]
+    },
+    {
+      "id": "IL-WC-COVERAGE-SEARCH-001",
+      "jurisdiction": "IL",
+      "status": "CONFIRMED",
+      "legal_classification": "OFFICIAL_AGENCY_GUIDANCE",
+      "applicability": "Use of the IWCC Insurance Coverage Search when checking Illinois employer WC coverage.",
+      "verified_facts": [
+        "IWCC coverage search provides information for employers with policies in the NCCI database and employers/parent companies/subsidiaries approved by IWCC to self-insure.",
+        "The database does not include Illinois employers in self-insurance pools, which are regulated by the Illinois Department of Insurance.",
+        "An employer not appearing in the search may therefore be covered through a self-insurance pool; absence from the search is not proof of no coverage."
+      ],
+      "validation": "Use the search as a secondary lookup. If no record appears, contact IWCC/DOI and the employer; verify whether the employer belongs to a DOI-regulated pool.",
+      "required_evidence": [
+        "IWCC search result",
+        "Direct carrier or pool administrator confirmation",
+        "IWCC self-insurance approval or DOI pool membership"
+      ],
+      "human_review_required": true,
+      "official_sources": [
+        "https://iwcc.illinois.gov/coverage"
+      ],
+      "limitations": [
+        "The database is not exhaustive because it excludes self-insurance pools."
+      ]
+    },
+    {
+      "id": "IL-WC-CONSTRUCTION-SITUS-PREMIUM-001",
+      "jurisdiction": "IL",
+      "status": "CONFIRMED",
+      "legal_classification": "STATE_STATUTE",
+      "applicability": "Employers primarily engaged in the building and construction industry where §1(a)(3) applies or the employer is a member of a group self-insurance plan.",
+      "verified_facts": [
+        "820 ILCS 305/4(a-1) requires a qualifying construction employer, regardless of state domicile or principal place of business, to pay WC premium rates based on the situs of the work/project in Illinois.",
+        "The requirement applies where the employer is primarily in building/construction and §1(a)(3) applies to it or it is a member of a group self-insurance plan.",
+        "After notice and hearing, the Commission may impose a penalty up to $1,000 for each day of work for which the employer failed to pay the situs-based premium, capped at $50,000 per project or contract."
+      ],
+      "validation": "For qualifying construction employers, collect project location and premium classification/situs evidence; route premium compliance to human review and insurer audit.",
+      "required_evidence": [
+        "Employer business classification",
+        "Prime/subcontract status under §1(a)(3) or group pool membership",
+        "Illinois project/site location",
+        "Carrier premium basis and payroll/classification records"
+      ],
+      "human_review_required": true,
+      "official_sources": [
+        "https://ilga.gov/documents/legislation/ilcs/documents/082003050K4.htm",
+        "https://idoi.illinois.gov/content/dam/soi/en/web/insurance/companies/companybulletins/CB2025-22.pdf"
+      ],
+      "limitations": [
+        "Applies only when both statutory conditions are met; do not apply to every Illinois contractor without checking the employer's business and §1(a)(3)/group-pool status."
+      ]
+    },
+    {
+      "id": "IL-WC-ENFORCEMENT-001",
+      "jurisdiction": "IL",
+      "status": "CONFIRMED",
+      "legal_classification": "STATE_STATUTE",
+      "applicability": "Illinois employers who fail to maintain required WC coverage or violate the construction situs-premium rule.",
+      "verified_facts": [
+        "As amended by P.A. 104-792 effective 2026-08-07, §4(d) allows an Illinois Department of Insurance investigator to issue a citation for lack of required WC coverage with a fine based on noncompliance duration of not less than $500 and not more than $2,500; employer must pay and provide proof of insurance within 10 days after citation.",
+        "Separately, after notice/hearing and a finding of knowing and willful failure/refusal to comply, IWCC may assess a civil penalty up to $500 per day, with a minimum $10,000; each day is a separate offense.",
+        "The older IWCC About page's $500/day/minimum $10,000 statement describes the separate Commission civil penalty, not the new DOI investigator citation range.",
+        "For construction situs-premium violations under §4(a-1), the separate penalty may reach $1,000 per day, capped at $50,000 per project/contract."
+      ],
+      "validation": "Do not calculate liability or assert a violation from document extraction alone. Distinguish DOI citation, IWCC knowing/willful civil penalty and situs-premium penalty; require legal review of notice/hearing findings and effective dates.",
+      "required_evidence": [
+        "DOI citation and date",
+        "Proof of insurance obtained within 10 days",
+        "IWCC final order/hearing finding",
+        "Work dates and situs premium records"
+      ],
+      "human_review_required": true,
+      "official_sources": [
+        "https://ilga.gov/documents/legislation/ilcs/documents/082003050K4.htm",
+        "https://iwcc.illinois.gov/about/insurance.html"
+      ],
+      "limitations": [
+        "Penalties have separate legal triggers and effective dates; do not collapse them into one generic daily fine."
       ]
     }
   ],
