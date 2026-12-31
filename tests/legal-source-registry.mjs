@@ -111,4 +111,6 @@ assert.ok(catalog.rules.find(rule => rule.id === "GA-WC-COI-VERIFICATION-001").v
 assert.ok(catalog.rules.find(rule => rule.id === "GA-WC-SELF-INSURANCE-001").verified_facts.some(fact => fact.includes("$250,000")));
 assert.equal(schema.properties.sources.items.properties.last_text_review_date.type.includes("null"), true);
 assert.equal(schema.properties.review_policy.properties.require_human_legal_approval_before_rule_activation.const, true);
+assert.ok(schema.properties.sources.items.properties.source_type.enum.includes("SECONDARY_LEGAL_REPRODUCTION"));
+assert.ok(registry.sources.filter(source => source.source_type === "SECONDARY_LEGAL_REPRODUCTION").every(source => /secondary/i.test(source.notes)), "Secondary legal reproductions must be clearly labeled and not treated as official primary sources");
 console.log(`M5 source review queue: ${registry.sources.length} sources; review metadata, Florida reciprocity safeguards and human-review boundaries passed.`);
