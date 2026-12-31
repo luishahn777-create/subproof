@@ -28,6 +28,7 @@ const reviewedNewYorkIds = new Set(["NY-WCB-DB-PERMIT", "NY-WCB-WC-PERMIT", "NY-
 const reviewedNorthCarolinaIds = new Set(["NC-GS-97-19", "NC-GS-97-2", "NC-GS-97-13", "NC-GS-97-93", "NC-ADMIN-11NCAC-23A-0301", "NC-ADMIN-23A-0301-2027-READOPTION", "NCIC-COVERAGE-SEARCH", "NCIC-BULLETIN", "NCIC-FAQ", "NCIC-ROBERTSON-CASE"]);
 const reviewedGeorgiaIds = new Set(["GA-SBWC-EMPLOYER", "GA-SBWC-FAQ", "GA-SBWC-WC10", "GA-SBWC-FORMS", "GA-OCI-COI-VERIFY", "GA-SBWC-PORTAL", "GA-SBWC-SELF-INSURANCE", "GA-OCGA-34-9-8-MIRROR", "GA-OCGA-34-9-2-MIRROR", "GA-OCGA-34-9-2-1-MIRROR", "GA-OCGA-34-9-124-MIRROR", "GA-SBWC-CLAIMS-MANUAL", "GA-LEGISLATURE-2025-SUPP"]);
 const reviewedIllinoisIds = new Set(["IL-WCA-1", "IL-WCA-3", "IL-WCA-4", "IL-ECA-10", "IL-ADMIN-56-240", "IL-IWCC-COVERAGE-SEARCH", "IL-IWCC-INSURANCE-ABOUT", "IL-IDOL-ECA-FAQ", "IL-IDOL-ECA-OVERVIEW", "IL-DOI-BULLETIN-2025-22", "IL-IWCC-HANDBOOK", "IL-IDOL-ECA-POSTER"]);
+const reviewedIllinoisIds = new Set(["IL-WCA-1", "IL-WCA-3", "IL-WCA-4", "IL-ECA-10", "IL-ADMIN-56-240", "IL-IWCC-COVERAGE-SEARCH", "IL-IWCC-INSURANCE-ABOUT", "IL-IDOL-ECA-FAQ", "IL-IDOL-ECA-OVERVIEW", "IL-DOI-BULLETIN-2025-22", "IL-IWCC-HANDBOOK", "IL-IDOL-ECA-POSTER"]);
 const linkOnlyRuleIds = new Set(["FL-RULE-69L-6-032", "FL-RULE-69L-6-032-TEXT", "FL-RULE-69L-6-019"]);
 for (const source of registry.sources) {
   const url = new URL(source.url);
@@ -110,6 +111,15 @@ assert.ok(catalog.rules.find(rule => rule.id === "GA-WC-THREE-EMPLOYEE-001").ver
 assert.ok(catalog.rules.find(rule => rule.id === "GA-WC-WC10-EXEMPTION-001").verified_facts.some(fact => fact.includes("not a waiver")));
 assert.ok(catalog.rules.find(rule => rule.id === "GA-WC-COI-VERIFICATION-001").verified_facts.some(fact => fact.includes("strongly recommends")));
 assert.ok(catalog.rules.find(rule => rule.id === "GA-WC-SELF-INSURANCE-001").verified_facts.some(fact => fact.includes("$250,000")));
+assert.ok(catalog.rules.find(rule => rule.id === "IL-WC-STATUTORY-EMPLOYER-001").status === "CONFIRMED");
+assert.ok(catalog.rules.find(rule => rule.id === "IL-WC-STATUTORY-EMPLOYER-001").verified_facts.some(fact => fact.includes("does not prescribe a certificate of insurance form")));
+assert.ok(catalog.rules.find(rule => rule.id === "IL-WC-EMPLOYEE-CLASSIFICATION-001").verified_facts.some(fact => fact.includes("all twelve statutory factors")));
+assert.ok(catalog.rules.find(rule => rule.id === "IL-WC-COVERAGE-REQUIREMENTS-001").verified_facts.some(fact => fact.includes("no three-employee threshold")));
+assert.ok(catalog.rules.find(rule => rule.id === "IL-WC-CERTIFICATE-TO-COMMISSION-001").verified_facts.some(fact => fact.includes("within five days")));
+assert.ok(catalog.rules.find(rule => rule.id === "IL-WC-OUT-OF-STATE-3A-3C-001").status === "INCOMPLETE");
+assert.ok(catalog.rules.find(rule => rule.id === "IL-WC-COVERAGE-SEARCH-001").verified_facts.some(fact => fact.includes("self-insurance pools")));
+assert.ok(catalog.rules.find(rule => rule.id === "IL-WC-CONSTRUCTION-SITUS-PREMIUM-001").verified_facts.some(fact => fact.includes("$50,000")));
+assert.ok(catalog.rules.find(rule => rule.id === "IL-WC-ENFORCEMENT-001").verified_facts.some(fact => fact.includes("$2,500")));
 assert.ok(catalog.rules.find(rule => rule.id === "IL-WC-STATUTORY-EMPLOYER-001").status === "CONFIRMED");
 assert.ok(catalog.rules.find(rule => rule.id === "IL-WC-STATUTORY-EMPLOYER-001").verified_facts.some(fact => fact.includes("does not prescribe a certificate of insurance form")));
 assert.ok(catalog.rules.find(rule => rule.id === "IL-WC-EMPLOYEE-CLASSIFICATION-001").verified_facts.some(fact => fact.includes("all twelve statutory factors")));
