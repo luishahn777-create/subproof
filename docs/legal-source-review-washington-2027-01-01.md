@@ -36,7 +36,9 @@ WAC 296-17-31004(4) explains state-fund account good standing:
 - required reports/supplements filed within the past year; and
 - payments current or covered by an approved written payment agreement.
 
-If L&I notifies the prime that the subcontractor account is no longer in good standing, the prime may be liable for premiums from the date of notification forward.
+If L&I notifies the prime that the subcontractor account is no longer in good standing, the prime may be liable for premiums from the date of notification forward. WAC 296-17-31004(7) further says a prime that ensures it and its construction subcontractors meet RCW 51.12.070 is not liable solely because those subcontractors fail to ensure their own downstream subcontractors meet the section. Each tier's own compliance must be assessed separately.
+
+RCW 51.12.070 also makes it unlawful for a county, city or town to issue a construction building permit to a person who has not submitted an estimate of payroll and paid the premium under chapter 51.16 RCW, or provided proof of qualification as a self-insurer. This permit gate is separate from project-specific COI clauses.
 
 Sources: https://app.leg.wa.gov/RCW/default.aspx?cite=51.12.070 ; https://app.leg.wa.gov/WAC/default.aspx?cite=296-17-31004
 
