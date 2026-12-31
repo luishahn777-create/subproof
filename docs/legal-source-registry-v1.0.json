@@ -1,6 +1,6 @@
 {
   "title": "SubProof official legal source registry",
-  "version": "1.8.1-research",
+  "version": "1.9.1-research",
   "registry_status": "RESEARCH_ONLY_NOT_ENABLED",
   "review_policy": {
     "default_review_interval_days": 90,
@@ -3216,6 +3216,470 @@
           "note": "Read current statute, BWC/AG guidance or official form and recorded pinpoint provisions. AI-assisted research only."
         }
       ]
+    },
+    {
+      "id": "PA-WCA-302",
+      "jurisdiction": "PA",
+      "authority": "Pennsylvania General Assembly",
+      "instrument": "Workers' Compensation Act, Section 302 — contractor liability and subcontractor proof of insurance",
+      "source_type": "STATE_STATUTE",
+      "url": "https://www.legis.state.pa.us/WU01/LI/LI/US/HTM/1915/0/0338.003.000.002.000..HTM",
+      "supports": [
+        "PA-WC-STATUTORY-EMPLOYER-001",
+        "PA-WC-SUBCONTRACTOR-PROOF-001",
+        "PA-WC-PUBLIC-WORKS-PROOF-001",
+        "PA-WC-EXEMPTION-001"
+      ],
+      "review_state": "LINKED_NOT_FULL_TEXT_VALIDATED",
+      "review_interval_days": 90,
+      "notes": "Official PA General Assembly text reviewed. §302(a)-(b) impose statutory-employer liability for uninsured subcontractor employees and certain laborers/assistants on controlled premises. §302(d) prohibits subcontracting unless subcontractor first presents proof of insurance. §302(i) defines proof as COI or self-insurance certificate demonstrating current coverage and compliance with WC Act, Occupational Disease Act and Longshore Act where applicable. §302(e)-(g) cover municipal permits, public contracts, stop-work and immediate written cancellation/expiry notice. §302(j) excludes proof only where employer is exempted under §304.2.",
+      "last_link_check_date": "2027-01-01",
+      "last_text_review_date": "2027-01-01",
+      "effective_date": null,
+      "pinpoint_citation": "§302(a)-(b), (d)-(j)",
+      "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+      "next_review_due": "2027-04-01",
+      "supersedes": null,
+      "review_events": [
+        {
+          "event_type": "LINK_CHECK",
+          "date": "2027-01-01",
+          "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+          "note": "Opened the official Pennsylvania source URL and confirmed publisher/authority."
+        },
+        {
+          "event_type": "TEXT_REVIEW",
+          "date": "2027-01-01",
+          "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+          "note": "Read official statute, DLI guidance, SWIF guidance or Pennsylvania Bulletin notice and recorded pinpoint provisions. AI-assisted research only."
+        }
+      ]
+    },
+    {
+      "id": "PA-WCA-3042",
+      "jurisdiction": "PA",
+      "authority": "Pennsylvania General Assembly",
+      "instrument": "Workers' Compensation Act, Section 304.2 — religious exemption",
+      "source_type": "STATE_STATUTE",
+      "url": "https://www.legis.state.pa.us/WU01/LI/LI/US/HTM/1915/0/0338..HTM",
+      "supports": [
+        "PA-WC-EXEMPTION-001",
+        "PA-WC-SUBCONTRACTOR-PROOF-001"
+      ],
+      "review_state": "LINKED_NOT_FULL_TEXT_VALIDATED",
+      "review_interval_days": 90,
+      "notes": "Official PA General Assembly text reviewed. §304.2 is a narrow religious exemption: employer application, employee written waiver and affidavit of membership/adherence to a recognized religious sect opposing insurance benefits; DLI must grant exemption. This is the exemption expressly referenced in §302(j), not a blanket sole-proprietor exemption.",
+      "last_link_check_date": "2027-01-01",
+      "last_text_review_date": "2027-01-01",
+      "effective_date": null,
+      "pinpoint_citation": "§304.2(a)-(e)",
+      "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+      "next_review_due": "2027-04-01",
+      "supersedes": null,
+      "review_events": [
+        {
+          "event_type": "LINK_CHECK",
+          "date": "2027-01-01",
+          "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+          "note": "Opened the official Pennsylvania source URL and confirmed publisher/authority."
+        },
+        {
+          "event_type": "TEXT_REVIEW",
+          "date": "2027-01-01",
+          "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+          "note": "Read official statute, DLI guidance, SWIF guidance or Pennsylvania Bulletin notice and recorded pinpoint provisions. AI-assisted research only."
+        }
+      ]
+    },
+    {
+      "id": "PA-WCA-305",
+      "jurisdiction": "PA",
+      "authority": "Pennsylvania General Assembly",
+      "instrument": "Workers' Compensation Act, Section 305 — insurance and self-insurance",
+      "source_type": "STATE_STATUTE",
+      "url": "https://www.legis.state.pa.us/WU01/LI/LI/US/HTM/1915/0/0338..HTM",
+      "supports": [
+        "PA-WC-COVERAGE-REQUIREMENTS-001",
+        "PA-WC-EXEMPTION-001"
+      ],
+      "review_state": "LINKED_NOT_FULL_TEXT_VALIDATED",
+      "review_interval_days": 90,
+      "notes": "Official PA General Assembly text reviewed. Employers liable under the Act must insure in the State Workers' Insurance Fund or an insurer/mutual authorized in Pennsylvania, unless DLI exempts them from insurance; self-insurance may be permitted after application and financial-ability review.",
+      "last_link_check_date": "2027-01-01",
+      "last_text_review_date": "2027-01-01",
+      "effective_date": null,
+      "pinpoint_citation": "§305(a)(1)",
+      "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+      "next_review_due": "2027-04-01",
+      "supersedes": null,
+      "review_events": [
+        {
+          "event_type": "LINK_CHECK",
+          "date": "2027-01-01",
+          "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+          "note": "Opened the official Pennsylvania source URL and confirmed publisher/authority."
+        },
+        {
+          "event_type": "TEXT_REVIEW",
+          "date": "2027-01-01",
+          "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+          "note": "Read official statute, DLI guidance, SWIF guidance or Pennsylvania Bulletin notice and recorded pinpoint provisions. AI-assisted research only."
+        }
+      ]
+    },
+    {
+      "id": "PA-DLI-EMPLOYER-INFO",
+      "jurisdiction": "PA",
+      "authority": "Pennsylvania Department of Labor & Industry",
+      "instrument": "LIBC-200 Employer Information — coverage requirements and exclusions",
+      "source_type": "OFFICIAL_AGENCY_GUIDANCE",
+      "url": "https://www.pa.gov/agencies/dli/resources/for-employers-and-educators/workers--compensation-for-employers/libc-200-employer-information",
+      "supports": [
+        "PA-WC-COVERAGE-REQUIREMENTS-001",
+        "PA-WC-EXEMPTION-001"
+      ],
+      "review_state": "LINKED_NOT_FULL_TEXT_VALIDATED",
+      "review_interval_days": 90,
+      "notes": "Official DLI employer guide reviewed (LIBC-200 rev. 01-23). WC is mandatory for employers with at least one employee who may be injured in PA or whose employment is principally localized in PA. Lists exclusions including sole proprietor/general partners with no other employees, LLCs with only member-employees, and executive officers only after granted exclusion. Unless all workers meet an exclusion, employer must insure.",
+      "last_link_check_date": "2027-01-01",
+      "last_text_review_date": "2027-01-01",
+      "effective_date": null,
+      "pinpoint_citation": "Coverage requirements; exclusions; executive officer exclusion",
+      "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+      "next_review_due": "2027-04-01",
+      "supersedes": null,
+      "review_events": [
+        {
+          "event_type": "LINK_CHECK",
+          "date": "2027-01-01",
+          "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+          "note": "Opened the official Pennsylvania source URL and confirmed publisher/authority."
+        },
+        {
+          "event_type": "TEXT_REVIEW",
+          "date": "2027-01-01",
+          "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+          "note": "Read official statute, DLI guidance, SWIF guidance or Pennsylvania Bulletin notice and recorded pinpoint provisions. AI-assisted research only."
+        }
+      ]
+    },
+    {
+      "id": "PA-DLI-EXCLUSIONS",
+      "jurisdiction": "PA",
+      "authority": "Pennsylvania Department of Labor & Industry",
+      "instrument": "LIBC-200 — Exclusions to the Coverage Requirements",
+      "source_type": "OFFICIAL_AGENCY_GUIDANCE",
+      "url": "https://www.pa.gov/content/dam/copapwp-pagov/en/dli/documents/individuals/workers-compensation/publications/documents/libc-200.pdf#page=6",
+      "supports": [
+        "PA-WC-EXEMPTION-001",
+        "PA-WC-COVERAGE-REQUIREMENTS-001"
+      ],
+      "review_state": "LINKED_NOT_FULL_TEXT_VALIDATED",
+      "review_interval_days": 90,
+      "notes": "Official DLI PDF reviewed. Lists coverage exclusions, including sole proprietors/general partners with no other employees, LLCs where only employees are members, and executive officers who have been granted exclusion by DLI. The guide says if any worker is not excluded, employer must insure. This is coverage guidance; it does not itself resolve §302(d) private subcontractor proof treatment.",
+      "last_link_check_date": "2027-01-01",
+      "last_text_review_date": "2027-01-01",
+      "effective_date": null,
+      "pinpoint_citation": "LIBC-200, page 6",
+      "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+      "next_review_due": "2027-04-01",
+      "supersedes": null,
+      "review_events": [
+        {
+          "event_type": "LINK_CHECK",
+          "date": "2027-01-01",
+          "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+          "note": "Opened the official Pennsylvania source URL and confirmed publisher/authority."
+        },
+        {
+          "event_type": "TEXT_REVIEW",
+          "date": "2027-01-01",
+          "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+          "note": "Read official statute, DLI guidance, SWIF guidance or Pennsylvania Bulletin notice and recorded pinpoint provisions. AI-assisted research only."
+        }
+      ]
+    },
+    {
+      "id": "PA-DLI-EMPLOYEE-CLASSIFICATION",
+      "jurisdiction": "PA",
+      "authority": "Pennsylvania Department of Labor & Industry",
+      "instrument": "Employee or Independent Contractor — construction classification",
+      "source_type": "OFFICIAL_AGENCY_GUIDANCE",
+      "url": "https://www.pa.gov/agencies/dli/resources/compliance-laws-and-regulations/covered-employment/employee-or-independent-contractor",
+      "supports": [
+        "PA-WC-CONSTRUCTION-CLASSIFICATION-001"
+      ],
+      "review_state": "LINKED_NOT_FULL_TEXT_VALIDATED",
+      "review_interval_days": 90,
+      "notes": "Official DLI page reviewed. A worker is an employee unless both general independent-business/control criteria are met; construction workers must additionally satisfy all Act 72 requirements: written contract, freedom from control/direction in contract and fact, and customarily independent trade/business with all six factors. The sixth factor is liability insurance of at least $50,000 during the contract, not workers' compensation insurance.",
+      "last_link_check_date": "2027-01-01",
+      "last_text_review_date": "2027-01-01",
+      "effective_date": null,
+      "pinpoint_citation": "Act 72 construction criteria and six-factor independent business test",
+      "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+      "next_review_due": "2027-04-01",
+      "supersedes": null,
+      "review_events": [
+        {
+          "event_type": "LINK_CHECK",
+          "date": "2027-01-01",
+          "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+          "note": "Opened the official Pennsylvania source URL and confirmed publisher/authority."
+        },
+        {
+          "event_type": "TEXT_REVIEW",
+          "date": "2027-01-01",
+          "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+          "note": "Read official statute, DLI guidance, SWIF guidance or Pennsylvania Bulletin notice and recorded pinpoint provisions. AI-assisted research only."
+        }
+      ]
+    },
+    {
+      "id": "PA-ACT72-2010",
+      "jurisdiction": "PA",
+      "authority": "Pennsylvania General Assembly",
+      "instrument": "Construction Workplace Misclassification Act, Act 72 of 2010",
+      "source_type": "STATE_STATUTE",
+      "url": "https://www.legis.state.pa.us/WU01/LI/LI/US/HTM/2010/0/0072..HTM",
+      "supports": [
+        "PA-WC-CONSTRUCTION-CLASSIFICATION-001"
+      ],
+      "review_state": "LINKED_NOT_FULL_TEXT_VALIDATED",
+      "review_interval_days": 90,
+      "notes": "Official enacted Act text reviewed. Establishes construction independent-contractor definition, six-factor test including $50,000 liability insurance, separate violations, civil penalties up to $1,000 first/$2,500 subsequent, stop-work remedies and anti-retaliation protections. Effective 120 days after enactment; DLI confirms February 10, 2011.",
+      "last_link_check_date": "2027-01-01",
+      "last_text_review_date": "2027-01-01",
+      "effective_date": "2011-02-10",
+      "pinpoint_citation": "§§2-7, 10, 14 and 30",
+      "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+      "next_review_due": "2027-04-01",
+      "supersedes": null,
+      "review_events": [
+        {
+          "event_type": "LINK_CHECK",
+          "date": "2027-01-01",
+          "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+          "note": "Opened the official Pennsylvania source URL and confirmed publisher/authority."
+        },
+        {
+          "event_type": "TEXT_REVIEW",
+          "date": "2027-01-01",
+          "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+          "note": "Read official statute, DLI guidance, SWIF guidance or Pennsylvania Bulletin notice and recorded pinpoint provisions. AI-assisted research only."
+        }
+      ]
+    },
+    {
+      "id": "PA-DLI-ACT72",
+      "jurisdiction": "PA",
+      "authority": "Pennsylvania Department of Labor & Industry",
+      "instrument": "Act 72 — Construction Workplace Misclassification Act",
+      "source_type": "OFFICIAL_AGENCY_GUIDANCE",
+      "url": "https://www.pa.gov/agencies/dli/resources/compliance-laws-and-regulations/labor-management-relations/labor-law/act-72",
+      "supports": [
+        "PA-WC-CONSTRUCTION-CLASSIFICATION-001"
+      ],
+      "review_state": "LINKED_NOT_FULL_TEXT_VALIDATED",
+      "review_interval_days": 90,
+      "notes": "Official DLI page reviewed. Confirms Act 72 effective February 10, 2011 and provides the construction worker classification complaint/enforcement process.",
+      "last_link_check_date": "2027-01-01",
+      "last_text_review_date": "2027-01-01",
+      "effective_date": null,
+      "pinpoint_citation": "Act 72 overview and effective date",
+      "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+      "next_review_due": "2027-04-01",
+      "supersedes": null,
+      "review_events": [
+        {
+          "event_type": "LINK_CHECK",
+          "date": "2027-01-01",
+          "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+          "note": "Opened the official Pennsylvania source URL and confirmed publisher/authority."
+        },
+        {
+          "event_type": "TEXT_REVIEW",
+          "date": "2027-01-01",
+          "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+          "note": "Read official statute, DLI guidance, SWIF guidance or Pennsylvania Bulletin notice and recorded pinpoint provisions. AI-assisted research only."
+        }
+      ]
+    },
+    {
+      "id": "PA-DLI-ACT72-REPORT-2026",
+      "jurisdiction": "PA",
+      "authority": "Pennsylvania Department of Labor & Industry",
+      "instrument": "2026 Administration and Enforcement of the Construction Workplace Misclassification Act report",
+      "source_type": "OFFICIAL_AGENCY_GUIDANCE",
+      "url": "https://www.pa.gov/content/dam/copapwp-pagov/en/dli/documents/individuals/labor-management-relations/llc/act72/documents/2026-act-72-report.pdf",
+      "supports": [
+        "PA-WC-CONSTRUCTION-CLASSIFICATION-001"
+      ],
+      "review_state": "LINKED_NOT_FULL_TEXT_VALIDATED",
+      "review_interval_days": 90,
+      "notes": "Official DLI 2026 report reviewed. Reiterates all three statutory requirements and six independent-business factors; describes enforcement and documentary evidence requested by investigators.",
+      "last_link_check_date": "2027-01-01",
+      "last_text_review_date": "2027-01-01",
+      "effective_date": null,
+      "pinpoint_citation": "2026 report, enforcement overview, page 5",
+      "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+      "next_review_due": "2027-04-01",
+      "supersedes": null,
+      "review_events": [
+        {
+          "event_type": "LINK_CHECK",
+          "date": "2027-01-01",
+          "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+          "note": "Opened the official Pennsylvania source URL and confirmed publisher/authority."
+        },
+        {
+          "event_type": "TEXT_REVIEW",
+          "date": "2027-01-01",
+          "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+          "note": "Read official statute, DLI guidance, SWIF guidance or Pennsylvania Bulletin notice and recorded pinpoint provisions. AI-assisted research only."
+        }
+      ]
+    },
+    {
+      "id": "PA-DLI-COVERAGE-SEARCH",
+      "jurisdiction": "PA",
+      "authority": "Pennsylvania Department of Labor & Industry",
+      "instrument": "Workers' Compensation Insurance Search",
+      "source_type": "OFFICIAL_AGENCY_GUIDANCE",
+      "url": "https://www.pa.gov/agencies/dli/resources/for-claimants-workers/workers--compensation-insurance-search-form-",
+      "supports": [
+        "PA-WC-COVERAGE-SEARCH-001"
+      ],
+      "review_state": "LINKED_NOT_FULL_TEXT_VALIDATED",
+      "review_interval_days": 90,
+      "notes": "Official DLI page reviewed. Search data comes from databases maintained by the Pennsylvania Compensation Rating Bureau (PCRB), which is not affiliated with state government; DLI does not create/control/maintain the database and disclaims responsibility for inaccuracies.",
+      "last_link_check_date": "2027-01-01",
+      "last_text_review_date": "2027-01-01",
+      "effective_date": null,
+      "pinpoint_citation": "Coverage search disclaimer",
+      "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+      "next_review_due": "2027-04-01",
+      "supersedes": null,
+      "review_events": [
+        {
+          "event_type": "LINK_CHECK",
+          "date": "2027-01-01",
+          "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+          "note": "Opened the official Pennsylvania source URL and confirmed publisher/authority."
+        },
+        {
+          "event_type": "TEXT_REVIEW",
+          "date": "2027-01-01",
+          "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+          "note": "Read official statute, DLI guidance, SWIF guidance or Pennsylvania Bulletin notice and recorded pinpoint provisions. AI-assisted research only."
+        }
+      ]
+    },
+    {
+      "id": "PA-DLI-SWIF-OBTAIN",
+      "jurisdiction": "PA",
+      "authority": "Pennsylvania Department of Labor & Industry / State Workers' Insurance Fund",
+      "instrument": "How to Obtain a Policy — subcontractor documents and audit",
+      "source_type": "OFFICIAL_AGENCY_GUIDANCE",
+      "url": "https://www.pa.gov/agencies/dli/programs-services/workers-compensation/state-workers--insurance-fund-home/swif-underwriting/how-to-obtain-a-policy",
+      "supports": [
+        "PA-WC-SWIF-AUDIT-001",
+        "PA-WC-SUBCONTRACTOR-PROOF-001"
+      ],
+      "review_state": "LINKED_NOT_FULL_TEXT_VALIDATED",
+      "review_interval_days": 90,
+      "notes": "Official SWIF underwriting page reviewed. SWIF requests certificates proving subcontractors carry PA WC; if valid certificates cannot be provided, an Independent Contractor Questionnaire must be completed and uninsured subs may be included in the policy. SWIF audits payroll/classifications/subcontractor status up to three years after policy period.",
+      "last_link_check_date": "2027-01-01",
+      "last_text_review_date": "2027-01-01",
+      "effective_date": null,
+      "pinpoint_citation": "Subcontractor COIs; Independent Contractor Questionnaire; policy audit up to three years",
+      "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+      "next_review_due": "2027-04-01",
+      "supersedes": null,
+      "review_events": [
+        {
+          "event_type": "LINK_CHECK",
+          "date": "2027-01-01",
+          "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+          "note": "Opened the official Pennsylvania source URL and confirmed publisher/authority."
+        },
+        {
+          "event_type": "TEXT_REVIEW",
+          "date": "2027-01-01",
+          "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+          "note": "Read official statute, DLI guidance, SWIF guidance or Pennsylvania Bulletin notice and recorded pinpoint provisions. AI-assisted research only."
+        }
+      ]
+    },
+    {
+      "id": "PA-DLI-SWIF-FAQ",
+      "jurisdiction": "PA",
+      "authority": "Pennsylvania Department of Labor & Industry / State Workers' Insurance Fund",
+      "instrument": "SWIF Frequently Asked Questions — owner/member elections and officer exemptions",
+      "source_type": "OFFICIAL_AGENCY_GUIDANCE",
+      "url": "https://www.pa.gov/agencies/dli/programs-services/workers-compensation/state-workers--insurance-fund-home/swif-frequently-asked-questions-faqs",
+      "supports": [
+        "PA-WC-EXEMPTION-001",
+        "PA-WC-COVERAGE-REQUIREMENTS-001"
+      ],
+      "review_state": "LINKED_NOT_FULL_TEXT_VALIDATED",
+      "review_interval_days": 90,
+      "notes": "Official SWIF FAQ reviewed. Sole proprietors and partners are automatically excluded but may voluntarily elect coverage; corporate officers may reject coverage using LIBC-509 and LIBC-513. The forms are not general proof that a subcontractor has no employees.",
+      "last_link_check_date": "2027-01-01",
+      "last_text_review_date": "2027-01-01",
+      "effective_date": null,
+      "pinpoint_citation": "Officer Exemption LIBC-509/LIBC-513; sole proprietor/partner treatment",
+      "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+      "next_review_due": "2027-04-01",
+      "supersedes": null,
+      "review_events": [
+        {
+          "event_type": "LINK_CHECK",
+          "date": "2027-01-01",
+          "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+          "note": "Opened the official Pennsylvania source URL and confirmed publisher/authority."
+        },
+        {
+          "event_type": "TEXT_REVIEW",
+          "date": "2027-01-01",
+          "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+          "note": "Read official statute, DLI guidance, SWIF guidance or Pennsylvania Bulletin notice and recorded pinpoint provisions. AI-assisted research only."
+        }
+      ]
+    },
+    {
+      "id": "PA-DLI-COI-NOTICE-2009-02",
+      "jurisdiction": "PA",
+      "authority": "Pennsylvania Insurance Department / Pennsylvania Bulletin",
+      "instrument": "Notice 2009-02 — Property and Casualty Insurers and Producers Issuing Certificates of Insurance",
+      "source_type": "OFFICIAL_AGENCY_GUIDANCE",
+      "url": "https://www.pacodeandbulletin.gov/Display/pabull?file=/secure/pabulletin/data/vol39/39-7/281.html",
+      "supports": [
+        "PA-WC-COI-2009-02-001"
+      ],
+      "review_state": "LINKED_NOT_FULL_TEXT_VALIDATED",
+      "review_interval_days": 90,
+      "notes": "Official Pennsylvania Bulletin notice reviewed. Accurate COIs merely summarize policy coverage and do not amend, extend or alter it. A COI that goes beyond or inaccurately summarizes policy terms, or states coverage is in force when it is not, may constitute misrepresentation and expose insurer/producer to administrative penalties including license suspension/revocation and civil penalties.",
+      "last_link_check_date": "2027-01-01",
+      "last_text_review_date": "2027-01-01",
+      "effective_date": null,
+      "pinpoint_citation": "39 Pa.B. 918, February 14, 2009, Notice 2009-02",
+      "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+      "next_review_due": "2027-04-01",
+      "supersedes": null,
+      "review_events": [
+        {
+          "event_type": "LINK_CHECK",
+          "date": "2027-01-01",
+          "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+          "note": "Opened the official Pennsylvania source URL and confirmed publisher/authority."
+        },
+        {
+          "event_type": "TEXT_REVIEW",
+          "date": "2027-01-01",
+          "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+          "note": "Read official statute, DLI guidance, SWIF guidance or Pennsylvania Bulletin notice and recorded pinpoint provisions. AI-assisted research only."
+        }
+      ]
     }
   ],
   "excluded_sources": [
@@ -3231,5 +3695,5 @@
     }
   ],
   "last_registry_updated": "2027-01-01",
-  "registry_note": "Registry maintenance date only; not a legal review date. Ohio review distinguishes BWC's employer-facing Certificate of Ohio Workers' Compensation from ordinary third-party COIs, identifies statutory employer and unpaid subcontractor premium liability, records the 20-factor construction employee test, and separates the special high-value project self-insurance certificate from routine subcontractor evidence."
+  "registry_note": "Registry maintenance date only; not a legal review date. Pennsylvania review identifies a mandatory pre-subcontract proof-of-insurance rule, defines proof as a current COI or self-insurance certificate, distinguishes public-work duration/cancellation duties, and flags the narrow §304.2 religious exemption versus other no-employee exclusions."
 }
