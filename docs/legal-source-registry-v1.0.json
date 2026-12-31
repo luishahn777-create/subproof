@@ -1,6 +1,6 @@
 {
   "title": "SubProof official legal source registry",
-  "version": "1.4.0-research",
+  "version": "1.5.0-research",
   "registry_status": "RESEARCH_ONLY_NOT_ENABLED",
   "review_policy": {
     "default_review_interval_days": 90,
@@ -494,21 +494,34 @@
       "authority": "North Carolina General Assembly",
       "instrument": "N.C. Gen. Stat. §97-19",
       "source_type": "STATE_STATUTE",
-      "url": "https://www.ncleg.gov/enactedlegislation/statutes/html/bysection/chapter_97/gs_97-19.html",
+      "url": "https://www3.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_97/GS_97-19.html",
       "supports": [
         "NC-WC-9719-CERTIFICATE-001"
       ],
       "review_state": "LINKED_NOT_FULL_TEXT_VALIDATED",
       "review_interval_days": 90,
-      "notes": "Check exact issuer, statement, term and before-subletting timing.",
-      "last_link_check_date": null,
-      "last_text_review_date": null,
+      "notes": "Official NC General Assembly text reviewed. Certificate must state subcontractor complied with §97-93 for a specified term; issued by WC insurance carrier, or DOI certificate of compliance for self-insured subcontractor. Contractor must obtain before subletting. Liability applies regardless of whether subcontractor regularly has fewer than three employees. Statutory exceptions apply if policy is in effect on injury date, or certificate was obtained before subletting and contractor was unaware of later cancellation/expiry.",
+      "last_link_check_date": "2027-01-01",
+      "last_text_review_date": "2027-01-01",
       "effective_date": null,
-      "pinpoint_citation": null,
-      "reviewer": null,
-      "next_review_due": null,
+      "pinpoint_citation": "N.C. Gen. Stat. §97-19, first and second paragraphs",
+      "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+      "next_review_due": "2027-04-01",
       "supersedes": null,
-      "review_events": []
+      "review_events": [
+        {
+          "event_type": "LINK_CHECK",
+          "date": "2027-01-01",
+          "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+          "note": "Opened official NC General Assembly §97-19 source."
+        },
+        {
+          "event_type": "TEXT_REVIEW",
+          "date": "2027-01-01",
+          "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+          "note": "Read complete current §97-19 text, including specified-term, before-subletting, under-three-employee and injury-date exceptions."
+        }
+      ]
     },
     {
       "id": "FL-STAT-44010",
@@ -1669,6 +1682,325 @@
           "note": "Read official statute or agency guidance; AI-assisted research only."
         }
       ]
+    },
+    {
+      "id": "NC-GS-97-2",
+      "jurisdiction": "NC",
+      "authority": "North Carolina General Assembly",
+      "instrument": "N.C. Gen. Stat. §97-2 — definitions, employment and employee",
+      "source_type": "STATE_STATUTE",
+      "url": "https://www3.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_97/GS_97-2.html",
+      "supports": [
+        "NC-WC-THREE-EMPLOYEE-001"
+      ],
+      "review_state": "LINKED_NOT_FULL_TEXT_VALIDATED",
+      "review_interval_days": 90,
+      "notes": "Official NC General Assembly text reviewed. Private employment generally covered when three or more employees are regularly employed in the same business/establishment; corporate executive officers count unless specifically excluded from policy; sole proprietors, partners and LLC members are not automatically employees but may elect coverage. Radiation work has a one-employee exception.",
+      "last_link_check_date": "2027-01-01",
+      "last_text_review_date": "2027-01-01",
+      "effective_date": null,
+      "pinpoint_citation": "§97-2(1)-(3), (7)",
+      "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+      "next_review_due": "2027-04-01",
+      "supersedes": null,
+      "review_events": [
+        {
+          "event_type": "LINK_CHECK",
+          "date": "2027-01-01",
+          "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+          "note": "Opened the exact official North Carolina source and confirmed issuing authority."
+        },
+        {
+          "event_type": "TEXT_REVIEW",
+          "date": "2027-01-01",
+          "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+          "note": "Read official statute, rule, agency guidance or court record and recorded pinpoint provisions. AI-assisted research only."
+        }
+      ]
+    },
+    {
+      "id": "NC-GS-97-13",
+      "jurisdiction": "NC",
+      "authority": "North Carolina General Assembly",
+      "instrument": "N.C. Gen. Stat. §97-13 — exceptions, including fewer than three employees",
+      "source_type": "STATE_STATUTE",
+      "url": "https://www3.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_97/GS_97-13.html",
+      "supports": [
+        "NC-WC-THREE-EMPLOYEE-001",
+        "NC-WC-9719-CERTIFICATE-001"
+      ],
+      "review_state": "LINKED_NOT_FULL_TEXT_VALIDATED",
+      "review_interval_days": 90,
+      "notes": "Official NC General Assembly text reviewed. Article generally does not apply to a private employer regularly employing fewer than three employees in the same business within NC, subject to statutory exceptions; if such employer purchases WC insurance, it is conclusively presumed to accept the Act during the policy term. This threshold exemption does not remove upstream liability under §97-19.",
+      "last_link_check_date": "2027-01-01",
+      "last_text_review_date": "2027-01-01",
+      "effective_date": null,
+      "pinpoint_citation": "§97-13(b)",
+      "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+      "next_review_due": "2027-04-01",
+      "supersedes": null,
+      "review_events": [
+        {
+          "event_type": "LINK_CHECK",
+          "date": "2027-01-01",
+          "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+          "note": "Opened the exact official North Carolina source and confirmed issuing authority."
+        },
+        {
+          "event_type": "TEXT_REVIEW",
+          "date": "2027-01-01",
+          "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+          "note": "Read official statute, rule, agency guidance or court record and recorded pinpoint provisions. AI-assisted research only."
+        }
+      ]
+    },
+    {
+      "id": "NC-GS-97-93",
+      "jurisdiction": "NC",
+      "authority": "North Carolina General Assembly",
+      "instrument": "N.C. Gen. Stat. §97-93 — insurance or self-insurance requirement",
+      "source_type": "STATE_STATUTE",
+      "url": "https://www3.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_97/GS_97-93.html",
+      "supports": [
+        "NC-WC-9719-CERTIFICATE-001",
+        "NC-WC-THREE-EMPLOYEE-001"
+      ],
+      "review_state": "LINKED_NOT_FULL_TEXT_VALIDATED",
+      "review_interval_days": 90,
+      "notes": "Official NC General Assembly text reviewed. Every employer subject to the Act must insure its liability with an authorized insurer or obtain a self-insurance license from the Commissioner of Insurance under Article 5 of Chapter 97 or Article 47 of Chapter 58.",
+      "last_link_check_date": "2027-01-01",
+      "last_text_review_date": "2027-01-01",
+      "effective_date": null,
+      "pinpoint_citation": "§97-93(a)(1)-(3)",
+      "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+      "next_review_due": "2027-04-01",
+      "supersedes": null,
+      "review_events": [
+        {
+          "event_type": "LINK_CHECK",
+          "date": "2027-01-01",
+          "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+          "note": "Opened the exact official North Carolina source and confirmed issuing authority."
+        },
+        {
+          "event_type": "TEXT_REVIEW",
+          "date": "2027-01-01",
+          "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+          "note": "Read official statute, rule, agency guidance or court record and recorded pinpoint provisions. AI-assisted research only."
+        }
+      ]
+    },
+    {
+      "id": "NC-ADMIN-11NCAC-23A-0301",
+      "jurisdiction": "NC",
+      "authority": "North Carolina Office of Administrative Hearings / NC Administrative Code",
+      "instrument": "11 NCAC 23A .0301 — Proof of Insurance Coverage (current rule)",
+      "source_type": "STATE_REGULATION",
+      "url": "https://reports.oah.state.nc.us/ncac/title%2011%20-%20insurance/chapter%2023%20-%20industrial%20commission/subchapter%20a/11%20ncac%2023a%20.0301.pdf",
+      "supports": [
+        "NC-WC-9719-CERTIFICATE-001"
+      ],
+      "review_state": "LINKED_NOT_FULL_TEXT_VALIDATED",
+      "review_interval_days": 90,
+      "notes": "Official current NC Administrative Code PDF reviewed. Subsection (f) permits a principal/intermediate contractor or subcontractor to satisfy §97-19 by obtaining a certificate of insurance issued by the insurance agent who procured the policy for the subcontractor, or a DOI certificate of compliance for a self-insured subcontractor. If subcontractor knows policy lapsed/cancelled/not renewed or it ceases to qualify as self-insured, it must notify every contractor given a certificate within 24 hours.",
+      "last_link_check_date": "2027-01-01",
+      "last_text_review_date": "2027-01-01",
+      "effective_date": "2013-01-01",
+      "pinpoint_citation": "11 NCAC 23A .0301(f)",
+      "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+      "next_review_due": "2027-04-01",
+      "supersedes": null,
+      "review_events": [
+        {
+          "event_type": "LINK_CHECK",
+          "date": "2027-01-01",
+          "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+          "note": "Opened the exact official North Carolina source and confirmed issuing authority."
+        },
+        {
+          "event_type": "TEXT_REVIEW",
+          "date": "2027-01-01",
+          "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+          "note": "Read official statute, rule, agency guidance or court record and recorded pinpoint provisions. AI-assisted research only."
+        }
+      ]
+    },
+    {
+      "id": "NC-ADMIN-23A-0301-2027-READOPTION",
+      "jurisdiction": "NC",
+      "authority": "North Carolina Industrial Commission",
+      "instrument": "Proposed readoption of 11 NCAC 23A .0301 — November 16, 2026 notice",
+      "source_type": "OFFICIAL_AGENCY_GUIDANCE",
+      "url": "https://www.ic.nc.gov/notice-text-published-november-16-2026/download?attachment=",
+      "supports": [
+        "NC-WC-9719-CERTIFICATE-001"
+      ],
+      "review_state": "LINKED_NOT_FULL_TEXT_VALIDATED",
+      "review_interval_days": 90,
+      "notes": "Official NCIC notice reviewed. This is a proposed readoption with substantive changes, proposed effective 2027-03-01; comment period ends 2027-01-15. Current rule remains operative on 2027-01-01. The proposed subsection (f) retains the procuring-agent/DOI certificate route and 24-hour notice; proposed changes to (e) concern proof submitted after Commission notice of noninsurance/lapse. Do not treat proposed text as effective until adopted.",
+      "last_link_check_date": "2027-01-01",
+      "last_text_review_date": "2027-01-01",
+      "effective_date": null,
+      "pinpoint_citation": "Proposed 11 NCAC 23A .0301(e)-(f); proposed effective date 2027-03-01",
+      "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+      "next_review_due": "2027-04-01",
+      "supersedes": null,
+      "review_events": [
+        {
+          "event_type": "LINK_CHECK",
+          "date": "2027-01-01",
+          "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+          "note": "Opened the exact official North Carolina source and confirmed issuing authority."
+        },
+        {
+          "event_type": "TEXT_REVIEW",
+          "date": "2027-01-01",
+          "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+          "note": "Read official statute, rule, agency guidance or court record and recorded pinpoint provisions. AI-assisted research only."
+        }
+      ]
+    },
+    {
+      "id": "NCIC-COVERAGE-SEARCH",
+      "jurisdiction": "NC",
+      "authority": "North Carolina Industrial Commission",
+      "instrument": "Insurance Coverage Search System disclaimer",
+      "source_type": "OFFICIAL_AGENCY_GUIDANCE",
+      "url": "https://documents.ic.nc.gov/database.html",
+      "supports": [
+        "NC-WC-COVERAGE-SEARCH-001",
+        "NC-WC-9719-CERTIFICATE-001"
+      ],
+      "review_state": "LINKED_NOT_FULL_TEXT_VALIDATED",
+      "review_interval_days": 90,
+      "notes": "Official NCIC database page reviewed. It expressly states search results are not proof, evidence or verification of WC insurance and may omit cancellations/reinstatements not yet reported or reported within the last 30 days. Information must be verified with employer and/or insurer.",
+      "last_link_check_date": "2027-01-01",
+      "last_text_review_date": "2027-01-01",
+      "effective_date": null,
+      "pinpoint_citation": "Insurance Coverage Search System — disclaimer",
+      "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+      "next_review_due": "2027-04-01",
+      "supersedes": null,
+      "review_events": [
+        {
+          "event_type": "LINK_CHECK",
+          "date": "2027-01-01",
+          "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+          "note": "Opened the exact official North Carolina source and confirmed issuing authority."
+        },
+        {
+          "event_type": "TEXT_REVIEW",
+          "date": "2027-01-01",
+          "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+          "note": "Read official statute, rule, agency guidance or court record and recorded pinpoint provisions. AI-assisted research only."
+        }
+      ]
+    },
+    {
+      "id": "NCIC-BULLETIN",
+      "jurisdiction": "NC",
+      "authority": "North Carolina Industrial Commission",
+      "instrument": "Workers' Compensation Bulletin — coverage thresholds and contractor certificates",
+      "source_type": "OFFICIAL_AGENCY_GUIDANCE",
+      "url": "https://www.ic.nc.gov/workers-compensation-claims/bulletin",
+      "supports": [
+        "NC-WC-THREE-EMPLOYEE-001",
+        "NC-WC-9719-CERTIFICATE-001"
+      ],
+      "review_state": "LINKED_NOT_FULL_TEXT_VALIDATED",
+      "review_interval_days": 90,
+      "notes": "Official NCIC bulletin reviewed. Generally three or more employees trigger coverage; executive officers count; sole proprietors, partners and LLC members are not automatically counted but may elect coverage. Principal contractors must obtain subcontractor certificates to avoid liability for employees' injuries.",
+      "last_link_check_date": "2027-01-01",
+      "last_text_review_date": "2027-01-01",
+      "effective_date": null,
+      "pinpoint_citation": "How many employees trigger coverage; sole proprietors/partners/LLC members; principal contractor certificate",
+      "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+      "next_review_due": "2027-04-01",
+      "supersedes": null,
+      "review_events": [
+        {
+          "event_type": "LINK_CHECK",
+          "date": "2027-01-01",
+          "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+          "note": "Opened the exact official North Carolina source and confirmed issuing authority."
+        },
+        {
+          "event_type": "TEXT_REVIEW",
+          "date": "2027-01-01",
+          "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+          "note": "Read official statute, rule, agency guidance or court record and recorded pinpoint provisions. AI-assisted research only."
+        }
+      ]
+    },
+    {
+      "id": "NCIC-FAQ",
+      "jurisdiction": "NC",
+      "authority": "North Carolina Industrial Commission",
+      "instrument": "Workers' Compensation Coverage FAQ",
+      "source_type": "OFFICIAL_AGENCY_GUIDANCE",
+      "url": "https://www.ic.nc.gov/faqs",
+      "supports": [
+        "NC-WC-THREE-EMPLOYEE-001"
+      ],
+      "review_state": "LINKED_NOT_FULL_TEXT_VALIDATED",
+      "review_interval_days": 90,
+      "notes": "Official NCIC FAQ reviewed. Generally any employer with three or more employees must insure or qualify as self-insured. Occupational accident insurance is not a lawful substitute for WC coverage.",
+      "last_link_check_date": "2027-01-01",
+      "last_text_review_date": "2027-01-01",
+      "effective_date": null,
+      "pinpoint_citation": "Workers' Compensation Coverage: three-employee threshold; occupational accident insurance",
+      "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+      "next_review_due": "2027-04-01",
+      "supersedes": null,
+      "review_events": [
+        {
+          "event_type": "LINK_CHECK",
+          "date": "2027-01-01",
+          "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+          "note": "Opened the exact official North Carolina source and confirmed issuing authority."
+        },
+        {
+          "event_type": "TEXT_REVIEW",
+          "date": "2027-01-01",
+          "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+          "note": "Read official statute, rule, agency guidance or court record and recorded pinpoint provisions. AI-assisted research only."
+        }
+      ]
+    },
+    {
+      "id": "NCIC-ROBERTSON-CASE",
+      "jurisdiction": "NC",
+      "authority": "North Carolina Industrial Commission / Court of Appeals archive",
+      "instrument": "Robertson v. Hagood Homes, Inc., 160 N.C. App. 137 (2003)",
+      "source_type": "OFFICIAL_AGENCY_GUIDANCE",
+      "url": "https://documents.ic.nc.gov/ncic/pages/court/987932.htm",
+      "supports": [
+        "NC-WC-9719-CERTIFICATE-001"
+      ],
+      "review_state": "LINKED_NOT_FULL_TEXT_VALIDATED",
+      "review_interval_days": 90,
+      "notes": "Official NCIC court archive reviewed. The Court of Appeals held that §97-19 applies through subcontractor chains; a certificate for one separate contract does not cover later separate contracts. One certificate may cover multiple houses under one contract if its term covers the work. The Court also relied on the requirement that the contractor actually obtain the certificate, not merely contractually require one.",
+      "last_link_check_date": "2027-01-01",
+      "last_text_review_date": "2027-01-01",
+      "effective_date": null,
+      "pinpoint_citation": "Court of Appeals opinion, §97-19 contract-specific certificate holding",
+      "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+      "next_review_due": "2027-04-01",
+      "supersedes": null,
+      "review_events": [
+        {
+          "event_type": "LINK_CHECK",
+          "date": "2027-01-01",
+          "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+          "note": "Opened the exact official North Carolina source and confirmed issuing authority."
+        },
+        {
+          "event_type": "TEXT_REVIEW",
+          "date": "2027-01-01",
+          "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+          "note": "Read official statute, rule, agency guidance or court record and recorded pinpoint provisions. AI-assisted research only."
+        }
+      ]
     }
   ],
   "excluded_sources": [
@@ -1684,5 +2016,5 @@
     }
   ],
   "last_registry_updated": "2027-01-01",
-  "registry_note": "Registry maintenance date only; not a legal review date. New York review separates WCL §§57/220(8) government-issued permit/license/contract requirements from private contract terms; separates WC from DB/PFL; corrects SIG-105.2 form name; and records current WCB conflicts on CE-200 eligibility and debarment summaries. No automated legal decision is enabled."
+  "registry_note": "Registry maintenance date only; not a legal review date. North Carolina review clarifies §97-19 certificate issuer/content/term/deadline, the separate three-employee coverage threshold, 24-hour subcontractor notice, contract-specific certificates and the NCIC database disclaimer. The March 1, 2027 rule readoption is still proposed as of 2027-01-01."
 }
