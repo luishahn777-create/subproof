@@ -43,6 +43,15 @@ export const REPORT_META_KEYS = Object.freeze([
   'tenantId', 'projectId', 'subId', 'summaryId', 'createdBy',
   'filename', 'reportSizeBytes', 'pageCount', 'ocrUsed', 'verdict', 'generatedAt'
 ]);
+export const ALLOWED_REVIEW_TASK_CATEGORIES = Object.freeze([
+  'missing_document', 'endorsement_review', 'policy_dates', 'limits', 'workers_compensation', 'other'
+]);
+export const ALLOWED_REVIEW_TASK_STATUSES = Object.freeze(['open', 'in_review', 'blocked', 'resolved']);
+export const ALLOWED_REVIEW_TASK_PRIORITIES = Object.freeze(['low', 'normal', 'high']);
+export const REVIEW_TASK_KEYS = Object.freeze([
+  'tenantId', 'projectId', 'subId', 'category', 'title', 'status', 'priority',
+  'createdBy', 'updatedBy', 'createdAt', 'updatedAt'
+]);
 
 const FORBIDDEN_DOC_KEYS = new Set([
   'pdf', 'pdfbytes', 'pdfbase64', 'pdfdata', 'file', 'filedata', 'filebytes',
@@ -402,6 +411,62 @@ export function buildReportMetadataPayload({
   assertNoForbiddenDocumentContent(payload);
   return payload;
 }
+
+// Manual follow-up metadata only. Never store PDFs, OCR text, policy text, or extracted findings here.
+export function buildReviewTaskPayload({
+  tenantId, projectId, subId, category, title, status = 'open', priority = 'normal',
+  createdBy, updatedBy = createdBy, createdAt, updatedAt
+}) {
+  if (!ALLOWED_REVIEW_TASK_CATEGORIES.includes(category)) throw new Error(`Invalid review task category: ${category}`);
+  if (!ALLOWED_REVIEW_TASK_STATUSES.includes(status)) throw new Error(`Invalid review task status: ${status}`);
+  if (!ALLOWED_REVIEW_TASK_PRIORITIES.includes(priority)) throw new Error(`Invalid review task priority: ${priority}`);
+  const cleanTitle = sanitizeBoundedString(title, MAX_NAME_LEN);
+  if (!cleanTitle) throw new Error('Review task title is required.');
+  const payload = {
+    tenantId: assertValidId(tenantId, 'tenantId'),
+    projectId: assertValidId(projectId, 'projectId'),
+    subId: assertValidId(subId, 'subId'),
+    category,
+    title: cleanTitle,
+    status,
+    priority,
+    createdBy: assertValidId(createdBy, 'createdBy'),
+    updatedBy: assertValidId(updatedBy, 'updatedBy'),
+    createdAt,
+    updatedAt
+  };
+  assertOnlyKeys(payload, REVIEW_TASK_KEYS, 'ReviewTask');
+  assertNoForbiddenDocumentContent(payload);
+  return payload;
+}
+
+export function buildReviewTaskUpdatePayload(patch) {
+  if (!patch || typeof patch !== 'object' || Array.isArray(patch)) throw new Error('Review task update must be an object.');
+  const allowed = ['title', 'category', 'status', 'priority'];
+  const keys = Object.keys(patch);
+  if (!keys.length || keys.some(key => !allowed.includes(key))) throw new Error('Review task update contains unsupported fields.');
+  const payload = {};
+  if (Object.hasOwn(patch, 'title')) {
+    payload.title = sanitizeBoundedString(patch.title, MAX_NAME_LEN);
+    if (!payload.title) throw new Error('Review task title is required.');
+  }
+  if (Object.hasOwn(patch, 'category')) {
+    if (!ALLOWED_REVIEW_TASK_CATEGORIES.includes(patch.category)) throw new Error('Invalid review task category.');
+    payload.category = patch.category;
+  }
+  if (Object.hasOwn(patch, 'status')) {
+    if (!ALLOWED_REVIEW_TASK_STATUSES.includes(patch.status)) throw new Error('Invalid review task status.');
+    payload.status = patch.status;
+  }
+  if (Object.hasOwn(patch, 'priority')) {
+    if (!ALLOWED_REVIEW_TASK_PRIORITIES.includes(patch.priority)) throw new Error('Invalid review task priority.');
+    payload.priority = patch.priority;
+  }
+  assertOnlyKeys(payload, allowed, 'ReviewTaskUpdate');
+  assertNoForbiddenDocumentContent(payload);
+  return payload;
+}
+
 
 export function isRealFirebaseConfig(cfg) {
   if (!cfg || typeof cfg !== 'object') return false;
