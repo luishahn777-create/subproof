@@ -128,9 +128,16 @@
           "enum": [
             "TX",
             "FL",
-            "NC",
+            "CA",
             "NY",
-            "CA"
+            "NC",
+            "GA",
+            "IL",
+            "OH",
+            "PA",
+            "WA",
+            "NJ",
+            "VA"
           ]
         },
         "trade": {
