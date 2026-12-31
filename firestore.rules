@@ -186,7 +186,7 @@ service cloud.firestore {
         && data.keys().hasOnly(['tenantId', 'name', 'state', 'trade', 'valueBand', 'tier', 'status', 'contractProfile', 'assignedUserIds', 'createdBy', 'createdAt', 'updatedAt'])
         && isValidId(data.tenantId) && data.tenantId == tenantId
         && data.name is string && data.name.size() >= 1 && data.name.size() <= 120
-        && data.state is string && data.state in ['TX', 'FL', 'NC', 'NY', 'CA']
+        && data.state is string && data.state in ['TX', 'FL', 'CA', 'NY', 'NC', 'GA', 'IL', 'OH', 'PA', 'WA', 'NJ', 'VA']
         && data.trade is string && data.trade.size() >= 1 && data.trade.size() <= 60
         && data.valueBand is string && data.valueBand in ['a', 'b', 'c', 'd']
         && data.tier is string && data.tier in ['p', 's']
@@ -228,7 +228,7 @@ service cloud.firestore {
       return j is map
         && j.size() == 4
         && j.keys().hasOnly(['state', 'trade', 'valueBand', 'tier'])
-        && j.state in ['TX', 'FL', 'NC', 'NY', 'CA']
+        && j.state in ['TX', 'FL', 'CA', 'NY', 'NC', 'GA', 'IL', 'OH', 'PA', 'WA', 'NJ', 'VA']
         && j.trade is string && j.trade.size() >= 1 && j.trade.size() <= 60
         && j.valueBand in ['a', 'b', 'c', 'd']
         && j.tier in ['p', 's'];
