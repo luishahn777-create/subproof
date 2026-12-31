@@ -512,6 +512,88 @@
         "verdict",
         "generatedAt"
       ]
+    },
+    "ReviewTask": {
+      "title": "Manual Review Task",
+      "description": "Tenant/project/subcontractor-scoped follow-up metadata only. No PDFs, OCR text, policy text, extracted document contents, or automated legal verdicts.",
+      "type": "object",
+      "properties": {
+        "tenantId": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_-]{1,128}$"
+        },
+        "projectId": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_-]{1,128}$"
+        },
+        "subId": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_-]{1,128}$"
+        },
+        "category": {
+          "type": "string",
+          "enum": [
+            "missing_document",
+            "endorsement_review",
+            "policy_dates",
+            "limits",
+            "workers_compensation",
+            "other"
+          ]
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "open",
+            "in_review",
+            "blocked",
+            "resolved"
+          ]
+        },
+        "priority": {
+          "type": "string",
+          "enum": [
+            "low",
+            "normal",
+            "high"
+          ]
+        },
+        "createdBy": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_-]{1,128}$"
+        },
+        "updatedBy": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_-]{1,128}$"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "tenantId",
+        "projectId",
+        "subId",
+        "category",
+        "title",
+        "status",
+        "priority",
+        "createdBy",
+        "updatedBy",
+        "createdAt",
+        "updatedAt"
+      ],
+      "additionalProperties": false
     }
   },
   "firestore": {
@@ -550,6 +632,12 @@
         "$ref": "#/entities/ReportMetadata"
       },
       "description": "Tenant-scoped, immutable generated PDF report metadata (no PDF bytes/text)."
+    },
+    "/tenants/{tenantId}/projects/{projectId}/reviewTasks/{taskId}": {
+      "schema": {
+        "$ref": "#/entities/ReviewTask"
+      },
+      "description": "Project-scoped manual review follow-up tasks; metadata only, retained as an audit trail."
     }
   }
 }
