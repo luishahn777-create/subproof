@@ -1,6 +1,6 @@
 {
   "title": "SubProof U.S. Construction Insurance Rule Research Catalog",
-  "version": "1.0.6-research",
+  "version": "1.0.7-research",
   "catalog_status": "RESEARCH_ONLY_NOT_ENABLED",
   "last_reviewed": "2027-01-01",
   "safety_policy": {
@@ -613,6 +613,161 @@
       ],
       "limitations": [
         "A search result, even if it shows an active policy, is not legal proof of insurance."
+      ]
+    },
+    {
+      "id": "GA-WC-STATUTORY-EMPLOYER-001",
+      "jurisdiction": "GA",
+      "status": "INCOMPLETE",
+      "legal_classification": "STATE_STATUTE_AND_OFFICIAL_AGENCY_GUIDANCE",
+      "applicability": "Principal, intermediate and subcontractor relationships in Georgia where a subcontractor's employee is injured while engaged on the subject matter of the contract; subject to statutory premises/control and immediate-employer exceptions.",
+      "verified_facts": [
+        "O.C.G.A. §34-9-8(a), quoted by the Georgia Office of Commissioner of Insurance, makes a principal, intermediate or subcontractor liable for compensation to an employee injured while employed by any subcontractor engaged upon the subject matter of the contract, to the same extent as the immediate employer.",
+        "The 2025 Georgia Code text reproduction states that under §34-9-8(c) the claim is first presented against the immediate employer; if that employer is not subject to the Act because it has fewer than the required employees and §34-9-124 does not apply, the claim may be directly presented against the intermediate or principal contractor.",
+        "The 2025 Georgia Code text reproduction states §34-9-8(d) applies only where the injury occurred on, in or about premises on which the principal contractor undertook the work or which are otherwise under the principal's control or management.",
+        "Georgia OCI explains that if a subcontractor lacks WC coverage at the time of injury, its employees may seek benefits from the principal/intermediate contractor and the contractor's carrier may be left providing coverage; without evidence of subcontractor coverage, the contractor's insurer may charge premium for the subcontractor's services at audit.",
+        "The statute does not prescribe a certificate-of-insurance form, a certificate issuer, a pre-subletting deadline, a specified certificate term or a certificate-based safe harbor. The official OCI guidance recommends securing a COI and verifying it through the SBWC portal, but this is risk-management guidance, not a statutory certificate rule.",
+        "O.C.G.A. §34-9-124 and the official SBWC Claims Adjuster Reference Manual state that when an insurer issues a WC policy to an employer not otherwise subject to the Act, or covers an employee ordinarily exempt, the policy is construed as an agreement to pay benefits as if covered. This is the exception referenced in §34-9-8(c).",
+        "The 2025 code reproduction and judicial annotations indicate the statutory-employer doctrine may apply even where the subcontractor is an independent contractor, but the full current operative text of §34-9-8(c)-(d) was not retrieved from an official government code page in this review."
+      ],
+      "validation": "Treat §34-9-8 as potential statutory-employer exposure, not a certificate-verification safe harbor. Require a current COI as contract/risk policy and verify actual policy coverage with the insurer/SBWC portal for the full work period. Human review is required for the subject-matter-of-contract test, premises/control limitation, immediate-employer status, §34-9-124 and owner-versus-contractor status.",
+      "required_evidence": [
+        "Executed prime contract and subcontract chain showing who contracted to perform the work and who sublet it.",
+        "Exact scope of work and project/site location.",
+        "Whether injury/work occurred on or about the premises where the principal undertook work or premises under its control/management.",
+        "Subcontractor employee status and number of employees under Georgia law.",
+        "Current WC policy/certificate and direct carrier/SBWC coverage verification for the injury/work period.",
+        "Any voluntary WC policy for an otherwise exempt small employer and whether §34-9-124 applies."
+      ],
+      "human_review_required": true,
+      "official_sources": [
+        "https://oci.georgia.gov/insurance-resources/business/how-verify-workers-compensation-coverage-and-avoid-audit-surprises",
+        "https://sbwc.georgia.gov/employer-information",
+        "https://sbwc.georgia.gov/document/publication/procedure-manual-claims-adjuster-reference-section/download",
+        "https://www.legis.ga.gov/api/document/docs/default-source/joint-features-document-library/t34-%28v26%29-pdf.pdf"
+      ],
+      "limitations": [
+        "Full operative text of §34-9-8(c)-(d) was not independently retrieved from an official government code page; the code mirror is secondary. Do not activate automatic legal decisions until qualified Georgia counsel validates these subsections.",
+        "No statutory certificate safe harbor, standard form, pre-subletting deadline or fixed certificate validity period was identified in §34-9-8. Do not import North Carolina's §97-19 certificate rule.",
+        "The statutory employer doctrine has premises/control and contract-scope limitations; it is not blanket liability for every owner or every subcontractor employee at any location.",
+        "COI and portal verification are recommended by OCI, not a statutory substitute for coverage."
+      ]
+    },
+    {
+      "id": "GA-WC-THREE-EMPLOYEE-001",
+      "jurisdiction": "GA",
+      "status": "CONFIRMED",
+      "legal_classification": "STATE_STATUTE_AND_OFFICIAL_AGENCY_GUIDANCE",
+      "applicability": "Private employers regularly employing persons in the same Georgia business, including construction businesses.",
+      "verified_facts": [
+        "O.C.G.A. §34-9-2 generally requires WC coverage when an employer regularly employs three or more persons in the same business in Georgia.",
+        "The official SBWC FAQ says regular part-time employees and seasonal employees regularly used in the business count toward the threshold.",
+        "Corporate officers and LLC members are included in the employee count. Up to five may elect to reject coverage using WC-10, but their exemptions do not reduce the count.",
+        "Sole proprietors and partners are not automatically employees of their businesses but may elect to be included by advising their insurer in writing on WC-10.",
+        "The fewer-than-three threshold does not automatically remove potential statutory-employer exposure under §34-9-8(c); a direct claim may be presented against a principal/intermediate contractor if the immediate employer is not subject to the Act because of headcount and §34-9-124 does not apply."
+      ],
+      "validation": "Count regular full-time, part-time and seasonal employees; include corporate officers/LLC members even if they reject coverage; exclude sole proprietor/partners unless elected in. Human review required for same-business and regular-employment facts.",
+      "required_evidence": [
+        "Employee roster and payroll records",
+        "Corporate officer/LLC member list",
+        "WC-10 election/rejection forms",
+        "Sole proprietor/partner election forms",
+        "Any voluntary WC policy and effective dates"
+      ],
+      "human_review_required": true,
+      "official_sources": [
+        "https://sbwc.georgia.gov/employer-information",
+        "https://sbwc.georgia.gov/frequently-asked-questions/workers-compensation-insurance-faqs"
+      ],
+      "limitations": [
+        "Employee count and regular employment are factual questions; the statutory-employer rule must be assessed separately."
+      ]
+    },
+    {
+      "id": "GA-WC-WC10-EXEMPTION-001",
+      "jurisdiction": "GA",
+      "status": "CONFIRMED",
+      "legal_classification": "STATE_STATUTE_AND_OFFICIAL_AGENCY_FORM",
+      "applicability": "Georgia corporate officers/LLC members electing to reject coverage, or sole proprietors/partners electing to be included.",
+      "verified_facts": [
+        "Georgia SBWC Form WC-10 is a Notice of Election or Rejection, not a waiver of workers' compensation coverage; the form expressly says it must not be accepted as a waiver.",
+        "A corporation may exempt up to five corporate officers and an LLC up to five members by written certification; those individuals still count toward the three-person threshold.",
+        "A sole proprietor or partner may elect to be covered as an employee using WC-10.",
+        "If a corporation/LLC has three to five officers/members and no other employees, WC-10 forms may need to be filed with SBWC where there is no insurance carrier; otherwise they are filed with the current carrier.",
+        "Georgia does not offer a formal workers' compensation waiver program. A principal contractor may still contractually require a policy from a small business that is not otherwise legally required to carry WC."
+      ],
+      "validation": "Do not accept WC-10 as proof that a subcontractor is exempt from all WC obligations or as a substitute for a policy when a prime contract requires coverage. Verify the form's purpose, named officer/member, entity and filing destination.",
+      "required_evidence": [
+        "Current WC-10 (revision 7/2023)",
+        "Corporate/LLC entity and officer/member identity",
+        "Proof of filing with carrier or SBWC as applicable",
+        "Prime contract insurance clause"
+      ],
+      "human_review_required": true,
+      "official_sources": [
+        "https://sbwc.georgia.gov/document/board-form/wc-10/download",
+        "https://sbwc.georgia.gov/publications-and-forms/forms/board-forms",
+        "https://sbwc.georgia.gov/frequently-asked-questions/workers-compensation-insurance-faqs"
+      ],
+      "limitations": [
+        "WC-10 is not a formal exemption/waiver certificate and does not prove that a subcontractor has no employees or no statutory-employer exposure."
+      ]
+    },
+    {
+      "id": "GA-WC-COI-VERIFICATION-001",
+      "jurisdiction": "GA",
+      "status": "CONFIRMED",
+      "legal_classification": "OFFICIAL_AGENCY_GUIDANCE_AND_CONTRACT_DEPENDENT_PRACTICE",
+      "applicability": "Georgia contractors hiring subcontractors and reviewing evidence of subcontractor WC coverage.",
+      "verified_facts": [
+        "Georgia OCI strongly recommends obtaining a COI for each subcontractor and verifying the information through the SBWC online coverage portal to confirm that coverage exists and continues during the work period.",
+        "OCI warns that if a subcontractor lacks coverage at the time of injury, the principal/intermediate contractor may be responsible under O.C.G.A. §34-9-8; at insurance audit, missing evidence may cause the carrier to charge premium for the subcontractor's services.",
+        "The SBWC online coverage system displays policy and self-insurance information, but its page says the data is for coverage purposes only and not for filing a claim.",
+        "OCI recommends using the portal's Track Policy feature to receive cancellation notifications and re-registering each year around policy renewal.",
+        "No fixed statutory certificate validity period, mandatory 24-hour notice to the GC, or §97-19-style certificate safe harbor was identified. Actual coverage must exist at the time of injury."
+      ],
+      "validation": "Collect a current COI as a risk-management/contractual document, verify insurer, named insured, policy number and dates directly through the SBWC portal and/or carrier, and track cancellation across the full subcontract period. Do not mark coverage verified from the COI alone.",
+      "required_evidence": [
+        "Current COI or declarations page",
+        "Insurer name, policy number and effective/expiration dates",
+        "SBWC portal result and direct carrier confirmation if needed",
+        "Track Policy cancellation alert registration and annual renewal re-registration",
+        "Contract clause specifying any additional certificate or endorsement requirements"
+      ],
+      "human_review_required": true,
+      "official_sources": [
+        "https://oci.georgia.gov/insurance-resources/business/how-verify-workers-compensation-coverage-and-avoid-audit-surprises",
+        "https://sbwc.georgia.gov/online-employers-workers-compensation-coverage-verification"
+      ],
+      "limitations": [
+        "OCI's COI recommendation is guidance, not a statutory certificate safe harbor. Private contract terms may impose additional requirements."
+      ]
+    },
+    {
+      "id": "GA-WC-SELF-INSURANCE-001",
+      "jurisdiction": "GA",
+      "status": "CONFIRMED",
+      "legal_classification": "STATE_STATUTE_AND_OFFICIAL_AGENCY_GUIDANCE",
+      "applicability": "Georgia employers claiming WC self-insurance rather than a policy issued by a licensed WC insurer.",
+      "verified_facts": [
+        "An employer subject to Georgia's Workers' Compensation Act must insure its liability with a WC policy or qualify and be approved as a self-insurer by the State Board of Workers' Compensation.",
+        "Self-insurance requires SBWC certification and membership in the Georgia Self-Insurers Guaranty Trust Fund; it is not merely setting money aside.",
+        "Approved self-insurers must post security in an amount set by the Board, no less than $250,000, and maintain excess insurance from an acceptable carrier.",
+        "Georgia has no State WC Fund."
+      ],
+      "validation": "Verify the entity on SBWC's current self-insurer/group-fund list and confirm active certification; do not accept a generic letter claiming self-insurance.",
+      "required_evidence": [
+        "Current SBWC self-insurer certification/listing",
+        "Trust Fund membership or group fund evidence",
+        "Required bond/letter of credit and excess insurance where applicable"
+      ],
+      "human_review_required": true,
+      "official_sources": [
+        "https://sbwc.georgia.gov/frequently-asked-questions/workers-compensation-insurance-faqs",
+        "https://sbwc.georgia.gov/divisions-offices/licensure-self-insurance"
+      ],
+      "limitations": [
+        "Self-insurance approval and security are entity-specific; a certificate or letter should be validated directly with SBWC."
       ]
     }
   ],
