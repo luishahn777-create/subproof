@@ -10,6 +10,8 @@ import {
   buildContractProfilePayload,
   buildProjectPayload,
   buildReportMetadataPayload,
+  buildReviewTaskPayload,
+  buildReviewTaskUpdatePayload,
   buildSubcontractorPayload,
   buildTenantPayload,
   buildTenantUserPayload,
@@ -615,6 +617,69 @@ function buildClient(cfg, auth, db, authMod, fsMod, initialOffline) {
         return await listScopedHistoryCollection('reportMetadata', 'generatedAt', tid, { size, cursor, projectIds });
       } catch (err) {
         handleFirestoreError(auth, err, OperationType.LIST, 'reportMetadata');
+      }
+    },
+
+    async createReviewTask(tenantId, projectId, subId, input) {
+      const uid = requireUid();
+      const tid = assertValidId(tenantId, 'tenantId');
+      const pid = assertValidId(projectId, 'projectId');
+      const sid = assertValidId(subId, 'subId');
+      const id = generateSafeId('task');
+      const path = `tenants/${tid}/projects/${pid}/reviewTasks/${id}`;
+      const payload = buildReviewTaskPayload({
+        tenantId: tid,
+        projectId: pid,
+        subId: sid,
+        category: input?.category,
+        title: input?.title,
+        status: 'open',
+        priority: input?.priority || 'normal',
+        createdBy: uid,
+        updatedBy: uid,
+        createdAt: serverTimestamp(),
+        updatedAt: serverTimestamp()
+      });
+      try {
+        await setDoc(doc(db, 'tenants', tid, 'projects', pid, 'reviewTasks', id), payload);
+        return { id, ...payload };
+      } catch (err) {
+        handleFirestoreError(auth, err, OperationType.CREATE, path);
+      }
+    },
+
+    async listReviewTasks(tenantId, projectId, subId = '') {
+      requireUid();
+      const tid = assertValidId(tenantId, 'tenantId');
+      const pid = assertValidId(projectId, 'projectId');
+      const sid = subId ? assertValidId(subId, 'subId') : '';
+      const path = `tenants/${tid}/projects/${pid}/reviewTasks`;
+      try {
+        const q = query(collection(db, 'tenants', tid, 'projects', pid, 'reviewTasks'), orderBy('createdAt', 'desc'), limit(50));
+        const snap = await getDocs(q);
+        const tasks = snap.docs.map(mapSnap);
+        return sid ? tasks.filter(task => task.subId === sid) : tasks;
+      } catch (err) {
+        handleFirestoreError(auth, err, OperationType.LIST, path);
+      }
+    },
+
+    async updateReviewTask(tenantId, projectId, taskId, patch) {
+      const uid = requireUid();
+      const tid = assertValidId(tenantId, 'tenantId');
+      const pid = assertValidId(projectId, 'projectId');
+      const id = assertValidId(taskId, 'taskId');
+      const safePatch = buildReviewTaskUpdatePayload(patch);
+      const path = `tenants/${tid}/projects/${pid}/reviewTasks/${id}`;
+      try {
+        await updateDoc(doc(db, 'tenants', tid, 'projects', pid, 'reviewTasks', id), {
+          ...safePatch,
+          updatedBy: uid,
+          updatedAt: serverTimestamp()
+        });
+        return { id, ...safePatch, updatedBy: uid };
+      } catch (err) {
+        handleFirestoreError(auth, err, OperationType.UPDATE, path);
       }
     },
 
