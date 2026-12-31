@@ -231,6 +231,20 @@ async function runFirestoreRulesTests() {
       valueBand: 'b', tier: 'p', status: 'active', assignedUserIds: ['owner_1'], createdBy: 'owner_1',
       createdAt: serverTimestamp(), updatedAt: serverTimestamp()
     }));
+    await assertSucceeds(setDoc(doc(owner, 'tenants/ws_owner_1/projects/proj_va'), {
+      tenantId: 'ws_owner_1', name: 'Virginia Project', state: 'VA', trade: 'Concrete',
+      valueBand: 'b', tier: 'p', status: 'active', assignedUserIds: ['owner_1'], createdBy: 'owner_1',
+      createdAt: serverTimestamp(), updatedAt: serverTimestamp()
+    }));
+    await assertFails(setDoc(doc(owner, 'tenants/ws_owner_1/projects/proj_az'), {
+      tenantId: 'ws_owner_1', name: 'Unsupported State', state: 'AZ', trade: 'Concrete',
+      valueBand: 'b', tier: 'p', status: 'active', assignedUserIds: ['owner_1'], createdBy: 'owner_1',
+      createdAt: serverTimestamp(), updatedAt: serverTimestamp()
+    }));
+    const summaryVirginia = { ...validSummary(), jobSummary: { ...validSummary().jobSummary, state: 'VA' } };
+    await assertSucceeds(setDoc(doc(owner, 'analysisSummaries/summary_va'), summaryVirginia));
+    const summaryUnsupported = { ...validSummary(), jobSummary: { ...validSummary().jobSummary, state: 'AZ' } };
+    await assertFails(setDoc(doc(owner, 'analysisSummaries/summary_az'), summaryUnsupported));
     const viewer = userDb('viewer_1', 'viewer@example.test');
     await assertFails(getDoc(doc(viewer, 'tenants/ws_owner_1/projects/proj_1')));
     await assertFails(setDoc(doc(viewer, 'tenants/ws_owner_1/projects/proj_3'), {
