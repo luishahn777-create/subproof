@@ -22,7 +22,7 @@ const allowedHosts = new Set([
 ]);
 const reviewedFederalIds = new Set(["US-FAR-28-307", "US-FAR-28-307-2", "US-FAR-28-310", "US-FAR-52-228-5"]);
 const reviewedTexasIds = new Set(["TX-INS-CH1811", "TX-LAB-CH406"]);
-const reviewedFloridaIds = new Set(["FL-STAT-44010", "FL-STAT-440094", "FL-CFO-COVERAGE", "FL-CFO-WC-FAQ", "FL-CFO-EXEMPT-CONSTRUCTION", "FL-CFO-RECIPROCITY-LIST"]);
+const reviewedFloridaIds = new Set(["FL-STAT-44010", "FL-STAT-440094", "FL-STAT-44002", "FL-STAT-44005", "FL-CFO-COVERAGE", "FL-CFO-WC-FAQ", "FL-CFO-EXEMPT-CONSTRUCTION", "FL-CFO-RECIPROCITY-LIST"]);
 const linkOnlyRuleIds = new Set(["FL-RULE-69L-6-032", "FL-RULE-69L-6-032-TEXT", "FL-RULE-69L-6-019"]);
 for (const source of registry.sources) {
   const url = new URL(source.url);
