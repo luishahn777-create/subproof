@@ -1,4 +1,4 @@
-# SubProof — implementation status (M1–M5 legal source research)
+# SubProof — implementation status (M1–M6.1 project jurisdiction context)
 
 SubProof is a browser-based assistant for reviewing subcontractor Certificates of Insurance (ACORD 25) against configurable project requirements. It is an informational workflow tool, not legal advice and not a determination that an insurer will provide coverage.
 
@@ -36,6 +36,11 @@ SubProof is a browser-based assistant for reviewing subcontractor Certificates o
 - The source-text review memoranda cover [Federal FAR](docs/legal-source-review-federal-far-2027-01-01.md), [Texas Insurance/Labor Codes](docs/legal-source-review-texas-2027-01-01.md), [Florida workers' compensation](docs/legal-source-review-florida-2027-01-01.md), [California workers' compensation](docs/legal-source-review-california-2027-01-01.md), [New York workers' compensation / DB-PFL](docs/legal-source-review-new-york-2027-01-01.md), [North Carolina workers' compensation](docs/legal-source-review-north-carolina-2027-01-01.md), [Georgia workers' compensation](docs/legal-source-review-georgia-2027-01-01.md), [Illinois workers' compensation / construction classification](docs/legal-source-review-illinois-2027-01-01.md), [Ohio workers' compensation / subcontractor liability](docs/legal-source-review-ohio-2027-01-01.md), [Pennsylvania workers' compensation / subcontractor proof](docs/legal-source-review-pennsylvania-2027-01-01.md), [Washington workers' compensation / prime-contractor liability](docs/legal-source-review-washington-2027-01-01.md), [New Jersey workers' compensation / subcontractor liability](docs/legal-source-review-new-jersey-2027-01-01.md), and [Virginia workers' compensation / statutory employer liability](docs/legal-source-review-virginia-2027-01-01.md). They record exact sections, corrected scope and evidence requirements; they are AI-assisted research, not qualified legal approval. The registry remains research-only and no rule is active.
 - No cloud storage provider has been selected or connected. No upload endpoint, bucket, storage SDK, service credential, or production configuration has been added.
 - Until a provider and server-side authorization implementation are reviewed and tested, original PDFs must remain browser-local.
+
+### M6.1 — Project jurisdiction context (12 researched states)
+- Project state selection, shared schema validation, Firestore rules and the Firebase blueprint now support TX, FL, CA, NY, NC, GA, IL, OH, PA, WA, NJ and VA.
+- State is project metadata only. Selecting a state does not apply legal rules or generate a state-specific compliance decision; the legal catalog remains research-only and human-review-only.
+- The Firestore rules in this repository are source code only and have not been deployed to the live Firebase project.
 
 ## Build and deploy
 
