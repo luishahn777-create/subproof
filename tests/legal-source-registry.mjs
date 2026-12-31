@@ -18,7 +18,7 @@ const allowedHosts = new Set([
   "www.acquisition.gov", "acquisition.gov", "statutes.capitol.texas.gov",
   "flrules.org", "www.flsenate.gov", "www.myfloridacfo.com", "myfloridacfo.com",
   "www.cslb.ca.gov", "www2.cslb.ca.gov", "cslb.ca.gov", "www.cslb.ca.gov", "web.cslb.ca.gov", "leginfo.legislature.ca.gov", "www.nysenate.gov", "nysenate.gov", "www.wcb.ny.gov",
-  "apps.wcb.ny.gov", "content.govdelivery.com", "www.ncleg.gov", "www3.ncleg.gov", "reports.oah.state.nc.us", "www.ic.nc.gov", "ic.nc.gov", "documents.ic.nc.gov", "ccms.ic.nc.gov", "sbwc.georgia.gov", "oci.georgia.gov", "georgiacommons.org", "law.justia.com", "www.legis.ga.gov", "legis.ga.gov", "www.ilga.gov", "ilga.gov", "my.ilga.gov", "iwcc.illinois.gov", "labor.illinois.gov", "idoi.illinois.gov", "codes.ohio.gov", "www.bwc.ohio.gov", "www.ohioattorneygeneral.gov", "info.bwc.ohio.gov", "dam.assets.ohio.gov", "www.legis.state.pa.us", "www.pa.gov", "www.pacodeandbulletin.gov"
+  "apps.wcb.ny.gov", "content.govdelivery.com", "www.ncleg.gov", "www3.ncleg.gov", "reports.oah.state.nc.us", "www.ic.nc.gov", "ic.nc.gov", "documents.ic.nc.gov", "ccms.ic.nc.gov", "sbwc.georgia.gov", "oci.georgia.gov", "georgiacommons.org", "law.justia.com", "www.legis.ga.gov", "legis.ga.gov", "www.ilga.gov", "ilga.gov", "my.ilga.gov", "iwcc.illinois.gov", "labor.illinois.gov", "idoi.illinois.gov", "codes.ohio.gov", "www.bwc.ohio.gov", "www.ohioattorneygeneral.gov", "info.bwc.ohio.gov", "dam.assets.ohio.gov", "www.legis.state.pa.us", "www.pa.gov", "www.pacodeandbulletin.gov", "app.leg.wa.gov", "lni.wa.gov", "secure.lni.wa.gov"
 ]);
 const reviewedFederalIds = new Set(["US-FAR-28-307", "US-FAR-28-307-2", "US-FAR-28-310", "US-FAR-52-228-5"]);
 const reviewedTexasIds = new Set(["TX-INS-CH1811", "TX-LAB-CH406"]);
@@ -30,6 +30,7 @@ const reviewedGeorgiaIds = new Set(["GA-SBWC-EMPLOYER", "GA-SBWC-FAQ", "GA-SBWC-
 const reviewedIllinoisIds = new Set(["IL-WCA-1", "IL-WCA-3", "IL-WCA-4", "IL-ECA-10", "IL-ADMIN-56-240", "IL-IWCC-COVERAGE-SEARCH", "IL-IWCC-INSURANCE-ABOUT", "IL-IDOL-ECA-FAQ", "IL-IDOL-ECA-OVERVIEW", "IL-DOI-BULLETIN-2025-22", "IL-IWCC-HANDBOOK", "IL-IDOL-ECA-POSTER"]);
 const reviewedOhioIds = new Set(["OH-ORC-4123-01", "OH-ORC-4123-35", "OH-ORC-4123-79", "OH-ORC-4123-83", "OH-ORC-3938", "OH-BWC-EMPLOYER-LOOKUP", "OH-BWC-CERTIFICATE-SAMPLE", "OH-BWC-MANAGING-COVERAGE", "OH-AG-FAQ"]);
 const reviewedPennsylvaniaIds = new Set(["PA-WCA-302", "PA-WCA-3042", "PA-WCA-305", "PA-DLI-EMPLOYER-INFO", "PA-DLI-EXCLUSIONS", "PA-DLI-EMPLOYEE-CLASSIFICATION", "PA-ACT72-2010", "PA-DLI-ACT72", "PA-DLI-ACT72-REPORT-2026", "PA-DLI-COVERAGE-SEARCH", "PA-DLI-SWIF-OBTAIN", "PA-DLI-SWIF-FAQ", "PA-DLI-COI-NOTICE-2009-02"]);
+const reviewedWashingtonIds = new Set(["WA-RCW-51-12-070","WA-RCW-51-08-070","WA-RCW-51-08-180","WA-RCW-51-08-181","WA-RCW-51-08-195","WA-RCW-51-12-020","WA-RCW-51-14-010","WA-RCW-51-14-020","WA-WAC-296-17-31004","WA-LNI-VERIFY","WA-LNI-TRACKING","WA-RCW-51-12-120","WA-RCW-18-27-030","WA-RCW-18-27-010","WA-RCW-18-27-020","WA-RCW-18-106-010","WA-RCW-18-106-400","WA-RCW-19-28-006","WA-RCW-19-28-041","WA-RCW-18-27-050"]);
 const linkOnlyRuleIds = new Set(["FL-RULE-69L-6-032", "FL-RULE-69L-6-032-TEXT", "FL-RULE-69L-6-019", "FL-RULE-69L-6-021"]);
 for (const source of registry.sources) {
   const url = new URL(source.url);
@@ -39,7 +40,7 @@ for (const source of registry.sources) {
   assert.ok(source.supports.length > 0);
   for (const ruleId of source.supports) assert.ok(ruleIds.has(ruleId), `Unknown rule reference: ${ruleId}`);
   assert.ok(source.review_interval_days > 0);
-  if (reviewedFederalIds.has(source.id) || reviewedTexasIds.has(source.id) || reviewedFloridaIds.has(source.id) || reviewedCaliforniaIds.has(source.id) || reviewedNewYorkIds.has(source.id) || reviewedNorthCarolinaIds.has(source.id) || reviewedGeorgiaIds.has(source.id) || reviewedIllinoisIds.has(source.id) || reviewedOhioIds.has(source.id) || reviewedPennsylvaniaIds.has(source.id)) {
+  if (reviewedFederalIds.has(source.id) || reviewedTexasIds.has(source.id) || reviewedFloridaIds.has(source.id) || reviewedCaliforniaIds.has(source.id) || reviewedNewYorkIds.has(source.id) || reviewedNorthCarolinaIds.has(source.id) || reviewedGeorgiaIds.has(source.id) || reviewedIllinoisIds.has(source.id) || reviewedOhioIds.has(source.id) || reviewedPennsylvaniaIds.has(source.id) || reviewedWashingtonIds.has(source.id)) {
     assert.equal(source.last_link_check_date, "2027-01-01");
     assert.equal(source.last_text_review_date, "2027-01-01");
     assert.ok(source.pinpoint_citation);
@@ -56,6 +57,8 @@ for (const source of registry.sources) {
     if (source.id === "CA-BPC-7125-6") assert.equal(source.effective_date, "2024-07-01");
     if (source.id === "CA-BPC-7125-7") assert.equal(source.effective_date, "2026-01-01");
     if (source.id === "CA-LAB-3600-5") assert.equal(source.effective_date, null, "Do not collapse multiple amendment dates into one section effective date");
+    if (source.id === "WA-WAC-296-17-31004") assert.equal(source.effective_date, "2024-01-01");
+    if (source.id === "WA-RCW-51-12-120") assert.equal(source.effective_date, null, "Do not collapse multiple Washington amendment dates into one section effective date");
   } else if (linkOnlyRuleIds.has(source.id)) {
     assert.equal(source.last_link_check_date, "2027-01-01");
     assert.equal(source.last_text_review_date, null, "Do not claim official operative rule text review when only rule metadata was available");
@@ -142,6 +145,25 @@ assert.ok(catalog.rules.find(rule => rule.id === "PA-WC-CONSTRUCTION-CLASSIFICAT
 assert.ok(catalog.rules.find(rule => rule.id === "PA-WC-COVERAGE-SEARCH-001").verified_facts.some(fact => fact.includes("not affiliated with state government")));
 assert.ok(catalog.rules.find(rule => rule.id === "PA-WC-COI-2009-02-001").verified_facts.some(fact => fact.includes("does not amend, extend or alter")));
 assert.ok(catalog.rules.find(rule => rule.id === "PA-WC-SWIF-AUDIT-001").verified_facts.some(fact => fact.includes("three years")));
+const waCoverage = catalog.rules.find(rule => rule.id === "WA-WC-COVERAGE-REQUIREMENTS-001");
+const waPrime = catalog.rules.find(rule => rule.id === "WA-WC-PRIME-CONTRACTOR-PREMIUM-LIABILITY-001");
+const waClass = catalog.rules.find(rule => rule.id === "WA-WC-INDEPENDENT-CONTRACTOR-CLASSIFICATION-001");
+const waOutOfState = catalog.rules.find(rule => rule.id === "WA-WC-OUT-OF-STATE-CONTRACTOR-001");
+assert.equal(waCoverage.status, "CONFIRMED");
+assert.ok(waCoverage.verified_facts.some(fact => fact.includes("state fund or qualifying as a self-insurer")));
+assert.ok(waCoverage.verified_facts.some(fact => fact.includes("sole proprietors or partners")));
+assert.equal(waPrime.status, "CONFIRMED");
+assert.ok(waPrime.verified_facts.some(fact => fact.includes("within one year before letting the contract")));
+assert.ok(waPrime.verified_facts.some(fact => fact.includes("four elements")));
+assert.ok(waPrime.verified_facts.some(fact => fact.includes("25th monthly")));
+assert.ok(waPrime.limitations.some(fact => fact.includes("not available to every person letting a contract")));
+assert.equal(waClass.status, "CONFIRMED");
+assert.ok(waClass.verified_facts.some(fact => fact.includes("seven-element exception")));
+assert.ok(waClass.verified_facts.some(fact => fact.includes("six-element independent-contractor exception")));
+assert.equal(waOutOfState.status, "INCOMPLETE");
+assert.ok(waOutOfState.verified_facts.some(fact => fact.includes("2026 c.77 §26")));
+assert.ok(waOutOfState.limitations.some(fact => fact.includes("current Department rules/agreements")));
+assert.ok([waCoverage, waPrime, waClass, waOutOfState].every(rule => rule.human_review_required === true));
 assert.ok(catalog.rules.find(rule => rule.id === "IL-WC-STATUTORY-EMPLOYER-001").status === "CONFIRMED");
 assert.ok(catalog.rules.find(rule => rule.id === "IL-WC-STATUTORY-EMPLOYER-001").verified_facts.some(fact => fact.includes("does not prescribe a certificate of insurance form")));
 assert.ok(catalog.rules.find(rule => rule.id === "IL-WC-EMPLOYEE-CLASSIFICATION-001").verified_facts.some(fact => fact.includes("all twelve statutory factors")));
