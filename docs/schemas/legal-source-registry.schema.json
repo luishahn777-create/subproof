@@ -102,7 +102,8 @@
               "STATE_REGULATION",
               "OFFICIAL_AGENCY_GUIDANCE",
               "OFFICIAL_AGENCY_FORM",
-              "SECONDARY_LEGAL_REPRODUCTION"
+              "SECONDARY_LEGAL_REPRODUCTION",
+              "CASE_LAW"
             ]
           },
           "url": {
