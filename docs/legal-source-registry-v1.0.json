@@ -325,7 +325,7 @@
       ],
       "review_state": "LINKED_NOT_FULL_TEXT_VALIDATED",
       "review_interval_days": 90,
-      "notes": "Current CSLB page reviewed. Distinguishes ordinary zero-employee exemption from restricted classifications; lists C-8, C-20, C-22, C-39 and C-61/D-49; describes narrow out-of-state 13L-50 route; says CSLB does not verify accuracy of classification codes. CSLB webpage shorthand must be read with statutory text, including the joint-venture exception and D-49 vs C-49 distinction.",
+      "notes": "Current CSLB page reviewed. Distinguishes ordinary zero-employee exemption from restricted classifications; lists C-8, C-20, C-22, C-39 and C-61/D-49; describes narrow out-of-state 13L-50 route; says CSLB does not verify accuracy of classification codes. CSLB webpage shorthand must be read with statutory text, including the joint-venture exception and D-49 vs C-49 distinction. CSLB webpage says the certificate must be received within 90 days of hire; BPC §7125.1 and Form 13L-50 instead say 90 days after the certificate effective date. This is an unresolved deadline conflict; statute controls for legal rule interpretation, but obtain human/legal review before product automation.",
       "last_link_check_date": "2027-01-01",
       "last_text_review_date": "2027-01-01",
       "effective_date": null,
@@ -360,7 +360,7 @@
       ],
       "review_state": "LINKED_NOT_FULL_TEXT_VALIDATED",
       "review_interval_days": 90,
-      "notes": "Current CSLB-linked PDF reviewed; revision shown as 11/2022. Section 2 contains an out-of-state contractor checkbox requiring that no employees reside in California and a home-state WC certificate. However, the form's opening instructions say DO NOT SUBMIT if the license holds C-8/C-20/C-22/C-39/C-61/D-49 or has an RME, while CSLB's current webpage directs certain out-of-state licensees with those classes and/or an RME to this same form. This internal conflict must be resolved by human/legal review; do not auto-accept or auto-reject.",
+      "notes": "Current CSLB-linked PDF reviewed; revision shown as 11/2022. Section 2 contains an out-of-state contractor checkbox requiring that no employees reside in California and a home-state WC certificate. However, the form's opening instructions say DO NOT SUBMIT if the license holds C-8/C-20/C-22/C-39/C-61/D-49 or has an RME, while CSLB's current webpage directs certain out-of-state licensees with those classes and/or an RME to this same form. This internal conflict must be resolved by human/legal review; do not auto-accept or auto-reject. It also states the certificate must be submitted within 90 days after its effective date, which conflicts with the current CSLB webpage's 'within 90 days of the hire' wording.",
       "last_link_check_date": "2027-01-01",
       "last_text_review_date": "2027-01-01",
       "effective_date": null,
@@ -1131,6 +1131,41 @@
           "date": "2027-01-01",
           "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
           "note": "Read the operative official text or official agency form/guidance; recorded pinpoint provisions. AI-assisted research only, not qualified legal approval."
+        }
+      ]
+    },
+    {
+      "id": "CA-CSLB-ONLINE-EXEMPTION",
+      "jurisdiction": "CA",
+      "authority": "California Contractors State License Board",
+      "instrument": "Online Workers' Compensation Exemption application",
+      "source_type": "OFFICIAL_AGENCY_FORM",
+      "url": "https://cslb.ca.gov/OnlineServices/WebApplication/InteractivePDFs/WorkersCompensationExemption.aspx",
+      "supports": [
+        "CA-CSLB-WC-CLASS-001"
+      ],
+      "review_state": "LINKED_NOT_FULL_TEXT_VALIDATED",
+      "review_interval_days": 90,
+      "notes": "Official CSLB interactive exemption form reviewed. It asks whether the qualifier is an RME, whether the license holds C-8/C-20/C-22/C-39/C-61/D-49, and whether the applicant has employees including Home Improvement Salespersons. This supports screening for RME/HIS but does not resolve the separate out-of-state Form 13L-50 conflict.",
+      "last_link_check_date": "2027-01-01",
+      "last_text_review_date": "2027-01-01",
+      "effective_date": null,
+      "pinpoint_citation": "Online Workers' Compensation Exemption: Required Information and exemption disclaimer",
+      "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+      "next_review_due": "2027-04-01",
+      "supersedes": null,
+      "review_events": [
+        {
+          "event_type": "LINK_CHECK",
+          "date": "2027-01-01",
+          "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+          "note": "Opened the current CSLB interactive exemption application."
+        },
+        {
+          "event_type": "TEXT_REVIEW",
+          "date": "2027-01-01",
+          "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+          "note": "Read current questions and eligibility statements, including RME, restricted classes and employees/HIS."
         }
       ]
     }
