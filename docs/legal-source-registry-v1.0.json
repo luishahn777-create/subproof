@@ -1,6 +1,6 @@
 {
   "title": "SubProof official legal source registry",
-  "version": "1.8.0-research",
+  "version": "1.8.1-research",
   "registry_status": "RESEARCH_ONLY_NOT_ENABLED",
   "review_policy": {
     "default_review_interval_days": 90,
@@ -2976,7 +2976,8 @@
       "source_type": "STATE_STATUTE",
       "url": "https://codes.ohio.gov/ohio-revised-code/section-4123.79",
       "supports": [
-        "OH-WC-CONTRACTOR-ENFORCEMENT-001"
+        "OH-WC-CONTRACTOR-ENFORCEMENT-001",
+        "OH-WC-20-FACTOR-001"
       ],
       "review_state": "LINKED_NOT_FULL_TEXT_VALIDATED",
       "review_interval_days": 90,
