@@ -1,6 +1,6 @@
 {
   "title": "SubProof U.S. Construction Insurance Rule Research Catalog",
-  "version": "1.0.9-research",
+  "version": "1.1.0-research",
   "catalog_status": "RESEARCH_ONLY_NOT_ENABLED",
   "last_reviewed": "2027-01-01",
   "safety_policy": {
@@ -1254,6 +1254,265 @@
       ],
       "limitations": [
         "This is a contract-enforcement bar and injunction remedy, not a general certificate-of-insurance rule."
+      ]
+    },
+    {
+      "id": "PA-WC-COVERAGE-REQUIREMENTS-001",
+      "jurisdiction": "PA",
+      "status": "CONFIRMED",
+      "legal_classification": "STATE_STATUTE_AND_OFFICIAL_AGENCY_GUIDANCE",
+      "applicability": "Pennsylvania employers with one or more employees who may be injured in Pennsylvania or whose employment is principally localized in Pennsylvania.",
+      "verified_facts": [
+        "Pennsylvania DLI states WC coverage is mandatory for an employer with at least one employee who could be injured in Pennsylvania or could be injured outside the state if employment is principally localized in Pennsylvania.",
+        "Under 77 P.S. §305(a)(1), an employer liable under the Act must insure payment in the State Workers' Insurance Fund or an insurer/mutual authorized in Pennsylvania, unless DLI exempts the employer from insurance; self-insurance may be permitted after application and financial-ability review.",
+        "Pennsylvania is not a monopolistic state-fund jurisdiction: employers may use an authorized private carrier, SWIF, or approved self-insurance.",
+        "DLI lists limited exclusions, including sole proprietors/general partners with no other employees, LLCs where only members are employees, certain agricultural/domestic/casual workers, and executive officers only after an approved exclusion. Unless all workers fall within an exclusion, the employer must insure."
+      ],
+      "validation": "Verify at least one employee and Pennsylvania work localization; confirm policy with an authorized carrier or SWIF, or current DLI self-insurance approval. Treat owner/officer exclusions as fact- and approval-dependent.",
+      "required_evidence": [
+        "Employer legal name and FEIN",
+        "Employee roster and work locations",
+        "WC policy/declarations from authorized PA insurer or SWIF",
+        "DLI self-insurance approval where applicable",
+        "Approved executive officer exemption forms where claimed"
+      ],
+      "human_review_required": true,
+      "official_sources": [
+        "https://www.pa.gov/agencies/dli/resources/for-employers-and-educators/workers--compensation-for-employers/libc-200-employer-information",
+        "https://www.legis.state.pa.us/WU01/LI/LI/US/HTM/1915/0/0338..HTM"
+      ],
+      "limitations": [
+        "DLI exclusions are limited and fact-specific; a subcontractor's entity name or 1099 status alone does not establish an exemption."
+      ]
+    },
+    {
+      "id": "PA-WC-STATUTORY-EMPLOYER-001",
+      "jurisdiction": "PA",
+      "status": "CONFIRMED",
+      "legal_classification": "STATE_STATUTE",
+      "applicability": "Pennsylvania contractors/subcontractors and employers permitting laborers/assistants hired by employees or contractors onto premises under their control.",
+      "verified_facts": [
+        "Under 77 P.S. §461 (Workers' Compensation Act §302(a)), a contractor who subcontracts all or any part of a contract is liable, together with its insurer, for compensation to employees of the subcontractor unless the subcontractor primarily liable has secured payment under the Act; the contractor may recover amounts and necessary expenses from the primarily liable subcontractor.",
+        "For §302(a), a contractor includes a person who contracts for excavation/drilling/removal of soil, rock or minerals, timber removal, or work that is a regular or recurrent part of that person's business, occupation, profession or trade.",
+        "Under 77 P.S. §462 (Act §302(b)), an employer who permits a laborer/assistant hired by an employee or contractor to enter premises occupied by or under the employer's control to perform part of the employer's regular business is liable unless the hiring employee/contractor secured compensation; the employer may recover from the primarily liable person.",
+        "Sections 302(a) and 302(b) are distinct statutory-employer routes. Section 302(b) has an express premises/control condition; §302(a) uses the contractor/subcontractor and regular/recurrent-business definition."
+      ],
+      "validation": "Identify the contracting chain, whether the work is a regular/recurrent part of the contractor's business or excavation/timber, whether the subcontractor secured WC payment, and whether §302(b)'s premises/control test applies. Human review required.",
+      "required_evidence": [
+        "Prime contract and subcontract chain",
+        "Scope of work and contractor's regular business",
+        "Subcontractor WC policy or self-insurance proof",
+        "Worksite and premises-control facts for §302(b)",
+        "Any compensation already paid and recovery claim"
+      ],
+      "human_review_required": true,
+      "official_sources": [
+        "https://www.legis.state.pa.us/WU01/LI/LI/US/HTM/1915/0/0338.003.000.002.000..HTM"
+      ],
+      "limitations": [
+        "Do not treat every project owner as a statutory employer; apply the specific §302(a) contractor definition or §302(b) premises/regular-business test."
+      ]
+    },
+    {
+      "id": "PA-WC-SUBCONTRACTOR-PROOF-001",
+      "jurisdiction": "PA",
+      "status": "CONFIRMED",
+      "legal_classification": "STATE_STATUTE",
+      "applicability": "A Pennsylvania contractor proposing to subcontract all or any part of a contract, subject to statutory exemptions.",
+      "verified_facts": [
+        "77 P.S. §462 (Act §302(d)) states that a contractor shall not subcontract all or any part of a contract unless the subcontractor has first presented proof of insurance under the Workers' Compensation Act.",
+        "Under §302(i), proof of insurance includes a certificate of insurance or self-insurance demonstrating current coverage and compliance with the Pennsylvania Workers' Compensation Act, Occupational Disease Act and Longshore and Harbor Workers' Compensation Act, including amendments/supplements where applicable.",
+        "The statute does not prescribe a numbered COI form, named issuer or fixed 30/60/90-day validity period. The proof must demonstrate current coverage when presented before subcontracting.",
+        "Section 302(j) expressly says proof is not required when the employer has been exempted under §304.2. Section 304.2 is a narrow religious exemption requiring DLI application, employee written waiver and affidavit.",
+        "For ordinary private subcontracting, §302(d) requires proof before subcontracting; do not substitute a promise to provide proof later or a stale certificate."
+      ],
+      "validation": "Before entering/subletting the contract, obtain a current insurer-issued COI or certificate of self-insurance and verify named insured, policy period and coverage. Confirm current coverage and compliance with the required statutes. Human review is required for any claimed exemption.",
+      "required_evidence": [
+        "COI or certificate of self-insurance",
+        "Named subcontractor and legal entity identity",
+        "Insurer/self-insurer identity and authorization",
+        "Current policy effective/expiration dates and coverage status",
+        "Evidence of compliance with WC Act, Occupational Disease Act and Longshore Act where applicable",
+        "Subcontract execution/award date and proof receipt timestamp",
+        "DLI §304.2 exemption approval and employee waiver/affidavit if claimed"
+      ],
+      "human_review_required": true,
+      "official_sources": [
+        "https://www.legis.state.pa.us/WU01/LI/LI/US/HTM/1915/0/0338.003.000.002.000..HTM"
+      ],
+      "limitations": [
+        "The statute requires current proof before subcontracting but sets no fixed number of validity days. Do not invent a 30-day expiry.",
+        "The express §302(j) proof exception references §304.2 religious exemption; other no-employee exclusions require human/legal review rather than automatic acceptance."
+      ]
+    },
+    {
+      "id": "PA-WC-PUBLIC-WORKS-PROOF-001",
+      "jurisdiction": "PA",
+      "status": "CONFIRMED",
+      "legal_classification": "STATE_STATUTE",
+      "applicability": "Pennsylvania municipal building permits and work performed for a public body or political subdivision.",
+      "verified_facts": [
+        "Under §302(e), before issuing a building permit to a contractor, a municipality must require proof of WC insurance or an affidavit that the contractor does not employ other individuals and is not required to carry WC. The permit must state the contractor name, WC policy and Federal/State Employer Identification Number.",
+        "If the municipality receives actual notice that a permittee who filed an exemption affidavit hired persons for work under the permit without maintaining required coverage, the municipality must issue a stop-work order until coverage is obtained.",
+        "Under §302(f), when a contractor performs work for a public body or political subdivision, all contractors and subcontractors must provide proof of WC insurance to the public body effective for the duration of the work.",
+        "The public body/political subdivision must issue a stop-work order when it receives notice that public-contractor coverage or approved self-insurance has expired or been cancelled.",
+        "Under §302(g), if the policy is cancelled/expires or self-insurance status changes during the work, the contractor must immediately notify the municipality, public body or political subdivision in writing."
+      ],
+      "validation": "For public works, verify proof remains effective for the entire project term; track expiry/cancellation/self-insurance changes and require immediate written notice to the public body. Do not apply the public-body notice rule automatically to private GCs.",
+      "required_evidence": [
+        "Current COI or certificate of self-insurance",
+        "Project/contract term and policy effective dates",
+        "Municipal building permit with contractor name, policy number and FEIN",
+        "No-employee affidavit where legally applicable to permit",
+        "Written immediate notice of cancellation/expiry/status change to municipality/public body"
+      ],
+      "human_review_required": true,
+      "official_sources": [
+        "https://www.legis.state.pa.us/WU01/LI/LI/US/HTM/1915/0/0338.003.000.002.000..HTM"
+      ],
+      "limitations": [
+        "The affidavit of no employees is expressly stated for municipal building permits; do not assume it is a blanket substitute for §302(d) private subcontractor proof."
+      ]
+    },
+    {
+      "id": "PA-WC-EXEMPTION-001",
+      "jurisdiction": "PA",
+      "status": "INCOMPLETE",
+      "legal_classification": "STATE_STATUTE_AND_OFFICIAL_AGENCY_GUIDANCE",
+      "applicability": "Pennsylvania subcontractors claiming they are not required to carry WC because of owner/member status, no employees, executive-officer exclusion or religious exemption.",
+      "verified_facts": [
+        "DLI guidance lists limited coverage exclusions, including sole proprietors/general partners with no other employees, LLCs where only employees are members, certain casual/domestic/agricultural workers, and executive officers who have been granted an exclusion.",
+        "Sole proprietors and partners are automatically excluded from coverage under SWIF guidance but may voluntarily elect coverage; corporate officers may seek exclusion using LIBC-509 and LIBC-513 forms.",
+        "Section 304.2 is a narrow religious exemption requiring an employer application, employee written waiver and affidavit of membership/adherence to a recognized religious sect opposing insurance benefits; DLI must grant the exemption.",
+        "Section 302(j) expressly waives proof-of-insurance requirement when an employer has been exempted under §304.2. Section 302(e) separately allows a no-employees affidavit for municipal building permits.",
+        "The interaction between DLI's other no-employee/owner exclusions and §302(d)'s general private subcontractor proof requirement is not expressly resolved by the sources reviewed; do not assume a sole proprietor/LLC affidavit automatically excuses proof to a private contractor."
+      ],
+      "validation": "Require the exact DLI exemption approval or legally applicable exclusion evidence. Route sole-proprietor/partner/LLC-only subcontractors to human review for §302(d) proof treatment. For executive officers, verify approval and forms rather than accepting a self-declaration.",
+      "required_evidence": [
+        "DLI exemption approval under §304.2, employee waiver and affidavit if religious exemption claimed",
+        "Entity ownership/member list and employee roster",
+        "Executive officer exclusion approval and LIBC-509/LIBC-513 where claimed",
+        "Municipal no-employee affidavit only for building-permit context",
+        "Prime contract insurance requirements"
+      ],
+      "human_review_required": true,
+      "official_sources": [
+        "https://www.pa.gov/agencies/dli/resources/for-employers-and-educators/workers--compensation-for-employers/libc-200-employer-information",
+        "https://www.pa.gov/content/dam/copapwp-pagov/en/dli/documents/individuals/workers-compensation/publications/documents/libc-200.pdf#page=6",
+        "https://www.legis.state.pa.us/WU01/LI/LI/US/HTM/1915/0/0338..HTM",
+        "https://www.pa.gov/agencies/dli/programs-services/workers-compensation/state-workers--insurance-fund-home/swif-frequently-asked-questions-faqs"
+      ],
+      "limitations": [
+        "Do not use a general affidavit or entity name as proof of exemption from the private subcontractor proof requirement; obtain legal review where §302(d), §302(j) and DLI exclusions interact."
+      ]
+    },
+    {
+      "id": "PA-WC-CONSTRUCTION-CLASSIFICATION-001",
+      "jurisdiction": "PA",
+      "status": "CONFIRMED",
+      "legal_classification": "STATE_STATUTE_AND_OFFICIAL_AGENCY_GUIDANCE",
+      "applicability": "Individuals performing services for remuneration in Pennsylvania's construction industry, including commercial and residential building construction.",
+      "verified_facts": [
+        "Under the Construction Workplace Misclassification Act (Act 72), a construction worker is an independent contractor only if the individual has a written contract, is free from control/direction both under the contract and in fact, and is customarily engaged in an independently established trade, occupation, profession or business.",
+        "For commercial/residential building construction, the independent-business requirement is met only if all six statutory factors are satisfied: essential tools/assets; profit/loss; proprietary interest in the business; separate business location; prior similar services for another or holding out/being available to others while independent; and liability insurance of at least $50,000 during the contract.",
+        "The $50,000 liability insurance factor is not a workers' compensation insurance requirement and does not replace the subcontractor proof requirement under §302(d).",
+        "The DLI states the Act took effect February 10, 2011. Violations may result in civil penalties up to $1,000 for a first violation and $2,500 for subsequent violations; intentional misclassification can lead to stop-work orders."
+      ],
+      "validation": "Do not infer independent-contractor status from a 1099, LLC name or written contract alone. Collect evidence for all three core criteria and all six independent-business factors; human review required.",
+      "required_evidence": [
+        "Written contract",
+        "Evidence of actual freedom from control/direction",
+        "Business ownership/proprietary interest",
+        "Tools/assets and separate business location",
+        "Profit/loss records",
+        "Prior/available work for other customers",
+        "Liability insurance at least $50,000 during contract"
+      ],
+      "human_review_required": true,
+      "official_sources": [
+        "https://www.legis.state.pa.us/WU01/LI/LI/US/HTM/2010/0/0072..HTM",
+        "https://www.pa.gov/agencies/dli/resources/compliance-laws-and-regulations/covered-employment/employee-or-independent-contractor",
+        "https://www.pa.gov/content/dam/copapwp-pagov/en/dli/documents/individuals/labor-management-relations/llc/act72/documents/2026-act-72-report.pdf"
+      ],
+      "limitations": [
+        "The $50,000 requirement is liability insurance under Act 72, not proof of WC coverage. Each employment relationship must be assessed separately."
+      ]
+    },
+    {
+      "id": "PA-WC-COVERAGE-SEARCH-001",
+      "jurisdiction": "PA",
+      "status": "CONFIRMED",
+      "legal_classification": "OFFICIAL_AGENCY_GUIDANCE",
+      "applicability": "Use of the Pennsylvania DLI Workers' Compensation Insurance Search to check policy coverage.",
+      "verified_facts": [
+        "Pennsylvania DLI obtains search information from databases maintained by the Pennsylvania Compensation Rating Bureau (PCRB), which is not affiliated with state government.",
+        "DLI does not create, control or maintain PCRB database information and disclaims responsibility for inaccuracies.",
+        "A search result is a secondary lookup, not a substitute for the actual insurer-issued certificate and direct confirmation of current coverage."
+      ],
+      "validation": "Use the search as an initial check, then verify the COI and policy directly with the insurer or SWIF. Record search timestamp and source.",
+      "required_evidence": [
+        "Timestamped PCRB search result",
+        "Current COI or certificate of self-insurance",
+        "Direct insurer/SWIF confirmation where needed"
+      ],
+      "human_review_required": true,
+      "official_sources": [
+        "https://www.pa.gov/agencies/dli/resources/for-claimants-workers/workers--compensation-insurance-search-form-"
+      ],
+      "limitations": [
+        "PCRB database is not maintained by the state and may contain inaccuracies."
+      ]
+    },
+    {
+      "id": "PA-WC-COI-2009-02-001",
+      "jurisdiction": "PA",
+      "status": "CONFIRMED",
+      "legal_classification": "OFFICIAL_INSURANCE_DEPARTMENT_NOTICE",
+      "applicability": "Insurer/producer-issued certificates summarizing property and casualty insurance coverage in Pennsylvania.",
+      "verified_facts": [
+        "Pennsylvania Insurance Department Notice 2009-02 states an accurate certificate of insurance summarizes policy coverage and does not amend, extend or alter the underlying policy.",
+        "A certificate that goes beyond or inaccurately summarizes the policy, or states coverage is in force when it is not, may constitute misrepresentation of the policy's terms, limits or coverage.",
+        "Such misrepresentation may violate Pennsylvania insurance statutes/regulations and expose the issuer/provider to administrative penalties, including possible license suspension/revocation and civil monetary penalty."
+      ],
+      "validation": "Compare COI statements with the underlying policy and endorsements. Do not accept certificate wording that adds coverage, changes limits or represents coverage as active without support in the policy.",
+      "required_evidence": [
+        "COI",
+        "Referenced policy and endorsements",
+        "Insurer confirmation of policy status"
+      ],
+      "human_review_required": true,
+      "official_sources": [
+        "https://www.pacodeandbulletin.gov/Display/pabull?file=/secure/pabulletin/data/vol39/39-7/281.html"
+      ],
+      "limitations": [
+        "Notice 2009-02 addresses property/casualty COIs; do not infer cancellation-notice rights not stated in the notice."
+      ]
+    },
+    {
+      "id": "PA-WC-SWIF-AUDIT-001",
+      "jurisdiction": "PA",
+      "status": "CONFIRMED",
+      "legal_classification": "OFFICIAL_AGENCY_GUIDANCE_AND_UNDERWRITING_PRACTICE",
+      "applicability": "Pennsylvania State Workers' Insurance Fund policyholders using subcontractors or independent contractors.",
+      "verified_facts": [
+        "SWIF underwriting reviews subcontractor/independent-contractor status, payroll estimates and job classifications during application and audits after the policy period.",
+        "SWIF requests current certificates proving subcontractors carry their own Pennsylvania WC insurance; if a valid COI cannot be provided, its Independent Contractor Questionnaire must be completed and uninsured subcontractors may be included in the policy.",
+        "SWIF may audit a policy up to three years after the policy period ends and may assess additional premium based on payroll and subcontractor status."
+      ],
+      "validation": "Treat this as SWIF underwriting/audit practice, not a universal statutory substitute for §302(d). Collect COIs or SWIF questionnaires and preserve subcontract/payroll evidence.",
+      "required_evidence": [
+        "Subcontractor COI",
+        "Independent Contractor Questionnaire if COI unavailable",
+        "Executed subcontract",
+        "Payroll and job-classification records",
+        "SWIF audit correspondence"
+      ],
+      "human_review_required": true,
+      "official_sources": [
+        "https://www.pa.gov/agencies/dli/programs-services/workers-compensation/state-workers--insurance-fund-home/swif-underwriting/how-to-obtain-a-policy"
+      ],
+      "limitations": [
+        "SWIF underwriting procedures are not necessarily identical to every private insurer's requirements."
       ]
     }
   ],
