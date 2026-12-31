@@ -8,6 +8,8 @@ import {
   buildContractProfilePayload,
   buildProjectPayload,
   buildReportMetadataPayload,
+  buildReviewTaskPayload,
+  buildReviewTaskUpdatePayload,
   buildSubcontractorPayload,
   buildTenantPayload,
   buildTenantUserPayload,
@@ -24,7 +26,8 @@ function emptyStore() {
     projects: {},       // key: `${tenantId}/${projectId}`
     subcontractors: {}, // key: `${tenantId}/${projectId}/${subId}`
     analysisSummaries: {},
-    reportMetadata: {}
+    reportMetadata: {},
+    reviewTasks: {}
   };
 }
 
@@ -250,6 +253,60 @@ export function createDemoClient(user) {
     return { id, ...data };
   }
 
+  async function listReviewTasks(tenantId, projectId, subId = '') {
+    const store = loadStore();
+    const me = store.users[`${tenantId}/${uid}`];
+    const project = store.projects[`${tenantId}/${projectId}`];
+    if (!me || !me.isActive || !project) return [];
+    const canRead = me.role === 'owner' || (Array.isArray(project.assignedUserIds) && project.assignedUserIds.includes(uid));
+    if (!canRead) return [];
+    return Object.entries(store.reviewTasks)
+      .filter(([key, task]) => key.startsWith(`${tenantId}/${projectId}/`)
+        && (!subId || task.subId === subId))
+      .map(([key, task]) => ({ id: key.split('/').pop(), ...task }))
+      .sort((a, b) => String(b.createdAt).localeCompare(String(a.createdAt)) || b.id.localeCompare(a.id));
+  }
+
+  async function createReviewTask(tenantId, projectId, subId, input) {
+    const store = loadStore();
+    const me = store.users[`${tenantId}/${uid}`];
+    const project = store.projects[`${tenantId}/${projectId}`];
+    const sub = store.subcontractors[`${tenantId}/${projectId}/${subId}`];
+    const canWrite = me?.isActive && (me.role === 'owner' || (me.role === 'member' && Array.isArray(project?.assignedUserIds) && project.assignedUserIds.includes(uid)));
+    if (!canWrite || !project || !sub) throw new Error('You do not have access to create a review task for this project and subcontractor.');
+    const id = generateSafeId('task');
+    const ts = nowIso();
+    const payload = buildReviewTaskPayload({
+      tenantId, projectId, subId,
+      category: input?.category,
+      title: input?.title,
+      status: 'open',
+      priority: input?.priority || 'normal',
+      createdBy: uid,
+      updatedBy: uid,
+      createdAt: ts,
+      updatedAt: ts
+    });
+    store.reviewTasks[`${tenantId}/${projectId}/${id}`] = payload;
+    saveStore(store);
+    return { id, ...payload };
+  }
+
+  async function updateReviewTask(tenantId, projectId, taskId, patch) {
+    const store = loadStore();
+    const me = store.users[`${tenantId}/${uid}`];
+    const project = store.projects[`${tenantId}/${projectId}`];
+    const key = `${tenantId}/${projectId}/${taskId}`;
+    const existing = store.reviewTasks[key];
+    const canWrite = me?.isActive && (me.role === 'owner' || (me.role === 'member' && Array.isArray(project?.assignedUserIds) && project.assignedUserIds.includes(uid)));
+    if (!canWrite || !existing) throw new Error('You do not have access to update this review task.');
+    const safePatch = buildReviewTaskUpdatePayload(patch);
+    const updated = { ...existing, ...safePatch, updatedBy: uid, updatedAt: nowIso() };
+    store.reviewTasks[key] = updated;
+    saveStore(store);
+    return { id: taskId, ...updated };
+  }
+
   async function saveAnalysisSummary(input) {
     const store = loadStore();
     const me = store.users[`${input.tenantId}/${uid}`];
@@ -371,6 +428,9 @@ export function createDemoClient(user) {
     updateProjectAccess,
     listSubcontractors,
     createSubcontractor,
+    createReviewTask,
+    listReviewTasks,
+    updateReviewTask,
     saveAnalysisSummary,
     listAnalysisSummaries,
     saveReportMetadata,
