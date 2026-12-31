@@ -192,7 +192,8 @@
       "source_type": "STATE_STATUTE",
       "url": "https://statutes.capitol.texas.gov/Docs/LA/htm/LA.406.htm",
       "supports": [
-        "TX-LAB-406123-FILING-001"
+        "TX-LAB-406123-FILING-001",
+        "TX-LAB-406096-PUBLIC-CONSTRUCTION-001"
       ],
       "review_state": "LINKED_NOT_FULL_TEXT_VALIDATED",
       "review_interval_days": 90,
