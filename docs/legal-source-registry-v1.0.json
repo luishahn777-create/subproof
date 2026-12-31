@@ -1,6 +1,6 @@
 {
   "title": "SubProof official legal source registry",
-  "version": "1.6.0-research",
+  "version": "1.7.2-research",
   "registry_status": "RESEARCH_ONLY_NOT_ENABLED",
   "review_policy": {
     "default_review_interval_days": 90,
@@ -1972,7 +1972,7 @@
       "jurisdiction": "NC",
       "authority": "North Carolina Industrial Commission / Court of Appeals archive",
       "instrument": "Robertson v. Hagood Homes, Inc., 160 N.C. App. 137 (2003)",
-      "source_type": "OFFICIAL_AGENCY_GUIDANCE",
+      "source_type": "CASE_LAW",
       "url": "https://documents.ic.nc.gov/ncic/pages/court/987932.htm",
       "supports": [
         "NC-WC-9719-CERTIFICATE-001"
@@ -2465,6 +2465,434 @@
           "note": "Read the official State Board/OCI guidance, official form or current code reproduction; recorded limitations. AI-assisted research only."
         }
       ]
+    },
+    {
+      "id": "IL-WCA-1",
+      "jurisdiction": "IL",
+      "authority": "Illinois General Assembly",
+      "instrument": "820 ILCS 305/1 — employer, employee and contractor/subcontractor liability",
+      "source_type": "STATE_STATUTE",
+      "url": "https://www.ilga.gov/Documents/legislation/ilcs/documents/082003050K1.htm",
+      "supports": [
+        "IL-WC-STATUTORY-EMPLOYER-001",
+        "IL-WC-COVERAGE-REQUIREMENTS-001"
+      ],
+      "review_state": "LINKED_NOT_FULL_TEXT_VALIDATED",
+      "review_interval_days": 90,
+      "notes": "Official ILGA statute reviewed. §1(a)(3) makes a principal liable for employees of any directly/indirectly engaged contractor/subcontractor unless that contractor/subcontractor insured with an authorized Illinois carrier or guaranteed liability; excludes injuries elsewhere than the immediate premises where principal contracted work. §1(b)(2) defines Illinois employment localization; sole proprietors/partners may elect coverage.",
+      "last_link_check_date": "2027-01-01",
+      "last_text_review_date": "2027-01-01",
+      "effective_date": null,
+      "pinpoint_citation": "§1(a)(1)-(3), §1(b)(2)-(3)",
+      "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+      "next_review_due": "2027-04-01",
+      "supersedes": null,
+      "review_events": [
+        {
+          "event_type": "LINK_CHECK",
+          "date": "2027-01-01",
+          "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+          "note": "Opened the official Illinois source URL and confirmed publisher/authority."
+        },
+        {
+          "event_type": "TEXT_REVIEW",
+          "date": "2027-01-01",
+          "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+          "note": "Read current statute, administrative rule or official agency guidance and recorded pinpoint provisions. AI-assisted research only."
+        }
+      ]
+    },
+    {
+      "id": "IL-WCA-3",
+      "jurisdiction": "IL",
+      "authority": "Illinois General Assembly",
+      "instrument": "820 ILCS 305/3 — covered hazardous enterprises including construction",
+      "source_type": "STATE_STATUTE",
+      "url": "https://ilga.gov/legislation/ilcs/fulltext?DocName=082003050K3",
+      "supports": [
+        "IL-WC-STATUTORY-EMPLOYER-001",
+        "IL-WC-COVERAGE-REQUIREMENTS-001"
+      ],
+      "review_state": "LINKED_NOT_FULL_TEXT_VALIDATED",
+      "review_interval_days": 90,
+      "notes": "Official ILGA statute reviewed. Act applies automatically and without election to employers/employees in §3 enterprises, including erection/remodeling/altering/demolition of structures and construction, excavating or electrical work. These construction categories do not have a three-employee threshold.",
+      "last_link_check_date": "2027-01-01",
+      "last_text_review_date": "2027-01-01",
+      "effective_date": null,
+      "pinpoint_citation": "§3(1)-(3)",
+      "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+      "next_review_due": "2027-04-01",
+      "supersedes": null,
+      "review_events": [
+        {
+          "event_type": "LINK_CHECK",
+          "date": "2027-01-01",
+          "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+          "note": "Opened the official Illinois source URL and confirmed publisher/authority."
+        },
+        {
+          "event_type": "TEXT_REVIEW",
+          "date": "2027-01-01",
+          "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+          "note": "Read current statute, administrative rule or official agency guidance and recorded pinpoint provisions. AI-assisted research only."
+        }
+      ]
+    },
+    {
+      "id": "IL-WCA-4",
+      "jurisdiction": "IL",
+      "authority": "Illinois General Assembly",
+      "instrument": "820 ILCS 305/4 — insurance, self-insurance, certificates to IWCC, situs premiums and penalties",
+      "source_type": "STATE_STATUTE",
+      "url": "https://ilga.gov/documents/legislation/ilcs/documents/082003050K4.htm",
+      "supports": [
+        "IL-WC-COVERAGE-REQUIREMENTS-001",
+        "IL-WC-CERTIFICATE-TO-COMMISSION-001",
+        "IL-WC-CONSTRUCTION-SITUS-PREMIUM-001",
+        "IL-WC-ENFORCEMENT-001"
+      ],
+      "review_state": "LINKED_NOT_FULL_TEXT_VALIDATED",
+      "review_interval_days": 90,
+      "notes": "Official current ILGA text reviewed; source note includes P.A. 104-792 effective 2026-08-07. §4(a) requires carrier to file certificate of compliance with IWCC within five days after policy effective; no further filing on renewal/extension. This is carrier-to-Commission, not a subcontractor-to-GC certificate. §4(a-1) imposes situs-based premiums for qualifying construction employers; §4(a-2) has special employee-leasing certificate/data requirements; §4(d) has separate DOI citation and IWCC civil penalty mechanisms.",
+      "last_link_check_date": "2027-01-01",
+      "last_text_review_date": "2027-01-01",
+      "effective_date": "2026-08-07",
+      "pinpoint_citation": "§4(a), (a-1), (a-2), (d)",
+      "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+      "next_review_due": "2027-04-01",
+      "supersedes": null,
+      "review_events": [
+        {
+          "event_type": "LINK_CHECK",
+          "date": "2027-01-01",
+          "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+          "note": "Opened the official Illinois source URL and confirmed publisher/authority."
+        },
+        {
+          "event_type": "TEXT_REVIEW",
+          "date": "2027-01-01",
+          "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+          "note": "Read current statute, administrative rule or official agency guidance and recorded pinpoint provisions. AI-assisted research only."
+        }
+      ]
+    },
+    {
+      "id": "IL-ECA-10",
+      "jurisdiction": "IL",
+      "authority": "Illinois General Assembly",
+      "instrument": "820 ILCS 185/10 — construction worker employee presumption and independent contractor tests",
+      "source_type": "STATE_STATUTE",
+      "url": "https://www.ilga.gov/Documents/legislation/ilcs/documents/082001850K10.htm",
+      "supports": [
+        "IL-WC-EMPLOYEE-CLASSIFICATION-001"
+      ],
+      "review_state": "LINKED_NOT_FULL_TEXT_VALIDATED",
+      "review_interval_days": 90,
+      "notes": "Official ILGA statute reviewed. Construction service providers are presumed employees unless individual satisfies all three tests or qualifies as legitimate sole proprietor/partnership under subsection (c). Sole proprietor/partnership test has 12 factors. All subcontractors/lower tiers are subject to Act; contractor is not liable under ECA for lower-tier misclassification, which does not displace WC Act §305/1(a)(3).",
+      "last_link_check_date": "2027-01-01",
+      "last_text_review_date": "2027-01-01",
+      "effective_date": "2008-01-01",
+      "pinpoint_citation": "§10(a)-(f)",
+      "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+      "next_review_due": "2027-04-01",
+      "supersedes": null,
+      "review_events": [
+        {
+          "event_type": "LINK_CHECK",
+          "date": "2027-01-01",
+          "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+          "note": "Opened the official Illinois source URL and confirmed publisher/authority."
+        },
+        {
+          "event_type": "TEXT_REVIEW",
+          "date": "2027-01-01",
+          "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+          "note": "Read current statute, administrative rule or official agency guidance and recorded pinpoint provisions. AI-assisted research only."
+        }
+      ]
+    },
+    {
+      "id": "IL-ADMIN-56-240",
+      "jurisdiction": "IL",
+      "authority": "Illinois Joint Committee on Administrative Rules / ILGA",
+      "instrument": "56 Ill. Adm. Code 240.110 — bona fide corporation/LLC criteria under Employee Classification Act",
+      "source_type": "STATE_REGULATION",
+      "url": "https://my.ilga.gov/agencies/JCAR/EntirePart?titlepart=05600240",
+      "supports": [
+        "IL-WC-EMPLOYEE-CLASSIFICATION-001"
+      ],
+      "review_state": "LINKED_NOT_FULL_TEXT_VALIDATED",
+      "review_interval_days": 90,
+      "notes": "Official Illinois Administrative Code reviewed. A bona fide corporation/LLC is excluded from the ECA's 'individual performing services' definition, but Department evaluates capitalization/assets, accounts, records/tax filings, good standing, business operations, employees and appropriate WC/IDES registrations. An LLC or corporation label alone is insufficient.",
+      "last_link_check_date": "2027-01-01",
+      "last_text_review_date": "2027-01-01",
+      "effective_date": "2014-08-21",
+      "pinpoint_citation": "56 Ill. Adm. Code 240.110",
+      "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+      "next_review_due": "2027-04-01",
+      "supersedes": null,
+      "review_events": [
+        {
+          "event_type": "LINK_CHECK",
+          "date": "2027-01-01",
+          "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+          "note": "Opened the official Illinois source URL and confirmed publisher/authority."
+        },
+        {
+          "event_type": "TEXT_REVIEW",
+          "date": "2027-01-01",
+          "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+          "note": "Read current statute, administrative rule or official agency guidance and recorded pinpoint provisions. AI-assisted research only."
+        }
+      ]
+    },
+    {
+      "id": "IL-IWCC-COVERAGE-SEARCH",
+      "jurisdiction": "IL",
+      "authority": "Illinois Workers' Compensation Commission",
+      "instrument": "Insurance Coverage Search",
+      "source_type": "OFFICIAL_AGENCY_GUIDANCE",
+      "url": "https://iwcc.illinois.gov/coverage",
+      "supports": [
+        "IL-WC-COVERAGE-SEARCH-001"
+      ],
+      "review_state": "LINKED_NOT_FULL_TEXT_VALIDATED",
+      "review_interval_days": 90,
+      "notes": "Official IWCC page reviewed. Search displays employers with policies in NCCI database and employers/parent/subsidiaries approved by IWCC to self-insure. It does not include Illinois employers in self-insurance pools, which are regulated by Illinois Department of Insurance; absence from search is not proof of no coverage.",
+      "last_link_check_date": "2027-01-01",
+      "last_text_review_date": "2027-01-01",
+      "effective_date": null,
+      "pinpoint_citation": "Employer insurance coverage search scope and excluded self-insurance pools",
+      "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+      "next_review_due": "2027-04-01",
+      "supersedes": null,
+      "review_events": [
+        {
+          "event_type": "LINK_CHECK",
+          "date": "2027-01-01",
+          "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+          "note": "Opened the official Illinois source URL and confirmed publisher/authority."
+        },
+        {
+          "event_type": "TEXT_REVIEW",
+          "date": "2027-01-01",
+          "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+          "note": "Read current statute, administrative rule or official agency guidance and recorded pinpoint provisions. AI-assisted research only."
+        }
+      ]
+    },
+    {
+      "id": "IL-IWCC-INSURANCE-ABOUT",
+      "jurisdiction": "IL",
+      "authority": "Illinois Workers' Compensation Commission",
+      "instrument": "Workers' Compensation Insurance — About",
+      "source_type": "OFFICIAL_AGENCY_GUIDANCE",
+      "url": "https://iwcc.illinois.gov/about/insurance.html",
+      "supports": [
+        "IL-WC-COVERAGE-REQUIREMENTS-001",
+        "IL-WC-OUT-OF-STATE-3A-3C-001",
+        "IL-WC-ENFORCEMENT-001"
+      ],
+      "review_state": "LINKED_NOT_FULL_TEXT_VALIDATED",
+      "review_interval_days": 90,
+      "notes": "Official IWCC page reviewed. Illinois requires WC for almost everyone hired/injured/employment localized in IL; sole proprietors, partners, corporate officers and LLC members may exempt themselves. Out-of-state employers doing any work in IL need a policy including IL coverage. The page's $500/day/minimum $10,000 penalty refers to IWCC civil penalty for knowing/willful noncompliance, not the separate DOI citation fine.",
+      "last_link_check_date": "2027-01-01",
+      "last_text_review_date": "2027-01-01",
+      "effective_date": null,
+      "pinpoint_citation": "Insurance required; sole proprietor/partner/officer/LLC member elections; out-of-state employers; penalties",
+      "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+      "next_review_due": "2027-04-01",
+      "supersedes": null,
+      "review_events": [
+        {
+          "event_type": "LINK_CHECK",
+          "date": "2027-01-01",
+          "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+          "note": "Opened the official Illinois source URL and confirmed publisher/authority."
+        },
+        {
+          "event_type": "TEXT_REVIEW",
+          "date": "2027-01-01",
+          "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+          "note": "Read current statute, administrative rule or official agency guidance and recorded pinpoint provisions. AI-assisted research only."
+        }
+      ]
+    },
+    {
+      "id": "IL-IDOL-ECA-FAQ",
+      "jurisdiction": "IL",
+      "authority": "Illinois Department of Labor",
+      "instrument": "Employee Classification Act FAQ",
+      "source_type": "OFFICIAL_AGENCY_GUIDANCE",
+      "url": "https://labor.illinois.gov/faqs/ecafaq.html",
+      "supports": [
+        "IL-WC-EMPLOYEE-CLASSIFICATION-001"
+      ],
+      "review_state": "LINKED_NOT_FULL_TEXT_VALIDATED",
+      "review_interval_days": 90,
+      "notes": "Official IDOL FAQ reviewed. ECA applies to public and private construction; LLC/corporation label alone does not establish independent status; individual test and legitimate sole proprietor/partnership criteria apply; misclassification penalties and no-waiver rule summarized. FAQ warns it is not legal advice and statute controls.",
+      "last_link_check_date": "2027-01-01",
+      "last_text_review_date": "2027-01-01",
+      "effective_date": null,
+      "pinpoint_citation": "Questions 1-7, 11-12",
+      "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+      "next_review_due": "2027-04-01",
+      "supersedes": null,
+      "review_events": [
+        {
+          "event_type": "LINK_CHECK",
+          "date": "2027-01-01",
+          "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+          "note": "Opened the official Illinois source URL and confirmed publisher/authority."
+        },
+        {
+          "event_type": "TEXT_REVIEW",
+          "date": "2027-01-01",
+          "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+          "note": "Read current statute, administrative rule or official agency guidance and recorded pinpoint provisions. AI-assisted research only."
+        }
+      ]
+    },
+    {
+      "id": "IL-IDOL-ECA-OVERVIEW",
+      "jurisdiction": "IL",
+      "authority": "Illinois Department of Labor",
+      "instrument": "Employee Classification Act — overview and complaint guidance",
+      "source_type": "OFFICIAL_AGENCY_GUIDANCE",
+      "url": "https://labor.illinois.gov/laws-rules/conmed/employee-classification-act.html",
+      "supports": [
+        "IL-WC-EMPLOYEE-CLASSIFICATION-001"
+      ],
+      "review_state": "LINKED_NOT_FULL_TEXT_VALIDATED",
+      "review_interval_days": 90,
+      "notes": "Official IDOL page reviewed. Individuals performing construction services are presumed employees unless §10 criteria are met; complaints can be filed; agencies share misclassification findings with IWCC, IDES and Department of Revenue.",
+      "last_link_check_date": "2027-01-01",
+      "last_text_review_date": "2027-01-01",
+      "effective_date": null,
+      "pinpoint_citation": "Construction industry coverage, agency enforcement and lower-tier applicability",
+      "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+      "next_review_due": "2027-04-01",
+      "supersedes": null,
+      "review_events": [
+        {
+          "event_type": "LINK_CHECK",
+          "date": "2027-01-01",
+          "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+          "note": "Opened the official Illinois source URL and confirmed publisher/authority."
+        },
+        {
+          "event_type": "TEXT_REVIEW",
+          "date": "2027-01-01",
+          "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+          "note": "Read current statute, administrative rule or official agency guidance and recorded pinpoint provisions. AI-assisted research only."
+        }
+      ]
+    },
+    {
+      "id": "IL-DOI-BULLETIN-2025-22",
+      "jurisdiction": "IL",
+      "authority": "Illinois Department of Insurance",
+      "instrument": "Company Bulletin 2025-22 — Illinois Item 3A vs Item 3C",
+      "source_type": "OFFICIAL_AGENCY_GUIDANCE",
+      "url": "https://idoi.illinois.gov/content/dam/soi/en/web/insurance/companies/companybulletins/CB2025-22.pdf",
+      "supports": [
+        "IL-WC-OUT-OF-STATE-3A-3C-001",
+        "IL-WC-CONSTRUCTION-SITUS-PREMIUM-001"
+      ],
+      "review_state": "LINKED_NOT_FULL_TEXT_VALIDATED",
+      "review_interval_days": 90,
+      "notes": "Official DOI bulletin reviewed. Illinois in Item 3A is primary state coverage. Item 3C is intermittent/other-states coverage with policy conditions; whether it suffices is fact-specific. If insurer denies coverage because IL is only in 3C or policy conditions were not followed, employer may be found uninsured. Construction situs premium rules also apply.",
+      "last_link_check_date": "2027-01-01",
+      "last_text_review_date": "2027-01-01",
+      "effective_date": null,
+      "pinpoint_citation": "Bulletin 2025-22, p.2, 3A/3C policy guidance and construction situs premiums",
+      "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+      "next_review_due": "2027-04-01",
+      "supersedes": null,
+      "review_events": [
+        {
+          "event_type": "LINK_CHECK",
+          "date": "2027-01-01",
+          "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+          "note": "Opened the official Illinois source URL and confirmed publisher/authority."
+        },
+        {
+          "event_type": "TEXT_REVIEW",
+          "date": "2027-01-01",
+          "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+          "note": "Read current statute, administrative rule or official agency guidance and recorded pinpoint provisions. AI-assisted research only."
+        }
+      ]
+    },
+    {
+      "id": "IL-IWCC-HANDBOOK",
+      "jurisdiction": "IL",
+      "authority": "Illinois Workers' Compensation Commission",
+      "instrument": "IWCC Handbook",
+      "source_type": "OFFICIAL_AGENCY_GUIDANCE",
+      "url": "https://iwcc.illinois.gov/content/dam/soi/en/web/iwcc/documents/handbook/IWCC%20handbook.pdf",
+      "supports": [
+        "IL-WC-ENFORCEMENT-001"
+      ],
+      "review_state": "LINKED_NOT_FULL_TEXT_VALIDATED",
+      "review_interval_days": 90,
+      "notes": "Official IWCC handbook reviewed. Explains insurance compliance citations ($500-$2,500), 10-day proof-of-coverage deadline after citation, and possible stop-work order for knowing failure to insure.",
+      "last_link_check_date": "2027-01-01",
+      "last_text_review_date": "2027-01-01",
+      "effective_date": null,
+      "pinpoint_citation": "Employer insurance coverage, citation and stop-work order sections",
+      "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+      "next_review_due": "2027-04-01",
+      "supersedes": null,
+      "review_events": [
+        {
+          "event_type": "LINK_CHECK",
+          "date": "2027-01-01",
+          "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+          "note": "Opened the official Illinois source URL and confirmed publisher/authority."
+        },
+        {
+          "event_type": "TEXT_REVIEW",
+          "date": "2027-01-01",
+          "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+          "note": "Read current statute, administrative rule or official agency guidance and recorded pinpoint provisions. AI-assisted research only."
+        }
+      ]
+    },
+    {
+      "id": "IL-IDOL-ECA-POSTER",
+      "jurisdiction": "IL",
+      "authority": "Illinois Department of Labor",
+      "instrument": "Employee Classification Act — required construction-site poster",
+      "source_type": "OFFICIAL_AGENCY_GUIDANCE",
+      "url": "https://labor.illinois.gov/content/dam/soi/en/web/idol/employers/posters/eca/24_Employee%20Classifcation%20Act%203in1_NewLogo.pdf",
+      "supports": [
+        "IL-WC-EMPLOYEE-CLASSIFICATION-001"
+      ],
+      "review_state": "LINKED_NOT_FULL_TEXT_VALIDATED",
+      "review_interval_days": 90,
+      "notes": "Official IDOL poster reviewed. States construction contractors with one or more individuals not classified as employees must post the ECA notice at each jobsite and office; describes employee presumption and statutory criteria. Does not replace the statute.",
+      "last_link_check_date": "2027-01-01",
+      "last_text_review_date": "2027-01-01",
+      "effective_date": null,
+      "pinpoint_citation": "ECA poster, English page 1",
+      "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+      "next_review_due": "2027-04-01",
+      "supersedes": null,
+      "review_events": [
+        {
+          "event_type": "LINK_CHECK",
+          "date": "2027-01-01",
+          "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+          "note": "Opened official IDOL PDF poster."
+        },
+        {
+          "event_type": "TEXT_REVIEW",
+          "date": "2027-01-01",
+          "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+          "note": "Read poster statements on employee presumption and mandatory posting."
+        }
+      ]
     }
   ],
   "excluded_sources": [
@@ -2480,5 +2908,5 @@
     }
   ],
   "last_registry_updated": "2027-01-01",
-  "registry_note": "Registry maintenance date only; not a legal review date. Georgia review distinguishes the statutory-employer liability under O.C.G.A. §34-9-8 from the non-statutory COI recommendation; WC-10 is not a waiver; officers/members count toward the three-person threshold even when exempted. Full official operative text for §34-9-8(c)-(d) was not independently retrieved, so the statutory-employer rule remains INCOMPLETE."
+  "registry_note": "Registry maintenance date only; not a legal review date. Illinois review distinguishes WC Act statutory-employer liability from the Employee Classification Act, distinguishes carrier-to-IWCC certificate filings from subcontractor-to-GC COIs, and records the 2026 amendment to §4 penalties plus the 3A/3C construction coverage caveat."
 }
