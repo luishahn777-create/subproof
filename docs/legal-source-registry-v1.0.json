@@ -1,0 +1,236 @@
+{
+  "title": "SubProof official legal source registry",
+  "version": "1.0.0-research",
+  "registry_status": "RESEARCH_ONLY_NOT_ENABLED",
+  "last_reviewed": "2027-01-01",
+  "review_policy": {
+    "default_review_interval_days": 90,
+    "status_meaning": "LINKED_NOT_FULL_TEXT_VALIDATED means the URL is recorded as an official source candidate; it does not mean every proposition in the linked rule has been legally verified.",
+    "no_automated_legal_conclusion": true,
+    "require_human_legal_approval_before_rule_activation": true
+  },
+  "sources": [
+    {
+      "id": "US-FAR-28-307",
+      "jurisdiction": "FEDERAL",
+      "authority": "U.S. General Services Administration / Acquisition.gov",
+      "instrument": "FAR 28.307",
+      "source_type": "FEDERAL_REGULATION",
+      "url": "https://www.acquisition.gov/far/28.307",
+      "supports": [
+        "FED-FAR-INSURANCE-001"
+      ],
+      "review_state": "LINKED_NOT_FULL_TEXT_VALIDATED",
+      "review_interval_days": 90,
+      "notes": "Read with 28.307-2 and actual contract terms."
+    },
+    {
+      "id": "US-FAR-28-307-2",
+      "jurisdiction": "FEDERAL",
+      "authority": "U.S. General Services Administration / Acquisition.gov",
+      "instrument": "FAR 28.307-2",
+      "source_type": "FEDERAL_REGULATION",
+      "url": "https://www.acquisition.gov/far/28.307-2",
+      "supports": [
+        "FED-FAR-INSURANCE-001"
+      ],
+      "review_state": "LINKED_NOT_FULL_TEXT_VALIDATED",
+      "review_interval_days": 90,
+      "notes": "Do not infer CSL equivalence absent express authority."
+    },
+    {
+      "id": "US-FAR-28-310",
+      "jurisdiction": "FEDERAL",
+      "authority": "U.S. General Services Administration / Acquisition.gov",
+      "instrument": "FAR 28.310",
+      "source_type": "FEDERAL_REGULATION",
+      "url": "https://www.acquisition.gov/far/28.310",
+      "supports": [
+        "FED-FAR-INSURANCE-001"
+      ],
+      "review_state": "LINKED_NOT_FULL_TEXT_VALIDATED",
+      "review_interval_days": 90,
+      "notes": "Determines prescription/scope for FAR 52.228-5."
+    },
+    {
+      "id": "US-FAR-52-228-5",
+      "jurisdiction": "FEDERAL",
+      "authority": "U.S. General Services Administration / Acquisition.gov",
+      "instrument": "FAR 52.228-5",
+      "source_type": "FEDERAL_CONTRACT_CLAUSE",
+      "url": "https://www.acquisition.gov/far/52.228-5",
+      "supports": [
+        "FED-FAR-INSURANCE-001"
+      ],
+      "review_state": "LINKED_NOT_FULL_TEXT_VALIDATED",
+      "review_interval_days": 90,
+      "notes": "Check actual prime clause and required subcontract flow-down."
+    },
+    {
+      "id": "TX-INS-CH1811",
+      "jurisdiction": "TX",
+      "authority": "Texas Legislature",
+      "instrument": "Texas Insurance Code Chapter 1811",
+      "source_type": "STATE_STATUTE",
+      "url": "https://statutes.capitol.texas.gov/Docs/IN/htm/IN.1811.htm",
+      "supports": [
+        "TX-INS-CH1811-COI-001"
+      ],
+      "review_state": "LINKED_NOT_FULL_TEXT_VALIDATED",
+      "review_interval_days": 90,
+      "notes": "Use exact section text; do not infer universal cancellation notice periods."
+    },
+    {
+      "id": "TX-LAB-CH406",
+      "jurisdiction": "TX",
+      "authority": "Texas Legislature",
+      "instrument": "Texas Labor Code Chapter 406",
+      "source_type": "STATE_STATUTE",
+      "url": "https://statutes.capitol.texas.gov/Docs/LA/htm/LA.406.htm",
+      "supports": [
+        "TX-LAB-406123-FILING-001"
+      ],
+      "review_state": "LINKED_NOT_FULL_TEXT_VALIDATED",
+      "review_interval_days": 90,
+      "notes": "Review subsections and amendments, including narrow subsection (h) context."
+    },
+    {
+      "id": "FL-RULE-69L-6-032",
+      "jurisdiction": "FL",
+      "authority": "Florida Department of State / Florida Administrative Register",
+      "instrument": "Florida Administrative Code Rule 69L-6.032",
+      "source_type": "STATE_REGULATION",
+      "url": "https://flrules.org/gateway/ruleno.asp?Section=0&id=69L-6.032",
+      "supports": [
+        "FL-WC-SUBCONTRACTOR-EVIDENCE-001"
+      ],
+      "review_state": "LINKED_NOT_FULL_TEXT_VALIDATED",
+      "review_interval_days": 90,
+      "notes": "Confirm current adopted rule text and effective date."
+    },
+    {
+      "id": "FL-RULE-69L-6-032-TEXT",
+      "jurisdiction": "FL",
+      "authority": "Florida Department of State / Florida Administrative Code",
+      "instrument": "Rule 69L-6.032 full text",
+      "source_type": "STATE_REGULATION",
+      "url": "https://flrules.org/gateway/readFile.asp?file=69L-6.032.htm&sid=1&tid=3089855&type=1",
+      "supports": [
+        "FL-WC-SUBCONTRACTOR-EVIDENCE-001"
+      ],
+      "review_state": "LINKED_NOT_FULL_TEXT_VALIDATED",
+      "review_interval_days": 90,
+      "notes": "Compare against current codified rule before approval."
+    },
+    {
+      "id": "FL-CFO-WC-FAQ",
+      "jurisdiction": "FL",
+      "authority": "Florida Department of Financial Services, Division of Workers' Compensation",
+      "instrument": "Workers' compensation employer FAQ",
+      "source_type": "OFFICIAL_AGENCY_GUIDANCE",
+      "url": "https://www.myfloridacfo.com/division/wc/employer/education-and-resources/frequently-asked-questions",
+      "supports": [
+        "FL-WC-SUBCONTRACTOR-EVIDENCE-001"
+      ],
+      "review_state": "LINKED_NOT_FULL_TEXT_VALIDATED",
+      "review_interval_days": 90,
+      "notes": "Agency guidance supports evidence methods; statute/rule controls if conflict."
+    },
+    {
+      "id": "CA-CSLB-WC",
+      "jurisdiction": "CA",
+      "authority": "California Contractors State License Board",
+      "instrument": "Workers' compensation requirements for licensees",
+      "source_type": "OFFICIAL_AGENCY_GUIDANCE",
+      "url": "https://www.cslb.ca.gov/Contractors/Maintain_License/Workers_Compensation.aspx",
+      "supports": [
+        "CA-CSLB-WC-CLASS-001"
+      ],
+      "review_state": "LINKED_NOT_FULL_TEXT_VALIDATED",
+      "review_interval_days": 90,
+      "notes": "Verify current class-specific exemption rules and license status."
+    },
+    {
+      "id": "CA-CSLB-13L50",
+      "jurisdiction": "CA",
+      "authority": "California Contractors State License Board",
+      "instrument": "Form 13L-50",
+      "source_type": "OFFICIAL_AGENCY_FORM",
+      "url": "https://www2.cslb.ca.gov/Resources/FormsAndApplications/ExemptionfromWorkersCompensationInsurance%2013L-50.pdf",
+      "supports": [
+        "CA-CSLB-WC-CLASS-001"
+      ],
+      "review_state": "LINKED_NOT_FULL_TEXT_VALIDATED",
+      "review_interval_days": 90,
+      "notes": "Read current form instructions; do not generalize its narrow eligibility."
+    },
+    {
+      "id": "NY-WCB-DB-PERMIT",
+      "jurisdiction": "NY",
+      "authority": "New York Workers' Compensation Board",
+      "instrument": "Disability/PFL proof for permits, licenses and contracts",
+      "source_type": "OFFICIAL_AGENCY_GUIDANCE",
+      "url": "https://www.wcb.ny.gov/content/main/coverage-requirements-db/permits-licenses-contracts.jsp",
+      "supports": [
+        "NY-PUBLIC-AGENCY-PROOF-001"
+      ],
+      "review_state": "LINKED_NOT_FULL_TEXT_VALIDATED",
+      "review_interval_days": 90,
+      "notes": "Keep DB/PFL proof separate from WC proof."
+    },
+    {
+      "id": "NY-WCB-WC-PERMIT",
+      "jurisdiction": "NY",
+      "authority": "New York Workers' Compensation Board",
+      "instrument": "Workers' compensation proof for permits, licenses and contracts",
+      "source_type": "OFFICIAL_AGENCY_GUIDANCE",
+      "url": "https://apps.wcb.ny.gov/content/main/coverage-requirements-wc/permits-licenses-contracts.jsp",
+      "supports": [
+        "NY-PUBLIC-AGENCY-PROOF-001"
+      ],
+      "review_state": "LINKED_NOT_FULL_TEXT_VALIDATED",
+      "review_interval_days": 90,
+      "notes": "Confirm currently accepted forms and applicant-specific eligibility."
+    },
+    {
+      "id": "NY-WCB-CE200",
+      "jurisdiction": "NY",
+      "authority": "New York Workers' Compensation Board",
+      "instrument": "Exemption certificates and CE-200 guidance",
+      "source_type": "OFFICIAL_AGENCY_GUIDANCE",
+      "url": "https://www.wcb.ny.gov/content/ebiz/wc_db_exemptions/exemption-certificates.jsp",
+      "supports": [
+        "NY-PUBLIC-AGENCY-PROOF-001"
+      ],
+      "review_state": "LINKED_NOT_FULL_TEXT_VALIDATED",
+      "review_interval_days": 90,
+      "notes": "CE-200 is limited to the specified government process and eligible applicants."
+    },
+    {
+      "id": "NC-GS-97-19",
+      "jurisdiction": "NC",
+      "authority": "North Carolina General Assembly",
+      "instrument": "N.C. Gen. Stat. §97-19",
+      "source_type": "STATE_STATUTE",
+      "url": "https://www.ncleg.gov/enactedlegislation/statutes/html/bysection/chapter_97/gs_97-19.html",
+      "supports": [
+        "NC-WC-9719-CERTIFICATE-001"
+      ],
+      "review_state": "LINKED_NOT_FULL_TEXT_VALIDATED",
+      "review_interval_days": 90,
+      "notes": "Check exact issuer, statement, term and before-subletting timing."
+    }
+  ],
+  "excluded_sources": [
+    {
+      "topic": "ISO proprietary endorsement wording",
+      "reason": "No public authoritative full-text source established in this registry; do not invent or infer form language.",
+      "status": "UNVERIFIED"
+    },
+    {
+      "topic": "Texas anti-indemnity application",
+      "reason": "Requires project/contract-specific legal analysis and authoritative Chapter 151 review.",
+      "status": "UNVERIFIED"
+    }
+  ]
+}
