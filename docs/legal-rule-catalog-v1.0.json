@@ -1,6 +1,6 @@
 {
   "title": "SubProof U.S. Construction Insurance Rule Research Catalog",
-  "version": "1.0.2-research",
+  "version": "1.0.3-research",
   "catalog_status": "RESEARCH_ONLY_NOT_ENABLED",
   "last_reviewed": "2027-01-01",
   "safety_policy": {
@@ -110,33 +110,51 @@
     {
       "id": "FL-WC-SUBCONTRACTOR-EVIDENCE-001",
       "jurisdiction": "FL",
-      "status": "CONFIRMED",
-      "legal_classification": "STATE_REGULATION",
+      "status": "INCOMPLETE",
+      "legal_classification": "STATE_STATUTE_AND_ADMINISTRATIVE_REGULATION",
       "applicability": "Contractors obtaining and verifying evidence that subcontractors possess workers' compensation insurance or otherwise comply with Chapter 440.",
       "verified_facts": [
-        "Rule 69L-6.032 is effective in its current adopted version from 2023-07-18.",
-        "The contractor must verify evidence before the subcontractor commences work.",
-        "Official Florida guidance lists policy Information Page, a Division Proof of Coverage database screen print, or a COI together with written producer/carrier confirmation as evidence for an insured subcontractor.",
-        "For employee-leasing arrangements, official guidance requires a COI and a list of employees leased to the subcontractor as of the date work commences on each project.",
-        "For an owner exemption, official guidance permits a copy of the exemption or a screen print from the Division exemption search.",
-        "Florida Statutes §440.094(2) requires all three reciprocity conditions: home-state workers' compensation coverage that covers the Florida employment; recognition of Florida extraterritorial provisions by the other state; and reciprocal exemption of Florida-covered employers/employees under the other state's law.",
-        "Section 440.094(7) defines temporary work as no more than 10 consecutive days or no more than 25 total days during a calendar year; this definition does not remove the three reciprocity conditions in subsection (2)."
+        "Florida Statutes §440.10(1)(a) applies the workers' compensation obligation to contractors and subcontractors engaged in public or private construction for their employees; §440.10(1)(b) makes the upstream contractor liable for employees engaged on sublet contract work unless the subcontractor has secured compensation; §440.10(1)(c) requires the contractor to obtain evidence from the subcontractor.",
+        "Florida DFS guidance states construction employers with one or more employees, including non-exempt corporate officers and LLC members, must secure coverage. The detailed classification of a trade as construction must be checked against Rule 69L-6.021 and the facts.",
+        "The official Florida Administrative Register identifies July 18, 2023 as the effective date of the latest final-adopted Rule 69L-6.032. The official rule page available in this review exposed adoption metadata but not the operative text; detailed subsections were cross-checked against a non-official transcription current through June 24, 2025 and official DFS guidance. This is not a completed primary-text review.",
+        "Official Florida DFS FAQ lists, before work begins, these alternatives for an insured subcontractor: (i) policy Information Page; (ii) Division Proof of Coverage database screen print; or (iii) Certificate of Liability Insurance together with written producer/carrier confirmation that coverage is in effect. A COI by itself is not the stated third alternative.",
+        "For a subcontractor that is a client of an employee-leasing company/PEO, official DFS guidance requires a COI and a list of the employees leased to that subcontractor as of the date the subcontractor commences work for the contractor on each project. Detailed requirements for who is named insured and description of operations appear in the rule transcription and require primary-text confirmation.",
+        "For an owner exemption, official DFS guidance permits a copy of the exemption or a screen print from the Division Exemption Search. The exemption is personal to an eligible corporate officer or LLC member, not the business; the current construction guidance lists ownership, active-entity, affiliation and other eligibility conditions. Verify the named individual, industry, effective/expiration dates and status; do not infer that all subcontractor employees are exempt.",
+        "The current rule transcription states that where a subcontractor has both an exempt corporate officer and non-exempt employees, the contractor must obtain both coverage evidence for the non-exempt employees and exemption evidence for every exempt officer. Because the official rule text was not accessible in this review, treat this detail as needing human confirmation.",
+        "The current rule transcription states that if work continues beyond the expiration date on the policy evidence or exemption, the contractor must obtain new evidence. The exact subsection (8) text was not directly accessible from the official rule page in this review; treat renewal enforcement as human-review-required and do not assume a prior screenshot remains valid.",
+        "Florida Statutes §440.10(1)(g) requires a Florida policy or endorsement using Florida class codes, rates, rules and manuals for employees engaged in work in Florida. Official DFS guidance says Florida must be listed in Item 3A of the policy Information Page for the ordinary out-of-state construction-employer route. Rule 69L-6.019 official metadata identifies an effective date of October 10, 2012; detailed rule wording remains pending official full-text retrieval.",
+        "Florida Statutes §440.094(2) requires all three reciprocity conditions: home-state coverage that covers the employee's Florida work; recognition of Florida extraterritorial provisions by the other state; and reciprocal exemption for Florida-covered employers/employees under the other state's law. A certificate from the other state's authorized agency is prima facie evidence under subsection (4).",
+        "Florida Statutes §440.094(7) defines temporary work as no more than 10 consecutive days OR no more than 25 total days during a calendar year. These day-count limits do not independently create reciprocity or remove the three conditions in subsection (2).",
+        "Florida DFS's reciprocity PDF (filename dated 08/2023) expressly warns that its state list is reference-only and may not be current. Do not hard-code the list or use a blanket '29 states' assertion; verify current reciprocal law for the particular home state."
       ],
-      "validation": "Use the specific evidence path applicable to the subcontractor's insurance, leasing or exemption status. Independently verify the evidence before work starts.",
+      "validation": "Before work begins, identify the actual trade, entity type, employees, coverage route and project dates. Obtain the correct evidence path and independently verify policy/exemption status. For out-of-state employers, inspect Item 3A and Florida classification information unless a human reviewer confirms all §440.094 reciprocity conditions and current home-state law. This entry is incomplete pending direct official full-text access to Rule 69L-6.032 and 69L-6.019.",
       "required_evidence": [
-        "Applicable policy Information Page or DWC proof-of-coverage result or COI plus written producer/carrier confirmation",
-        "PEO leased-employee list when applicable",
-        "DWC exemption evidence when applicable"
+        "For insured subcontractor: policy Information Page OR DWC Proof of Coverage database result OR COI plus separate written confirmation from producer/carrier that WC coverage is in effect.",
+        "For PEO/employee leasing: COI plus leased-employee list obtained from the PEO/employee leasing company as of subcontractor commencement on each project.",
+        "For exempt owner: individual Certificate of Election to Be Exempt or DWC Exemption Search result; verify person, entity role, eligible industry/work, effective and expiration dates, and active status.",
+        "For subcontractor with non-exempt employees: separate coverage evidence for those employees even if an owner has an exemption.",
+        "For work continuing past evidence expiration: refreshed current policy/Information Page, database result, COI plus written confirmation, or exemption evidence as applicable.",
+        "For out-of-state construction employer: policy/endorsement issued by an appropriately authorized insurer, Florida in Item 3A, Florida classification codes/rates/payroll; alternatively, current proof of each §440.094 reciprocity condition and an authorized home-state certificate where available.",
+        "Project start date, work dates, legal entity/DBA match, trade/classification, employee/leased-worker scope and subcontracting chain."
       ],
       "human_review_required": true,
       "official_sources": [
+        "https://www.flsenate.gov/Laws/Statutes/2026/440.10",
+        "https://www.flsenate.gov/Laws/Statutes/2026/440.094",
         "https://flrules.org/gateway/ruleno.asp?Section=0&id=69L-6.032",
-        "https://flrules.org/gateway/readFile.asp?file=69L-6.032.htm&sid=1&tid=3089855&type=1",
-        "https://www.myfloridacfo.com/division/wc/employer/education-and-resources/frequently-asked-questions"
+        "https://flrules.org/gateway/ruleno.asp?Section=0&id=69L-6.019",
+        "https://www.myfloridacfo.com/division/wc/employer/coverage-requirements",
+        "https://www.myfloridacfo.com/division/wc/employer/education-and-resources/frequently-asked-questions",
+        "https://www.myfloridacfo.com/division/wc/employer/exemptions/construction",
+        "https://www.myfloridacfo.com/docs-sf/workers-compensation-libraries/workers-comp-documents/brochures-and-guides/reciprocity-list-082023.pdf"
       ],
       "limitations": [
-        "This rule does not establish the separate extraterritorial reciprocity test under §440.094.",
-        "Do not encode a blanket '29 states' shortcut. Confirm reciprocity for the particular home state and all statutory conditions; the day-count definition alone does not establish eligibility."
+        "The official Florida rule registry pages exposed the adopted-version metadata/effective date but not the operative text in this review. A non-official transcription was used only as a cross-check; Rule 69L-6.032 and Rule 69L-6.019 must remain INCOMPLETE until official full text is directly reviewed.",
+        "The Florida DFS reciprocity PDF dated by filename 08/2023 expressly warns its state list may be outdated; never hard-code the listed jurisdictions as current.",
+        "The 10-consecutive-day OR 25-total-day test in §440.094(7) defines temporary work only; all conditions in §440.094(2) still apply.",
+        "The one-or-more-employee construction threshold depends on whether the activity is a construction-industry trade under Rule 69L-6.021 and on employee/owner status; require human review for classification.",
+        "An exemption is issued to an eligible individual, not to the business. It does not exempt non-exempt employees or prove that the subcontractor has no other employees.",
+        "Do not infer coverage, class code correctness, payroll completeness, employee leasing roster completeness, or current policy status from a COI alone."
       ]
     },
     {
