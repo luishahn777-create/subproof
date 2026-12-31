@@ -1,6 +1,6 @@
 {
   "title": "SubProof U.S. Construction Insurance Rule Research Catalog",
-  "version": "1.1.1-research",
+  "version": "1.1.2-research",
   "catalog_status": "RESEARCH_ONLY_NOT_ENABLED",
   "last_reviewed": "2027-01-01",
   "safety_policy": {
@@ -1517,6 +1517,179 @@
       ],
       "limitations": [
         "SWIF underwriting procedures are not necessarily identical to every private insurer's requirements."
+      ]
+    },
+    {
+      "id": "WA-WC-COVERAGE-REQUIREMENTS-001",
+      "jurisdiction": "WA",
+      "status": "CONFIRMED",
+      "legal_classification": "STATE_STATUTE_AND_ADMINISTRATIVE_RULE",
+      "applicability": "Employers with workers in Washington subject to Title 51 RCW, subject to the limited employment exclusions in RCW 51.12.020 and applicable worker/officer classifications.",
+      "verified_facts": [
+        "RCW 51.14.010 requires every employer under Title 51 to secure compensation by insuring and keeping insured with the Washington state fund or qualifying as a self-insurer. Washington's ordinary system is not a private-carrier-only COI model.",
+        "RCW 51.12.020 lists the only employment categories excluded from mandatory Title 51 coverage. Sole proprietors or partners are listed in subsection (5). Under subsection (8)(a), an officer exclusion requires a bona fide officer who is also a bona fide director and shareholder, exercises substantial control in daily management, and whose primary responsibilities do not include manual labor. Under subsection (8)(b), a corporation that is not a public company may exempt eight or fewer bona fide officers who exercise substantial control and are shareholders, or any number of officers related by blood within the third degree or marriage. Subsection (8)(c) says substance controls over form; titles alone do not decide worker status.",
+        "The exclusion of a sole proprietor or partner is an exclusion for that owner/partner, not a blanket exemption for the business's non-excluded employees. A company with employees must assess coverage for those employees.",
+        "RCW 51.08.070 defines an employer to include a person or entity contracting with one or more workers where the essence of the contract is personal labor. RCW 51.08.180 includes independent contracts whose essence is personal labor as worker employment unless the applicable statutory exception is met.",
+        "WAC 296-17-31004(1) states nearly every Washington employer must have workers' compensation for employees, subject to the exclusions in RCW 51.12.020.",
+        "RCW 51.14.020 requires a self-insurer to establish sufficient financial ability to the director's satisfaction and permits additional security requirements. A subcontractor's statement that it is self-insured is not proof; verify current L&I certification.",
+        "Washington L&I's Verify tool can show an active and paid-to-date workers' compensation account and print a Certificate of Workers' Comp Coverage. The public database is updated weekdays by 5 a.m. Pacific but L&I disclaims guaranteed accuracy, reliability and timeliness; store a dated lookup and do not treat it as an absolute guarantee.",
+        "RCW 18.27.030 requires contractor registration applicants to provide a Washington industrial-insurance account number or self-insurer number, with a limited home-state agency certificate option for eligible applicants under an agreement in RCW 51.12.120(7). If the applicant will not employ employees in Washington, UBI may substitute for the coverage/employment-security numbers."
+      ],
+      "validation": "Identify the employer, actual workers and work location; determine whether any Title 51 exclusion applies to the specific person, not merely the entity. Verify either the current L&I state-fund account/certificate or current self-insurer certification. Capture lookup date/time and employee scope. Human review is required for owner/officer exclusions, self-insurance and personal-labor classification.",
+      "required_evidence": [
+        "Employer legal name, UBI, L&I account number or self-insurer number.",
+        "Dated L&I Verify result and Certificate of Workers' Comp Coverage showing account status and the employer identity.",
+        "For a claimed self-insurer: current L&I self-insurance certification and identity match.",
+        "Employee/leased-worker roster, Washington work location and work dates.",
+        "For sole proprietor/partner or corporate-officer exclusion: entity formation, ownership/shareholder records, governing documents, officer/director appointment, control/management duties and any prescribed election/form."
+      ],
+      "human_review_required": true,
+      "official_sources": [
+        "https://app.leg.wa.gov/RCW/default.aspx?cite=51.14.010",
+        "https://app.leg.wa.gov/RCW/default.aspx?cite=51.14.020",
+        "https://app.leg.wa.gov/RCW/default.aspx?cite=51.12.020",
+        "https://app.leg.wa.gov/RCW/default.aspx?cite=51.08.070",
+        "https://app.leg.wa.gov/RCW/default.aspx?cite=51.08.180",
+        "https://app.leg.wa.gov/WAC/default.aspx?cite=296-17-31004",
+        "https://app.leg.wa.gov/RCW/default.aspx?cite=18.27.030",
+        "https://lni.wa.gov/licensing-permits/contractors/hiring-a-contractor/verify-contractor-tradesperson-business"
+      ],
+      "limitations": [
+        "Do not interpret the sole-proprietor/partner exclusion as exempting the subcontractor's employees.",
+        "Corporate officer exclusions depend on legal entity type, genuine governance/shareholder/control facts and applicable election; title alone is insufficient.",
+        "L&I public lookup expressly disclaims guaranteed accuracy/timeliness. It is evidence at a point in time, not an insurance guarantee.",
+        "RCW 18.27.050 concerns separate contractor registration liability/financial responsibility, not Title 51 workers' compensation limits; do not conflate the two.",
+        "No rule is activated; legal and classification decisions remain human-review-only."
+      ]
+    },
+    {
+      "id": "WA-WC-PRIME-CONTRACTOR-PREMIUM-LIABILITY-001",
+      "jurisdiction": "WA",
+      "status": "CONFIRMED",
+      "legal_classification": "STATE_STATUTE_AND_ADMINISTRATIVE_RULE",
+      "applicability": "All work done by contract under RCW 51.12.070; the statutory safe harbor is limited to a prime contractor registered under chapter 18.27 RCW or licensed under chapter 18.106 or 19.28 RCW hiring a qualifying subcontractor for covered construction, plumbing or electrical work.",
+      "verified_facts": [
+        "RCW 51.12.070 states that Title 51 applies to all work done by contract and the person, firm or corporation letting the contract is primarily and directly responsible for all premiums upon the work, subject to the section's exceptions.",
+        "The five-condition safe harbor in RCW 51.12.070(1) is limited to a contractor registered under chapter 18.27 or licensed under chapter 18.106 or 19.28 RCW. All five conditions must be met: (a) subcontractor is currently registered/licensed under the relevant chapter; (b) it has a principal place of business eligible for an IRS business deduction other than one furnished by the prime; (c) it keeps separate books/records showing all business income and expenses; (d) the contracted work falls within the statutory contractor, plumbing or electrical work categories; and (e) it has an industrial-insurance account in good standing or is a self-insurer.",
+        "Under RCW 51.12.070(1)(e), the prime may treat the subcontractor account as in good standing if it verified with L&I within one year before letting the contract or master service agreement and at least once a year thereafter, and has not received written notice that the account status changed.",
+        "RCW 51.12.070 accepts a Department document with an issue date or a dated printout from the Department's website as verification evidence. WAC 296-17-31004 says the confirmation number issued by L&I is valid for one year.",
+        "WAC 296-17-31004(4) defines state-fund account good standing through four elements: registration with L&I for industrial-insurance state-fund coverage; a certificate of coverage not revoked or canceled; all required reports/supplements filed within the past year; and current payments or a current approved written payment agreement.",
+        "WAC 296-17-31004(6) says that if L&I notifies the prime that the subcontractor account is no longer in good standing, the prime may be liable for premiums from the date of notification forward.",
+        "L&I's Contractor Tracking request is an optional notification tool for a subcontractor with active coverage. L&I says it can notify the prime within one year if the subcontractor fails to pay premiums or renew contractor registration, or an electrical/plumbing license is suspended or revoked. The tracking-request status updates on the 25th monthly, while the compliance field updates daily; the monthly tracking status may lag.",
+        "This is statutory premium liability and a limited premium-liability safe harbor; it is not a guarantee of insurance coverage, policy limits, additional-insured status or completed-operations coverage.",
+        "RCW 51.12.070(1) also prohibits a county, city or town from issuing a construction building permit to a person who has not submitted an estimate of payroll and paid the premium under chapter 51.16 RCW, or provided proof of qualification as a self-insurer.",
+        "WAC 296-17-31004(7) says a prime that ensures it and its construction subcontractors meet RCW 51.12.070 is not liable solely because those subcontractors fail to ensure their own downstream subcontractors meet the section. Treat each contractual tier's own compliance as a separate review."
+      ],
+      "validation": "For the safe harbor, verify the prime's own registration/license, subcontractor registration/license, business-place and separate-books tests, work classification, and current L&I account good standing or self-insurer status. Save a dated Department result/confirmation number before contract award and repeat at least annually; monitor written status-change notices. A tracking request is supplemental and does not replace the statutory dated verification. Human review is required.",
+      "required_evidence": [
+        "Prime contractor current Washington registration or applicable plumbing/electrical license.",
+        "Subcontractor current Washington registration or applicable plumbing/electrical license, checked separately from WC account status.",
+        "Contract/master service agreement and description of actual work.",
+        "Evidence of subcontractor's independent principal place of business and separate books/records; human review of IRS business deduction condition.",
+        "Dated L&I verification document/printout and confirmation number issued within one year before contract, plus annual renewal checks.",
+        "If self-insured: current L&I self-insurance certification.",
+        "Any L&I written notice of account-status change, payment default, registration lapse or license suspension/revocation.",
+        "Optional Contractor Tracking request and current daily compliance field; do not rely on monthly tracking status alone.",
+        "For a construction building permit where RCW 51.12.070 applies: payroll estimate and proof premium was paid, or proof of qualification as a self-insurer.",
+        "For multi-tier subcontracting: evidence that the prime and each directly engaged construction subcontractor meet their own RCW 51.12.070 requirements; map the subcontracting chain."
+      ],
+      "human_review_required": true,
+      "official_sources": [
+        "https://app.leg.wa.gov/RCW/default.aspx?cite=51.12.070",
+        "https://app.leg.wa.gov/WAC/default.aspx?cite=296-17-31004",
+        "https://app.leg.wa.gov/RCW/default.aspx?cite=18.27.010",
+        "https://app.leg.wa.gov/RCW/default.aspx?cite=18.27.020",
+        "https://app.leg.wa.gov/RCW/default.aspx?cite=18.106.400",
+        "https://app.leg.wa.gov/RCW/default.aspx?cite=19.28.041",
+        "https://lni.wa.gov/licensing-permits/contractors/hiring-a-contractor/verify-contractor-tradesperson-business",
+        "https://secure.lni.wa.gov/contractortracking/ContractorNames.aspx?SAW=False"
+      ],
+      "limitations": [
+        "The safe harbor is not available to every person letting a contract; the prime must be registered/licensed under the specified chapters and every condition must be met.",
+        "A current WC account does not by itself prove the subcontractor meets the separate business, books/records or work-scope conditions.",
+        "The annual check and written-notice condition are statutory; do not substitute a one-time COI or an undated screenshot.",
+        "L&I tracking-request status updates monthly and may lag; the compliance field is updated daily. A tracking request is not the same as the dated §51.12.070 verification.",
+        "A self-insured subcontractor must be verified through its L&I self-insurance status, not the state-fund account fields.",
+        "No automatic legal PASS/FAIL or coverage guarantee is authorized."
+      ]
+    },
+    {
+      "id": "WA-WC-INDEPENDENT-CONTRACTOR-CLASSIFICATION-001",
+      "jurisdiction": "WA",
+      "status": "CONFIRMED",
+      "legal_classification": "STATE_STATUTE",
+      "applicability": "Individuals performing services for remuneration in Washington, including construction, plumbing and electrical services under independent contracts.",
+      "verified_facts": [
+        "RCW 51.08.180 includes an individual working under an independent contract whose essence is personal labor as a worker unless the applicable statutory exception is satisfied.",
+        "RCW 51.08.195 provides a general six-element independent-contractor exception. The six numbered elements are conjunctive; they address freedom from control, the service's relation to the hirer's business/place or business costs, an independently established trade or qualifying principal place of business, responsibility for an IRS expense schedule, state agency/tax accounts plus Washington UBI, and separate books/records.",
+        "RCW 51.08.181 provides a separate seven-element exception for an individual performing services requiring registration under chapter 18.27 or licensing under chapters 18.106 or 19.28 RCW. The seven numbered elements include control, work scope/location or principal-business costs, independent trade/business, IRS expense schedule, active Department of Revenue and other required state accounts plus UBI, separate books/records, and an active valid contractor registration/plumbing/electrical license on the contract effective date.",
+        "The internal alternatives within elements (2) and (3) do not make the numbered statutory elements optional; the applicable numbered elements must all be satisfied.",
+        "RCW 18.27.010 defines contractor broadly to include independent businesses undertaking or offering to construct, alter, repair, improve, develop, move, wreck or demolish structures and related work; it also defines general and specialty contractors.",
+        "RCW 18.106.010 defines plumbing/plumbing contractor; RCW 19.28.006 defines electrical construction trade/electrical contractor. Those activity definitions matter because §51.08.181 is limited to the specified registered/licensed work.",
+        "A 1099, LLC/corporate form, independent-contractor clause, COI, trade license or subcontractor label alone does not satisfy the statutory tests. Actual control, work location, business independence, records, tax registrations and licensing must be assessed."
+      ],
+      "validation": "Do not infer independent-contractor status from a COI, 1099, entity type or contract label. Determine whether the personal-labor rule applies and have a human reviewer assess every element of §51.08.195 or, where the work requires registration/licensing, every element of §51.08.181 against the facts and records.",
+      "required_evidence": [
+        "Signed service contract and actual work instructions/control practices.",
+        "Work scope, jobsite, business locations and whether the service is within the hirer's usual course of business.",
+        "Evidence of independently established business and separate principal place of business or eligible business costs.",
+        "IRS expense schedule responsibility and relevant tax filings.",
+        "Department of Revenue registration, other required agency accounts and Washington UBI.",
+        "Separate books/records showing all business income and expenses.",
+        "Current Washington contractor registration, plumbing contractor license or electrical contractor license effective on the contract date where §51.08.181 applies."
+      ],
+      "human_review_required": true,
+      "official_sources": [
+        "https://app.leg.wa.gov/RCW/default.aspx?cite=51.08.070",
+        "https://app.leg.wa.gov/RCW/default.aspx?cite=51.08.180",
+        "https://app.leg.wa.gov/RCW/default.aspx?cite=51.08.181",
+        "https://app.leg.wa.gov/RCW/default.aspx?cite=51.08.195",
+        "https://app.leg.wa.gov/RCW/default.aspx?cite=18.27.010",
+        "https://app.leg.wa.gov/RCW/default.aspx?cite=18.106.010",
+        "https://app.leg.wa.gov/RCW/default.aspx?cite=19.28.006"
+      ],
+      "limitations": [
+        "The two independent-contractor tests are distinct and apply to different work categories; do not blend them into one simplified test.",
+        "The numbered statutory elements are fact-specific and must be satisfied cumulatively; internal alternatives are limited to the wording of the particular element.",
+        "The legal classification is not safely automatable from certificate fields or business entity type."
+      ]
+    },
+    {
+      "id": "WA-WC-OUT-OF-STATE-CONTRACTOR-001",
+      "jurisdiction": "WA",
+      "status": "INCOMPLETE",
+      "legal_classification": "STATE_STATUTE",
+      "applicability": "Employers not domiciled in Washington who employ workers in Washington in work requiring contractor registration under chapter 18.27 RCW, plumbing licensing under chapter 18.106 RCW, electrical licensing under chapter 19.28 RCW, or prequalification under RCW 47.28.070; other out-of-state employers may fall under separate injury-triggered rules.",
+      "verified_facts": [
+        "RCW 51.12.120(3) requires a non-Washington-domiciled employer performing work in Washington that requires contractor registration, plumbing/electrical licensing or specified public-works prequalification to secure Title 51 compensation by insuring with L&I or qualifying as a Washington self-insurer.",
+        "A home-state agency certificate is an alternative under RCW 51.12.120(3)(a)(iii) only for an employer domiciled in a state or Canadian province subject to an agreement under subsection (7), and only as that agreement permits. It must be issued by the agency administering the home state's/province's workers' compensation law; an ordinary ACORD certificate from an insurer is not the specified document.",
+        "RCW 18.27.030 requires contractor-registration applicants to provide a Washington industrial-insurance account number or self-insurer number, or, only for a qualifying domicile under an agreement, a certificate from the home-state/province agency. If the applicant will not employ employees in Washington, UBI may substitute for the coverage and employment-security numbers.",
+        "RCW 51.12.120(4) separately addresses employers not subject to subsection (3) when a worker sustains an injury in Washington; a home-state agency certificate may be required to certify both coverage under the other state's law and the worker's entitlement to that state's benefits. This injury-triggered rule is not a blanket substitute for the subsection (3) requirements applicable to covered construction contractors.",
+        "RCW 51.12.120(7) authorizes the director to enter into agreements with other states and Canadian provinces concerning conflicts of jurisdiction; an agreement binds employers/workers only when executed and adopted as a Department rule under chapter 34.05 RCW. The existence and scope of a current agreement for a particular domicile must be verified before relying on it.",
+        "RCW 51.12.120(8)-(9) separately requires Washington employers who are not self-insured to obtain state-fund coverage for temporary/incidental out-of-state work; temporary/incidental means 30 or fewer consecutive or nonconsecutive full or partial days per calendar year, counted separately for each state.",
+        "The current RCW text includes 2026 c.77 §26 and 2023 c.88 §11 amendments. Do not reuse older summaries without checking the current code."
+      ],
+      "validation": "For an out-of-state contractor, first determine whether the Washington work triggers registration/licensing/prequalification under §51.12.120(3). If yes, require L&I state-fund coverage or current Washington self-insurer qualification unless a current §51.12.120(7) agreement expressly permits a home-state agency certificate for that domicile and work. A human reviewer must verify the exact agreement/rule and certificate issuer. Do not accept an ACORD certificate alone as a substitute.",
+      "required_evidence": [
+        "Employer domicile, Washington work scope, jobsite, dates and whether chapter 18.27 registration, chapter 18.106 plumbing license, chapter 19.28 electrical license or RCW 47.28.070 prequalification is required.",
+        "Washington L&I industrial-insurance account number or current Washington self-insurer certification.",
+        "If relying on an agreement: current adopted Department rule/agreement under RCW 51.12.120(7), eligible domicile, exact permitted scope, and certificate issued by the home-state/province workers' compensation agency.",
+        "For §51.12.120(4) injury-triggered certificate: home-state agency certificate confirming coverage and that the particular worker is entitled to home-state benefits for the injury.",
+        "Employee roster, actual work dates, principal place of employment and contract-of-hire facts where extraterritorial coverage is relevant."
+      ],
+      "human_review_required": true,
+      "official_sources": [
+        "https://app.leg.wa.gov/RCW/default.aspx?cite=51.12.120",
+        "https://app.leg.wa.gov/RCW/default.aspx?cite=18.27.030",
+        "https://app.leg.wa.gov/RCW/default.aspx?cite=51.14.010",
+        "https://app.leg.wa.gov/RCW/default.aspx?cite=51.14.020"
+      ],
+      "limitations": [
+        "Status remains INCOMPLETE until current Department rules/agreements under RCW 51.12.120(7) are enumerated and checked for the particular employer domicile.",
+        "The certificate exception is limited to an agency-issued certificate from an eligible home state/province and only as the adopted agreement permits; do not equate it with an ACORD COI.",
+        "Subsection (4) is a separate injury-triggered rule for employers not subject to subsection (3); do not apply it as a blanket construction-contractor exemption.",
+        "The 30-day temporary/incidental rule in subsections (8)-(9) concerns Washington employers' work outside Washington, not out-of-state subcontractors entering Washington.",
+        "No automated legal PASS/FAIL or cross-state reciprocity conclusion is authorized."
       ]
     }
   ],

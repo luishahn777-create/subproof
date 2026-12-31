@@ -1,6 +1,6 @@
 {
   "title": "SubProof official legal source registry",
-  "version": "1.9.2-research",
+  "version": "1.10.0-research",
   "registry_status": "RESEARCH_ONLY_NOT_ENABLED",
   "review_policy": {
     "default_review_interval_days": 90,
@@ -3707,6 +3707,722 @@
           "date": "2027-01-01",
           "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
           "note": "Opened official Florida Administrative Register rule detail; confirmed rule title, latest final-adopted version metadata and 2011-10-11 effective date. Operative code schedule was not exposed in the page rendering."
+        }
+      ]
+    },
+    {
+      "id": "WA-RCW-51-12-070",
+      "jurisdiction": "WA",
+      "authority": "Washington State Legislature / Code Reviser",
+      "instrument": "RCW 51.12.070 — Work done by contract; subcontractors",
+      "source_type": "STATE_STATUTE",
+      "url": "https://app.leg.wa.gov/RCW/default.aspx?cite=51.12.070",
+      "supports": [
+        "WA-WC-PRIME-CONTRACTOR-PREMIUM-LIABILITY-001",
+        "WA-WC-OUT-OF-STATE-CONTRACTOR-001"
+      ],
+      "review_state": "LINKED_NOT_FULL_TEXT_VALIDATED",
+      "review_interval_days": 90,
+      "notes": "Official current text reviewed. Establishes default primary/direct premium responsibility of the person letting a contract and a narrow five-condition safe harbor for specified registered/licensed contractors. The text includes dated verification and annual re-check requirements. Amended by 2023 c.88 §10; do not assign one chapter-wide effective date.",
+      "last_link_check_date": "2027-01-01",
+      "last_text_review_date": "2027-01-01",
+      "effective_date": null,
+      "pinpoint_citation": "§§(1), (1)(a)-(e), (2)",
+      "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+      "next_review_due": "2027-04-01",
+      "supersedes": null,
+      "review_events": [
+        {
+          "event_type": "LINK_CHECK",
+          "date": "2027-01-01",
+          "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+          "note": "Opened the exact official Washington source URL and confirmed issuing authority and canonical page."
+        },
+        {
+          "event_type": "TEXT_REVIEW",
+          "date": "2027-01-01",
+          "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+          "note": "Read the current operative official text and recorded the pinpoint citation; interpretation remains subject to qualified human legal review."
+        }
+      ]
+    },
+    {
+      "id": "WA-RCW-51-08-070",
+      "jurisdiction": "WA",
+      "authority": "Washington State Legislature / Code Reviser",
+      "instrument": "RCW 51.08.070 — Employer definition",
+      "source_type": "STATE_STATUTE",
+      "url": "https://app.leg.wa.gov/RCW/default.aspx?cite=51.08.070",
+      "supports": [
+        "WA-WC-COVERAGE-REQUIREMENTS-001",
+        "WA-WC-INDEPENDENT-CONTRACTOR-CLASSIFICATION-001"
+      ],
+      "review_state": "LINKED_NOT_FULL_TEXT_VALIDATED",
+      "review_interval_days": 90,
+      "notes": "Official current text reviewed. Employer definition includes a person or entity contracting with one or more workers where the essence of the contract is personal labor, subject to statutory independent-contractor exceptions.",
+      "last_link_check_date": "2027-01-01",
+      "last_text_review_date": "2027-01-01",
+      "effective_date": null,
+      "pinpoint_citation": "§(1)",
+      "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+      "next_review_due": "2027-04-01",
+      "supersedes": null,
+      "review_events": [
+        {
+          "event_type": "LINK_CHECK",
+          "date": "2027-01-01",
+          "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+          "note": "Opened the exact official Washington source URL and confirmed issuing authority and canonical page."
+        },
+        {
+          "event_type": "TEXT_REVIEW",
+          "date": "2027-01-01",
+          "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+          "note": "Read the current operative official text and recorded the pinpoint citation; interpretation remains subject to qualified human legal review."
+        }
+      ]
+    },
+    {
+      "id": "WA-RCW-51-08-180",
+      "jurisdiction": "WA",
+      "authority": "Washington State Legislature / Code Reviser",
+      "instrument": "RCW 51.08.180 — Worker definition and exceptions",
+      "source_type": "STATE_STATUTE",
+      "url": "https://app.leg.wa.gov/RCW/default.aspx?cite=51.08.180",
+      "supports": [
+        "WA-WC-COVERAGE-REQUIREMENTS-001",
+        "WA-WC-INDEPENDENT-CONTRACTOR-CLASSIFICATION-001"
+      ],
+      "review_state": "LINKED_NOT_FULL_TEXT_VALIDATED",
+      "review_interval_days": 90,
+      "notes": "Official current text reviewed. Includes work under an independent contract whose essence is the individual's personal labor unless the person satisfies RCW 51.08.195(1)-(6) or the separate tests in RCW 51.08.181 for covered contractor/plumbing/electrical work. Current text amended by 2023 c.88 §8 and 2022 c.281 §10.",
+      "last_link_check_date": "2027-01-01",
+      "last_text_review_date": "2027-01-01",
+      "effective_date": null,
+      "pinpoint_citation": "§(1)",
+      "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+      "next_review_due": "2027-04-01",
+      "supersedes": null,
+      "review_events": [
+        {
+          "event_type": "LINK_CHECK",
+          "date": "2027-01-01",
+          "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+          "note": "Opened the exact official Washington source URL and confirmed issuing authority and canonical page."
+        },
+        {
+          "event_type": "TEXT_REVIEW",
+          "date": "2027-01-01",
+          "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+          "note": "Read the current operative official text and recorded the pinpoint citation; interpretation remains subject to qualified human legal review."
+        }
+      ]
+    },
+    {
+      "id": "WA-RCW-51-08-181",
+      "jurisdiction": "WA",
+      "authority": "Washington State Legislature / Code Reviser",
+      "instrument": "RCW 51.08.181 — Registered contractor and electrician exclusions",
+      "source_type": "STATE_STATUTE",
+      "url": "https://app.leg.wa.gov/RCW/default.aspx?cite=51.08.181",
+      "supports": [
+        "WA-WC-INDEPENDENT-CONTRACTOR-CLASSIFICATION-001"
+      ],
+      "review_state": "LINKED_NOT_FULL_TEXT_VALIDATED",
+      "review_interval_days": 90,
+      "notes": "Official current text reviewed. The construction-trade exception is limited to services requiring registration under chapter 18.27 or licensing under chapters 18.106 or 19.28 RCW and requires all seven numbered conditions, including active registration/license on the contract effective date.",
+      "last_link_check_date": "2027-01-01",
+      "last_text_review_date": "2027-01-01",
+      "effective_date": null,
+      "pinpoint_citation": "§§(1)-(7)",
+      "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+      "next_review_due": "2027-04-01",
+      "supersedes": null,
+      "review_events": [
+        {
+          "event_type": "LINK_CHECK",
+          "date": "2027-01-01",
+          "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+          "note": "Opened the exact official Washington source URL and confirmed issuing authority and canonical page."
+        },
+        {
+          "event_type": "TEXT_REVIEW",
+          "date": "2027-01-01",
+          "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+          "note": "Read the current operative official text and recorded the pinpoint citation; interpretation remains subject to qualified human legal review."
+        }
+      ]
+    },
+    {
+      "id": "WA-RCW-51-08-195",
+      "jurisdiction": "WA",
+      "authority": "Washington State Legislature / Code Reviser",
+      "instrument": "RCW 51.08.195 — Additional independent-contractor exception",
+      "source_type": "STATE_STATUTE",
+      "url": "https://app.leg.wa.gov/RCW/default.aspx?cite=51.08.195",
+      "supports": [
+        "WA-WC-INDEPENDENT-CONTRACTOR-CLASSIFICATION-001"
+      ],
+      "review_state": "LINKED_NOT_FULL_TEXT_VALIDATED",
+      "review_interval_days": 90,
+      "notes": "Official current text reviewed. The general independent-contractor exception requires all six numbered elements; several elements contain internal alternative tests. Do not reduce the statute to a 1099 or contract-label test.",
+      "last_link_check_date": "2027-01-01",
+      "last_text_review_date": "2027-01-01",
+      "effective_date": null,
+      "pinpoint_citation": "§§(1)-(6)",
+      "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+      "next_review_due": "2027-04-01",
+      "supersedes": null,
+      "review_events": [
+        {
+          "event_type": "LINK_CHECK",
+          "date": "2027-01-01",
+          "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+          "note": "Opened the exact official Washington source URL and confirmed issuing authority and canonical page."
+        },
+        {
+          "event_type": "TEXT_REVIEW",
+          "date": "2027-01-01",
+          "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+          "note": "Read the current operative official text and recorded the pinpoint citation; interpretation remains subject to qualified human legal review."
+        }
+      ]
+    },
+    {
+      "id": "WA-RCW-51-12-020",
+      "jurisdiction": "WA",
+      "authority": "Washington State Legislature / Code Reviser",
+      "instrument": "RCW 51.12.020 — Employments excluded from mandatory coverage",
+      "source_type": "STATE_STATUTE",
+      "url": "https://app.leg.wa.gov/RCW/default.aspx?cite=51.12.020",
+      "supports": [
+        "WA-WC-COVERAGE-REQUIREMENTS-001"
+      ],
+      "review_state": "LINKED_NOT_FULL_TEXT_VALIDATED",
+      "review_interval_days": 90,
+      "notes": "Official current text reviewed. Lists the only employment categories excluded from mandatory Title 51 coverage, including sole proprietors/partners and specific bona fide corporate-officer categories with detailed control, director/shareholder and election conditions. The exclusion of an owner does not exempt other non-excluded employees.",
+      "last_link_check_date": "2027-01-01",
+      "last_text_review_date": "2027-01-01",
+      "effective_date": null,
+      "pinpoint_citation": "§§(1)-(8)",
+      "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+      "next_review_due": "2027-04-01",
+      "supersedes": null,
+      "review_events": [
+        {
+          "event_type": "LINK_CHECK",
+          "date": "2027-01-01",
+          "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+          "note": "Opened the exact official Washington source URL and confirmed issuing authority and canonical page."
+        },
+        {
+          "event_type": "TEXT_REVIEW",
+          "date": "2027-01-01",
+          "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+          "note": "Read the current operative official text and recorded the pinpoint citation; interpretation remains subject to qualified human legal review."
+        }
+      ]
+    },
+    {
+      "id": "WA-RCW-51-14-010",
+      "jurisdiction": "WA",
+      "authority": "Washington State Legislature / Code Reviser",
+      "instrument": "RCW 51.14.010 — Duty to secure payment; options",
+      "source_type": "STATE_STATUTE",
+      "url": "https://app.leg.wa.gov/RCW/default.aspx?cite=51.14.010",
+      "supports": [
+        "WA-WC-COVERAGE-REQUIREMENTS-001",
+        "WA-WC-OUT-OF-STATE-CONTRACTOR-001"
+      ],
+      "review_state": "LINKED_NOT_FULL_TEXT_VALIDATED",
+      "review_interval_days": 90,
+      "notes": "Official current text reviewed. Every employer under Title 51 must secure compensation by insuring and keeping insured with the state fund or qualifying as a self-insurer. This is not an ordinary private-carrier COI model.",
+      "last_link_check_date": "2027-01-01",
+      "last_text_review_date": "2027-01-01",
+      "effective_date": null,
+      "pinpoint_citation": "§§(1)-(2)",
+      "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+      "next_review_due": "2027-04-01",
+      "supersedes": null,
+      "review_events": [
+        {
+          "event_type": "LINK_CHECK",
+          "date": "2027-01-01",
+          "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+          "note": "Opened the exact official Washington source URL and confirmed issuing authority and canonical page."
+        },
+        {
+          "event_type": "TEXT_REVIEW",
+          "date": "2027-01-01",
+          "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+          "note": "Read the current operative official text and recorded the pinpoint citation; interpretation remains subject to qualified human legal review."
+        }
+      ]
+    },
+    {
+      "id": "WA-RCW-51-14-020",
+      "jurisdiction": "WA",
+      "authority": "Washington State Legislature / Code Reviser",
+      "instrument": "RCW 51.14.020 — Self-insurer qualification",
+      "source_type": "STATE_STATUTE",
+      "url": "https://app.leg.wa.gov/RCW/default.aspx?cite=51.14.020",
+      "supports": [
+        "WA-WC-COVERAGE-REQUIREMENTS-001",
+        "WA-WC-OUT-OF-STATE-CONTRACTOR-001"
+      ],
+      "review_state": "LINKED_NOT_FULL_TEXT_VALIDATED",
+      "review_interval_days": 90,
+      "notes": "Official current text reviewed. Self-insurance requires the director's satisfaction as to sufficient financial ability; the director may require escrow, securities, surety bond or other security. A subcontractor's claim of self-insurance must be independently checked against current L&I certification.",
+      "last_link_check_date": "2027-01-01",
+      "last_text_review_date": "2027-01-01",
+      "effective_date": null,
+      "pinpoint_citation": "§§(1)-(7)",
+      "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+      "next_review_due": "2027-04-01",
+      "supersedes": null,
+      "review_events": [
+        {
+          "event_type": "LINK_CHECK",
+          "date": "2027-01-01",
+          "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+          "note": "Opened the exact official Washington source URL and confirmed issuing authority and canonical page."
+        },
+        {
+          "event_type": "TEXT_REVIEW",
+          "date": "2027-01-01",
+          "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+          "note": "Read the current operative official text and recorded the pinpoint citation; interpretation remains subject to qualified human legal review."
+        }
+      ]
+    },
+    {
+      "id": "WA-WAC-296-17-31004",
+      "jurisdiction": "WA",
+      "authority": "Washington State Department of Labor & Industries / Office of the Code Reviser",
+      "instrument": "WAC 296-17-31004 — Coverage requirements and contractor premium liability guidance",
+      "source_type": "STATE_REGULATION",
+      "url": "https://app.leg.wa.gov/WAC/default.aspx?cite=296-17-31004",
+      "supports": [
+        "WA-WC-COVERAGE-REQUIREMENTS-001",
+        "WA-WC-PRIME-CONTRACTOR-PREMIUM-LIABILITY-001",
+        "WA-WC-INDEPENDENT-CONTRACTOR-CLASSIFICATION-001"
+      ],
+      "review_state": "LINKED_NOT_FULL_TEXT_VALIDATED",
+      "review_interval_days": 90,
+      "notes": "Official current WAC text reviewed. Explains coverage exclusions, worker/personal-labor risk, contractor premium liability, good-standing components, the one-year verification confirmation, and notification consequences. Latest cited amendment WSR 23-23-155, filed 2023-11-21, effective 2024-01-01.",
+      "last_link_check_date": "2027-01-01",
+      "last_text_review_date": "2027-01-01",
+      "effective_date": "2024-01-01",
+      "pinpoint_citation": "§§(1)-(7)",
+      "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+      "next_review_due": "2027-04-01",
+      "supersedes": null,
+      "review_events": [
+        {
+          "event_type": "LINK_CHECK",
+          "date": "2027-01-01",
+          "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+          "note": "Opened the exact official Washington source URL and confirmed issuing authority and canonical page."
+        },
+        {
+          "event_type": "TEXT_REVIEW",
+          "date": "2027-01-01",
+          "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+          "note": "Read the current operative official text and recorded the pinpoint citation; interpretation remains subject to qualified human legal review."
+        }
+      ]
+    },
+    {
+      "id": "WA-LNI-VERIFY",
+      "jurisdiction": "WA",
+      "authority": "Washington State Department of Labor & Industries",
+      "instrument": "Washington L&I — Verify a Contractor, Tradesperson or Business",
+      "source_type": "OFFICIAL_AGENCY_GUIDANCE",
+      "url": "https://lni.wa.gov/licensing-permits/contractors/hiring-a-contractor/verify-contractor-tradesperson-business",
+      "supports": [
+        "WA-WC-COVERAGE-REQUIREMENTS-001",
+        "WA-WC-PRIME-CONTRACTOR-PREMIUM-LIABILITY-001"
+      ],
+      "review_state": "LINKED_NOT_FULL_TEXT_VALIDATED",
+      "review_interval_days": 90,
+      "notes": "Official L&I guidance reviewed. Verify tool can show active contractor registration, active/paid-to-date workers' compensation account, and print a Certificate of Workers' Comp Coverage. The public database is updated weekdays and expressly disclaims guaranteed accuracy, reliability or timeliness; treat results as dated evidence, not an absolute guarantee.",
+      "last_link_check_date": "2027-01-01",
+      "last_text_review_date": "2027-01-01",
+      "effective_date": null,
+      "pinpoint_citation": "Contractors and Businesses sections; database update/disclaimer",
+      "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+      "next_review_due": "2027-04-01",
+      "supersedes": null,
+      "review_events": [
+        {
+          "event_type": "LINK_CHECK",
+          "date": "2027-01-01",
+          "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+          "note": "Opened the exact official Washington source URL and confirmed issuing authority and canonical page."
+        },
+        {
+          "event_type": "TEXT_REVIEW",
+          "date": "2027-01-01",
+          "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+          "note": "Read the current operative official text and recorded the pinpoint citation; interpretation remains subject to qualified human legal review."
+        }
+      ]
+    },
+    {
+      "id": "WA-LNI-TRACKING",
+      "jurisdiction": "WA",
+      "authority": "Washington State Department of Labor & Industries",
+      "instrument": "Washington L&I — Contractor Tracking Search",
+      "source_type": "OFFICIAL_AGENCY_GUIDANCE",
+      "url": "https://secure.lni.wa.gov/contractortracking/ContractorNames.aspx?SAW=False",
+      "supports": [
+        "WA-WC-PRIME-CONTRACTOR-PREMIUM-LIABILITY-001"
+      ],
+      "review_state": "LINKED_NOT_FULL_TEXT_VALIDATED",
+      "review_interval_days": 90,
+      "notes": "Official L&I tracking page reviewed. Distinguishes the tracking-request status (updated on the 25th monthly) from the compliance field (updated daily); the monthly status may lag. Use the daily compliance field and a dated account verification, not the monthly tracking status alone.",
+      "last_link_check_date": "2027-01-01",
+      "last_text_review_date": "2027-01-01",
+      "effective_date": null,
+      "pinpoint_citation": "Current Status and tracking request status sections",
+      "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+      "next_review_due": "2027-04-01",
+      "supersedes": null,
+      "review_events": [
+        {
+          "event_type": "LINK_CHECK",
+          "date": "2027-01-01",
+          "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+          "note": "Opened the exact official Washington source URL and confirmed issuing authority and canonical page."
+        },
+        {
+          "event_type": "TEXT_REVIEW",
+          "date": "2027-01-01",
+          "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+          "note": "Read the current operative official text and recorded the pinpoint citation; interpretation remains subject to qualified human legal review."
+        }
+      ]
+    },
+    {
+      "id": "WA-RCW-51-12-120",
+      "jurisdiction": "WA",
+      "authority": "Washington State Legislature / Code Reviser",
+      "instrument": "RCW 51.12.120 — Extraterritorial coverage",
+      "source_type": "STATE_STATUTE",
+      "url": "https://app.leg.wa.gov/RCW/default.aspx?cite=51.12.120",
+      "supports": [
+        "WA-WC-OUT-OF-STATE-CONTRACTOR-001",
+        "WA-WC-COVERAGE-REQUIREMENTS-001"
+      ],
+      "review_state": "LINKED_NOT_FULL_TEXT_VALIDATED",
+      "review_interval_days": 90,
+      "notes": "Official current text reviewed, including current 2026 c.77 §26 amendment. Subsection (3) requires certain non-Washington-domiciled construction/plumbing/electrical/prequalified employers working in Washington to insure with L&I or qualify as self-insurers; a home-state agency certificate is allowed only for a state or Canadian province subject to a subsection (7) agreement and only as that agreement permits. Subsections (4) and (7) are distinct; do not generalize a home-state certificate into a universal construction exemption. Subsections (8)-(9) govern Washington employers' temporary/incidental out-of-state work.",
+      "last_link_check_date": "2027-01-01",
+      "last_text_review_date": "2027-01-01",
+      "effective_date": null,
+      "pinpoint_citation": "§§(3)-(9)",
+      "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+      "next_review_due": "2027-04-01",
+      "supersedes": null,
+      "review_events": [
+        {
+          "event_type": "LINK_CHECK",
+          "date": "2027-01-01",
+          "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+          "note": "Opened the exact official Washington source URL and confirmed issuing authority and canonical page."
+        },
+        {
+          "event_type": "TEXT_REVIEW",
+          "date": "2027-01-01",
+          "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+          "note": "Read the current operative official text and recorded the pinpoint citation; interpretation remains subject to qualified human legal review."
+        }
+      ]
+    },
+    {
+      "id": "WA-RCW-18-27-030",
+      "jurisdiction": "WA",
+      "authority": "Washington State Legislature / Code Reviser",
+      "instrument": "RCW 18.27.030 — Contractor registration application; workers' compensation evidence",
+      "source_type": "STATE_STATUTE",
+      "url": "https://app.leg.wa.gov/RCW/default.aspx?cite=18.27.030",
+      "supports": [
+        "WA-WC-COVERAGE-REQUIREMENTS-001",
+        "WA-WC-OUT-OF-STATE-CONTRACTOR-001"
+      ],
+      "review_state": "LINKED_NOT_FULL_TEXT_VALIDATED",
+      "review_interval_days": 90,
+      "notes": "Official current text reviewed. Contractor registration applicants provide a Washington industrial-insurance account number, self-insurer number, or, only for eligible domiciles under a §51.12.120(7) agreement, a certificate from the home-state/province agency. If the applicant will not employ employees in Washington, UBI may substitute for the coverage and employment-security numbers.",
+      "last_link_check_date": "2027-01-01",
+      "last_text_review_date": "2027-01-01",
+      "effective_date": null,
+      "pinpoint_citation": "§(1)(c)-(e), (2)",
+      "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+      "next_review_due": "2027-04-01",
+      "supersedes": null,
+      "review_events": [
+        {
+          "event_type": "LINK_CHECK",
+          "date": "2027-01-01",
+          "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+          "note": "Opened the exact official Washington source URL and confirmed issuing authority and canonical page."
+        },
+        {
+          "event_type": "TEXT_REVIEW",
+          "date": "2027-01-01",
+          "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+          "note": "Read the current operative official text and recorded the pinpoint citation; interpretation remains subject to qualified human legal review."
+        }
+      ]
+    },
+    {
+      "id": "WA-RCW-18-27-010",
+      "jurisdiction": "WA",
+      "authority": "Washington State Legislature / Code Reviser",
+      "instrument": "RCW 18.27.010 — Contractor definitions",
+      "source_type": "STATE_STATUTE",
+      "url": "https://app.leg.wa.gov/RCW/default.aspx?cite=18.27.010",
+      "supports": [
+        "WA-WC-INDEPENDENT-CONTRACTOR-CLASSIFICATION-001",
+        "WA-WC-PRIME-CONTRACTOR-PREMIUM-LIABILITY-001"
+      ],
+      "review_state": "LINKED_NOT_FULL_TEXT_VALIDATED",
+      "review_interval_days": 90,
+      "notes": "Official current text reviewed. Defines contractor broadly for construction/alteration/repair and related work; defines general and specialty contractors. Use statutory scope rather than a business's marketing label.",
+      "last_link_check_date": "2027-01-01",
+      "last_text_review_date": "2027-01-01",
+      "effective_date": null,
+      "pinpoint_citation": "§§(1), (5), (12), (15), (17)",
+      "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+      "next_review_due": "2027-04-01",
+      "supersedes": null,
+      "review_events": [
+        {
+          "event_type": "LINK_CHECK",
+          "date": "2027-01-01",
+          "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+          "note": "Opened the exact official Washington source URL and confirmed issuing authority and canonical page."
+        },
+        {
+          "event_type": "TEXT_REVIEW",
+          "date": "2027-01-01",
+          "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+          "note": "Read the current operative official text and recorded the pinpoint citation; interpretation remains subject to qualified human legal review."
+        }
+      ]
+    },
+    {
+      "id": "WA-RCW-18-27-020",
+      "jurisdiction": "WA",
+      "authority": "Washington State Legislature / Code Reviser",
+      "instrument": "RCW 18.27.020 — Registration required; prohibited acts",
+      "source_type": "STATE_STATUTE",
+      "url": "https://app.leg.wa.gov/RCW/default.aspx?cite=18.27.020",
+      "supports": [
+        "WA-WC-PRIME-CONTRACTOR-PREMIUM-LIABILITY-001",
+        "WA-WC-OUT-OF-STATE-CONTRACTOR-001"
+      ],
+      "review_state": "LINKED_NOT_FULL_TEXT_VALIDATED",
+      "review_interval_days": 90,
+      "notes": "Official current text reviewed. Requires every contractor to register and prohibits using/subcontracting to an unregistered contractor, subject to the statute's limited timing provision. Registration status is a distinct check from WC account good standing.",
+      "last_link_check_date": "2027-01-01",
+      "last_text_review_date": "2027-01-01",
+      "effective_date": null,
+      "pinpoint_citation": "§§(1)-(3)",
+      "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+      "next_review_due": "2027-04-01",
+      "supersedes": null,
+      "review_events": [
+        {
+          "event_type": "LINK_CHECK",
+          "date": "2027-01-01",
+          "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+          "note": "Opened the exact official Washington source URL and confirmed issuing authority and canonical page."
+        },
+        {
+          "event_type": "TEXT_REVIEW",
+          "date": "2027-01-01",
+          "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+          "note": "Read the current operative official text and recorded the pinpoint citation; interpretation remains subject to qualified human legal review."
+        }
+      ]
+    },
+    {
+      "id": "WA-RCW-18-106-010",
+      "jurisdiction": "WA",
+      "authority": "Washington State Legislature / Code Reviser",
+      "instrument": "RCW 18.106.010 — Plumbing definitions",
+      "source_type": "STATE_STATUTE",
+      "url": "https://app.leg.wa.gov/RCW/default.aspx?cite=18.106.010",
+      "supports": [
+        "WA-WC-INDEPENDENT-CONTRACTOR-CLASSIFICATION-001",
+        "WA-WC-PRIME-CONTRACTOR-PREMIUM-LIABILITY-001"
+      ],
+      "review_state": "LINKED_NOT_FULL_TEXT_VALIDATED",
+      "review_interval_days": 90,
+      "notes": "Official current text reviewed. Defines plumbing and plumbing contractor for the Title 51 contractor/exclusion cross-references.",
+      "last_link_check_date": "2027-01-01",
+      "last_text_review_date": "2027-01-01",
+      "effective_date": null,
+      "pinpoint_citation": "§§(9)-(10)",
+      "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+      "next_review_due": "2027-04-01",
+      "supersedes": null,
+      "review_events": [
+        {
+          "event_type": "LINK_CHECK",
+          "date": "2027-01-01",
+          "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+          "note": "Opened the exact official Washington source URL and confirmed issuing authority and canonical page."
+        },
+        {
+          "event_type": "TEXT_REVIEW",
+          "date": "2027-01-01",
+          "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+          "note": "Read the current operative official text and recorded the pinpoint citation; interpretation remains subject to qualified human legal review."
+        }
+      ]
+    },
+    {
+      "id": "WA-RCW-18-106-400",
+      "jurisdiction": "WA",
+      "authority": "Washington State Legislature / Code Reviser",
+      "instrument": "RCW 18.106.400 — Plumbing contractor license",
+      "source_type": "STATE_STATUTE",
+      "url": "https://app.leg.wa.gov/RCW/default.aspx?cite=18.106.400",
+      "supports": [
+        "WA-WC-PRIME-CONTRACTOR-PREMIUM-LIABILITY-001",
+        "WA-WC-OUT-OF-STATE-CONTRACTOR-001"
+      ],
+      "review_state": "LINKED_NOT_FULL_TEXT_VALIDATED",
+      "review_interval_days": 90,
+      "notes": "Official current text reviewed. Since July 1, 2021, plumbing contractor business activities generally require a valid plumbing contractor license, subject to statutory exceptions. This license status is distinct from workers' compensation account status.",
+      "last_link_check_date": "2027-01-01",
+      "last_text_review_date": "2027-01-01",
+      "effective_date": null,
+      "pinpoint_citation": "§(1)",
+      "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+      "next_review_due": "2027-04-01",
+      "supersedes": null,
+      "review_events": [
+        {
+          "event_type": "LINK_CHECK",
+          "date": "2027-01-01",
+          "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+          "note": "Opened the exact official Washington source URL and confirmed issuing authority and canonical page."
+        },
+        {
+          "event_type": "TEXT_REVIEW",
+          "date": "2027-01-01",
+          "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+          "note": "Read the current operative official text and recorded the pinpoint citation; interpretation remains subject to qualified human legal review."
+        }
+      ]
+    },
+    {
+      "id": "WA-RCW-19-28-006",
+      "jurisdiction": "WA",
+      "authority": "Washington State Legislature / Code Reviser",
+      "instrument": "RCW 19.28.006 — Electrical contractor definitions",
+      "source_type": "STATE_STATUTE",
+      "url": "https://app.leg.wa.gov/RCW/default.aspx?cite=19.28.006",
+      "supports": [
+        "WA-WC-INDEPENDENT-CONTRACTOR-CLASSIFICATION-001",
+        "WA-WC-PRIME-CONTRACTOR-PREMIUM-LIABILITY-001"
+      ],
+      "review_state": "LINKED_NOT_FULL_TEXT_VALIDATED",
+      "review_interval_days": 90,
+      "notes": "Official current text reviewed. Defines electrical construction trade and electrical contractor for the Title 51 contractor/exclusion cross-references.",
+      "last_link_check_date": "2027-01-01",
+      "last_text_review_date": "2027-01-01",
+      "effective_date": null,
+      "pinpoint_citation": "§§(7)-(8)",
+      "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+      "next_review_due": "2027-04-01",
+      "supersedes": null,
+      "review_events": [
+        {
+          "event_type": "LINK_CHECK",
+          "date": "2027-01-01",
+          "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+          "note": "Opened the exact official Washington source URL and confirmed issuing authority and canonical page."
+        },
+        {
+          "event_type": "TEXT_REVIEW",
+          "date": "2027-01-01",
+          "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+          "note": "Read the current operative official text and recorded the pinpoint citation; interpretation remains subject to qualified human legal review."
+        }
+      ]
+    },
+    {
+      "id": "WA-RCW-19-28-041",
+      "jurisdiction": "WA",
+      "authority": "Washington State Legislature / Code Reviser",
+      "instrument": "RCW 19.28.041 — Electrical contractor license",
+      "source_type": "STATE_STATUTE",
+      "url": "https://app.leg.wa.gov/RCW/default.aspx?cite=19.28.041",
+      "supports": [
+        "WA-WC-PRIME-CONTRACTOR-PREMIUM-LIABILITY-001",
+        "WA-WC-OUT-OF-STATE-CONTRACTOR-001"
+      ],
+      "review_state": "LINKED_NOT_FULL_TEXT_VALIDATED",
+      "review_interval_days": 90,
+      "notes": "Official current text reviewed. Requires an unrevoked, unsuspended and unexpired electrical contractor license for covered electrical contracting activity; license expiry is generally 24 calendar months after issue.",
+      "last_link_check_date": "2027-01-01",
+      "last_text_review_date": "2027-01-01",
+      "effective_date": null,
+      "pinpoint_citation": "§(1)",
+      "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+      "next_review_due": "2027-04-01",
+      "supersedes": null,
+      "review_events": [
+        {
+          "event_type": "LINK_CHECK",
+          "date": "2027-01-01",
+          "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+          "note": "Opened the exact official Washington source URL and confirmed issuing authority and canonical page."
+        },
+        {
+          "event_type": "TEXT_REVIEW",
+          "date": "2027-01-01",
+          "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+          "note": "Read the current operative official text and recorded the pinpoint citation; interpretation remains subject to qualified human legal review."
+        }
+      ]
+    },
+    {
+      "id": "WA-RCW-18-27-050",
+      "jurisdiction": "WA",
+      "authority": "Washington State Legislature / Code Reviser",
+      "instrument": "RCW 18.27.050 — Contractor insurance/financial responsibility (separate CGL/bonding context)",
+      "source_type": "STATE_STATUTE",
+      "url": "https://app.leg.wa.gov/RCW/default.aspx?cite=18.27.050",
+      "supports": [
+        "WA-WC-COVERAGE-REQUIREMENTS-001"
+      ],
+      "review_state": "LINKED_NOT_FULL_TEXT_VALIDATED",
+      "review_interval_days": 90,
+      "notes": "Official current text reviewed only to prevent category confusion: this section addresses contractor registration financial responsibility for property damage/personal injury and automatic registration suspension on cancellation; it is not the Title 51 workers' compensation coverage rule. Do not treat these liability/financial-responsibility amounts as WC limits.",
+      "last_link_check_date": "2027-01-01",
+      "last_text_review_date": "2027-01-01",
+      "effective_date": null,
+      "pinpoint_citation": "§§(1)-(3)",
+      "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+      "next_review_due": "2027-04-01",
+      "supersedes": null,
+      "review_events": [
+        {
+          "event_type": "LINK_CHECK",
+          "date": "2027-01-01",
+          "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+          "note": "Opened the exact official Washington source URL and confirmed issuing authority and canonical page."
+        },
+        {
+          "event_type": "TEXT_REVIEW",
+          "date": "2027-01-01",
+          "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+          "note": "Read the current operative official text and recorded the pinpoint citation; interpretation remains subject to qualified human legal review."
         }
       ]
     }
