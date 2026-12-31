@@ -1,6 +1,6 @@
 {
   "title": "SubProof official legal source registry",
-  "version": "1.9.1-research",
+  "version": "2.0.0-research",
   "registry_status": "RESEARCH_ONLY_NOT_ENABLED",
   "review_policy": {
     "default_review_interval_days": 90,
@@ -3680,6 +3680,656 @@
           "note": "Read official statute, DLI guidance, SWIF guidance or Pennsylvania Bulletin notice and recorded pinpoint provisions. AI-assisted research only."
         }
       ]
+    },
+    {
+      "id": "TN-BWC-COI",
+      "jurisdiction": "TN",
+      "authority": "Tennessee Bureau of Workers' Compensation",
+      "instrument": "Certificate of Insurance — construction contractors, subcontractor COIs, I-15, out-of-state coverage and Bureau proof requests",
+      "source_type": "OFFICIAL_AGENCY_GUIDANCE",
+      "url": "https://www.tn.gov/workforce/injuries-at-work/employers/employers/compliance/coi-workers-comp.html",
+      "supports": [
+        "TN-WC-COI-REQUIREMENT-001",
+        "TN-WC-I15-001",
+        "TN-WC-OUT-OF-STATE-3A-001",
+        "TN-WC-INSPECTION-PROOF-001"
+      ],
+      "review_state": "LINKED_NOT_FULL_TEXT_VALIDATED",
+      "review_interval_days": 90,
+      "notes": "Official Bureau page reviewed. States contractors may require COIs from subcontractors (best practice, not a universal statutory mandate); COIs should be obtained from the insurance agent, kept at business/job sites and GC should keep subcontractor copies. Quotes §50-6-405(j): proof must be provided to Bureau within one business day of request; lists fines. Explains out-of-state policy must list Tennessee in Item 3A, not 3C; if no TN address, separate TN policy. Explains Form I-15 written agreement to cover subcontractor under GC policy.",
+      "last_link_check_date": "2027-01-01",
+      "last_text_review_date": "2027-01-01",
+      "effective_date": null,
+      "pinpoint_citation": "COI best practices; T.C.A. §§50-6-405(j), 50-6-115(e)(1); I-15 discussion",
+      "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+      "next_review_due": "2027-04-01",
+      "supersedes": null,
+      "review_events": [
+        {
+          "event_type": "LINK_CHECK",
+          "date": "2027-01-01",
+          "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+          "note": "Opened the source URL and confirmed publisher/authority."
+        },
+        {
+          "event_type": "TEXT_REVIEW",
+          "date": "2027-01-01",
+          "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+          "note": "Read official Tennessee Bureau guidance, enacted public act or secondary code reproduction and recorded the pinpoint. AI-assisted research only."
+        }
+      ]
+    },
+    {
+      "id": "TN-BWC-EMPLOYEE-COUNT",
+      "jurisdiction": "TN",
+      "authority": "Tennessee Bureau of Workers' Compensation",
+      "instrument": "How many employees before WC coverage is required?",
+      "source_type": "OFFICIAL_AGENCY_GUIDANCE",
+      "url": "https://lwdsupport.tn.gov/hc/en-us/articles/204304628-How-many-employees-do-I-have-to-have-before-I-am-required-to-have-workers-compensation-insurance",
+      "supports": [
+        "TN-WC-COVERAGE-REQUIREMENTS-001",
+        "TN-WC-EMPLOYEE-CLASSIFICATION-001",
+        "TN-WC-I15-001"
+      ],
+      "review_state": "LINKED_NOT_FULL_TEXT_VALIDATED",
+      "review_interval_days": 90,
+      "notes": "Official Bureau FAQ reviewed. General employers generally require coverage at five or more employees; construction services providers and coal mining employers are subject at one or more employees. Describes seven factors used to distinguish employee from independent contractor and I-15 subcontractor coverage election; no form waives employees' rights.",
+      "last_link_check_date": "2027-01-01",
+      "last_text_review_date": "2027-01-01",
+      "effective_date": null,
+      "pinpoint_citation": "Five employee general threshold; construction one-employee rule; seven-factor classification; I-15",
+      "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+      "next_review_due": "2027-04-01",
+      "supersedes": null,
+      "review_events": [
+        {
+          "event_type": "LINK_CHECK",
+          "date": "2027-01-01",
+          "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+          "note": "Opened the source URL and confirmed publisher/authority."
+        },
+        {
+          "event_type": "TEXT_REVIEW",
+          "date": "2027-01-01",
+          "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+          "note": "Read official Tennessee Bureau guidance, enacted public act or secondary code reproduction and recorded the pinpoint. AI-assisted research only."
+        }
+      ]
+    },
+    {
+      "id": "TN-BWC-EXEMPTION-FAQ",
+      "jurisdiction": "TN",
+      "authority": "Tennessee Bureau of Workers' Compensation",
+      "instrument": "Workers' Compensation Exemption Registry — forms and FAQs",
+      "source_type": "OFFICIAL_AGENCY_GUIDANCE",
+      "url": "https://www.tn.gov/workforce/injuries-at-work/employers/employers/wc-exemption-registry/exemption-registry-forms-and-faqs.html",
+      "supports": [
+        "TN-WC-EXEMPTION-REGISTRY-001",
+        "TN-WC-CONSTRUCTION-COVERAGE-001"
+      ],
+      "review_state": "LINKED_NOT_FULL_TEXT_VALIDATED",
+      "review_interval_days": 90,
+      "notes": "Official Bureau FAQ reviewed. Exemption is for qualifying individual business owners, not the business entity or its employees. Lists sole proprietor, corporate officer, LLC member/partner ownership thresholds and family-business criteria; limits number of exemptions per business; says exemption is valid for no less than two years and explains renewal/registry status.",
+      "last_link_check_date": "2027-01-01",
+      "last_text_review_date": "2027-01-01",
+      "effective_date": null,
+      "pinpoint_citation": "Eligibility, individuals vs entities, maximum exemption count, exemption duration and renewal",
+      "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+      "next_review_due": "2027-04-01",
+      "supersedes": null,
+      "review_events": [
+        {
+          "event_type": "LINK_CHECK",
+          "date": "2027-01-01",
+          "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+          "note": "Opened the source URL and confirmed publisher/authority."
+        },
+        {
+          "event_type": "TEXT_REVIEW",
+          "date": "2027-01-01",
+          "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+          "note": "Read official Tennessee Bureau guidance, enacted public act or secondary code reproduction and recorded the pinpoint. AI-assisted research only."
+        }
+      ]
+    },
+    {
+      "id": "TN-BWC-SAMPLE-COMMERCIAL-NOTICE",
+      "jurisdiction": "TN",
+      "authority": "Tennessee Bureau of Workers' Compensation",
+      "instrument": "Commercial Construction Project — Sample Notice of Exempt Construction Services Providers",
+      "source_type": "OFFICIAL_AGENCY_GUIDANCE",
+      "url": "https://homebuilding.tn.gov/content/tn/commerce/insurance/types-of-insurance-companies/workers-compensation/wc-sample-notice.html",
+      "supports": [
+        "TN-WC-EXEMPTION-REGISTRY-001",
+        "TN-WC-STATUTORY-EMPLOYER-001"
+      ],
+      "review_state": "LINKED_NOT_FULL_TEXT_VALIDATED",
+      "review_interval_days": 90,
+      "notes": "Official Bureau sample notice reviewed. On a commercial construction project, no more than three registered exempt CSPs performing direct labor may be selected by the GC; GC gives written notice and maintains the list for inspection. This is a statutory compliance notice, not a mandatory form to file with the Bureau.",
+      "last_link_check_date": "2027-01-01",
+      "last_text_review_date": "2027-01-01",
+      "effective_date": null,
+      "pinpoint_citation": "Commercial project three direct-labor CSP limit; written selection and recordkeeping",
+      "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+      "next_review_due": "2027-04-01",
+      "supersedes": null,
+      "review_events": [
+        {
+          "event_type": "LINK_CHECK",
+          "date": "2027-01-01",
+          "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+          "note": "Opened the source URL and confirmed publisher/authority."
+        },
+        {
+          "event_type": "TEXT_REVIEW",
+          "date": "2027-01-01",
+          "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+          "note": "Read official Tennessee Bureau guidance, enacted public act or secondary code reproduction and recorded the pinpoint. AI-assisted research only."
+        }
+      ]
+    },
+    {
+      "id": "TN-BWC-GC-EXEMPTION-FORM",
+      "jurisdiction": "TN",
+      "authority": "Tennessee Bureau of Workers' Compensation",
+      "instrument": "General Contractor Notice of Exempt Construction Services Providers — sample form",
+      "source_type": "OFFICIAL_AGENCY_FORM",
+      "url": "https://comptroller.extglb.tn.gov/content/dam/tn/commerce/documents/insurance/forms/ConstructionOwnerExemptForm.pdf#page=1",
+      "supports": [
+        "TN-WC-EXEMPTION-REGISTRY-001",
+        "TN-WC-STATUTORY-EMPLOYER-001"
+      ],
+      "review_state": "LINKED_NOT_FULL_TEXT_VALIDATED",
+      "review_interval_days": 90,
+      "notes": "Official sample form reviewed. GC uses it to notify selected exempt CSPs in writing and maintain the required record; the form itself is not required to be filed with the Bureau. It does not exempt business employees or waive their rights.",
+      "last_link_check_date": "2027-01-01",
+      "last_text_review_date": "2027-01-01",
+      "effective_date": null,
+      "pinpoint_citation": "Sample GC written notice and records; form is not filed with Bureau",
+      "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+      "next_review_due": "2027-04-01",
+      "supersedes": null,
+      "review_events": [
+        {
+          "event_type": "LINK_CHECK",
+          "date": "2027-01-01",
+          "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+          "note": "Opened the source URL and confirmed publisher/authority."
+        },
+        {
+          "event_type": "TEXT_REVIEW",
+          "date": "2027-01-01",
+          "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+          "note": "Read official Tennessee Bureau guidance, enacted public act or secondary code reproduction and recorded the pinpoint. AI-assisted research only."
+        }
+      ]
+    },
+    {
+      "id": "TN-BWC-EXEMPTION-NOTICE",
+      "jurisdiction": "TN",
+      "authority": "Tennessee Bureau of Workers' Compensation",
+      "instrument": "Construction Services Provider Exemption Registry — notice to contractors",
+      "source_type": "OFFICIAL_AGENCY_GUIDANCE",
+      "url": "https://comptroller.extglb.tn.gov/content/dam/tn/commerce/documents/insurance/posts/WC_Exemption_Notice.pdf#page=1",
+      "supports": [
+        "TN-WC-EXEMPTION-REGISTRY-001",
+        "TN-WC-STATUTORY-EMPLOYER-001"
+      ],
+      "review_state": "LINKED_NOT_FULL_TEXT_VALIDATED",
+      "review_interval_days": 90,
+      "notes": "Official Bureau notice reviewed. Explains registry exemptions are personal to qualifying individuals and not the business or its employees; a CSP whose exemption is revoked must notify each person/entity for whom the CSP is currently working within 24 hours. If the CSP fails to notify, the contracting person/entity is not liable for WC for that CSP under the stated statutory provision.",
+      "last_link_check_date": "2027-01-01",
+      "last_text_review_date": "2027-01-01",
+      "effective_date": null,
+      "pinpoint_citation": "Registry notice; 24-hour notification after revocation",
+      "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+      "next_review_due": "2027-04-01",
+      "supersedes": null,
+      "review_events": [
+        {
+          "event_type": "LINK_CHECK",
+          "date": "2027-01-01",
+          "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+          "note": "Opened the source URL and confirmed publisher/authority."
+        },
+        {
+          "event_type": "TEXT_REVIEW",
+          "date": "2027-01-01",
+          "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+          "note": "Read official Tennessee Bureau guidance, enacted public act or secondary code reproduction and recorded the pinpoint. AI-assisted research only."
+        }
+      ]
+    },
+    {
+      "id": "TN-PC1149",
+      "jurisdiction": "TN",
+      "authority": "Tennessee General Assembly",
+      "instrument": "Public Chapter 1149 (2010) — Construction Services Provider Act",
+      "source_type": "OFFICIAL_LEGISLATIVE_RECORD",
+      "url": "https://wapp.capitol.tn.gov/apps/BillInfo/Default?BillNumber=SB3591&ga=106",
+      "supports": [
+        "TN-WC-CONSTRUCTION-COVERAGE-001",
+        "TN-WC-EXEMPTION-REGISTRY-001",
+        "TN-WC-STATUTORY-EMPLOYER-001",
+        "TN-WC-COI-REQUIREMENT-001"
+      ],
+      "review_state": "LINKED_NOT_FULL_TEXT_VALIDATED",
+      "review_interval_days": 90,
+      "notes": "Official Tennessee General Assembly bill record for the Act creating the Construction Services Provider framework, owner exemption registry, statutory liability provisions and optional contractor COI requirement.",
+      "last_link_check_date": "2027-01-01",
+      "last_text_review_date": "2027-01-01",
+      "effective_date": "2011-03-01",
+      "pinpoint_citation": "Public Chapter 1149; effective March 1, 2011",
+      "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+      "next_review_due": "2027-04-01",
+      "supersedes": null,
+      "review_events": [
+        {
+          "event_type": "LINK_CHECK",
+          "date": "2027-01-01",
+          "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+          "note": "Opened the source URL and confirmed publisher/authority."
+        },
+        {
+          "event_type": "TEXT_REVIEW",
+          "date": "2027-01-01",
+          "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+          "note": "Read official Tennessee Bureau guidance, enacted public act or secondary code reproduction and recorded the pinpoint. AI-assisted research only."
+        }
+      ]
+    },
+    {
+      "id": "TN-PC422",
+      "jurisdiction": "TN",
+      "authority": "Tennessee General Assembly",
+      "instrument": "Public Chapter 422 (2011) — amendments to Construction Services Provider Act",
+      "source_type": "STATE_STATUTE",
+      "url": "https://www.capitol.tn.gov/Bills/107/Acts/Chapter_0422.pdf",
+      "supports": [
+        "TN-WC-CONSTRUCTION-COVERAGE-001",
+        "TN-WC-EXEMPTION-REGISTRY-001"
+      ],
+      "review_state": "LINKED_NOT_FULL_TEXT_VALIDATED",
+      "review_interval_days": 90,
+      "notes": "Official enacted public chapter reviewed. Amends Construction Services Provider Act and registry provisions; effective dates differ by section, so no single effective date is assigned.",
+      "last_link_check_date": "2027-01-01",
+      "last_text_review_date": "2027-01-01",
+      "effective_date": null,
+      "pinpoint_citation": "Public Chapter 422, amendments to Part 9",
+      "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+      "next_review_due": "2027-04-01",
+      "supersedes": null,
+      "review_events": [
+        {
+          "event_type": "LINK_CHECK",
+          "date": "2027-01-01",
+          "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+          "note": "Opened the source URL and confirmed publisher/authority."
+        },
+        {
+          "event_type": "TEXT_REVIEW",
+          "date": "2027-01-01",
+          "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+          "note": "Read official Tennessee Bureau guidance, enacted public act or secondary code reproduction and recorded the pinpoint. AI-assisted research only."
+        }
+      ]
+    },
+    {
+      "id": "TN-PC88",
+      "jurisdiction": "TN",
+      "authority": "Tennessee General Assembly",
+      "instrument": "Public Chapter 88 (2021) — Workers' Compensation Exemption Registry administration",
+      "source_type": "OFFICIAL_LEGISLATIVE_RECORD",
+      "url": "https://wapp.capitol.tn.gov/apps/BillInfo/Default?BillNumber=SB1577&ga=112",
+      "supports": [
+        "TN-WC-EXEMPTION-REGISTRY-001"
+      ],
+      "review_state": "LINKED_NOT_FULL_TEXT_VALIDATED",
+      "review_interval_days": 90,
+      "notes": "Official Tennessee General Assembly bill record reviewed. Changes administration/operation of the Construction Services Provider Exemption Registry; consult current Bureau FAQ and current statute for the operative term and renewal process.",
+      "last_link_check_date": "2027-01-01",
+      "last_text_review_date": "2027-01-01",
+      "effective_date": null,
+      "pinpoint_citation": "Public Chapter 88; registry administration and term",
+      "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+      "next_review_due": "2027-04-01",
+      "supersedes": null,
+      "review_events": [
+        {
+          "event_type": "LINK_CHECK",
+          "date": "2027-01-01",
+          "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+          "note": "Opened the source URL and confirmed publisher/authority."
+        },
+        {
+          "event_type": "TEXT_REVIEW",
+          "date": "2027-01-01",
+          "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+          "note": "Read official Tennessee Bureau guidance, enacted public act or secondary code reproduction and recorded the pinpoint. AI-assisted research only."
+        }
+      ]
+    },
+    {
+      "id": "TN-PC189",
+      "jurisdiction": "TN",
+      "authority": "Tennessee General Assembly",
+      "instrument": "Public Chapter 189 (2021) — commercial project exemption and CSP statutory liability",
+      "source_type": "OFFICIAL_LEGISLATIVE_RECORD",
+      "url": "https://wapp.capitol.tn.gov/apps/BillInfo/Default?BillNumber=SB1312&ga=112",
+      "supports": [
+        "TN-WC-STATUTORY-EMPLOYER-001",
+        "TN-WC-EXEMPTION-REGISTRY-001"
+      ],
+      "review_state": "LINKED_NOT_FULL_TEXT_VALIDATED",
+      "review_interval_days": 90,
+      "notes": "Official Tennessee General Assembly bill record reviewed. Amends CSP statutory-employer and exemption rules, including commercial-project limitation and revocation notice. Original sunset was later extended by 2024 legislation.",
+      "last_link_check_date": "2027-01-01",
+      "last_text_review_date": "2027-01-01",
+      "effective_date": null,
+      "pinpoint_citation": "Public Chapter 189; three direct-labor CSP limit and notice requirements",
+      "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+      "next_review_due": "2027-04-01",
+      "supersedes": null,
+      "review_events": [
+        {
+          "event_type": "LINK_CHECK",
+          "date": "2027-01-01",
+          "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+          "note": "Opened the source URL and confirmed publisher/authority."
+        },
+        {
+          "event_type": "TEXT_REVIEW",
+          "date": "2027-01-01",
+          "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+          "note": "Read official Tennessee Bureau guidance, enacted public act or secondary code reproduction and recorded the pinpoint. AI-assisted research only."
+        }
+      ]
+    },
+    {
+      "id": "TN-PC532",
+      "jurisdiction": "TN",
+      "authority": "Tennessee General Assembly",
+      "instrument": "Public Chapter 532 (2024) — extension of Construction Services Provider provisions",
+      "source_type": "OFFICIAL_LEGISLATIVE_RECORD",
+      "url": "https://wapp.capitol.tn.gov/apps/BillInfo/Default?BillNumber=SB2094&ga=113",
+      "supports": [
+        "TN-WC-STATUTORY-EMPLOYER-001",
+        "TN-WC-EXEMPTION-REGISTRY-001"
+      ],
+      "review_state": "LINKED_NOT_FULL_TEXT_VALIDATED",
+      "review_interval_days": 90,
+      "notes": "Official Tennessee General Assembly bill record reviewed. Extends the relevant 2021 Construction Services Provider provisions through July 1, 2029. Do not apply the separate future statutory version scheduled to take effect July 1, 2029 before that date.",
+      "last_link_check_date": "2027-01-01",
+      "last_text_review_date": "2027-01-01",
+      "effective_date": null,
+      "pinpoint_citation": "Public Chapter 532; sunset extended to July 1, 2029",
+      "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+      "next_review_due": "2027-04-01",
+      "supersedes": null,
+      "review_events": [
+        {
+          "event_type": "LINK_CHECK",
+          "date": "2027-01-01",
+          "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+          "note": "Opened the source URL and confirmed publisher/authority."
+        },
+        {
+          "event_type": "TEXT_REVIEW",
+          "date": "2027-01-01",
+          "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+          "note": "Read official Tennessee Bureau guidance, enacted public act or secondary code reproduction and recorded the pinpoint. AI-assisted research only."
+        }
+      ]
+    },
+    {
+      "id": "TN-STAT-50-6-914-CURRENT",
+      "jurisdiction": "TN",
+      "authority": "Justia — secondary legal reproduction",
+      "instrument": "2021 Tennessee Code §50-6-914 — general contractor liability for CSP subcontractors (current version through June 30, 2029)",
+      "source_type": "SECONDARY_LEGAL_REPRODUCTION",
+      "url": "https://law.justia.com/codes/tennessee/2021/title-50/chapter-6/part-9/section-50-6-914/",
+      "supports": [
+        "TN-WC-STATUTORY-EMPLOYER-001",
+        "TN-WC-EXEMPTION-REGISTRY-001"
+      ],
+      "review_state": "LINKED_NOT_FULL_TEXT_VALIDATED",
+      "review_interval_days": 90,
+      "notes": "Secondary reproduction of the current statutory version. Used only with official Bureau sample notice and official Public Chapters 189/532. Distinguish from the separate future version effective July 1, 2029; do not apply that future text now. Secondary source is not itself an official source.",
+      "last_link_check_date": "2027-01-01",
+      "last_text_review_date": "2027-01-01",
+      "effective_date": null,
+      "pinpoint_citation": "§50-6-914(a)-(b), version effective until July 1, 2029",
+      "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+      "next_review_due": "2027-04-01",
+      "supersedes": null,
+      "review_events": [
+        {
+          "event_type": "LINK_CHECK",
+          "date": "2027-01-01",
+          "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+          "note": "Opened the source URL and confirmed publisher/authority."
+        },
+        {
+          "event_type": "TEXT_REVIEW",
+          "date": "2027-01-01",
+          "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+          "note": "Read official Tennessee Bureau guidance, enacted public act or secondary code reproduction and recorded the pinpoint. AI-assisted research only."
+        }
+      ]
+    },
+    {
+      "id": "TN-STAT-50-6-916",
+      "jurisdiction": "TN",
+      "authority": "Justia — secondary legal reproduction",
+      "instrument": "Tennessee Code §50-6-916 — contractor may require certificate of insurance",
+      "source_type": "SECONDARY_LEGAL_REPRODUCTION",
+      "url": "https://law.justia.com/codes/tennessee/title-50/chapter-6/part-9/section-50-6-916/",
+      "supports": [
+        "TN-WC-COI-REQUIREMENT-001"
+      ],
+      "review_state": "LINKED_NOT_FULL_TEXT_VALIDATED",
+      "review_interval_days": 90,
+      "notes": "Secondary reproduction of the provision allowing a contractor to require a subcontractor certificate of insurance. Read with official Bureau COI guidance; it is permissive, not a universal statutory mandate.",
+      "last_link_check_date": "2027-01-01",
+      "last_text_review_date": "2027-01-01",
+      "effective_date": null,
+      "pinpoint_citation": "§50-6-916",
+      "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+      "next_review_due": "2027-04-01",
+      "supersedes": null,
+      "review_events": [
+        {
+          "event_type": "LINK_CHECK",
+          "date": "2027-01-01",
+          "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+          "note": "Opened the source URL and confirmed publisher/authority."
+        },
+        {
+          "event_type": "TEXT_REVIEW",
+          "date": "2027-01-01",
+          "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+          "note": "Read official Tennessee Bureau guidance, enacted public act or secondary code reproduction and recorded the pinpoint. AI-assisted research only."
+        }
+      ]
+    },
+    {
+      "id": "TN-STAT-50-6-902",
+      "jurisdiction": "TN",
+      "authority": "Justia — secondary legal reproduction",
+      "instrument": "Tennessee Code §50-6-902 — construction services provider coverage and exemptions",
+      "source_type": "SECONDARY_LEGAL_REPRODUCTION",
+      "url": "https://law.justia.com/codes/tennessee/title-50/chapter-6/part-9/section-50-6-902/",
+      "supports": [
+        "TN-WC-CONSTRUCTION-COVERAGE-001",
+        "TN-WC-I15-001",
+        "TN-WC-EXEMPTION-REGISTRY-001"
+      ],
+      "review_state": "LINKED_NOT_FULL_TEXT_VALIDATED",
+      "review_interval_days": 90,
+      "notes": "Secondary reproduction of CSP owner coverage requirement, personal exemptions and written agreement to be covered under a GC policy. Cross-check with official Bureau FAQs and forms.",
+      "last_link_check_date": "2027-01-01",
+      "last_text_review_date": "2027-01-01",
+      "effective_date": null,
+      "pinpoint_citation": "§50-6-902(a)-(c)",
+      "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+      "next_review_due": "2027-04-01",
+      "supersedes": null,
+      "review_events": [
+        {
+          "event_type": "LINK_CHECK",
+          "date": "2027-01-01",
+          "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+          "note": "Opened the source URL and confirmed publisher/authority."
+        },
+        {
+          "event_type": "TEXT_REVIEW",
+          "date": "2027-01-01",
+          "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+          "note": "Read official Tennessee Bureau guidance, enacted public act or secondary code reproduction and recorded the pinpoint. AI-assisted research only."
+        }
+      ]
+    },
+    {
+      "id": "TN-STAT-50-6-907",
+      "jurisdiction": "TN",
+      "authority": "Justia — secondary legal reproduction",
+      "instrument": "Tennessee Code §50-6-907 — duration and renewal of CSP exemption",
+      "source_type": "SECONDARY_LEGAL_REPRODUCTION",
+      "url": "https://law.justia.com/codes/tennessee/title-50/chapter-6/part-9/section-50-6-907/",
+      "supports": [
+        "TN-WC-EXEMPTION-REGISTRY-001"
+      ],
+      "review_state": "LINKED_NOT_FULL_TEXT_VALIDATED",
+      "review_interval_days": 90,
+      "notes": "Secondary reproduction of exemption duration and renewal provision; official Bureau FAQ states exemption is valid for no less than two years. Do not infer the exact expiration date; use the actual registry notice.",
+      "last_link_check_date": "2027-01-01",
+      "last_text_review_date": "2027-01-01",
+      "effective_date": null,
+      "pinpoint_citation": "§50-6-907",
+      "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+      "next_review_due": "2027-04-01",
+      "supersedes": null,
+      "review_events": [
+        {
+          "event_type": "LINK_CHECK",
+          "date": "2027-01-01",
+          "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+          "note": "Opened the source URL and confirmed publisher/authority."
+        },
+        {
+          "event_type": "TEXT_REVIEW",
+          "date": "2027-01-01",
+          "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+          "note": "Read official Tennessee Bureau guidance, enacted public act or secondary code reproduction and recorded the pinpoint. AI-assisted research only."
+        }
+      ]
+    },
+    {
+      "id": "TN-STAT-50-6-908",
+      "jurisdiction": "TN",
+      "authority": "Justia — secondary legal reproduction",
+      "instrument": "Tennessee Code §50-6-908 — revocation and 24-hour notice",
+      "source_type": "SECONDARY_LEGAL_REPRODUCTION",
+      "url": "https://law.justia.com/codes/tennessee/title-50/chapter-6/part-9/section-50-6-908/",
+      "supports": [
+        "TN-WC-EXEMPTION-REGISTRY-001",
+        "TN-WC-STATUTORY-EMPLOYER-001"
+      ],
+      "review_state": "LINKED_NOT_FULL_TEXT_VALIDATED",
+      "review_interval_days": 90,
+      "notes": "Secondary reproduction of revocation process and requirement that CSP notify current contracting parties within 24 hours after revocation; corroborated by official Bureau exemption notice.",
+      "last_link_check_date": "2027-01-01",
+      "last_text_review_date": "2027-01-01",
+      "effective_date": null,
+      "pinpoint_citation": "§50-6-908",
+      "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+      "next_review_due": "2027-04-01",
+      "supersedes": null,
+      "review_events": [
+        {
+          "event_type": "LINK_CHECK",
+          "date": "2027-01-01",
+          "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+          "note": "Opened the source URL and confirmed publisher/authority."
+        },
+        {
+          "event_type": "TEXT_REVIEW",
+          "date": "2027-01-01",
+          "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+          "note": "Read official Tennessee Bureau guidance, enacted public act or secondary code reproduction and recorded the pinpoint. AI-assisted research only."
+        }
+      ]
+    },
+    {
+      "id": "TN-STAT-50-6-102",
+      "jurisdiction": "TN",
+      "authority": "Justia — secondary legal reproduction",
+      "instrument": "Tennessee Code §50-6-102 — employer threshold and employee definition",
+      "source_type": "SECONDARY_LEGAL_REPRODUCTION",
+      "url": "https://law.justia.com/codes/tennessee/title-50/chapter-6/part-1/section-50-6-102/",
+      "supports": [
+        "TN-WC-COVERAGE-REQUIREMENTS-001",
+        "TN-WC-EMPLOYEE-CLASSIFICATION-001"
+      ],
+      "review_state": "LINKED_NOT_FULL_TEXT_VALIDATED",
+      "review_interval_days": 90,
+      "notes": "Secondary reproduction of general five-employee threshold and definitions; official Bureau FAQ confirms construction and coal-mining exceptions at one or more employees and describes seven factors.",
+      "last_link_check_date": "2027-01-01",
+      "last_text_review_date": "2027-01-01",
+      "effective_date": null,
+      "pinpoint_citation": "§50-6-102(10)-(11)",
+      "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+      "next_review_due": "2027-04-01",
+      "supersedes": null,
+      "review_events": [
+        {
+          "event_type": "LINK_CHECK",
+          "date": "2027-01-01",
+          "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+          "note": "Opened the source URL and confirmed publisher/authority."
+        },
+        {
+          "event_type": "TEXT_REVIEW",
+          "date": "2027-01-01",
+          "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+          "note": "Read official Tennessee Bureau guidance, enacted public act or secondary code reproduction and recorded the pinpoint. AI-assisted research only."
+        }
+      ]
+    },
+    {
+      "id": "TN-STAT-50-6-113",
+      "jurisdiction": "TN",
+      "authority": "Justia — secondary legal reproduction",
+      "instrument": "Tennessee Code §50-6-113 — general contractor/subcontractor liability; construction provider exclusion",
+      "source_type": "SECONDARY_LEGAL_REPRODUCTION",
+      "url": "https://law.justia.com/codes/tennessee/title-50/chapter-6/part-6/section-50-6-113/",
+      "supports": [
+        "TN-WC-STATUTORY-EMPLOYER-001"
+      ],
+      "review_state": "LINKED_NOT_FULL_TEXT_VALIDATED",
+      "review_interval_days": 90,
+      "notes": "Secondary reproduction of general statutory-employer rule and subsection (f) exclusion for construction services providers. For construction, use the specific Part 9 provisions instead of applying §50-6-113 mechanically.",
+      "last_link_check_date": "2027-01-01",
+      "last_text_review_date": "2027-01-01",
+      "effective_date": null,
+      "pinpoint_citation": "§50-6-113(a)-(f)",
+      "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+      "next_review_due": "2027-04-01",
+      "supersedes": null,
+      "review_events": [
+        {
+          "event_type": "LINK_CHECK",
+          "date": "2027-01-01",
+          "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+          "note": "Opened the source URL and confirmed publisher/authority."
+        },
+        {
+          "event_type": "TEXT_REVIEW",
+          "date": "2027-01-01",
+          "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+          "note": "Read official Tennessee Bureau guidance, enacted public act or secondary code reproduction and recorded the pinpoint. AI-assisted research only."
+        }
+      ]
     }
   ],
   "excluded_sources": [
@@ -3695,5 +4345,5 @@
     }
   ],
   "last_registry_updated": "2027-01-01",
-  "registry_note": "Registry maintenance date only; not a legal review date. Pennsylvania review identifies a mandatory pre-subcontract proof-of-insurance rule, defines proof as a current COI or self-insurance certificate, distinguishes public-work duration/cancellation duties, and flags the narrow §304.2 religious exemption versus other no-employee exclusions."
+  "registry_note": "Registry maintenance date only; not a legal review date. Tennessee review distinguishes construction-services-provider rules from the general WC statutory-employer rule, records the permissive (not mandatory) subcontractor COI provision, the individual-only exemption registry, 3A out-of-state coverage, optional Form I-15 coverage under a GC policy, and the 24-hour notice after exemption revocation. Current 50-6-914 text through June 30, 2029 is distinguished from the future version effective July 1, 2029."
 }
