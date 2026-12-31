@@ -491,6 +491,7 @@ export function createWorkspaceController({ getJobMeta } = {}) {
     if (!activeClient || !currentTenant || !selectedProjectId) {
       subcontractors = [];
       reviewTasks = [];
+      reviewTasksLoading = false;
       selectedSubId = '';
       renderWorkspacePanels();
       emit();
