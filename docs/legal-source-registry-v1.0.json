@@ -3693,7 +3693,7 @@
       ],
       "review_state": "LINKED_NOT_FULL_TEXT_VALIDATED",
       "review_interval_days": 90,
-      "notes": "Official rule detail confirms the latest final-adopted version effective 2011-10-11 and identifies the rule as the source for construction-industry classification codes/descriptions. The page view exposes metadata/history, does not expose operative text or the classification schedule. Do not automate trade classification from a COI, NAICS label or a secondary code list.",
+      "notes": "Official rule detail confirms the latest final-adopted version effective 2011-10-11 and identifies the rule as the source for construction-industry classification codes/descriptions. The page view exposes metadata/history, does not expose the operative classification schedule or operative text. Do not automate trade classification from a COI, NAICS label or a secondary code list.",
       "last_link_check_date": "2027-01-01",
       "last_text_review_date": null,
       "effective_date": "2011-10-11",
