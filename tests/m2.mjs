@@ -84,13 +84,15 @@ await test('OCR detection: keeps all three real sample PDFs on PDF.js text path 
     } catch {
       continue;
     }
-    const doc = await pdfjs.getDocument({ data: new Uint8Array(buf), useSystemFonts: true }).promise;
+    const loadingTask = pdfjs.getDocument({ data: new Uint8Array(buf), useSystemFonts: true });
+    const doc = await loadingTask.promise;
     try {
       const ex = await extractTextFromDoc(doc, { maxPages: DEFAULT_MAX_PAGES, includePageMarkers: true });
       const cov = needsOcr(ex);
       assert.equal(cov.needsOcr, false, `${file} should not trigger OCR fallback (chars=${cov.chars}, alnum=${cov.alnum})`);
     } finally {
-      if (typeof doc.destroy === 'function') await doc.destroy();
+      if (typeof loadingTask.destroy === 'function') await loadingTask.destroy();
+      else if (typeof doc.destroy === 'function') await doc.destroy();
     }
   }
 });
@@ -183,7 +185,8 @@ await test('PDF report export: produces valid multi-section PDF with verdict, pr
   assert.equal(new TextDecoder().decode(out.bytes.subarray(0, 5)), '%PDF-');
   assert.ok(out.filename.endsWith('.pdf'));
 
-  const doc = await pdfjs.getDocument({ data: out.bytes, useSystemFonts: true }).promise;
+  const loadingTask = pdfjs.getDocument({ data: out.bytes, useSystemFonts: true });
+  const doc = await loadingTask.promise;
   try {
     const parsed = await extractTextFromDoc(doc, { includePageMarkers: true });
     const t = parsed.text;
@@ -196,7 +199,8 @@ await test('PDF report export: produces valid multi-section PDF with verdict, pr
     assert.ok(t.includes('Limitations & Disclaimer:'), 'missing disclaimer');
     assert.ok(t.includes('not state-specific legal advice'), 'missing legal disclaimer');
   } finally {
-    if (typeof doc.destroy === 'function') await doc.destroy();
+    if (typeof loadingTask.destroy === 'function') await loadingTask.destroy();
+    else if (typeof doc.destroy === 'function') await doc.destroy();
   }
 });
 
