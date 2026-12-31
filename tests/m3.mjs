@@ -14,6 +14,7 @@ import {
 } from '../js/cloud/auth-state.js';
 import {
   ALLOWED_ROLES,
+  ALLOWED_STATES,
   ASSIGNABLE_MEMBER_ROLES,
   JOB_SUMMARY_KEYS,
   METRICS_KEYS,
@@ -175,6 +176,25 @@ await test('M3 project selection: restores all saved job settings from the selec
     state: 'TX', trade: 'Roofing', valueBand: 'b', tier: 'p'
   }), { state: 'TX', trade: 'Roofing', value: 'b', tier: 'p' });
   assert.equal(getProjectJobSettings(null), null);
+});
+
+await test('M6.1 project jurisdiction context supports the twelve researched states without activating legal rules', () => {
+  const expectedStates = ["TX","FL","CA","NY","NC","GA","IL","OH","PA","WA","NJ","VA"];
+  assert.deepEqual(ALLOWED_STATES, expectedStates);
+  for (const state of expectedStates) {
+    const project = buildProjectPayload({
+      tenantId: 'ws_u1', name: 'State Scope Job', state, trade: 'Roofing',
+      valueBand: 'b', tier: 'p', createdBy: 'u1', createdAt: TS, updatedAt: TS
+    });
+    assert.equal(project.state, state);
+  }
+  assert.throws(() => buildProjectPayload({
+    tenantId: 'ws_u1', name: 'Unsupported State', state: 'AZ', trade: 'Roofing',
+    valueBand: 'b', tier: 'p', createdBy: 'u1', createdAt: TS, updatedAt: TS
+  }), /Invalid state/);
+  assert.deepEqual(getProjectJobSettings({
+    state: 'VA', trade: 'Concrete', valueBand: 'c', tier: 's'
+  }), { state: 'VA', trade: 'Concrete', value: 'c', tier: 's' });
 });
 
 await test('M3 project contract profile: strict validation and durable tenant-scoped demo persistence', async () => {
