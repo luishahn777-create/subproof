@@ -1,6 +1,6 @@
 {
   "title": "SubProof official legal source registry",
-  "version": "1.5.0-research",
+  "version": "1.6.0-research",
   "registry_status": "RESEARCH_ONLY_NOT_ENABLED",
   "review_policy": {
     "default_review_interval_days": 90,
@@ -2001,6 +2001,470 @@
           "note": "Read official statute, rule, agency guidance or court record and recorded pinpoint provisions. AI-assisted research only."
         }
       ]
+    },
+    {
+      "id": "GA-SBWC-EMPLOYER",
+      "jurisdiction": "GA",
+      "authority": "Georgia State Board of Workers' Compensation",
+      "instrument": "Employer Information — application of WC law and contractor responsibility",
+      "source_type": "OFFICIAL_AGENCY_GUIDANCE",
+      "url": "https://sbwc.georgia.gov/employer-information",
+      "supports": [
+        "GA-WC-THREE-EMPLOYEE-001",
+        "GA-WC-STATUTORY-EMPLOYER-001"
+      ],
+      "review_state": "LINKED_NOT_FULL_TEXT_VALIDATED",
+      "review_interval_days": 90,
+      "notes": "Official SBWC page reviewed. Three or more regular employees, including part-time/full-time; exempted officers/members do not reduce count; sole proprietors/partners not employees unless elected; contractor may be liable for subcontractor employees if sub lacks WC.",
+      "last_link_check_date": "2027-01-01",
+      "last_text_review_date": "2027-01-01",
+      "effective_date": null,
+      "pinpoint_citation": "Employer; Employee; Corporate Officers/LLC Members; Partner/Sole Proprietor; Contractor; Coverage",
+      "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+      "next_review_due": "2027-04-01",
+      "supersedes": null,
+      "review_events": [
+        {
+          "event_type": "LINK_CHECK",
+          "date": "2027-01-01",
+          "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+          "note": "Opened the official Georgia source URL and confirmed publisher/authority."
+        },
+        {
+          "event_type": "TEXT_REVIEW",
+          "date": "2027-01-01",
+          "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+          "note": "Read the official State Board/OCI guidance, official form or current code reproduction; recorded limitations. AI-assisted research only."
+        }
+      ]
+    },
+    {
+      "id": "GA-SBWC-FAQ",
+      "jurisdiction": "GA",
+      "authority": "Georgia State Board of Workers' Compensation",
+      "instrument": "Workers' Compensation Insurance FAQs",
+      "source_type": "OFFICIAL_AGENCY_GUIDANCE",
+      "url": "https://sbwc.georgia.gov/frequently-asked-questions/workers-compensation-insurance-faqs",
+      "supports": [
+        "GA-WC-THREE-EMPLOYEE-001",
+        "GA-WC-WC10-EXEMPTION-001",
+        "GA-WC-SELF-INSURANCE-001"
+      ],
+      "review_state": "LINKED_NOT_FULL_TEXT_VALIDATED",
+      "review_interval_days": 90,
+      "notes": "Official SBWC FAQ reviewed. Regular three-person threshold includes regular part-time/seasonal workers; officers/members count; up to five may waive coverage but still count; sole proprietors/partners may elect in; no State Fund; self-insurance requires SBWC certification, Trust Fund membership, minimum $250,000 security and excess insurance.",
+      "last_link_check_date": "2027-01-01",
+      "last_text_review_date": "2027-01-01",
+      "effective_date": null,
+      "pinpoint_citation": "FAQs 1-7, 12-14",
+      "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+      "next_review_due": "2027-04-01",
+      "supersedes": null,
+      "review_events": [
+        {
+          "event_type": "LINK_CHECK",
+          "date": "2027-01-01",
+          "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+          "note": "Opened the official Georgia source URL and confirmed publisher/authority."
+        },
+        {
+          "event_type": "TEXT_REVIEW",
+          "date": "2027-01-01",
+          "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+          "note": "Read the official State Board/OCI guidance, official form or current code reproduction; recorded limitations. AI-assisted research only."
+        }
+      ]
+    },
+    {
+      "id": "GA-SBWC-WC10",
+      "jurisdiction": "GA",
+      "authority": "Georgia State Board of Workers' Compensation",
+      "instrument": "WC-10 Notice of Election or Rejection of Workers' Compensation Coverage, rev. 7/2023",
+      "source_type": "OFFICIAL_AGENCY_FORM",
+      "url": "https://sbwc.georgia.gov/document/board-form/wc-10/download",
+      "supports": [
+        "GA-WC-WC10-EXEMPTION-001",
+        "GA-WC-THREE-EMPLOYEE-001"
+      ],
+      "review_state": "LINKED_NOT_FULL_TEXT_VALIDATED",
+      "review_interval_days": 90,
+      "notes": "Official SBWC form reviewed (revision 7/2023). Form expressly says it is not a waiver and should not be accepted as a waiver. Used for officer/LLC member rejection, sole proprietor/partner election in, and farm-labor election; max five officers/members; they still count toward threshold. No formal waiver program.",
+      "last_link_check_date": "2027-01-01",
+      "last_text_review_date": "2027-01-01",
+      "effective_date": null,
+      "pinpoint_citation": "WC-10 front/back; explicit NOT A WAIVER; filing instructions",
+      "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+      "next_review_due": "2027-04-01",
+      "supersedes": null,
+      "review_events": [
+        {
+          "event_type": "LINK_CHECK",
+          "date": "2027-01-01",
+          "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+          "note": "Opened the official Georgia source URL and confirmed publisher/authority."
+        },
+        {
+          "event_type": "TEXT_REVIEW",
+          "date": "2027-01-01",
+          "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+          "note": "Read the official State Board/OCI guidance, official form or current code reproduction; recorded limitations. AI-assisted research only."
+        }
+      ]
+    },
+    {
+      "id": "GA-SBWC-FORMS",
+      "jurisdiction": "GA",
+      "authority": "Georgia State Board of Workers' Compensation",
+      "instrument": "Board Forms catalogue",
+      "source_type": "OFFICIAL_AGENCY_GUIDANCE",
+      "url": "https://sbwc.georgia.gov/publications-and-forms/forms/board-forms",
+      "supports": [
+        "GA-WC-WC10-EXEMPTION-001"
+      ],
+      "review_state": "LINKED_NOT_FULL_TEXT_VALIDATED",
+      "review_interval_days": 90,
+      "notes": "Official forms catalogue reviewed. Current WC-10 listed with revision date 2023. SBWC states outdated forms will be returned beginning 2025-10-01.",
+      "last_link_check_date": "2027-01-01",
+      "last_text_review_date": "2027-01-01",
+      "effective_date": null,
+      "pinpoint_citation": "WC-10 revision 2023; form publication policy; obsolete forms returned after 2025-10-01",
+      "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+      "next_review_due": "2027-04-01",
+      "supersedes": null,
+      "review_events": [
+        {
+          "event_type": "LINK_CHECK",
+          "date": "2027-01-01",
+          "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+          "note": "Opened the official Georgia source URL and confirmed publisher/authority."
+        },
+        {
+          "event_type": "TEXT_REVIEW",
+          "date": "2027-01-01",
+          "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+          "note": "Read the official State Board/OCI guidance, official form or current code reproduction; recorded limitations. AI-assisted research only."
+        }
+      ]
+    },
+    {
+      "id": "GA-OCI-COI-VERIFY",
+      "jurisdiction": "GA",
+      "authority": "Georgia Office of Commissioner of Insurance and Safety Fire",
+      "instrument": "How to Verify Workers Compensation Coverage and Avoid Audit Surprises",
+      "source_type": "OFFICIAL_AGENCY_GUIDANCE",
+      "url": "https://oci.georgia.gov/insurance-resources/business/how-verify-workers-compensation-coverage-and-avoid-audit-surprises",
+      "supports": [
+        "GA-WC-COI-VERIFICATION-001",
+        "GA-WC-STATUTORY-EMPLOYER-001"
+      ],
+      "review_state": "LINKED_NOT_FULL_TEXT_VALIDATED",
+      "review_interval_days": 90,
+      "notes": "Official OCI page reviewed. Quotes §34-9-8(a) statutory employer liability; strongly recommends obtaining a COI and verifying it through the SBWC/NCCI portal; explains audit premium exposure if subcontractor coverage cannot be evidenced; recommends Track Policy cancellation alerts and annual re-registration. This is guidance, not a statutory certificate safe harbor.",
+      "last_link_check_date": "2027-01-01",
+      "last_text_review_date": "2027-01-01",
+      "effective_date": null,
+      "pinpoint_citation": "O.C.G.A. §34-9-8(a) quotation; COI recommendation; portal verification; Track Policy",
+      "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+      "next_review_due": "2027-04-01",
+      "supersedes": null,
+      "review_events": [
+        {
+          "event_type": "LINK_CHECK",
+          "date": "2027-01-01",
+          "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+          "note": "Opened the official Georgia source URL and confirmed publisher/authority."
+        },
+        {
+          "event_type": "TEXT_REVIEW",
+          "date": "2027-01-01",
+          "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+          "note": "Read the official State Board/OCI guidance, official form or current code reproduction; recorded limitations. AI-assisted research only."
+        }
+      ]
+    },
+    {
+      "id": "GA-SBWC-PORTAL",
+      "jurisdiction": "GA",
+      "authority": "Georgia State Board of Workers' Compensation",
+      "instrument": "Online Employer's Workers' Compensation Coverage Verification",
+      "source_type": "OFFICIAL_AGENCY_GUIDANCE",
+      "url": "https://sbwc.georgia.gov/online-employers-workers-compensation-coverage-verification",
+      "supports": [
+        "GA-WC-COI-VERIFICATION-001"
+      ],
+      "review_state": "LINKED_NOT_FULL_TEXT_VALIDATED",
+      "review_interval_days": 90,
+      "notes": "Official SBWC portal page reviewed. Online search displays WC coverage information for businesses and approved self-insured/group fund entities. The page says the information is for coverage purposes only and not to file a claim; it is a secondary verification tool, not a substitute for policy/certificate review.",
+      "last_link_check_date": "2027-01-01",
+      "last_text_review_date": "2027-01-01",
+      "effective_date": null,
+      "pinpoint_citation": "Online verification system; coverage purposes only; three-employee threshold; self-insured/group fund records",
+      "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+      "next_review_due": "2027-04-01",
+      "supersedes": null,
+      "review_events": [
+        {
+          "event_type": "LINK_CHECK",
+          "date": "2027-01-01",
+          "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+          "note": "Opened the official Georgia source URL and confirmed publisher/authority."
+        },
+        {
+          "event_type": "TEXT_REVIEW",
+          "date": "2027-01-01",
+          "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+          "note": "Read the official State Board/OCI guidance, official form or current code reproduction; recorded limitations. AI-assisted research only."
+        }
+      ]
+    },
+    {
+      "id": "GA-SBWC-SELF-INSURANCE",
+      "jurisdiction": "GA",
+      "authority": "Georgia State Board of Workers' Compensation",
+      "instrument": "Licensure & Self-Insurance",
+      "source_type": "OFFICIAL_AGENCY_GUIDANCE",
+      "url": "https://sbwc.georgia.gov/divisions-offices/licensure-self-insurance",
+      "supports": [
+        "GA-WC-SELF-INSURANCE-001",
+        "GA-WC-COI-VERIFICATION-001"
+      ],
+      "review_state": "LINKED_NOT_FULL_TEXT_VALIDATED",
+      "review_interval_days": 90,
+      "notes": "Official SBWC page reviewed. SBWC regulates and licenses private employers and governmental entities that self-insure and insurance companies that write WC. Self-insurance requires Board approval and current licensure; verify the entity against the official list.",
+      "last_link_check_date": "2027-01-01",
+      "last_text_review_date": "2027-01-01",
+      "effective_date": null,
+      "pinpoint_citation": "Licensure guidelines and applications; current carrier/self-insurer/group-fund lists",
+      "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+      "next_review_due": "2027-04-01",
+      "supersedes": null,
+      "review_events": [
+        {
+          "event_type": "LINK_CHECK",
+          "date": "2027-01-01",
+          "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+          "note": "Opened the official Georgia source URL and confirmed publisher/authority."
+        },
+        {
+          "event_type": "TEXT_REVIEW",
+          "date": "2027-01-01",
+          "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+          "note": "Read the official State Board/OCI guidance, official form or current code reproduction; recorded limitations. AI-assisted research only."
+        }
+      ]
+    },
+    {
+      "id": "GA-OCGA-34-9-8-MIRROR",
+      "jurisdiction": "GA",
+      "authority": "Georgia Code 2025 (secondary reproduction)",
+      "instrument": "O.C.G.A. §34-9-8 — principal/intermediate/subcontractor liability",
+      "source_type": "SECONDARY_LEGAL_REPRODUCTION",
+      "url": "https://georgiacommons.org/state/legislative/code/34-9-8",
+      "supports": [
+        "GA-WC-STATUTORY-EMPLOYER-001"
+      ],
+      "review_state": "LINKED_NOT_FULL_TEXT_VALIDATED",
+      "review_interval_days": 90,
+      "notes": "Current 2025 Code text mirror reviewed. Subsection (a) creates statutory employer liability for employees of subcontractors engaged on subject matter of contract; (c) addresses direct claim where immediate employer is not subject because of fewer than required employees and §34-9-124 does not apply; (d) limits to injury on/about premises where principal undertook work or under its control/management. This is a secondary reproduction; obtain qualified review against official code before activating.",
+      "last_link_check_date": "2027-01-01",
+      "last_text_review_date": "2027-01-01",
+      "effective_date": null,
+      "pinpoint_citation": "§34-9-8(a)-(d)",
+      "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+      "next_review_due": "2027-04-01",
+      "supersedes": null,
+      "review_events": [
+        {
+          "event_type": "LINK_CHECK",
+          "date": "2027-01-01",
+          "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+          "note": "Opened the official Georgia source URL and confirmed publisher/authority."
+        },
+        {
+          "event_type": "TEXT_REVIEW",
+          "date": "2027-01-01",
+          "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+          "note": "Read the official State Board/OCI guidance, official form or current code reproduction; recorded limitations. AI-assisted research only."
+        }
+      ]
+    },
+    {
+      "id": "GA-OCGA-34-9-2-MIRROR",
+      "jurisdiction": "GA",
+      "authority": "Georgia Code 2025 (secondary reproduction)",
+      "instrument": "O.C.G.A. §34-9-2 — three employee threshold",
+      "source_type": "SECONDARY_LEGAL_REPRODUCTION",
+      "url": "https://georgiacommons.org/state/legislative/code/34-9-2",
+      "supports": [
+        "GA-WC-THREE-EMPLOYEE-001"
+      ],
+      "review_state": "LINKED_NOT_FULL_TEXT_VALIDATED",
+      "review_interval_days": 90,
+      "notes": "Current 2025 Code text mirror reviewed; cross-checked against official SBWC FAQ and employer guidance. Generally excludes employers regularly employing fewer than three persons in the same business within Georgia unless voluntary election or statutory exception applies.",
+      "last_link_check_date": "2027-01-01",
+      "last_text_review_date": "2027-01-01",
+      "effective_date": null,
+      "pinpoint_citation": "§34-9-2(a)",
+      "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+      "next_review_due": "2027-04-01",
+      "supersedes": null,
+      "review_events": [
+        {
+          "event_type": "LINK_CHECK",
+          "date": "2027-01-01",
+          "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+          "note": "Opened the official Georgia source URL and confirmed publisher/authority."
+        },
+        {
+          "event_type": "TEXT_REVIEW",
+          "date": "2027-01-01",
+          "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+          "note": "Read the official State Board/OCI guidance, official form or current code reproduction; recorded limitations. AI-assisted research only."
+        }
+      ]
+    },
+    {
+      "id": "GA-OCGA-34-9-2-1-MIRROR",
+      "jurisdiction": "GA",
+      "authority": "Georgia Code 2025 (secondary reproduction)",
+      "instrument": "O.C.G.A. §34-9-2.1 — officer/member election to reject coverage",
+      "source_type": "SECONDARY_LEGAL_REPRODUCTION",
+      "url": "https://law.justia.com/codes/georgia/title-34/chapter-9/article-1/section-34-9-2-1/",
+      "supports": [
+        "GA-WC-WC10-EXEMPTION-001",
+        "GA-WC-THREE-EMPLOYEE-001"
+      ],
+      "review_state": "LINKED_NOT_FULL_TEXT_VALIDATED",
+      "review_interval_days": 90,
+      "notes": "Current 2025 Code text mirror reviewed; cross-checked against official SBWC WC-10 form and FAQ. Up to five corporate officers or LLC members may file written rejection; their election does not reduce the employee count.",
+      "last_link_check_date": "2027-01-01",
+      "last_text_review_date": "2027-01-01",
+      "effective_date": null,
+      "pinpoint_citation": "§34-9-2.1(a)-(b)",
+      "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+      "next_review_due": "2027-04-01",
+      "supersedes": null,
+      "review_events": [
+        {
+          "event_type": "LINK_CHECK",
+          "date": "2027-01-01",
+          "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+          "note": "Opened the official Georgia source URL and confirmed publisher/authority."
+        },
+        {
+          "event_type": "TEXT_REVIEW",
+          "date": "2027-01-01",
+          "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+          "note": "Read the official State Board/OCI guidance, official form or current code reproduction; recorded limitations. AI-assisted research only."
+        }
+      ]
+    },
+    {
+      "id": "GA-OCGA-34-9-124-MIRROR",
+      "jurisdiction": "GA",
+      "authority": "Georgia Code 2025 (secondary reproduction)",
+      "instrument": "O.C.G.A. §34-9-124 — effect of voluntary WC policy for otherwise exempt employer/employee",
+      "source_type": "SECONDARY_LEGAL_REPRODUCTION",
+      "url": "https://georgiacommons.org/state/legislative/code/34-9-124",
+      "supports": [
+        "GA-WC-STATUTORY-EMPLOYER-001",
+        "GA-WC-THREE-EMPLOYEE-001"
+      ],
+      "review_state": "LINKED_NOT_FULL_TEXT_VALIDATED",
+      "review_interval_days": 90,
+      "notes": "Current 2025 Code text mirror reviewed and cross-checked against official SBWC Claims Adjuster Reference Manual rev. 7/2024. A WC policy issued to an employer not otherwise subject to the Act, or covering an otherwise exempt employee, is construed as an agreement to pay benefits as if covered; this is the §34-9-8(c) exception.",
+      "last_link_check_date": "2027-01-01",
+      "last_text_review_date": "2027-01-01",
+      "effective_date": null,
+      "pinpoint_citation": "§34-9-124(a)-(b)",
+      "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+      "next_review_due": "2027-04-01",
+      "supersedes": null,
+      "review_events": [
+        {
+          "event_type": "LINK_CHECK",
+          "date": "2027-01-01",
+          "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+          "note": "Opened the official Georgia source URL and confirmed publisher/authority."
+        },
+        {
+          "event_type": "TEXT_REVIEW",
+          "date": "2027-01-01",
+          "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+          "note": "Read the official State Board/OCI guidance, official form or current code reproduction; recorded limitations. AI-assisted research only."
+        }
+      ]
+    },
+    {
+      "id": "GA-SBWC-CLAIMS-MANUAL",
+      "jurisdiction": "GA",
+      "authority": "Georgia State Board of Workers' Compensation",
+      "instrument": "Claims Adjuster Reference Manual — insurer coverage responsibilities",
+      "source_type": "OFFICIAL_AGENCY_GUIDANCE",
+      "url": "https://sbwc.georgia.gov/document/publication/procedure-manual-claims-adjuster-reference-section/download",
+      "supports": [
+        "GA-WC-STATUTORY-EMPLOYER-001",
+        "GA-WC-THREE-EMPLOYEE-001"
+      ],
+      "review_state": "LINKED_NOT_FULL_TEXT_VALIDATED",
+      "review_interval_days": 90,
+      "notes": "Official SBWC manual reviewed. Quotes §34-9-124: an insurer's policy is construed as an agreement to pay compensation even where the employer or employee would otherwise be exempt. This qualifies the §34-9-8(c) route for an immediate employer below the employee threshold.",
+      "last_link_check_date": "2027-01-01",
+      "last_text_review_date": "2027-01-01",
+      "effective_date": null,
+      "pinpoint_citation": "Rev. 7/2024, Chapter 10, §34-9-124 insurer agreement",
+      "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+      "next_review_due": "2027-04-01",
+      "supersedes": null,
+      "review_events": [
+        {
+          "event_type": "LINK_CHECK",
+          "date": "2027-01-01",
+          "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+          "note": "Opened the official Georgia source URL and confirmed publisher/authority."
+        },
+        {
+          "event_type": "TEXT_REVIEW",
+          "date": "2027-01-01",
+          "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+          "note": "Read the official State Board/OCI guidance, official form or current code reproduction; recorded limitations. AI-assisted research only."
+        }
+      ]
+    },
+    {
+      "id": "GA-LEGISLATURE-2025-SUPP",
+      "jurisdiction": "GA",
+      "authority": "Georgia General Assembly / Code Revision Commission",
+      "instrument": "Official Code of Georgia Annotated, Title 34, 2025 Supplement",
+      "source_type": "OFFICIAL_AGENCY_GUIDANCE",
+      "url": "https://www.legis.ga.gov/api/document/docs/default-source/joint-features-document-library/t34-%28v26%29-pdf.pdf",
+      "supports": [
+        "GA-WC-STATUTORY-EMPLOYER-001"
+      ],
+      "review_state": "LINKED_NOT_FULL_TEXT_VALIDATED",
+      "review_interval_days": 90,
+      "notes": "Official Georgia 2025 Code supplement published under authority of the State; includes code and annotations through 2025. The supplement's §34-9-8 pages reproduce judicial annotations rather than the full operative subsection text; used to verify current annotation references, not as the sole source for the statute's operative wording.",
+      "last_link_check_date": "2027-01-01",
+      "last_text_review_date": "2027-01-01",
+      "effective_date": null,
+      "pinpoint_citation": "2025 Supplement, Title 34, §34-9-8 annotations, pp. 94-95",
+      "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+      "next_review_due": "2027-04-01",
+      "supersedes": null,
+      "review_events": [
+        {
+          "event_type": "LINK_CHECK",
+          "date": "2027-01-01",
+          "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+          "note": "Opened the official Georgia source URL and confirmed publisher/authority."
+        },
+        {
+          "event_type": "TEXT_REVIEW",
+          "date": "2027-01-01",
+          "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+          "note": "Read the official State Board/OCI guidance, official form or current code reproduction; recorded limitations. AI-assisted research only."
+        }
+      ]
     }
   ],
   "excluded_sources": [
@@ -2016,5 +2480,5 @@
     }
   ],
   "last_registry_updated": "2027-01-01",
-  "registry_note": "Registry maintenance date only; not a legal review date. North Carolina review clarifies §97-19 certificate issuer/content/term/deadline, the separate three-employee coverage threshold, 24-hour subcontractor notice, contract-specific certificates and the NCIC database disclaimer. The March 1, 2027 rule readoption is still proposed as of 2027-01-01."
+  "registry_note": "Registry maintenance date only; not a legal review date. Georgia review distinguishes the statutory-employer liability under O.C.G.A. §34-9-8 from the non-statutory COI recommendation; WC-10 is not a waiver; officers/members count toward the three-person threshold even when exempted. Full official operative text for §34-9-8(c)-(d) was not independently retrieved, so the statutory-employer rule remains INCOMPLETE."
 }
