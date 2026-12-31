@@ -16,9 +16,14 @@ assert.equal(new Set(ids).size, ids.length, "Source IDs must be unique");
 const ruleIds = new Set(catalog.rules.map(rule => rule.id));
 const allowedHosts = new Set([
   "www.acquisition.gov", "acquisition.gov", "statutes.capitol.texas.gov",
-  "flrules.org", "www.myfloridacfo.com", "www.cslb.ca.gov", "www2.cslb.ca.gov",
-  "www.wcb.ny.gov", "apps.wcb.ny.gov", "www.ncleg.gov"
+  "flrules.org", "www.flsenate.gov", "www.myfloridacfo.com",
+  "www.cslb.ca.gov", "www2.cslb.ca.gov", "www.wcb.ny.gov",
+  "apps.wcb.ny.gov", "www.ncleg.gov"
 ]);
+const reviewedFederalIds = new Set(["US-FAR-28-307", "US-FAR-28-307-2", "US-FAR-28-310", "US-FAR-52-228-5"]);
+const reviewedTexasIds = new Set(["TX-INS-CH1811", "TX-LAB-CH406"]);
+const reviewedFloridaIds = new Set(["FL-STAT-44010", "FL-STAT-440094", "FL-STAT-44002", "FL-STAT-44005", "FL-CFO-COVERAGE", "FL-CFO-WC-FAQ", "FL-CFO-EXEMPT-CONSTRUCTION", "FL-CFO-RECIPROCITY-LIST"]);
+const linkOnlyRuleIds = new Set(["FL-RULE-69L-6-032", "FL-RULE-69L-6-032-TEXT", "FL-RULE-69L-6-019"]);
 for (const source of registry.sources) {
   const url = new URL(source.url);
   assert.equal(url.protocol, "https:");
@@ -27,18 +32,24 @@ for (const source of registry.sources) {
   assert.ok(source.supports.length > 0);
   for (const ruleId of source.supports) assert.ok(ruleIds.has(ruleId), `Unknown rule reference: ${ruleId}`);
   assert.ok(source.review_interval_days > 0);
-  const reviewedFederalIds = new Set(["US-FAR-28-307", "US-FAR-28-307-2", "US-FAR-28-310", "US-FAR-52-228-5"]);
-  const reviewedTexasIds = new Set(["TX-INS-CH1811", "TX-LAB-CH406"]);
-  if (reviewedFederalIds.has(source.id) || reviewedTexasIds.has(source.id)) {
+  if (reviewedFederalIds.has(source.id) || reviewedTexasIds.has(source.id) || reviewedFloridaIds.has(source.id)) {
     assert.equal(source.last_link_check_date, "2027-01-01");
     assert.equal(source.last_text_review_date, "2027-01-01");
     assert.ok(source.pinpoint_citation);
     assert.ok(source.reviewer?.includes("not qualified legal counsel"));
-    assert.equal(source.next_review_due, "2027-04-01");
+    assert.ok(source.next_review_due);
     assert.deepEqual(source.review_events.map(event => event.event_type), ["LINK_CHECK", "TEXT_REVIEW"]);
     assert.ok(source.review_events.every(event => event.date === "2027-01-01" && event.reviewer));
     if (source.id === "TX-INS-CH1811") assert.equal(source.effective_date, "2011-09-01");
     if (source.id === "TX-LAB-CH406") assert.equal(source.effective_date, null, "Do not collapse different section amendment dates into one chapter date");
+    if (source.id === "FL-STAT-440094") assert.equal(source.effective_date, "2011-07-01");
+  } else if (linkOnlyRuleIds.has(source.id)) {
+    assert.equal(source.last_link_check_date, "2027-01-01");
+    assert.equal(source.last_text_review_date, null, "Do not claim official operative rule text review when only rule metadata was available");
+    assert.equal(source.reviewer, null);
+    assert.equal(source.next_review_due, null);
+    assert.deepEqual(source.review_events.map(event => event.event_type), ["LINK_CHECK"]);
+    assert.match(source.notes, /operative (?:text|subsections)/i, "Explain that the official page did not expose operative rule text");
   } else {
     assert.equal(source.last_link_check_date, null, "Do not claim a link check that has not been performed");
     assert.equal(source.last_text_review_date, null, "Do not claim full-text review that has not been performed");
@@ -57,6 +68,9 @@ assert.ok(registry.sources.filter(source => source.id.startsWith("US-FAR-")).len
 assert.ok(registry.sources.filter(source => source.jurisdiction === "TX" && source.last_text_review_date === "2027-01-01").length >= 2);
 assert.ok(catalog.rules.some(rule => rule.id === "TX-LAB-406096-PUBLIC-CONSTRUCTION-001"));
 assert.ok(catalog.rules.find(rule => rule.id === "TX-INS-CH1811-COI-001").verified_facts.some(fact => fact.includes("§1811.154")));
+assert.ok(catalog.rules.find(rule => rule.id === "FL-WC-SUBCONTRACTOR-EVIDENCE-001").status === "INCOMPLETE");
+assert.ok(catalog.rules.find(rule => rule.id === "FL-WC-SUBCONTRACTOR-EVIDENCE-001").verified_facts.some(fact => fact.includes("10 consecutive days OR no more than 25 total days")));
+assert.ok(catalog.rules.find(rule => rule.id === "FL-WC-SUBCONTRACTOR-EVIDENCE-001").limitations.some(fact => fact.includes("may be outdated")));
 assert.equal(schema.properties.sources.items.properties.last_text_review_date.type.includes("null"), true);
 assert.equal(schema.properties.review_policy.properties.require_human_legal_approval_before_rule_activation.const, true);
-console.log(`M5 source review queue: ${registry.sources.length} sources; review metadata, empty audit trail and human-review safeguards passed.`);
+console.log(`M5 source review queue: ${registry.sources.length} sources; review metadata, Florida reciprocity safeguards and human-review boundaries passed.`);

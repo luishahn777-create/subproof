@@ -1,6 +1,6 @@
 {
   "title": "SubProof official legal source registry",
-  "version": "1.1.0-research",
+  "version": "1.2.1-research",
   "registry_status": "RESEARCH_ONLY_NOT_ENABLED",
   "review_policy": {
     "default_review_interval_days": 90,
@@ -232,43 +232,57 @@
       ],
       "review_state": "LINKED_NOT_FULL_TEXT_VALIDATED",
       "review_interval_days": 90,
-      "notes": "Confirm current adopted rule text and effective date.",
-      "last_link_check_date": null,
+      "notes": "Official Florida Administrative Register page identifies the latest final-adopted Rule 69L-6.032 version and effective date 2023-07-18. The page view exposes metadata, not operative text; do not treat this record alone as full-text validation.",
+      "last_link_check_date": "2027-01-01",
       "last_text_review_date": null,
-      "effective_date": null,
-      "pinpoint_citation": null,
+      "effective_date": "2023-07-18",
+      "pinpoint_citation": "Official rule record metadata only; operative text not accessible in the official page rendering.",
       "reviewer": null,
       "next_review_due": null,
       "supersedes": null,
-      "review_events": []
+      "review_events": [
+        {
+          "event_type": "LINK_CHECK",
+          "date": "2027-01-01",
+          "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+          "note": "Opened official Florida Administrative Register final-adopted rule record; confirmed authority and effective-date metadata. The page did not expose operative rule text."
+        }
+      ]
     },
     {
       "id": "FL-RULE-69L-6-032-TEXT",
       "jurisdiction": "FL",
       "authority": "Florida Department of State / Florida Administrative Code",
-      "instrument": "Rule 69L-6.032 full text",
+      "instrument": "2023 final-adopted notice for Florida Administrative Code Rule 69L-6.032",
       "source_type": "STATE_REGULATION",
-      "url": "https://flrules.org/gateway/readFile.asp?file=69L-6.032.htm&sid=1&tid=3089855&type=1",
+      "url": "https://flrules.org/Gateway/View_notice.asp?id=27291161",
       "supports": [
         "FL-WC-SUBCONTRACTOR-EVIDENCE-001"
       ],
       "review_state": "LINKED_NOT_FULL_TEXT_VALIDATED",
       "review_interval_days": 90,
-      "notes": "Compare against current codified rule before approval.",
-      "last_link_check_date": null,
+      "notes": "This is the official final-adopted notice record (Notice 27291161), not a direct rule-text endpoint. It confirms the adopted version/effective date but does not expose the operative subsections in this page rendering.",
+      "last_link_check_date": "2027-01-01",
       "last_text_review_date": null,
-      "effective_date": null,
-      "pinpoint_citation": null,
+      "effective_date": "2023-07-18",
+      "pinpoint_citation": "Official rule record metadata only; operative text not accessible in the official page rendering.",
       "reviewer": null,
       "next_review_due": null,
       "supersedes": null,
-      "review_events": []
+      "review_events": [
+        {
+          "event_type": "LINK_CHECK",
+          "date": "2027-01-01",
+          "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+          "note": "Opened official Florida Administrative Register final-adopted rule record; confirmed authority and effective-date metadata. The page did not expose operative rule text."
+        }
+      ]
     },
     {
       "id": "FL-CFO-WC-FAQ",
       "jurisdiction": "FL",
       "authority": "Florida Department of Financial Services, Division of Workers' Compensation",
-      "instrument": "Workers' compensation employer FAQ",
+      "instrument": "Employer FAQ: Insurance Coverage",
       "source_type": "OFFICIAL_AGENCY_GUIDANCE",
       "url": "https://www.myfloridacfo.com/division/wc/employer/education-and-resources/frequently-asked-questions",
       "supports": [
@@ -276,15 +290,28 @@
       ],
       "review_state": "LINKED_NOT_FULL_TEXT_VALIDATED",
       "review_interval_days": 90,
-      "notes": "Agency guidance supports evidence methods; statute/rule controls if conflict.",
-      "last_link_check_date": null,
-      "last_text_review_date": null,
+      "notes": "Official Florida DFS FAQ reviewed. It confirms the three evidence paths for insured subcontractors, PEO employee list as of project commencement, exemption copy or DWC search print, and cross-refers to Rule 69L-6.032. It also links a reciprocity PDF that expressly warns it may be outdated.",
+      "last_link_check_date": "2027-01-01",
+      "last_text_review_date": "2027-01-01",
       "effective_date": null,
-      "pinpoint_citation": null,
-      "reviewer": null,
-      "next_review_due": null,
+      "pinpoint_citation": "Employer FAQ: Insurance Coverage; subcontractor evidence; out-of-state reciprocity",
+      "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+      "next_review_due": "2027-04-01",
       "supersedes": null,
-      "review_events": []
+      "review_events": [
+        {
+          "event_type": "LINK_CHECK",
+          "date": "2027-01-01",
+          "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+          "note": "Opened the exact official source URL and confirmed publisher/issuing authority."
+        },
+        {
+          "event_type": "TEXT_REVIEW",
+          "date": "2027-01-01",
+          "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+          "note": "Read the operative official text; recorded the cited provisions. AI-assisted research only; qualified human legal review remains required."
+        }
+      ]
     },
     {
       "id": "CA-CSLB-WC",
@@ -417,6 +444,280 @@
       "next_review_due": null,
       "supersedes": null,
       "review_events": []
+    },
+    {
+      "id": "FL-STAT-44010",
+      "jurisdiction": "FL",
+      "authority": "Florida Legislature / Florida Senate",
+      "instrument": "Florida Statutes §440.10 (2026)",
+      "source_type": "STATE_STATUTE",
+      "url": "https://www.flsenate.gov/Laws/Statutes/2026/440.10",
+      "supports": [
+        "FL-WC-SUBCONTRACTOR-EVIDENCE-001"
+      ],
+      "review_state": "LINKED_NOT_FULL_TEXT_VALIDATED",
+      "review_interval_days": 90,
+      "notes": "Official 2026 Florida Senate statutory text reviewed. Construction obligations apply to public and private construction; paragraph (b) preserves contractor liability for subcontractor employees unless subcontractor has secured compensation; paragraph (c) requires evidence; paragraph (g) requires Florida policy/endorsement and Florida class codes for employees engaged in Florida work.",
+      "last_link_check_date": "2027-01-01",
+      "last_text_review_date": "2027-01-01",
+      "effective_date": null,
+      "pinpoint_citation": "Fla. Stat. §440.10(1)(a)-(g)",
+      "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+      "next_review_due": "2027-04-01",
+      "supersedes": null,
+      "review_events": [
+        {
+          "event_type": "LINK_CHECK",
+          "date": "2027-01-01",
+          "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+          "note": "Opened the exact official source URL and confirmed publisher/issuing authority."
+        },
+        {
+          "event_type": "TEXT_REVIEW",
+          "date": "2027-01-01",
+          "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+          "note": "Read the operative official text; recorded the cited provisions. AI-assisted research only; qualified human legal review remains required."
+        }
+      ]
+    },
+    {
+      "id": "FL-STAT-440094",
+      "jurisdiction": "FL",
+      "authority": "Florida Legislature / Florida Senate",
+      "instrument": "Florida Statutes §440.094 (2026)",
+      "source_type": "STATE_STATUTE",
+      "url": "https://www.flsenate.gov/Laws/Statutes/2026/440.094",
+      "supports": [
+        "FL-WC-SUBCONTRACTOR-EVIDENCE-001"
+      ],
+      "review_state": "LINKED_NOT_FULL_TEXT_VALIDATED",
+      "review_interval_days": 90,
+      "notes": "Official 2026 Florida Senate statutory text reviewed. Subsection (2) requires home-state coverage for Florida work, recognition of Florida extraterritorial provisions by the other state, and reciprocal exemption of Florida-covered employers/employees. Subsection (4) makes an authorized out-of-state agency certificate prima facie evidence. Subsection (7) sets the 10-consecutive/25-total-day definition; subsection (8) applies to claims on/after 2011-07-01.",
+      "last_link_check_date": "2027-01-01",
+      "last_text_review_date": "2027-01-01",
+      "effective_date": "2011-07-01",
+      "pinpoint_citation": "Fla. Stat. §440.094(2)(a)-(c), (4), (7)-(8)",
+      "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+      "next_review_due": "2027-04-01",
+      "supersedes": null,
+      "review_events": [
+        {
+          "event_type": "LINK_CHECK",
+          "date": "2027-01-01",
+          "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+          "note": "Opened the exact official source URL and confirmed publisher/issuing authority."
+        },
+        {
+          "event_type": "TEXT_REVIEW",
+          "date": "2027-01-01",
+          "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+          "note": "Read the operative official text; recorded the cited provisions. AI-assisted research only; qualified human legal review remains required."
+        }
+      ]
+    },
+    {
+      "id": "FL-CFO-COVERAGE",
+      "jurisdiction": "FL",
+      "authority": "Florida Department of Financial Services, Division of Workers' Compensation",
+      "instrument": "Coverage Requirements guidance",
+      "source_type": "OFFICIAL_AGENCY_GUIDANCE",
+      "url": "https://www.myfloridacfo.com/division/wc/employer/coverage-requirements",
+      "supports": [
+        "FL-WC-SUBCONTRACTOR-EVIDENCE-001"
+      ],
+      "review_state": "LINKED_NOT_FULL_TEXT_VALIDATED",
+      "review_interval_days": 90,
+      "notes": "Official Florida DFS guidance reviewed. It states construction threshold of one or more employees including non-exempt corporate officers/LLC members; contractor pre-work evidence duty; and out-of-state Florida Item 3A requirement subject to reciprocity.",
+      "last_link_check_date": "2027-01-01",
+      "last_text_review_date": "2027-01-01",
+      "effective_date": null,
+      "pinpoint_citation": "Coverage Requirements: Construction Industry; Out-of-State Employers; Contractors",
+      "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+      "next_review_due": "2027-04-01",
+      "supersedes": null,
+      "review_events": [
+        {
+          "event_type": "LINK_CHECK",
+          "date": "2027-01-01",
+          "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+          "note": "Opened the exact official source URL and confirmed publisher/issuing authority."
+        },
+        {
+          "event_type": "TEXT_REVIEW",
+          "date": "2027-01-01",
+          "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+          "note": "Read the operative official text; recorded the cited provisions. AI-assisted research only; qualified human legal review remains required."
+        }
+      ]
+    },
+    {
+      "id": "FL-CFO-EXEMPT-CONSTRUCTION",
+      "jurisdiction": "FL",
+      "authority": "Florida Department of Financial Services, Division of Workers' Compensation",
+      "instrument": "Construction Industry exemption eligibility guidance",
+      "source_type": "OFFICIAL_AGENCY_GUIDANCE",
+      "url": "https://www.myfloridacfo.com/division/wc/employer/exemptions/construction",
+      "supports": [
+        "FL-WC-SUBCONTRACTOR-EVIDENCE-001"
+      ],
+      "review_state": "LINKED_NOT_FULL_TEXT_VALIDATED",
+      "review_interval_days": 90,
+      "notes": "Official Florida DFS construction exemption guidance reviewed. It describes officer/member eligibility, 10% ownership, maximum three exemptions per affiliated group, active entity and disqualification conditions. Separate agency exemptions page states exemptions apply to individuals, not the business, and must be applied for or renewed.",
+      "last_link_check_date": "2027-01-01",
+      "last_text_review_date": "2027-01-01",
+      "effective_date": null,
+      "pinpoint_citation": "Construction Industry: Corporation and Limited Liability Company eligibility",
+      "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+      "next_review_due": "2027-04-01",
+      "supersedes": null,
+      "review_events": [
+        {
+          "event_type": "LINK_CHECK",
+          "date": "2027-01-01",
+          "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+          "note": "Opened the exact official source URL and confirmed publisher/issuing authority."
+        },
+        {
+          "event_type": "TEXT_REVIEW",
+          "date": "2027-01-01",
+          "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+          "note": "Read the operative official text; recorded the cited provisions. AI-assisted research only; qualified human legal review remains required."
+        }
+      ]
+    },
+    {
+      "id": "FL-RULE-69L-6-019",
+      "jurisdiction": "FL",
+      "authority": "Florida Department of State / Florida Administrative Register",
+      "instrument": "Florida Administrative Code Rule 69L-6.019",
+      "source_type": "STATE_REGULATION",
+      "url": "https://flrules.org/gateway/ruleno.asp?Section=0&id=69L-6.019",
+      "supports": [
+        "FL-WC-SUBCONTRACTOR-EVIDENCE-001"
+      ],
+      "review_state": "LINKED_NOT_FULL_TEXT_VALIDATED",
+      "review_interval_days": 90,
+      "notes": "Official Florida Administrative Register page confirms latest final-adopted Rule 69L-6.019 and effective date 2012-10-10. Operative text was not exposed in the official page rendering; Item 3A/class-code wording is independently corroborated by official DFS guidance but remains pending official full-text retrieval.",
+      "last_link_check_date": "2027-01-01",
+      "last_text_review_date": null,
+      "effective_date": "2012-10-10",
+      "pinpoint_citation": "Official rule record metadata only; operative text not accessible in the official page rendering.",
+      "reviewer": null,
+      "next_review_due": null,
+      "supersedes": null,
+      "review_events": [
+        {
+          "event_type": "LINK_CHECK",
+          "date": "2027-01-01",
+          "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+          "note": "Opened official Florida Administrative Register final-adopted rule record; confirmed authority and effective-date metadata. The page did not expose operative rule text."
+        }
+      ]
+    },
+    {
+      "id": "FL-CFO-RECIPROCITY-LIST",
+      "jurisdiction": "FL",
+      "authority": "Florida Department of Financial Services, Division of Workers' Compensation",
+      "instrument": "Extraterritorial Reciprocity List (PDF; filename dated 2023-08)",
+      "source_type": "OFFICIAL_AGENCY_GUIDANCE",
+      "url": "https://www.myfloridacfo.com/docs-sf/workers-compensation-libraries/workers-comp-documents/brochures-and-guides/reciprocity-list-082023.pdf",
+      "supports": [
+        "FL-WC-SUBCONTRACTOR-EVIDENCE-001"
+      ],
+      "review_state": "LINKED_NOT_FULL_TEXT_VALIDATED",
+      "review_interval_days": 90,
+      "notes": "Official Florida DFS reciprocity PDF reviewed. It explicitly states the information is reference-only, may not be up to date, and must not be relied on alone. The PDF is dated by filename 08/2023; do not treat its state list as current legal proof.",
+      "last_link_check_date": "2027-01-01",
+      "last_text_review_date": "2027-01-01",
+      "effective_date": null,
+      "pinpoint_citation": "PDF pp. 1-4, introductory disclaimer and 'Reciprocates'/'Does Not Reciprocate' lists",
+      "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+      "next_review_due": "2027-02-01",
+      "supersedes": null,
+      "review_events": [
+        {
+          "event_type": "LINK_CHECK",
+          "date": "2027-01-01",
+          "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+          "note": "Opened the exact official source URL and confirmed publisher/issuing authority."
+        },
+        {
+          "event_type": "TEXT_REVIEW",
+          "date": "2027-01-01",
+          "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+          "note": "Read the operative official text; recorded the cited provisions. AI-assisted research only; qualified human legal review remains required."
+        }
+      ]
+    },
+    {
+      "id": "FL-STAT-44002",
+      "jurisdiction": "FL",
+      "authority": "Florida Legislature / Florida Senate",
+      "instrument": "Florida Statutes §440.02 (2026)",
+      "source_type": "STATE_STATUTE",
+      "url": "https://www.flsenate.gov/Laws/Statutes/2026/440.02",
+      "supports": [
+        "FL-WC-SUBCONTRACTOR-EVIDENCE-001"
+      ],
+      "review_state": "LINKED_NOT_FULL_TEXT_VALIDATED",
+      "review_interval_days": 90,
+      "notes": "Official 2026 statutory text read. Defines construction industry; includes a member owning at least 10% of an LLC within 'corporate officer'; treats construction subcontractors, construction independent contractors, sole proprietors and partners as employees for WC purposes, subject to valid exemption or secured coverage; construction private employment threshold is one or more employees.",
+      "last_link_check_date": "2027-01-01",
+      "last_text_review_date": "2027-01-01",
+      "effective_date": null,
+      "pinpoint_citation": "Fla. Stat. §440.02(10)-(11), (18)(b)-(c), (20)(b)(2)",
+      "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+      "next_review_due": "2027-04-01",
+      "supersedes": null,
+      "review_events": [
+        {
+          "event_type": "LINK_CHECK",
+          "date": "2027-01-01",
+          "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+          "note": "Opened the exact official Florida Senate statutory URL and confirmed publisher."
+        },
+        {
+          "event_type": "TEXT_REVIEW",
+          "date": "2027-01-01",
+          "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+          "note": "Read the operative 2026 Florida Statutes text and recorded pinpoint sections; AI-assisted research only."
+        }
+      ]
+    },
+    {
+      "id": "FL-STAT-44005",
+      "jurisdiction": "FL",
+      "authority": "Florida Legislature / Florida Senate",
+      "instrument": "Florida Statutes §440.05 (2026)",
+      "source_type": "STATE_STATUTE",
+      "url": "https://www.flsenate.gov/Laws/Statutes/2026/440.05",
+      "supports": [
+        "FL-WC-SUBCONTRACTOR-EVIDENCE-001"
+      ],
+      "review_state": "LINKED_NOT_FULL_TEXT_VALIDATED",
+      "review_interval_days": 90,
+      "notes": "Official 2026 statutory text read. Requires individual exemption filing and certification; certificate identifies the corporation, applies only to the named officer, is valid for two years after its effective date, and a new certificate is required for a new/different corporation not listed. Construction exemption renewal fee is $50.",
+      "last_link_check_date": "2027-01-01",
+      "last_text_review_date": "2027-01-01",
+      "effective_date": null,
+      "pinpoint_citation": "Fla. Stat. §440.05(3)-(6), (8), (10)-(13)",
+      "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+      "next_review_due": "2027-04-01",
+      "supersedes": null,
+      "review_events": [
+        {
+          "event_type": "LINK_CHECK",
+          "date": "2027-01-01",
+          "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+          "note": "Opened the exact official Florida Senate statutory URL and confirmed publisher."
+        },
+        {
+          "event_type": "TEXT_REVIEW",
+          "date": "2027-01-01",
+          "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+          "note": "Read the operative 2026 Florida Statutes text and recorded pinpoint sections; AI-assisted research only."
+        }
+      ]
     }
   ],
   "excluded_sources": [
@@ -432,5 +733,5 @@
     }
   ],
   "last_registry_updated": "2027-01-01",
-  "registry_note": "Registry maintenance date only; it is not a legal review date. Individual source review dates are recorded per source and remain null until actually performed."
+  "registry_note": "Registry maintenance date only; not a legal review date. Florida Rule 69L-6.032 and 69L-6.019 official records were link-checked for adoption metadata, but the official page rendering did not expose operative rule text. The Florida rule entry remains incomplete; a non-official transcription and official agency guidance were used only as cross-checks. No legal rule is enabled."
 }
