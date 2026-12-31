@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "SubProof U.S. Construction Insurance Rule Research Catalog",
-  "version": "1.0.0-research",
+  "version": "1.0.1-research",
   "catalog_status": "RESEARCH_ONLY_NOT_ENABLED",
   "last_reviewed": "2027-01-01",
   "safety_policy": {
@@ -26,7 +26,11 @@
         "FAR 52.228-5(c) requires the substance of the clause to be inserted in subcontracts requiring work on a Government installation."
       ],
       "validation": "Read the actual prime contract, schedule, FAR clauses, subcontract scope and insurance wording. Do not auto-accept a $500,000 CSL as satisfying split limits.",
-      "required_evidence": ["Prime contract and applicable clauses", "Subcontract and flow-down wording", "Policy declarations and applicable endorsements"],
+      "required_evidence": [
+        "Prime contract and applicable clauses",
+        "Subcontract and flow-down wording",
+        "Policy declarations and applicable endorsements"
+      ],
       "human_review_required": true,
       "official_sources": [
         "https://www.acquisition.gov/far/28.307",
@@ -34,7 +38,10 @@
         "https://www.acquisition.gov/far/28.310",
         "https://www.acquisition.gov/far/52.228-5"
       ],
-      "limitations": ["The FAR provisions have different scopes; no universal federal construction rule is inferred.", "CSL equivalency is not established by the cited FAR text."]
+      "limitations": [
+        "The FAR provisions have different scopes; no universal federal construction rule is inferred.",
+        "CSL equivalency is not established by the cited FAR text."
+      ]
     },
     {
       "id": "TX-INS-CH1811-COI-001",
@@ -49,10 +56,18 @@
         "A certificate cannot alter notice terms required by the policy or Texas law."
       ],
       "validation": "Treat COI content as reported information only. Verify additional-insured and waiver status from the actual executed policy endorsement and its wording.",
-      "required_evidence": ["Certificate", "Policy declarations", "Executed endorsement applicable to the named entity and operations"],
+      "required_evidence": [
+        "Certificate",
+        "Policy declarations",
+        "Executed endorsement applicable to the named entity and operations"
+      ],
       "human_review_required": true,
-      "official_sources": ["https://statutes.capitol.texas.gov/Docs/IN/htm/IN.1811.htm"],
-      "limitations": ["Do not impose a universal 30-day/10-day cancellation rule from §1811.155; it does not itself create such a blanket notice period."]
+      "official_sources": [
+        "https://statutes.capitol.texas.gov/Docs/IN/htm/IN.1811.htm"
+      ],
+      "limitations": [
+        "Do not impose a universal 30-day/10-day cancellation rule from §1811.155; it does not itself create such a blanket notice period."
+      ]
     },
     {
       "id": "TX-LAB-406123-FILING-001",
@@ -63,13 +78,21 @@
       "verified_facts": [
         "The general contractor must file a copy of the agreement with its workers' compensation carrier no later than the 10th day after contract execution.",
         "If the general contractor is a certified self-insurer, the copy must be filed with the Division.",
-        "Failure to file as required is an administrative violation."
+        "Failure to file as required is an administrative violation.",
+        "Subsection (h) provides a narrow oil-and-gas rule: an employee-free independent contractor performing work or services for an oil or gas well operator is treated like an independent contractor with employees and is not entitled to coverage under the general contractor's workers' compensation policy unless the parties enter an agreement under §406.123."
       ],
       "validation": "Check agreement execution date, filing recipient and evidence of timely filing. Do not treat a generic DWC form or an unstamped copy as proof of filing.",
-      "required_evidence": ["Executed written agreement", "Carrier filing acknowledgement or Division filing acknowledgement, as applicable"],
+      "required_evidence": [
+        "Executed written agreement",
+        "Carrier filing acknowledgement or Division filing acknowledgement, as applicable"
+      ],
       "human_review_required": true,
-      "official_sources": ["https://statutes.capitol.texas.gov/Docs/LA/htm/LA.406.htm"],
-      "limitations": ["Do not generalize subsection (h) beyond its exact statutory wording and scope; specific exception application requires review."]
+      "official_sources": [
+        "https://statutes.capitol.texas.gov/Docs/LA/htm/LA.406.htm"
+      ],
+      "limitations": [
+        "Subsection (h) is specific to an employee-free independent contractor performing work or services for an oil or gas well operator; do not extend it to all Texas construction subcontractors."
+      ]
     },
     {
       "id": "FL-WC-SUBCONTRACTOR-EVIDENCE-001",
@@ -82,17 +105,26 @@
         "The contractor must verify evidence before the subcontractor commences work.",
         "Official Florida guidance lists policy Information Page, a Division Proof of Coverage database screen print, or a COI together with written producer/carrier confirmation as evidence for an insured subcontractor.",
         "For employee-leasing arrangements, official guidance requires a COI and a list of employees leased to the subcontractor as of the date work commences on each project.",
-        "For an owner exemption, official guidance permits a copy of the exemption or a screen print from the Division exemption search."
+        "For an owner exemption, official guidance permits a copy of the exemption or a screen print from the Division exemption search.",
+        "Florida Statutes §440.094(2) requires all three reciprocity conditions: home-state workers' compensation coverage that covers the Florida employment; recognition of Florida extraterritorial provisions by the other state; and reciprocal exemption of Florida-covered employers/employees under the other state's law.",
+        "Section 440.094(7) defines temporary work as no more than 10 consecutive days or no more than 25 total days during a calendar year; this definition does not remove the three reciprocity conditions in subsection (2)."
       ],
       "validation": "Use the specific evidence path applicable to the subcontractor's insurance, leasing or exemption status. Independently verify the evidence before work starts.",
-      "required_evidence": ["Applicable policy Information Page or DWC proof-of-coverage result or COI plus written producer/carrier confirmation", "PEO leased-employee list when applicable", "DWC exemption evidence when applicable"],
+      "required_evidence": [
+        "Applicable policy Information Page or DWC proof-of-coverage result or COI plus written producer/carrier confirmation",
+        "PEO leased-employee list when applicable",
+        "DWC exemption evidence when applicable"
+      ],
       "human_review_required": true,
       "official_sources": [
         "https://flrules.org/gateway/ruleno.asp?Section=0&id=69L-6.032",
         "https://flrules.org/gateway/readFile.asp?file=69L-6.032.htm&sid=1&tid=3089855&type=1",
         "https://www.myfloridacfo.com/division/wc/employer/education-and-resources/frequently-asked-questions"
       ],
-      "limitations": ["This rule does not establish the separate extraterritorial reciprocity test under §440.094.", "Do not implement the 29-state or 10/25-day reciprocity formula until each element is verified from current official law."]
+      "limitations": [
+        "This rule does not establish the separate extraterritorial reciprocity test under §440.094.",
+        "Do not encode a blanket '29 states' shortcut. Confirm reciprocity for the particular home state and all statutory conditions; the day-count definition alone does not establish eligibility."
+      ]
     },
     {
       "id": "CA-CSLB-WC-CLASS-001",
@@ -106,13 +138,20 @@
         "CSLB states workers' compensation coverage must be continuous and a lapse results in license suspension."
       ],
       "validation": "Check current CSLB license status and the exact exemption/insurance record. Route Form 13L-50 cases to human review. Do not infer payroll classification from CSLB-reported classification codes.",
-      "required_evidence": ["CSLB license and current workers' compensation status", "Certificate of workers' compensation or self-insurance", "For potentially eligible out-of-state cases: Form 13L-50 and home-state certificate"],
+      "required_evidence": [
+        "CSLB license and current workers' compensation status",
+        "Certificate of workers' compensation or self-insurance",
+        "For potentially eligible out-of-state cases: Form 13L-50 and home-state certificate"
+      ],
       "human_review_required": true,
       "official_sources": [
         "https://www.cslb.ca.gov/Contractors/Maintain_License/Workers_Compensation.aspx",
         "https://www2.cslb.ca.gov/Resources/FormsAndApplications/ExemptionfromWorkersCompensationInsurance%2013L-50.pdf"
       ],
-      "limitations": ["The 13L-50 route is not a blanket exemption for all out-of-state contractors.", "License classification codes do not prove actual payroll allocation."]
+      "limitations": [
+        "The 13L-50 route is not a blanket exemption for all out-of-state contractors.",
+        "License classification codes do not prove actual payroll allocation."
+      ]
     },
     {
       "id": "NY-PUBLIC-AGENCY-PROOF-001",
@@ -127,14 +166,21 @@
         "CE-200 certificates are specific to the government license, permit or contract; building permits are job-specific."
       ],
       "validation": "Identify the government entity and the exact permit, license or contract applicant. Keep WC forms separate from DB/PFL forms. Do not apply this public-agency proof rule automatically to every private subcontract.",
-      "required_evidence": ["Applicable WCB WC form or self-insurance form", "Applicable DB/PFL form or self-insurance evidence", "CE-200 only where eligible and for the specific government process"],
+      "required_evidence": [
+        "Applicable WCB WC form or self-insurance form",
+        "Applicable DB/PFL form or self-insurance evidence",
+        "CE-200 only where eligible and for the specific government process"
+      ],
       "human_review_required": true,
       "official_sources": [
         "https://www.wcb.ny.gov/content/main/coverage-requirements-db/permits-licenses-contracts.jsp",
         "https://apps.wcb.ny.gov/content/main/coverage-requirements-wc/permits-licenses-contracts.jsp",
         "https://www.wcb.ny.gov/content/ebiz/wc_db_exemptions/exemption-certificates.jsp"
       ],
-      "limitations": ["The CE-200 eligibility test must be taken from the current WCB instructions for the specific coverage and applicant; do not encode a generic '<30 days' shortcut.", "A municipal permit held by a GC does not automatically establish the statutory proof obligation for every private downstream subcontractor."]
+      "limitations": [
+        "The CE-200 eligibility test must be taken from the current WCB instructions for the specific coverage and applicant; do not encode a generic '<30 days' shortcut.",
+        "A municipal permit held by a GC does not automatically establish the statutory proof obligation for every private downstream subcontractor."
+      ]
     },
     {
       "id": "NC-WC-9719-CERTIFICATE-001",
@@ -148,10 +194,19 @@
         "Obtaining the certificate before subletting protects the upstream contractor from the statutory liability described in §97-19 within the term specified by the certificate."
       ],
       "validation": "Verify statutory issuer, compliance statement, specified term and that the certificate was obtained before subletting. An ordinary ACORD 25 is not presumed to satisfy §97-19.",
-      "required_evidence": ["Carrier-issued §97-19 certificate, or DOI certificate of compliance for a self-insured subcontractor", "Subcontract award/execution date", "Specified certificate term"],
+      "required_evidence": [
+        "Carrier-issued §97-19 certificate, or DOI certificate of compliance for a self-insured subcontractor",
+        "Subcontract award/execution date",
+        "Specified certificate term"
+      ],
       "human_review_required": true,
-      "official_sources": ["https://www.ncleg.gov/enactedlegislation/statutes/html/bysection/chapter_97/gs_97-19.html"],
-      "limitations": ["Do not substitute site-entry date for the statute's before-subletting timing.", "Do not use a generic COI as statutory proof without authoritative confirmation."]
+      "official_sources": [
+        "https://www.ncleg.gov/enactedlegislation/statutes/html/bysection/chapter_97/gs_97-19.html"
+      ],
+      "limitations": [
+        "Do not substitute site-entry date for the statute's before-subletting timing.",
+        "Do not use a generic COI as statutory proof without authoritative confirmation."
+      ]
     },
     {
       "id": "ISO-ENDORSEMENT-VERIFICATION-001",
@@ -164,15 +219,22 @@
         "The executed policy endorsement, schedule, named parties, operations, project, policy period and limitations must be inspected."
       ],
       "validation": "Do not map an endorsement number directly to PASS. Compare the complete executed endorsement wording and policy context against the contract. Escalate unavailable, incomplete or ambiguous documents.",
-      "required_evidence": ["Complete executed endorsement", "Relevant policy declarations and forms schedule", "Underlying contract insurance and indemnity provisions"],
+      "required_evidence": [
+        "Complete executed endorsement",
+        "Relevant policy declarations and forms schedule",
+        "Underlying contract insurance and indemnity provisions"
+      ],
       "human_review_required": true,
       "official_sources": [],
-      "limitations": ["ISO proprietary form wording and edition differences have not been independently established by this catalog.", "Texas anti-indemnity application requires contract-specific legal review; no automatic coverage-gap calculation is authorized."]
+      "limitations": [
+        "ISO proprietary form wording and edition differences have not been independently established by this catalog.",
+        "Texas anti-indemnity application requires contract-specific legal review; no automatic coverage-gap calculation is authorized."
+      ]
     }
   ],
   "explicitly_unresolved": [
-    "Florida §440.094 reciprocity: exact current reciprocal-state list, temporary-work conditions, day-count rules and interaction with construction licensing.",
-    "Texas Labor Code §406.123(h): exact scope and application of the oil-and-gas exception.",
+    "Florida §440.094 reciprocity: confirm whether the particular home state's law recognizes Florida's extraterritorial provisions and grants reciprocal exemption; do not infer eligibility from a generic state count.",
+    "Texas Labor Code §406.123(h): case-specific application of the oil-and-gas independent-contractor exception to a particular worker, operator, and subcontract arrangement.",
     "New York WCL §57: downstream subcontractor obligations where a private project also requires a municipal building permit.",
     "Texas Chapter 151: project/contract-specific effect on indemnity and additional-insured insurance obligations.",
     "ISO CG 20 10, CG 20 37, CG 20 38, CG 20 39, CG 20 40, CG 20 01, CG 24 04 and WC 00 03 13: exact form titles, editions and wording."

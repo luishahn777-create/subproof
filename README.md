@@ -1,4 +1,4 @@
-# SubProof — M1–M4.2 implementation plan
+# SubProof — implementation status (M1–M4.2 plus legal research catalog)
 
 SubProof is a browser-based assistant for reviewing subcontractor Certificates of Insurance (ACORD 25) against configurable project requirements. It is an informational workflow tool, not legal advice and not a determination that an insurer will provide coverage.
 
@@ -32,6 +32,7 @@ SubProof is a browser-based assistant for reviewing subcontractor Certificates o
 ### M4.2 — Private document storage architecture (design only)
 - A provider-neutral security and API design is documented in [docs/M4-private-document-storage-design.md](docs/M4-private-document-storage-design.md).
 - The current provider evaluation and conditional recommendation are documented in [docs/M4-storage-provider-decision.md](docs/M4-storage-provider-decision.md).
+- A conservative, research-only legal catalog covering federal requirements and five states is available at [docs/legal-rule-catalog-v1.0.json](docs/legal-rule-catalog-v1.0.json). It is not connected to the application decision engine; unresolved legal questions remain human-review-only.
 - No cloud storage provider has been selected or connected. No upload endpoint, bucket, storage SDK, service credential, or production configuration has been added.
 - Until a provider and server-side authorization implementation are reviewed and tested, original PDFs must remain browser-local.
 
@@ -48,7 +49,7 @@ Cloudflare Pages settings:
 - Framework preset: `None`
 - Build command: `npm install --omit=dev && npm run build:static`
 - Build output directory: `dist`
-- Environment variable: `NODE_VERSION=20`
+- Environment variable: `NODE_VERSION=24`
 
 CI runs `npm run test:static-build` and uploads the generated `dist/` folder as a `cloudflare-pages-dist` artifact. This validates the build output; it does not itself connect a Cloudflare account or deploy the site.
 
