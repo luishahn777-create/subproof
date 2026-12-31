@@ -158,6 +158,8 @@ assert.equal(waPrime.status, "CONFIRMED");
 assert.ok(waPrime.verified_facts.some(fact => fact.includes("within one year before letting the contract")));
 assert.ok(waPrime.verified_facts.some(fact => fact.includes("four elements")));
 assert.ok(waPrime.verified_facts.some(fact => fact.includes("25th monthly")));
+assert.ok(waPrime.verified_facts.some(fact => fact.includes("construction building permit")));
+assert.ok(waPrime.verified_facts.some(fact => fact.includes("WAC 296-17-31004(7)")));
 assert.ok(waPrime.limitations.some(fact => fact.includes("not available to every person letting a contract")));
 assert.equal(waClass.status, "CONFIRMED");
 assert.ok(waClass.verified_facts.some(fact => fact.includes("seven-element exception")));
