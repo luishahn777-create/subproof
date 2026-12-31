@@ -161,15 +161,28 @@
       ],
       "review_state": "LINKED_NOT_FULL_TEXT_VALIDATED",
       "review_interval_days": 90,
-      "notes": "Use exact section text; do not infer universal cancellation notice periods.",
-      "last_link_check_date": null,
-      "last_text_review_date": null,
-      "effective_date": null,
-      "pinpoint_citation": null,
-      "reviewer": null,
-      "next_review_due": null,
+      "notes": "Official Texas Legislature text opened and reviewed for §§1811.051, .052, .101, .103, .151-.155. Chapter sections were added effective 2011-09-01. Key distinctions: §1811.151 confirms policy issuance or bound coverage only for a properly executed/issued approved certificate; §§1811.152-.153 do not make the certificate a policy or grant rights beyond policy/issued endorsement; §1811.154 prohibits a COI reference to insurance/legal requirements in another contract; §1811.155 notice rights require the person to be named in the policy/endorsement and notice required by policy/endorsement or Texas law. §1811.052/.103 require filing; standard ACORD/AAIS/ISO forms are deemed approved when filed, subject to withdrawal. This is text review, not qualified legal approval.",
+      "last_link_check_date": "2027-01-01",
+      "last_text_review_date": "2027-01-01",
+      "effective_date": "2011-09-01",
+      "pinpoint_citation": "Tex. Ins. Code §§1811.051-.052, .101, .103, .151-.155",
+      "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+      "next_review_due": "2027-04-01",
       "supersedes": null,
-      "review_events": []
+      "review_events": [
+        {
+          "event_type": "LINK_CHECK",
+          "date": "2027-01-01",
+          "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+          "note": "Opened official Texas Legislature Insurance Code Chapter 1811 page; confirmed issuing authority and chapter text."
+        },
+        {
+          "event_type": "TEXT_REVIEW",
+          "date": "2027-01-01",
+          "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+          "note": "Read operative sections .051, .052, .101, .103, .151-.155; recorded distinction between confirmation of policy issuance and rights/coverage created by the policy or executed endorsement. No qualified legal approval claimed."
+        }
+      ]
     },
     {
       "id": "TX-LAB-CH406",
@@ -179,19 +192,33 @@
       "source_type": "STATE_STATUTE",
       "url": "https://statutes.capitol.texas.gov/Docs/LA/htm/LA.406.htm",
       "supports": [
-        "TX-LAB-406123-FILING-001"
+        "TX-LAB-406123-FILING-001",
+        "TX-LAB-406096-PUBLIC-CONSTRUCTION-001"
       ],
       "review_state": "LINKED_NOT_FULL_TEXT_VALIDATED",
       "review_interval_days": 90,
-      "notes": "Review subsections and amendments, including narrow subsection (h) context.",
-      "last_link_check_date": null,
-      "last_text_review_date": null,
+      "notes": "Official Texas Legislature Labor Code Chapter 406 text and TDI's official 2025 Texas Workers' Compensation Act compilation reviewed. §§406.002, .008, .096 and .123 are relevant. Coverage is generally elective for private employers under §406.002(a), subject to public-employer and other statutory exceptions. §406.096 separately requires written WC certification for employees on public building/construction projects; each subcontractor provides its certificate to the GC, who forwards it to the governmental entity. §406.123(f)-(g) requires filing an elected coverage agreement within 10 days after contract execution with the GC's carrier, or DWC if the GC is a certified self-insurer; failure is an administrative violation. §406.123(h) is limited to an employee-free independent contractor working for an oil or gas well operator. §406.008's 30-day general/10-day enumerated cancellation notice is delivered to DWC and the employer, not automatically to a certificate holder. Multiple provisions have different amendment histories; no single effective_date is asserted for the whole chapter. Text review only, not qualified legal approval.",
+      "last_link_check_date": "2027-01-01",
+      "last_text_review_date": "2027-01-01",
       "effective_date": null,
-      "pinpoint_citation": null,
-      "reviewer": null,
-      "next_review_due": null,
+      "pinpoint_citation": "Tex. Lab. Code §§406.002(a), .008(a)-(c), .096(a)-(e), .123(a)-(h); TDI 2025 Texas Workers' Compensation Act, pp. 95-99, 112-118",
+      "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+      "next_review_due": "2027-04-01",
       "supersedes": null,
-      "review_events": []
+      "review_events": [
+        {
+          "event_type": "LINK_CHECK",
+          "date": "2027-01-01",
+          "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+          "note": "Opened official Texas Legislature Labor Code Chapter 406 URL and official TDI 2025 Act compilation; both publisher/authority sources confirmed."
+        },
+        {
+          "event_type": "TEXT_REVIEW",
+          "date": "2027-01-01",
+          "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+          "note": "Read §§406.002, .008, .096 and .123 in the current 89th Legislature compilation. Noted separate public-project certification and narrow oil/gas subsection (h); no qualified legal approval claimed."
+        }
+      ]
     },
     {
       "id": "FL-RULE-69L-6-032",

@@ -28,7 +28,8 @@ for (const source of registry.sources) {
   for (const ruleId of source.supports) assert.ok(ruleIds.has(ruleId), `Unknown rule reference: ${ruleId}`);
   assert.ok(source.review_interval_days > 0);
   const reviewedFederalIds = new Set(["US-FAR-28-307", "US-FAR-28-307-2", "US-FAR-28-310", "US-FAR-52-228-5"]);
-  if (reviewedFederalIds.has(source.id)) {
+  const reviewedTexasIds = new Set(["TX-INS-CH1811", "TX-LAB-CH406"]);
+  if (reviewedFederalIds.has(source.id) || reviewedTexasIds.has(source.id)) {
     assert.equal(source.last_link_check_date, "2027-01-01");
     assert.equal(source.last_text_review_date, "2027-01-01");
     assert.ok(source.pinpoint_citation);
@@ -36,6 +37,8 @@ for (const source of registry.sources) {
     assert.equal(source.next_review_due, "2027-04-01");
     assert.deepEqual(source.review_events.map(event => event.event_type), ["LINK_CHECK", "TEXT_REVIEW"]);
     assert.ok(source.review_events.every(event => event.date === "2027-01-01" && event.reviewer));
+    if (source.id === "TX-INS-CH1811") assert.equal(source.effective_date, "2011-09-01");
+    if (source.id === "TX-LAB-CH406") assert.equal(source.effective_date, null, "Do not collapse different section amendment dates into one chapter date");
   } else {
     assert.equal(source.last_link_check_date, null, "Do not claim a link check that has not been performed");
     assert.equal(source.last_text_review_date, null, "Do not claim full-text review that has not been performed");
@@ -51,6 +54,9 @@ assert.ok(registry.excluded_sources.some(item => item.topic.includes("Texas anti
 assert.equal(schema.properties.registry_status.const, "RESEARCH_ONLY_NOT_ENABLED");
 assert.equal(schema.properties.sources.items.properties.review_state.const, "LINKED_NOT_FULL_TEXT_VALIDATED");
 assert.ok(registry.sources.filter(source => source.id.startsWith("US-FAR-")).length >= 4);
+assert.ok(registry.sources.filter(source => source.jurisdiction === "TX" && source.last_text_review_date === "2027-01-01").length >= 2);
+assert.ok(catalog.rules.some(rule => rule.id === "TX-LAB-406096-PUBLIC-CONSTRUCTION-001"));
+assert.ok(catalog.rules.find(rule => rule.id === "TX-INS-CH1811-COI-001").verified_facts.some(fact => fact.includes("§1811.154")));
 assert.equal(schema.properties.sources.items.properties.last_text_review_date.type.includes("null"), true);
 assert.equal(schema.properties.review_policy.properties.require_human_legal_approval_before_rule_activation.const, true);
 console.log(`M5 source review queue: ${registry.sources.length} sources; review metadata, empty audit trail and human-review safeguards passed.`);
