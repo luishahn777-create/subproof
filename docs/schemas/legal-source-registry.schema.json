@@ -101,7 +101,8 @@
               "STATE_STATUTE",
               "STATE_REGULATION",
               "OFFICIAL_AGENCY_GUIDANCE",
-              "OFFICIAL_AGENCY_FORM"
+              "OFFICIAL_AGENCY_FORM",
+              "SECONDARY_LEGAL_REPRODUCTION"
             ]
           },
           "url": {
