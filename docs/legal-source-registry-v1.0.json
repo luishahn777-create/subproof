@@ -1972,7 +1972,7 @@
       "jurisdiction": "NC",
       "authority": "North Carolina Industrial Commission / Court of Appeals archive",
       "instrument": "Robertson v. Hagood Homes, Inc., 160 N.C. App. 137 (2003)",
-      "source_type": "OFFICIAL_AGENCY_GUIDANCE",
+      "source_type": "CASE_LAW",
       "url": "https://documents.ic.nc.gov/ncic/pages/court/987932.htm",
       "supports": [
         "NC-WC-9719-CERTIFICATE-001"
@@ -2875,41 +2875,6 @@
       "last_text_review_date": "2027-01-01",
       "effective_date": null,
       "pinpoint_citation": "Employer insurance coverage, citation and stop-work order sections",
-      "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
-      "next_review_due": "2027-04-01",
-      "supersedes": null,
-      "review_events": [
-        {
-          "event_type": "LINK_CHECK",
-          "date": "2027-01-01",
-          "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
-          "note": "Opened the official Illinois source URL and confirmed publisher/authority."
-        },
-        {
-          "event_type": "TEXT_REVIEW",
-          "date": "2027-01-01",
-          "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
-          "note": "Read current statute, administrative rule or official agency guidance and recorded pinpoint provisions. AI-assisted research only."
-        }
-      ]
-    },
-    {
-      "id": "IL-COURT-MCHUGH",
-      "jurisdiction": "IL",
-      "authority": "Illinois Appellate Court",
-      "instrument": "American Country Insurance Co. v. James McHugh Construction Co.",
-      "source_type": "OFFICIAL_AGENCY_GUIDANCE",
-      "url": "https://www.illinoiscourts.gov/Resources/61720d66-385b-4b3b-a719-7ed6c20b8af8/1022826.htm",
-      "supports": [
-        "IL-WC-STATUTORY-EMPLOYER-001"
-      ],
-      "review_state": "LINKED_NOT_FULL_TEXT_VALIDATED",
-      "review_interval_days": 90,
-      "notes": "Official Illinois Courts opinion reviewed. Notes general contractors commonly impose insurance requirements on subcontractors by contract to allocate risks; distinguishes contractual requirements from statutory WC liability.",
-      "last_link_check_date": "2027-01-01",
-      "last_text_review_date": "2027-01-01",
-      "effective_date": null,
-      "pinpoint_citation": "Appellate opinion, contractor contractual insurance requirements and statutory liability context",
       "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
       "next_review_due": "2027-04-01",
       "supersedes": null,
