@@ -1,6 +1,6 @@
 {
   "title": "SubProof U.S. Construction Insurance Rule Research Catalog",
-  "version": "1.0.8-research",
+  "version": "1.0.9-research",
   "catalog_status": "RESEARCH_ONLY_NOT_ENABLED",
   "last_reviewed": "2027-01-01",
   "safety_policy": {
@@ -1001,6 +1001,259 @@
       ],
       "limitations": [
         "Penalties have separate legal triggers and effective dates; do not collapse them into one generic daily fine."
+      ]
+    },
+    {
+      "id": "OH-WC-COVERAGE-REQUIREMENTS-001",
+      "jurisdiction": "OH",
+      "status": "CONFIRMED",
+      "legal_classification": "STATE_STATUTE_AND_OFFICIAL_AGENCY_GUIDANCE",
+      "applicability": "Ohio private employers with one or more employees regularly in the same business/establishment, including construction employers.",
+      "verified_facts": [
+        "O.R.C. §4123.01(B)(1)(b) defines a private employer as one that has one or more employees or shared employees regularly in the same business or establishment, or is bound by a contract to pay premiums into the state insurance fund.",
+        "Ohio operates a state insurance fund administered by BWC. Employers generally pay premiums to BWC as state-fund employers or apply to BWC and qualify as self-insured employers; self-insured employers pay benefits directly.",
+        "Sole proprietors, partners and certain excluded individuals may elect to be included as employees by giving BWC written notice and reporting remuneration for premium purposes.",
+        "Ohio is not a private-market WC state for ordinary employer coverage; the ordinary routes are BWC state-fund coverage or approved self-insurance."
+      ],
+      "validation": "Verify BWC policy status or current self-insurance approval. Do not accept a private carrier COI as proof of Ohio statutory WC coverage without human confirmation that the arrangement is legally valid.",
+      "required_evidence": [
+        "BWC policy number and employer legal name/FEIN",
+        "BWC Employer/MCO Lookup result",
+        "Current BWC Certificate of Ohio Workers' Compensation and policy period",
+        "For self-insured employer, BWC approval/authorization and current status"
+      ],
+      "human_review_required": true,
+      "official_sources": [
+        "https://codes.ohio.gov/ohio-revised-code/section-4123.01",
+        "https://codes.ohio.gov/ohio-revised-code/section-4123.35",
+        "https://www.ohioattorneygeneral.gov/FAQ"
+      ],
+      "limitations": [
+        "Employee status and elective inclusion of sole proprietors/partners require factual review; BWC coverage is contingent on premium/assessment payment."
+      ]
+    },
+    {
+      "id": "OH-WC-20-FACTOR-001",
+      "jurisdiction": "OH",
+      "status": "CONFIRMED",
+      "legal_classification": "STATE_STATUTE",
+      "applicability": "Individuals performing labor or services pursuant to an Ohio construction contract as defined in O.R.C. §4123.79.",
+      "verified_facts": [
+        "O.R.C. §4123.01(A)(1)(c) treats a person who performs labor or services under a construction contract as an employee if at least ten of the twenty statutory criteria apply.",
+        "The twenty criteria address control/instructions, training, integration into the contractor's business, personal performance, hiring/supervision/payment, continuing relationship, hours/full-time service, premises, order of work, progress reports, regular pay, expenses, tools/materials, facilities, profit/loss, multiple employers, public availability, right to discharge and right to end the relationship without liability.",
+        "The test is specific to construction contracts; fewer than ten factors does not automatically establish independent-contractor status under every other legal test.",
+        "The construction contract definition in §4123.79 includes agreements involving erection, alteration, repair, replacement, renovation, installation or demolition of a building, structure, highway or bridge."
+      ],
+      "validation": "Extract all twenty factors but do not produce an automatic employee/independent-contractor verdict. Human review is required to assess which factors actually apply and whether the construction-contract definition is met.",
+      "required_evidence": [
+        "Construction contract and scope",
+        "Evidence of actual control/instructions and training",
+        "Who hires, supervises, pays and supplies tools/materials",
+        "Work location, hours and reporting requirements",
+        "Other clients/business activity and profit/loss evidence",
+        "Right to discharge/terminate and continuing relationship"
+      ],
+      "human_review_required": true,
+      "official_sources": [
+        "https://codes.ohio.gov/ohio-revised-code/section-4123.01",
+        "https://codes.ohio.gov/ohio-revised-code/section-4123.79"
+      ],
+      "limitations": [
+        "Ten-of-twenty is a statutory employee test for construction contracts; fewer than ten factors is not a universal independent-contractor safe harbor."
+      ]
+    },
+    {
+      "id": "OH-WC-STATUTORY-EMPLOYER-001",
+      "jurisdiction": "OH",
+      "status": "CONFIRMED",
+      "legal_classification": "STATE_STATUTE",
+      "applicability": "Employees of an independent contractor or subcontractor whose employer failed to pay required Ohio state-fund premiums, or whose self-insuring employer failed to pay benefits.",
+      "verified_facts": [
+        "The final paragraph of O.R.C. §4123.01(A)(1) deems every person in the service of an independent contractor or subcontractor who failed to pay required premiums into the state insurance fund, or whose self-insuring employer failed to pay compensation/benefits required by §4123.35, to be the employee of the person who contracted with that independent contractor.",
+        "The employee, legal representative or beneficiary may elect after injury or death to regard the independent contractor as the employer instead.",
+        "The statutory trigger is failure to pay required premiums or benefits, not merely failure to hand over a COI. A certificate alone cannot cure unpaid premiums or unpaid self-insured benefits.",
+        "The rule applies to the person who entered into the written or verbal contract with the noncompliant independent contractor; do not assume every upstream tier is automatically liable without examining each contract relationship."
+      ],
+      "validation": "Verify actual BWC premium/payment status or self-insured benefit compliance, identify the direct contracting party, and route any lapse/nonpayment or post-injury election to human review.",
+      "required_evidence": [
+        "Subcontract and direct contracting-party identity",
+        "BWC employer/policy status and payment history",
+        "Self-insured employer approval and evidence of benefit payment where applicable",
+        "Any post-injury election by employee/representative"
+      ],
+      "human_review_required": true,
+      "official_sources": [
+        "https://codes.ohio.gov/ohio-revised-code/section-4123.01",
+        "https://codes.ohio.gov/ohio-revised-code/section-4123.35"
+      ],
+      "limitations": [
+        "Do not infer compliance from a COI alone; the statute turns on premium payment or self-insured benefit payment."
+      ]
+    },
+    {
+      "id": "OH-WC-SUBCONTRACTOR-PREMIUM-001",
+      "jurisdiction": "OH",
+      "status": "CONFIRMED",
+      "legal_classification": "STATE_STATUTE",
+      "applicability": "Private Ohio employers that contract with subcontractors for work performed under the contract.",
+      "verified_facts": [
+        "O.R.C. §4123.35(A) expressly makes a private employer that contracts with a subcontractor liable for unpaid premium due from that subcontractor with respect to the part of the subcontractor's payroll for work performed under the contract.",
+        "This is premium liability separate from the statutory employee/benefit liability under §4123.01(A)(1).",
+        "A COI or certificate of coverage does not itself pay the subcontractor's premiums; verify the BWC account/policy status and payment compliance."
+      ],
+      "validation": "Collect subcontractor BWC policy number and check current status/payment compliance; route premium arrears or disputed payroll allocation to human review.",
+      "required_evidence": [
+        "Subcontract and payroll allocation to work performed",
+        "Subcontractor BWC policy number",
+        "BWC status/payment confirmation",
+        "Subcontractor payroll and premium records where available"
+      ],
+      "human_review_required": true,
+      "official_sources": [
+        "https://codes.ohio.gov/ohio-revised-code/section-4123.35",
+        "https://www.bwc.ohio.gov/Employer/Services/EmployerMCOLookup/nlbwc/employermcolookup0.aspx"
+      ],
+      "limitations": [
+        "The statute creates liability for unpaid premiums on subcontractor payroll under the contract; it is not a fixed certificate requirement."
+      ]
+    },
+    {
+      "id": "OH-WC-PROJECT-SELF-INSURANCE-001",
+      "jurisdiction": "OH",
+      "status": "CONFIRMED",
+      "legal_classification": "STATE_STATUTE",
+      "applicability": "Qualifying large Ohio construction projects where a BWC-approved self-insuring employer elects to self-insure all contractors/subcontractors or a substantial number.",
+      "verified_facts": [
+        "O.R.C. §4123.35(O) allows an approved self-insuring employer to apply for project-specific self-insurance for all contractors/subcontractors or all contractors and, at BWC's discretion, a substantial number of subcontractors.",
+        "Ordinary eligibility is a project scheduled for completion within six years and estimated to exceed $100 million; certain employers under §4123.35(R) may use a $25 million threshold. BWC may waive cost/time criteria if project cost exceeds $50 million.",
+        "The application must identify project start/end dates, estimated cost, contractors/subcontractors to be covered, project-specific safety program and any applicable collective bargaining agreement.",
+        "After approval, BWC issues a certificate to the self-insuring employer naming the employer and claims-administration representatives; the employer must post it conspicuously at the project site.",
+        "BWC maintains a record of covered contractors/subcontractors; the self-insuring employer must immediately notify BWC when a contractor/subcontractor is added or removed.",
+        "Covered contractors/subcontractors receive WC protections for their employees on that project only; the certificate does not make those workers employees of the self-insuring employer for other purposes."
+      ],
+      "validation": "Do not treat an ordinary BWC certificate as project wrap-up coverage. Verify the approved §4123.35(O) application, project threshold, named self-insured employer, exact project, current covered-contractor list and any add/remove notices.",
+      "required_evidence": [
+        "BWC approval under §4123.35(O)",
+        "Project cost and duration",
+        "Certificate posted at site",
+        "BWC list of included contractors/subcontractors",
+        "Notice of contractor additions/removals"
+      ],
+      "human_review_required": true,
+      "official_sources": [
+        "https://codes.ohio.gov/ohio-revised-code/section-4123.35"
+      ],
+      "limitations": [
+        "This is a special high-value project mechanism, not a general certificate process for ordinary small construction projects."
+      ]
+    },
+    {
+      "id": "OH-WC-CERTIFICATE-OF-COVERAGE-001",
+      "jurisdiction": "OH",
+      "status": "CONFIRMED",
+      "legal_classification": "STATE_STATUTE_AND_OFFICIAL_AGENCY_GUIDANCE",
+      "applicability": "Ohio state-fund employers and their employees; BWC proof-of-coverage notice under §4123.83.",
+      "verified_facts": [
+        "O.R.C. §4123.83 requires BWC-furnished notice at least annually, posted conspicuously at the workplace or online where employees can access it.",
+        "The notice states that the employer has WC coverage in the Ohio State Insurance Fund or has been authorized to self-insure, and gives the authorization date.",
+        "The statute says coverage is contingent on continued payment of premiums and assessments.",
+        "The official BWC sample Certificate of Ohio Workers' Compensation states the employer participates in the State Insurance Fund for the period shown and is valid only if premiums/assessments, including installments, are paid by the applicable due date.",
+        "This is employer-facing proof for employees/workplace posting, not a statutory subcontractor-to-GC COI and not a guarantee of future coverage if payments lapse."
+      ],
+      "validation": "Check the certificate's employer name, policy number and stated period, then confirm current payment/policy status in the BWC Employer/MCO Lookup. Do not treat the posted certificate as proof of coverage after the period or after a payment lapse.",
+      "required_evidence": [
+        "Current BWC Certificate of Ohio Workers' Compensation",
+        "Employer legal name and policy number",
+        "Stated policy period",
+        "Current BWC lookup result and payment status"
+      ],
+      "human_review_required": true,
+      "official_sources": [
+        "https://codes.ohio.gov/ohio-revised-code/section-4123.83",
+        "https://dam.assets.ohio.gov/image/upload/info.bwc.ohio.gov/Employers/webinars/Monthly_Employer_Update_Webinar_2026.05.12.pdf#page=6"
+      ],
+      "limitations": [
+        "The certificate is employer-facing and subject to timely premium/assessment payments; it is not a general third-party certificate or a fixed 30-day COI."
+      ]
+    },
+    {
+      "id": "OH-WC-COVERAGE-SEARCH-001",
+      "jurisdiction": "OH",
+      "status": "CONFIRMED",
+      "legal_classification": "OFFICIAL_AGENCY_GUIDANCE",
+      "applicability": "Use of the Ohio BWC Employer/MCO Lookup to check state-fund employer coverage.",
+      "verified_facts": [
+        "The BWC Employer/MCO Lookup allows searches by employer name, city, policy number and federal tax ID and returns coverage information and managed care organization details.",
+        "BWC states that policy status is based on information available at the time of the search and may change due to payment reporting schedules and payment validation.",
+        "BWC advises users to check frequently to confirm status; a single historical search result should not be treated as proof that coverage remained active throughout a later work period."
+      ],
+      "validation": "Run a fresh search close to onboarding and repeat during the subcontract period; verify payment status and any lapse directly with BWC or the employer.",
+      "required_evidence": [
+        "Timestamped BWC lookup result",
+        "Employer legal name/FEIN and policy number",
+        "Current BWC certificate",
+        "Direct BWC confirmation if status is pending or inconsistent"
+      ],
+      "human_review_required": true,
+      "official_sources": [
+        "https://www.bwc.ohio.gov/Employer/Services/EmployerMCOLookup/nlbwc/employermcolookup0.aspx"
+      ],
+      "limitations": [
+        "The lookup reflects data at search time and may change with payment reporting/validation."
+      ]
+    },
+    {
+      "id": "OH-WC-COI-3938-001",
+      "jurisdiction": "OH",
+      "status": "CONFIRMED",
+      "legal_classification": "STATE_STATUTE",
+      "applicability": "Ordinary insurer/insurance-agent-issued certificates of insurance for property/casualty risks located in Ohio.",
+      "verified_facts": [
+        "O.R.C. §3938.02 says a certificate of insurance is not a policy and cannot affirmatively or negatively amend, extend or alter the policy's coverage or confer new/additional rights beyond the policy.",
+        "Section 3938.03 prohibits unfair, misleading or deceptive certificate language and prohibits a certificate from guaranteeing that the referenced policy complies with legal requirements.",
+        "Section 3938.04 prohibits preparing, issuing, requesting or requiring a certificate with false/misleading information or language that alters, amends or extends policy coverage.",
+        "Section 3938.05 gives a certificate holder cancellation/nonrenewal notice only if the holder is named in the policy or an endorsement and that policy/endorsement requires notice; the certificate cannot change the timing or terms.",
+        "Section 3938.06 applies to certificates issued in connection with property/casualty risks located in Ohio regardless of where the policyholder, insurer, agent or certificate requester is located.",
+        "The BWC Certificate of Ohio Workers' Compensation is a separate statutory BWC notice; do not automatically classify it as an insurer/agent-issued COI under Chapter 3938."
+      ],
+      "validation": "Extract the COI but compare it with the actual policy/endorsement. Do not mark additional insured, cancellation notice or coverage extensions as verified from certificate wording alone.",
+      "required_evidence": [
+        "COI and referenced policy",
+        "Relevant endorsements",
+        "Policy/endorsement naming certificate holder for notice rights",
+        "Policy cancellation/nonrenewal notice terms"
+      ],
+      "human_review_required": true,
+      "official_sources": [
+        "https://codes.ohio.gov/ohio-revised-code/chapter-3938"
+      ],
+      "limitations": [
+        "Chapter 3938 regulates ordinary insurer/agent-issued COIs; its application to BWC's own statutory certificate should not be assumed."
+      ]
+    },
+    {
+      "id": "OH-WC-CONTRACTOR-ENFORCEMENT-001",
+      "jurisdiction": "OH",
+      "status": "CONFIRMED",
+      "legal_classification": "STATE_STATUTE",
+      "applicability": "Ohio construction contractors/subcontractors entering construction contracts and employers who fail to pay BWC premiums.",
+      "verified_facts": [
+        "O.R.C. §4123.79(A) permits an interested party to seek an injunction against further operation of an employer subject to the Act that failed to pay required premiums.",
+        "Under §4123.79(B)(1), a construction contractor/subcontractor that was not in compliance with §4123.35 for at least nine consecutive months on the date it entered a construction contract may not bring an action to enforce rights arising from that contract.",
+        "A construction contract includes oral or written agreements involving erection, alteration, repair, replacement, renovation, installation or demolition of a building, structure, highway or bridge."
+      ],
+      "validation": "For contract enforcement/qualification workflows, verify nine consecutive months of BWC compliance as of contract entry; route disputes and injunction risk to human review.",
+      "required_evidence": [
+        "Construction contract date and scope",
+        "BWC compliance/payment history for preceding nine consecutive months",
+        "Any BWC notice/order or injunction filing"
+      ],
+      "human_review_required": true,
+      "official_sources": [
+        "https://codes.ohio.gov/ohio-revised-code/section-4123.79"
+      ],
+      "limitations": [
+        "This is a contract-enforcement bar and injunction remedy, not a general certificate-of-insurance rule."
       ]
     }
   ],
