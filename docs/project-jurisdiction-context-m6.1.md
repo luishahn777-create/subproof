@@ -1,11 +1,13 @@
 # M6.1 — Project jurisdiction context
 
 **Status:** Implemented in the canonical repository; legal rule activation remains disabled.  
-**Supported project state codes:** TX, FL, CA, NY, NC, GA, IL, OH, PA, WA, NJ, VA.
+**Initial M6.1 project state codes:** TX, FL, CA, NY, NC, GA, IL, OH, PA, WA, NJ, VA.
+
+**Current location metadata:** M6.2 expands project location codes to all 50 U.S. states plus DC. The legal research catalog still covers only the twelve states listed above.
 
 ## What this milestone changes
 
-- Project creation/editing can select any of the twelve state codes above.
+- At M6.1, project creation/editing could select the twelve research-state codes above. M6.2 expands project location selection to all 50 states plus DC.
 - Shared client schema validation uses the same allowlist.
 - Firebase blueprint project schema uses the same enum.
 - Firestore project and analysis-summary rules accept the same state codes.
