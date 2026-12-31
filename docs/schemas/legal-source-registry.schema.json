@@ -67,7 +67,15 @@
           "supports",
           "review_state",
           "review_interval_days",
-          "notes"
+          "notes",
+          "last_link_check_date",
+          "last_text_review_date",
+          "effective_date",
+          "pinpoint_citation",
+          "reviewer",
+          "next_review_due",
+          "supersedes",
+          "review_events"
         ],
         "properties": {
           "id": {
