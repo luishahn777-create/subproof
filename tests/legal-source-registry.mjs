@@ -32,7 +32,7 @@ const reviewedOhioIds = new Set(["OH-ORC-4123-01", "OH-ORC-4123-35", "OH-ORC-412
 const reviewedPennsylvaniaIds = new Set(["PA-WCA-302", "PA-WCA-3042", "PA-WCA-305", "PA-DLI-EMPLOYER-INFO", "PA-DLI-EXCLUSIONS", "PA-DLI-EMPLOYEE-CLASSIFICATION", "PA-ACT72-2010", "PA-DLI-ACT72", "PA-DLI-ACT72-REPORT-2026", "PA-DLI-COVERAGE-SEARCH", "PA-DLI-SWIF-OBTAIN", "PA-DLI-SWIF-FAQ", "PA-DLI-COI-NOTICE-2009-02"]);
 const reviewedWashingtonIds = new Set(["WA-RCW-51-12-070","WA-RCW-51-08-070","WA-RCW-51-08-180","WA-RCW-51-08-181","WA-RCW-51-08-195","WA-RCW-51-12-020","WA-RCW-51-14-010","WA-RCW-51-14-020","WA-WAC-296-17-31004","WA-LNI-VERIFY","WA-LNI-TRACKING","WA-RCW-51-12-120","WA-RCW-18-27-030","WA-RCW-18-27-010","WA-RCW-18-27-020","WA-RCW-18-106-010","WA-RCW-18-106-400","WA-RCW-19-28-006","WA-RCW-19-28-041","WA-RCW-18-27-050"]);
 const reviewedNewJerseyIds = new Set(["NJ-DOL-EMPLOYER-REQ","NJ-DOL-WC-LAW-2023","NJ-DOL-EMPLOYER-GUIDE","NJ-DOL-EMPLOYER-FAQ","NJ-CRIB-POC","NJ-CRIB-FORM16","NJ-DOBI-FORM290"]);
-const reviewedVirginiaIds = new Set(["VA-RCW-65-2-101","VA-RCW-65-2-300","VA-RCW-65-2-302","VA-RCW-65-2-303","VA-RCW-65-2-304","VA-RCW-65-2-305","VA-RCW-65-2-508","VA-RCW-65-2-800","VA-RCW-65-2-801","VA-RCW-65-2-805","VA-RCW-65-2-806","VA-RCW-65-2-808","VA-VAC-16VAC30-80-20","VA-VWC-INSURANCE-DEPT","VA-VWC-CONTRACTOR-INFO","VA-VWC-EMPLOYER-FAQ","VA-VWC-COVERAGE-SEARCH","VA-VWC-FORM-61A","VA-VWC-FORM-16A","VA-VWC-ACROSS-STATE-LINES"]);
+const reviewedVirginiaIds = new Set(["VA-RCW-65-2-101","VA-RCW-65-2-300","VA-RCW-65-2-302","VA-RCW-65-2-303","VA-RCW-65-2-304","VA-RCW-65-2-305","VA-RCW-65-2-508","VA-RCW-65-2-800","VA-RCW-65-2-801","VA-RCW-65-2-805","VA-RCW-65-2-806","VA-RCW-65-2-808","VA-VAC-16VAC30-80-20","VA-VWC-INSURANCE-DEPT","VA-VWC-CONTRACTOR-INFO","VA-VWC-EMPLOYER-FAQ","VA-VWC-COVERAGE-SEARCH","VA-VWC-FORM-61A","VA-VWC-FORM-16A","VA-VWC-FORM-17A","VA-VWC-ACROSS-STATE-LINES"]);
 const linkOnlyRuleIds = new Set(["FL-RULE-69L-6-032", "FL-RULE-69L-6-032-TEXT", "FL-RULE-69L-6-019", "FL-RULE-69L-6-021"]);
 const secondaryOnlyIds = new Set(["NJ-SECONDARY-34-15-79-2025"]);
 for (const source of registry.sources) {
@@ -213,6 +213,10 @@ assert.equal(vaCoverage.status, "CONFIRMED");
 assert.ok(vaCoverage.verified_facts.some(fact => fact.includes("more than two part-time or full-time employees")));
 assert.ok(vaCoverage.verified_facts.some(fact => fact.includes("regardless of whether those subcontractors have their own WC coverage")));
 assert.ok(vaCoverage.verified_facts.some(fact => fact.includes("Virginia has no State Fund")));
+assert.ok(vaCoverage.verified_facts.some(fact => fact.includes("the contractor agrees")));
+assert.ok(vaCoverage.verified_facts.some(fact => fact.includes("not paid salary or wages regularly at an agreed amount")));
+assert.ok(vaCoverage.limitations.some(fact => fact.includes("FAQ's general statement")));
+assert.ok(vaCoverage.official_sources.some(url => url.includes("form-17a")));
 assert.equal(vaStatutory.status, "CONFIRMED");
 assert.ok(vaStatutory.verified_facts.some(fact => fact.includes("§65.2-302(C)")));
 assert.ok(vaStatutory.verified_facts.some(fact => fact.includes("may not collect from both")));
@@ -221,6 +225,8 @@ assert.equal(vaProof.status, "CONFIRMED");
 assert.ok(vaProof.verified_facts.some(fact => fact.includes("does not accept a Certificate of Insurance as proof")));
 assert.ok(vaProof.verified_facts.some(fact => fact.includes("commercial insurance only")));
 assert.ok(vaProof.verified_facts.some(fact => fact.includes("Form 61A")));
+assert.ok(vaProof.verified_facts.some(fact => fact.includes("five days")));
+assert.ok(vaProof.official_sources.some(url => url.includes("form-17a")));
 assert.equal(vaOutOfState.status, "CONFIRMED");
 assert.ok(vaOutOfState.verified_facts.some(fact => fact.includes("no reciprocity with any other state")));
 assert.ok(vaOutOfState.verified_facts.some(fact => fact.includes("Item 3A")));
