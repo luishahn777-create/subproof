@@ -24,17 +24,28 @@
     "@tesseract.js-data/eng": "^1.0.0",
     "express": "^5.3.0",
     "jspdf": "^4.2.1",
-    "pdfjs-dist": "^4.6.82",
+    "pdfjs-dist": "^6.5.438",
     "tesseract.js": "^7.0.0"
   },
   "devDependencies": {
-    "@firebase/rules-unit-testing": "^4.0.1",
-    "firebase": "^11.4.0",
-    "firebase-tools": "^14.7.0",
+    "@firebase/rules-unit-testing": "^6.0.0",
+    "firebase": "^13.5.1",
+    "firebase-tools": "^16.0.1",
     "@firebase/eslint-plugin-security-rules": "^0.0.2",
     "eslint": "^10.17.0"
   },
   "engines": {
-    "node": ">=20"
+    "node": ">=24.12.0"
+  },
+  "overrides": {
+    "firebase-tools": {
+      "glob": "^15.0.20"
+    },
+    "exegesis": {
+      "glob": "^15.0.20"
+    },
+    "archiver-utils": {
+      "glob": "^15.0.20"
+    }
   }
 }

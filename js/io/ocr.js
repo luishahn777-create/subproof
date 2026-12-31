@@ -72,10 +72,12 @@ export async function runOcrOnPdfBuffer(buf, opts = {}) {
 
   if (onProgress) onProgress({ phase: 'load_pdf', page: 0, total: 0, pageProgress: 0 });
   const pdfjs = await getPdfjs();
+  const loadingTask = pdfjs.getDocument({ data: new Uint8Array(buf) });
   let doc;
   try {
-    doc = await pdfjs.getDocument({ data: new Uint8Array(buf) }).promise;
+    doc = await loadingTask.promise;
   } catch (e) {
+    if (typeof loadingTask.destroy === 'function') await loadingTask.destroy().catch(() => {});
     const name = e && e.name ? e.name : '';
     if (name === 'PasswordException') {
       const err = new Error('This PDF is password-protected and cannot be analysed.');
@@ -165,7 +167,7 @@ export async function runOcrOnPdfBuffer(buf, opts = {}) {
         try {
           ctx.fillStyle = '#ffffff';
           ctx.fillRect(0, 0, canvas.width, canvas.height);
-          await page.render({ canvasContext: ctx, viewport }).promise;
+          await page.render({ canvas, canvasContext: ctx, viewport }).promise;
           if (signal && signal.aborted) throw createAbortError();
           if (onProgress) onProgress({ phase: 'ocr', page: i, total: plan.pagesToOcr, pageProgress: 0 });
           const res = await worker.recognize(canvas);
@@ -215,7 +217,9 @@ export async function runOcrOnPdfBuffer(buf, opts = {}) {
       worker = null;
       if (typeof w.terminate === 'function') await w.terminate().catch(() => {});
     }
-    if (doc && typeof doc.destroy === 'function') {
+    if (typeof loadingTask.destroy === 'function') {
+      await loadingTask.destroy();
+    } else if (doc && typeof doc.destroy === 'function') {
       await doc.destroy();
     }
   }

@@ -1,4 +1,4 @@
-// Browser-side Firebase Auth & Firestore client (modular Web SDK v11.4.0 via gstatic ESM).
+// Browser-side Firebase Auth & Firestore client (modular Web SDK v13.5.1 via gstatic ESM).
 // Loads ONLY real config from /firebase-applet-config.json (never fabricated keys/placeholders).
 // Explicitly initializes Firestore with cfg.firestoreDatabaseId (never defaults to '(default)').
 // NO Firebase Storage or paid/Blaze services are imported or used.
@@ -21,7 +21,7 @@ import {
   MAX_DISPLAY_NAME_LEN
 } from './schema.js';
 
-const SDK_BASE = 'https://www.gstatic.com/firebasejs/11.4.0';
+const SDK_BASE = 'https://www.gstatic.com/firebasejs/13.5.1';
 
 export const OperationType = Object.freeze({
   CREATE: 'create',

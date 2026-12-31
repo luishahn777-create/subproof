@@ -1,5 +1,7 @@
 name: phase1
 on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
 defaults:
   run:
     shell: bash
@@ -7,12 +9,21 @@ jobs:
   test:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
-          node-version: '20'
-      - name: Install dependencies
-        run: npm install
+          node-version: '24'
+          cache: 'npm'
+      - name: Install dependencies (reproducible)
+        run: npm ci
+      - name: Audit production dependencies
+        run: npm audit --omit=dev | tee audit-prod.log
+      - name: Audit full dependency tree (report only)
+        run: |
+          npm audit --json > audit-full.json || true
+          node -e 'const a=JSON.parse(require("fs").readFileSync("audit-full.json","utf8")); console.log("Full dependency audit:", JSON.stringify(a.metadata?.vulnerabilities)); for (const [name,v] of Object.entries(a.vulnerabilities||{})) console.log(`${name}: ${v.severity}; direct=${v.isDirect}; fixAvailable=${JSON.stringify(v.fixAvailable)}`);'
+      - name: Lint Firestore security rules
+        run: npx eslint firestore.rules | tee eslint-rules.log
       - name: Download and verify source PDFs
         run: |
           set -euo pipefail
@@ -52,7 +63,9 @@ jobs:
       - name: Summary
         if: always()
         run: |
-          { echo '## Tier A'; cat unit.log 2>/dev/null || echo 'no log';
+          { echo '## Audit (prod)'; cat audit-prod.log 2>/dev/null || echo 'no log';
+            echo '## ESLint rules'; cat eslint-rules.log 2>/dev/null || echo 'no log';
+            echo '## Tier A'; cat unit.log 2>/dev/null || echo 'no log';
             echo '## Regressions'; cat regressions.log 2>/dev/null || echo 'no log';
             echo '## M2'; cat m2.log 2>/dev/null || echo 'no log';
             echo '## M3'; cat m3.log 2>/dev/null || echo 'no log';
@@ -61,12 +74,14 @@ jobs:
             echo '## Packaging'; cat packaging.log 2>/dev/null || echo 'no log';
             echo '## Cloudflare Pages static build'; cat static-build.log 2>/dev/null || echo 'no log';
             echo '## Tier B'; cat parser.log 2>/dev/null || echo 'no log'; } >> "$GITHUB_STEP_SUMMARY"
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: always()
         with:
           name: logs
-          path: '*.log'
-      - uses: actions/upload-artifact@v4
+          path: |
+            *.log
+            audit-full.json
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: success()
         with:
           name: cloudflare-pages-dist

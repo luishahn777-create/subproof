@@ -28,11 +28,13 @@ const toPdf = text => {
 
 const fromPdf = async buf => {
   const pdfjs = await getPdfjs();
-  const doc = await pdfjs.getDocument({ data: new Uint8Array(buf) }).promise;
+  const loadingTask = pdfjs.getDocument({ data: new Uint8Array(buf) });
+  const doc = await loadingTask.promise;
   try {
     return await extractTextFromDoc(doc, { maxPages: DEFAULT_MAX_PAGES, includePageMarkers: true });
   } finally {
-    if (doc && typeof doc.destroy === 'function') await doc.destroy();
+    if (typeof loadingTask.destroy === 'function') await loadingTask.destroy();
+    else if (doc && typeof doc.destroy === 'function') await doc.destroy();
   }
 };
 

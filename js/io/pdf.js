@@ -53,10 +53,12 @@ async function extractFromBuffer(buf, opts = {}) {
     throw err;
   }
   const pdfjs = await lib();
+  const loadingTask = pdfjs.getDocument({ data: new Uint8Array(buf) });
   let doc;
   try {
-    doc = await pdfjs.getDocument({ data: new Uint8Array(buf) }).promise;
+    doc = await loadingTask.promise;
   } catch (e) {
+    if (typeof loadingTask.destroy === 'function') await loadingTask.destroy().catch(() => {});
     const name = e && e.name ? e.name : '';
     if (name === 'PasswordException') {
       const err = new Error('This PDF is password-protected and cannot be analysed.');
@@ -75,6 +77,7 @@ async function extractFromBuffer(buf, opts = {}) {
       onProgress: opts.onProgress
     });
   } finally {
-    if (doc && typeof doc.destroy === 'function') await doc.destroy();
+    if (typeof loadingTask.destroy === 'function') await loadingTask.destroy();
+    else if (doc && typeof doc.destroy === 'function') await doc.destroy();
   }
 }
