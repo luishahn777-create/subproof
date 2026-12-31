@@ -1,6 +1,6 @@
 {
   "title": "SubProof official legal source registry",
-  "version": "1.9.1-research",
+  "version": "1.9.2-research",
   "registry_status": "RESEARCH_ONLY_NOT_ENABLED",
   "review_policy": {
     "default_review_interval_days": 90,
@@ -232,7 +232,7 @@
       ],
       "review_state": "LINKED_NOT_FULL_TEXT_VALIDATED",
       "review_interval_days": 90,
-      "notes": "Official Florida Administrative Register page identifies the latest final-adopted Rule 69L-6.032 version and effective date 2023-07-18. The page view exposes metadata, not operative text; do not treat this record alone as full-text validation.",
+      "notes": "Official Florida Administrative Register rule detail identifies the latest final-adopted Rule 69L-6.032 version effective 2023-07-18. The detail page exposes metadata/history but not the operative consolidated subsections. A March 31, 2023 FAR PDF contains proposed redline text, not by itself the final operative text; the final-adopted notice confirms adoption/effective-date metadata only. Keep full-text review pending.",
       "last_link_check_date": "2027-01-01",
       "last_text_review_date": null,
       "effective_date": "2023-07-18",
@@ -261,7 +261,7 @@
       ],
       "review_state": "LINKED_NOT_FULL_TEXT_VALIDATED",
       "review_interval_days": 90,
-      "notes": "This is the official final-adopted notice record (Notice 27291161), not a direct rule-text endpoint. It confirms the adopted version/effective date but does not expose the operative subsections in this page rendering.",
+      "notes": "Official final-adopted notice record (Notice 27291161) confirms the 2023 amendment and effective date 2023-07-18, but does not expose operative text in the consolidated rule. The March 31, 2023 FAR proposed-rule PDF is not a substitute for the final adopted text. Do not mark the rule full-text reviewed from notice metadata.",
       "last_link_check_date": "2027-01-01",
       "last_text_review_date": null,
       "effective_date": "2023-07-18",
@@ -282,15 +282,15 @@
       "id": "FL-CFO-WC-FAQ",
       "jurisdiction": "FL",
       "authority": "Florida Department of Financial Services, Division of Workers' Compensation",
-      "instrument": "Employer FAQ: Insurance Coverage",
+      "instrument": "Employer FAQ: Insurance Coverage (direct current page)",
       "source_type": "OFFICIAL_AGENCY_GUIDANCE",
-      "url": "https://www.myfloridacfo.com/division/wc/employer/education-and-resources/frequently-asked-questions",
+      "url": "https://myfloridacfo.com/division/wc/employer/education-and-resources/frequently-asked-questions/lists/WorkersCompensationDataProvider/panels-employers-frequently-asked-questions/b271f439-8ba3-46b7-aab5-0eb8ae1eeaa6",
       "supports": [
         "FL-WC-SUBCONTRACTOR-EVIDENCE-001"
       ],
       "review_state": "LINKED_NOT_FULL_TEXT_VALIDATED",
       "review_interval_days": 90,
-      "notes": "Official Florida DFS FAQ reviewed. It confirms the three evidence paths for insured subcontractors, PEO employee list as of project commencement, exemption copy or DWC search print, and cross-refers to Rule 69L-6.032. It also links a reciprocity PDF that expressly warns it may be outdated.",
+      "notes": "Official Florida DFS Employer FAQ page reviewed directly. It states the pre-work evidence alternatives for insured subcontractors, PEO/employee-leasing COI plus project-start employee roster, exemption copy or DWC Exemption Search print, construction one-or-more-employee threshold, out-of-state Item 3A rule and temporary-work reciprocity summary. The linked reciprocity PDF is separately marked reference-only and potentially outdated; statute controls.",
       "last_link_check_date": "2027-01-01",
       "last_text_review_date": "2027-01-01",
       "effective_date": null,
@@ -675,7 +675,7 @@
       ],
       "review_state": "LINKED_NOT_FULL_TEXT_VALIDATED",
       "review_interval_days": 90,
-      "notes": "Official Florida Administrative Register page confirms latest final-adopted Rule 69L-6.019 and effective date 2012-10-10. Operative text was not exposed in the official page rendering; Item 3A/class-code wording is independently corroborated by official DFS guidance but remains pending official full-text retrieval.",
+      "notes": "Official Florida Administrative Register detail confirms the latest final-adopted version and effective date 2012-10-10. The official detail page exposes metadata/history but not the operative text. Florida DFS FAQ independently states the practical Item 3A and Florida-classification guidance; direct full-text review of this rule remains pending.",
       "last_link_check_date": "2027-01-01",
       "last_text_review_date": null,
       "effective_date": "2012-10-10",
@@ -704,7 +704,7 @@
       ],
       "review_state": "LINKED_NOT_FULL_TEXT_VALIDATED",
       "review_interval_days": 90,
-      "notes": "Official Florida DFS reciprocity PDF reviewed. It explicitly states the information is reference-only, may not be up to date, and must not be relied on alone. The PDF is dated by filename 08/2023; do not treat its state list as current legal proof.",
+      "notes": "Official DFS reciprocity PDF linked from the current Employer FAQ; filename dated 08/2023. The PDF expressly says it is reference-only, may not be up to date, and must not be relied on alone. Do not hard-code its state list or any fixed count; apply Fla. Stat. §440.094(2) and verify current home-state law and reciprocity.",
       "last_link_check_date": "2027-01-01",
       "last_text_review_date": "2027-01-01",
       "effective_date": null,
@@ -3678,6 +3678,35 @@
           "date": "2027-01-01",
           "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
           "note": "Read official statute, DLI guidance, SWIF guidance or Pennsylvania Bulletin notice and recorded pinpoint provisions. AI-assisted research only."
+        }
+      ]
+    },
+    {
+      "id": "FL-RULE-69L-6-021",
+      "jurisdiction": "FL",
+      "authority": "Florida Department of State / Florida Administrative Register",
+      "instrument": "Florida Administrative Code Rule 69L-6.021 — Construction Industry Classification Codes, Descriptions, and Operations Scope of Exemption",
+      "source_type": "STATE_REGULATION",
+      "url": "https://flrules.org/gateway/RuleNo.asp?id=69L-6.021",
+      "supports": [
+        "FL-WC-SUBCONTRACTOR-EVIDENCE-001"
+      ],
+      "review_state": "LINKED_NOT_FULL_TEXT_VALIDATED",
+      "review_interval_days": 90,
+      "notes": "Official rule detail confirms the latest final-adopted version effective 2011-10-11 and identifies the rule as the source for construction-industry classification codes/descriptions. The page view exposes metadata/history, does not expose the operative classification schedule or operative text. Do not automate trade classification from a COI, NAICS label or a secondary code list.",
+      "last_link_check_date": "2027-01-01",
+      "last_text_review_date": null,
+      "effective_date": "2011-10-11",
+      "pinpoint_citation": "Rule 69L-6.021; official final-adopted version metadata only",
+      "reviewer": null,
+      "next_review_due": null,
+      "supersedes": null,
+      "review_events": [
+        {
+          "event_type": "LINK_CHECK",
+          "date": "2027-01-01",
+          "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+          "note": "Opened official Florida Administrative Register rule detail; confirmed rule title, latest final-adopted version metadata and 2011-10-11 effective date. Operative code schedule was not exposed in the page rendering."
         }
       ]
     }
