@@ -183,6 +183,7 @@ assert.ok(njPrime.verified_facts.some(fact => fact.includes("any compensation th
 assert.ok(njPrime.verified_facts.some(fact => fact.includes("right of action against the subcontractor for reimbursement")));
 assert.ok(njPrime.verified_facts.some(fact => fact.includes("stop-work order")));
 assert.ok(njPrime.limitations.some(fact => fact.includes("not a general premium-assessment rule")));
+assert.ok(njPrime.official_sources.every(url => !url.includes("law.justia.com")), "Secondary sources must not be listed as official sources");
 assert.equal(njProof.status, "CONFIRMED");
 assert.ok(njProof.verified_facts.some(fact => fact.includes("34:15-79.1")));
 assert.ok(njProof.verified_facts.some(fact => fact.includes("Date of Accident")));
