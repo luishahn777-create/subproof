@@ -1,6 +1,6 @@
 {
   "title": "SubProof U.S. Construction Insurance Rule Research Catalog",
-  "version": "1.0.4-research",
+  "version": "1.0.5-research",
   "catalog_status": "RESEARCH_ONLY_NOT_ENABLED",
   "last_reviewed": "2027-01-01",
   "safety_policy": {
@@ -229,30 +229,64 @@
     {
       "id": "NY-PUBLIC-AGENCY-PROOF-001",
       "jurisdiction": "NY",
-      "status": "CONFIRMED",
-      "legal_classification": "STATE_LAW_AND_AGENCY_GUIDANCE",
-      "applicability": "Applications to New York State or municipal entities for permits, licenses or contracts.",
+      "status": "INCOMPLETE",
+      "legal_classification": "STATE_STATUTES_AND_WCB_OFFICIAL_GUIDANCE",
+      "applicability": "Applications to New York State or municipal entities for permits, licenses or contracts, including original issuance and renewals; not a blanket statutory requirement for private contracts.",
       "verified_facts": [
-        "Government entities must obtain statutory proof for workers' compensation and, separately, disability/Paid Family Leave coverage or exemption where applicable.",
-        "ACORD forms are not acceptable proof for the government permit/license/contract process described by the WCB.",
-        "CE-200 is for attesting to a government entity for a specific permit, license or contract; it cannot be used to prove exemption to another business or that business's insurer.",
-        "CE-200 certificates are specific to the government license, permit or contract; building permits are job-specific."
+        "WCL §57(1)-(2) applies to State or municipal departments/boards/commissions/offices issuing permits or entering contracts for work involving employees in hazardous employment; proof of workers' compensation for all employees must be produced in a form satisfactory to the WCB Chair.",
+        "WCL §220(8)(a)-(b) separately applies to State/municipal government permits, licenses and contracts for disability benefits and Paid Family Leave. PFL requirements for permits apply after 2021-01-01; for government contracts they apply after 2018-01-01. Keep DB/PFL proof separate from WC proof.",
+        "These statutory certificate rules concern government-issued permits/licenses/contracts, including renewals. They do not make ACORD unacceptable for every private construction contract. A private GC may require proof under its contract, but that is contract-dependent.",
+        "For government-issued proof, WCB expressly says ACORD forms are NOT acceptable for WCL §57 and §220(8) compliance.",
+        "Workers' compensation proof accepted by the WCB government permit/license/contract page: C-105.2 from a NY-licensed private WC carrier or authorized licensed agent; U-26.3 from NYSIF; SI-12 for NY self-insured employers; SIG-105.2 for group self-insurance; or CE-200 where legally eligible. Correct form name is SIG-105.2, not GSI-105.2.",
+        "For WC C-105.2, only private carriers licensed to write NY WC or their licensed NY agents may issue; brokers are not authorized. The policy must list NY in Item 3A. NYSIF uses U-26.3.",
+        "For DB/PFL, accepted government proof is DB-120.1 from an authorized carrier or licensed agent with binding authority, DB-155 from the WCB Office of Self-Insurance, or CE-200 where eligible. Brokers are not authorized to issue DB-120.1.",
+        "CE-200 is only for attesting to the government entity issuing the specified permit, license or contract; it cannot be used to answer WCB noncompliance/penalty notices or to prove exemption to another business or insurance carrier. Each certificate has a unique number that can be validated by the government issuer; building permits are job-specific and require a separate certificate per building permit.",
+        "The WCB CE-200 eligibility page currently lists NY entities with no employees and out-of-state entities where all work for the permit/license/contract is outside NY. The November 6, 2026 WCB bulletin lists four general categories including qualifying homeowners and public entities; the DB/PFL permit page separately cites the 30-day DB/PFL threshold. These official summaries do not fully align; CE-200 eligibility must remain human-review-only pending written WCB clarification.",
+        "For DB/PFL, WCL §202 and WCB guidance define a covered employer as one with one or more employees on each of at least 30 days in a calendar year; days need not be consecutive, and coverage begins after four weeks following the 30th day (subject to successor rules). This 30-day threshold is for DB/PFL, not workers' compensation.",
+        "Workers' compensation coverage generally applies to employers with employees; sole proprietors without employees, partnerships/LLCs/LLPs without employees, and qualifying one/two-person wholly owned corporations may be exempt under WCB guidance, subject to statutory details. There is no 30-day WC threshold.",
+        "New York's Construction Industry Fair Play Act presumes construction workers performing services for a contractor to be employees for WC, DB and PFL unless the individual meets all three criteria in Labor Law §861-c(1), or the entity meets all twelve separate-business-entity criteria in §861-c(2). An LLC/subcontract agreement or COI alone does not establish independent-contractor status.",
+        "Out-of-state employers with employees or subcontractors working in NY generally need a full NY WC policy with NY listed in Item 3A. Item 3C is limited to infrequent meetings (not more than once per month) or travel through NY without stopping for deliveries, pickups or other work; it is not a construction-site coverage exemption. Certain non-NY-authorized carriers must file Form C-105.11 consent for 3C coverage.",
+        "WCB's 2026 newsletter says any lapse in coverage results in debarment, but the WCB violations page describes debarment after specified convictions, civil fines/penalties or stop-work orders (one-year or five-year bans depending on trigger). Do not implement the newsletter's broad statement as an automatic legal rule."
       ],
-      "validation": "Identify the government entity and the exact permit, license or contract applicant. Keep WC forms separate from DB/PFL forms. Do not apply this public-agency proof rule automatically to every private subcontract.",
+      "validation": "First classify the request as (a) government permit/license/contract or (b) private contract. For government requests, identify whether WC and/or DB/PFL proof is required, then collect the distinct official form for each. Validate the form issuer, legal business name/FEIN, policy dates, Item 3A and certificate number. For CE-200, require human confirmation of applicant category and exact government instrument because current official WCB pages conflict. For construction subcontractors, do not classify a worker as independent without the Fair Play Act test.",
       "required_evidence": [
-        "Applicable WCB WC form or self-insurance form",
-        "Applicable DB/PFL form or self-insurance evidence",
-        "CE-200 only where eligible and for the specific government process"
+        "Government entity identity and whether it is State/municipal; exact permit, license or contract; original or renewal.",
+        "For WC: C-105.2, U-26.3, SI-12, SIG-105.2 or CE-200 if eligible.",
+        "For DB/PFL: DB-120.1, DB-155 or CE-200 if eligible; do not reuse WC evidence as DB/PFL proof.",
+        "Carrier/agent issuer authority for C-105.2 or DB-120.1; brokers are not authorized issuers.",
+        "WC policy Information Page showing NY in Item 3A; for narrow 3C travel/meeting cases, home-state policy, NY Item 3C and Form C-105.11 if required.",
+        "CE-200 certificate number, named entity, specific permit/license/contract, issuing government entity, issue date, and job-specific building permit details.",
+        "For DB/PFL: employee calendar-day count, employee classification, NY work localization, and any successor/acquisition facts under WCL §202.",
+        "For construction subcontractors: individual or separate-business-entity Fair Play Act facts; employee direction/control, usual course, independent business, and all 12 separate-entity factors if relied upon.",
+        "For private contracts: actual contract clause requiring proof; do not apply the statutory public-agency ACORD rule automatically."
       ],
       "human_review_required": true,
       "official_sources": [
+        "https://www.nysenate.gov/legislation/laws/WKC/57",
+        "https://www.nysenate.gov/legislation/laws/WKC/220",
+        "https://www.nysenate.gov/legislation/laws/WKC/202",
+        "https://www.nysenate.gov/legislation/laws/WKC/2",
+        "https://www.nysenate.gov/legislation/laws/LAB/861-C",
         "https://www.wcb.ny.gov/content/main/coverage-requirements-db/permits-licenses-contracts.jsp",
         "https://apps.wcb.ny.gov/content/main/coverage-requirements-wc/permits-licenses-contracts.jsp",
-        "https://www.wcb.ny.gov/content/ebiz/wc_db_exemptions/exemption-certificates.jsp"
+        "https://www.wcb.ny.gov/content/ebiz/wc_db_exemptions/exemption-certificates.jsp",
+        "https://www.wcb.ny.gov/content/onlineforms/obtainC105.jsp",
+        "https://www.wcb.ny.gov/content/onlineforms/obtainDB120-1.jsp",
+        "https://apps.wcb.ny.gov/content/main/coverage-required-wc.jsp",
+        "https://www.wcb.ny.gov/content/main/coverage-required-db.jsp",
+        "https://www.wcb.ny.gov/content/main/Employers/lp_out-of-state-employers.jsp",
+        "https://apps.wcb.ny.gov/content/main/Employers/identifying-independent-contractor.jsp",
+        "https://www.wcb.ny.gov/content/main/Employers/violations-wclaw.jsp",
+        "https://content.govdelivery.com/accounts/NYWCB/bulletins/430c83d"
       ],
       "limitations": [
-        "The CE-200 eligibility test must be taken from the current WCB instructions for the specific coverage and applicant; do not encode a generic '<30 days' shortcut.",
-        "A municipal permit held by a GC does not automatically establish the statutory proof obligation for every private downstream subcontractor."
+        "The WCL §§57 and 220(8) statutory proof rules concern State/municipal permits, licenses and contracts; they are not a blanket statute requiring ACORD rejection in private contracts.",
+        "The 30-day threshold is a DB/PFL covered-employer threshold only; workers' compensation generally has no 30-day threshold.",
+        "CE-200 eligibility is INCOMPLETE because the current WCB CE-200 page lists two categories, the DB/PFL permit page cites a 30-day threshold, and the November 2026 WCB bulletin lists four general categories. Obtain written WCB clarification; do not automate eligibility.",
+        "The November 2026 WCB bulletin's statement that any lapse results in debarment is broader than the WCB violations page, which describes specific triggers. Do not code automatic debarment from a lapse alone.",
+        "Construction Industry Fair Play Act employee classification requires legal/factual analysis; do not infer independent-contractor status from a contract, LLC, COI, tax form or subcontractor label.",
+        "Out-of-state 3C coverage is a narrow exception for infrequent meetings or travel; it is not a substitute for NY Item 3A coverage for construction work performed in NY.",
+        "AI-assisted research is not qualified legal counsel; CE-200 and construction worker status require human review."
       ]
     },
     {
@@ -389,6 +423,121 @@
       "limitations": [
         "CSLB does not verify code accuracy; codes can be misreported and may not correspond to the licensed trade.",
         "Codes are not evidence of coverage for a particular subcontractor, employee, or project."
+      ]
+    },
+    {
+      "id": "NY-DB-PFL-30DAY-001",
+      "jurisdiction": "NY",
+      "status": "CONFIRMED",
+      "legal_classification": "STATE_STATUTE",
+      "applicability": "New York disability benefits and Paid Family Leave coverage; employers and out-of-state employers with NY-localized employees.",
+      "verified_facts": [
+        "WCL §202(1) makes an employer a covered employer when it has one or more employees on each of at least 30 days in any calendar year; the 30 days need not be consecutive.",
+        "Coverage begins after four weeks following the 30th day of employment, subject to the later statutory date and successor/acquisition rules.",
+        "For out-of-state employers, WCB guidance says DB coverage is required when one or more workers' services are localized in NY on each of at least 30 days in a calendar year; a NY resident who merely commutes to an out-of-state worksite is not automatically covered.",
+        "This 30-day threshold is for DB/PFL, not workers' compensation. WC generally applies to employers with employees under WCL §§2-3."
+      ],
+      "validation": "Track calendar days on which at least one employee is employed in NY, localization, and successor status. Do not use 30 consecutive days or apply this threshold to WC.",
+      "required_evidence": [
+        "Employee work calendar by date",
+        "NY work localization facts and base of operations",
+        "Successor/acquisition facts",
+        "DB/PFL policy or DB-120.1/DB-155 evidence"
+      ],
+      "human_review_required": true,
+      "official_sources": [
+        "https://www.nysenate.gov/legislation/laws/WKC/202",
+        "https://www.wcb.ny.gov/content/main/coverage-required-db.jsp"
+      ],
+      "limitations": [
+        "Employee status and localization require factual review; the 30-day count is not a general WC exemption."
+      ]
+    },
+    {
+      "id": "NY-CONSTRUCTION-FAIR-PLAY-001",
+      "jurisdiction": "NY",
+      "status": "CONFIRMED",
+      "legal_classification": "STATE_STATUTE_AND_OFFICIAL_AGENCY_GUIDANCE",
+      "applicability": "Construction contractors, subcontractors and persons performing construction services in New York State; accidents on or after 2010-10-26.",
+      "verified_facts": [
+        "Labor Law §861-c(1) presumes a person performing services for a construction contractor is an employee unless the person is a separate business entity under subdivision (2) or meets all three individual criteria: free from control and direction in contract and fact; services outside the usual course of the hiring business; and an independently established similar trade/business.",
+        "Under §861-c(2), a separate business entity route requires every one of the twelve statutory factors. Failure to meet any factor means the entity is not a separate business entity for this test.",
+        "WCB states the Fair Play Act applies to workers' compensation, disability benefits and Paid Family Leave for accidents on or after October 26, 2010.",
+        "WCL §2(4) includes construction services for a contractor where the §861-c presumption is not overcome; construction includes repair, demolition, fabrication and alteration under §2(13)."
+      ],
+      "validation": "Use the Act as a risk flag, not an automatic classification engine. Collect the evidence for all three individual factors or all twelve separate-entity factors and route to qualified human review.",
+      "required_evidence": [
+        "Written subcontract and scope",
+        "Evidence of direction/control in contract and practice",
+        "Evidence whether service is outside the contractor's usual business",
+        "Independent business records, customer base, tools/capital, employees, tax filings and public advertising",
+        "All twelve separate-business-entity factors if entity route is used"
+      ],
+      "human_review_required": true,
+      "official_sources": [
+        "https://www.nysenate.gov/legislation/laws/LAB/861-C",
+        "https://www.nysenate.gov/legislation/laws/WKC/2",
+        "https://apps.wcb.ny.gov/content/main/Employers/identifying-independent-contractor.jsp"
+      ],
+      "limitations": [
+        "Do not infer independent contractor status from an LLC, subcontract agreement, FEIN, 1099, ACORD certificate or insurance policy alone."
+      ]
+    },
+    {
+      "id": "NY-CE200-ELIGIBILITY-001",
+      "jurisdiction": "NY",
+      "status": "INCOMPLETE",
+      "legal_classification": "STATE_STATUTE_AND_WCB_OFFICIAL_GUIDANCE",
+      "applicability": "Requests to use CE-200 as evidence of exemption for a New York State or municipal permit, license or contract.",
+      "verified_facts": [
+        "CE-200 is for attesting to the government entity issuing a specific permit, license or contract; it cannot be used to respond to WCB noncompliance/penalties or to prove exemption to another business or insurer.",
+        "The WCB CE-200 page lists two applicant categories: NY entities with no employees and out-of-state entities where all work for the permit/license/contract is outside NY.",
+        "The DB/PFL permit page says CE-200 eligibility for DB/PFL requires that the employer not have one or more persons in employment on each of at least 30 days in a calendar year.",
+        "The WCB November 6, 2026 bulletin lists four general categories including qualifying homeowners and certain public entities, which is broader than the current CE-200 page."
+      ],
+      "validation": "Do not issue an automated CE-200 eligibility decision. Verify the exact type of coverage (WC vs DB/PFL), entity type, work location, employee days, government instrument and current WCB/NY Business Express instructions; obtain WCB clarification if the categories conflict.",
+      "required_evidence": [
+        "CE-200 certificate and unique number",
+        "Government permit/license/contract details",
+        "Entity and employee status",
+        "For DB/PFL, calendar-day employee count",
+        "For out-of-state entity, proof all work is outside NY and no employees work in NY"
+      ],
+      "human_review_required": true,
+      "official_sources": [
+        "https://www.wcb.ny.gov/content/ebiz/wc_db_exemptions/exemption-certificates.jsp",
+        "https://www.wcb.ny.gov/content/main/coverage-requirements-db/permits-licenses-contracts.jsp",
+        "https://content.govdelivery.com/accounts/NYWCB/bulletins/430c83d"
+      ],
+      "limitations": [
+        "Official WCB CE-200 page, DB/PFL permit page and November 2026 bulletin do not present identical eligibility categories; rule remains incomplete."
+      ]
+    },
+    {
+      "id": "NY-OUT-OF-STATE-3C-001",
+      "jurisdiction": "NY",
+      "status": "CONFIRMED",
+      "legal_classification": "OFFICIAL_AGENCY_GUIDANCE_AND_POLICY",
+      "applicability": "Out-of-state employers whose employees only attend infrequent NY meetings or travel through NY without stopping for work.",
+      "verified_facts": [
+        "WCB describes 3C coverage as a narrow exception where employees attend meetings, seminars, conferences or conventions in NY infrequently (not more than once per month), or travel through NY without stopping for deliveries, pickups or other work.",
+        "The employer must have workers' compensation coverage under its home-state law and list New York in Item 3C of the policy Information Page.",
+        "If the carrier is not authorized to write NY WC and employers' liability coverage, it must complete, sign and file Form C-105.11 consent to NY WCB jurisdiction.",
+        "3C is not full statutory NY coverage and is not a substitute for NY in Item 3A when employees or subcontractors perform construction work in NY."
+      ],
+      "validation": "Use 3C only after human confirmation that activity is limited to the specific meeting/travel scenarios. For construction work in NY, require full NY statutory coverage with NY in Item 3A.",
+      "required_evidence": [
+        "Home-state WC policy",
+        "Item 3C showing NY",
+        "Travel/meeting frequency and activity records",
+        "Form C-105.11 if carrier is not NY-authorized"
+      ],
+      "human_review_required": true,
+      "official_sources": [
+        "https://www.wcb.ny.gov/content/main/Employers/lp_out-of-state-employers.jsp"
+      ],
+      "limitations": [
+        "Not applicable to construction-site work or other substantive work performed in New York."
       ]
     }
   ],
