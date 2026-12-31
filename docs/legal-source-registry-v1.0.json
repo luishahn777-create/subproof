@@ -1,6 +1,6 @@
 {
   "title": "SubProof official legal source registry",
-  "version": "1.7.1-research",
+  "version": "1.7.2-research",
   "registry_status": "RESEARCH_ONLY_NOT_ENABLED",
   "review_policy": {
     "default_review_interval_days": 90,
@@ -2510,8 +2510,8 @@
       "source_type": "STATE_STATUTE",
       "url": "https://ilga.gov/legislation/ilcs/fulltext?DocName=082003050K3",
       "supports": [
-        "IL-WC-COVERAGE-REQUIREMENTS-001",
-        "IL-WC-STATUTORY-EMPLOYER-001"
+        "IL-WC-STATUTORY-EMPLOYER-001",
+        "IL-WC-COVERAGE-REQUIREMENTS-001"
       ],
       "review_state": "LINKED_NOT_FULL_TEXT_VALIDATED",
       "review_interval_days": 90,
@@ -2548,7 +2548,8 @@
       "supports": [
         "IL-WC-COVERAGE-REQUIREMENTS-001",
         "IL-WC-CERTIFICATE-TO-COMMISSION-001",
-        "IL-WC-CONSTRUCTION-SITUS-PREMIUM-001"
+        "IL-WC-CONSTRUCTION-SITUS-PREMIUM-001",
+        "IL-WC-ENFORCEMENT-001"
       ],
       "review_state": "LINKED_NOT_FULL_TEXT_VALIDATED",
       "review_interval_days": 90,
@@ -2653,8 +2654,7 @@
       "source_type": "OFFICIAL_AGENCY_GUIDANCE",
       "url": "https://iwcc.illinois.gov/coverage",
       "supports": [
-        "IL-WC-COVERAGE-SEARCH-001",
-        "IL-WC-COVERAGE-REQUIREMENTS-001"
+        "IL-WC-COVERAGE-SEARCH-001"
       ],
       "review_state": "LINKED_NOT_FULL_TEXT_VALIDATED",
       "review_interval_days": 90,
@@ -2690,7 +2690,8 @@
       "url": "https://iwcc.illinois.gov/about/insurance.html",
       "supports": [
         "IL-WC-COVERAGE-REQUIREMENTS-001",
-        "IL-WC-OUT-OF-STATE-3A-3C-001"
+        "IL-WC-OUT-OF-STATE-3A-3C-001",
+        "IL-WC-ENFORCEMENT-001"
       ],
       "review_state": "LINKED_NOT_FULL_TEXT_VALIDATED",
       "review_interval_days": 90,
@@ -2796,7 +2797,7 @@
       "url": "https://idoi.illinois.gov/content/dam/soi/en/web/insurance/companies/companybulletins/CB2025-22.pdf",
       "supports": [
         "IL-WC-OUT-OF-STATE-3A-3C-001",
-        "IL-WC-COVERAGE-REQUIREMENTS-001"
+        "IL-WC-CONSTRUCTION-SITUS-PREMIUM-001"
       ],
       "review_state": "LINKED_NOT_FULL_TEXT_VALIDATED",
       "review_interval_days": 90,
@@ -2831,7 +2832,7 @@
       "source_type": "OFFICIAL_AGENCY_GUIDANCE",
       "url": "https://iwcc.illinois.gov/content/dam/soi/en/web/iwcc/documents/handbook/IWCC%20handbook.pdf",
       "supports": [
-        "IL-WC-COVERAGE-REQUIREMENTS-001"
+        "IL-WC-ENFORCEMENT-001"
       ],
       "review_state": "LINKED_NOT_FULL_TEXT_VALIDATED",
       "review_interval_days": 90,
