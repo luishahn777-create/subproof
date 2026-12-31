@@ -282,7 +282,7 @@
       "id": "FL-CFO-WC-FAQ",
       "jurisdiction": "FL",
       "authority": "Florida Department of Financial Services, Division of Workers' Compensation",
-      "instrument": "Workers' compensation employer FAQ",
+      "instrument": "Employer FAQ: Insurance Coverage",
       "source_type": "OFFICIAL_AGENCY_GUIDANCE",
       "url": "https://www.myfloridacfo.com/division/wc/employer/education-and-resources/frequently-asked-questions",
       "supports": [
@@ -290,15 +290,28 @@
       ],
       "review_state": "LINKED_NOT_FULL_TEXT_VALIDATED",
       "review_interval_days": 90,
-      "notes": "Agency guidance supports evidence methods; statute/rule controls if conflict.",
-      "last_link_check_date": null,
-      "last_text_review_date": null,
+      "notes": "Official Florida DFS FAQ reviewed. It confirms the three evidence paths for insured subcontractors, PEO employee list as of project commencement, exemption copy or DWC search print, and cross-refers to Rule 69L-6.032. It also links a reciprocity PDF that expressly warns it may be outdated.",
+      "last_link_check_date": "2027-01-01",
+      "last_text_review_date": "2027-01-01",
       "effective_date": null,
-      "pinpoint_citation": null,
-      "reviewer": null,
-      "next_review_due": null,
+      "pinpoint_citation": "Employer FAQ: Insurance Coverage; subcontractor evidence; out-of-state reciprocity",
+      "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+      "next_review_due": "2027-04-01",
       "supersedes": null,
-      "review_events": []
+      "review_events": [
+        {
+          "event_type": "LINK_CHECK",
+          "date": "2027-01-01",
+          "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+          "note": "Opened the exact official source URL and confirmed publisher/issuing authority."
+        },
+        {
+          "event_type": "TEXT_REVIEW",
+          "date": "2027-01-01",
+          "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+          "note": "Read the operative official text; recorded the cited provisions. AI-assisted research only; qualified human legal review remains required."
+        }
+      ]
     },
     {
       "id": "CA-CSLB-WC",
@@ -519,41 +532,6 @@
       "last_text_review_date": "2027-01-01",
       "effective_date": null,
       "pinpoint_citation": "Coverage Requirements: Construction Industry; Out-of-State Employers; Contractors",
-      "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
-      "next_review_due": "2027-04-01",
-      "supersedes": null,
-      "review_events": [
-        {
-          "event_type": "LINK_CHECK",
-          "date": "2027-01-01",
-          "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
-          "note": "Opened the exact official source URL and confirmed publisher/issuing authority."
-        },
-        {
-          "event_type": "TEXT_REVIEW",
-          "date": "2027-01-01",
-          "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
-          "note": "Read the operative official text; recorded the cited provisions. AI-assisted research only; qualified human legal review remains required."
-        }
-      ]
-    },
-    {
-      "id": "FL-CFO-WC-FAQ",
-      "jurisdiction": "FL",
-      "authority": "Florida Department of Financial Services, Division of Workers' Compensation",
-      "instrument": "Employer FAQ: Insurance Coverage",
-      "source_type": "OFFICIAL_AGENCY_GUIDANCE",
-      "url": "https://www.myfloridacfo.com/division/wc/employer/education-and-resources/frequently-asked-questions",
-      "supports": [
-        "FL-WC-SUBCONTRACTOR-EVIDENCE-001"
-      ],
-      "review_state": "LINKED_NOT_FULL_TEXT_VALIDATED",
-      "review_interval_days": 90,
-      "notes": "Official Florida DFS FAQ reviewed. It confirms the three evidence paths for insured subcontractors, PEO employee list as of project commencement, exemption copy or DWC search print, and cross-refers to Rule 69L-6.032. It also links a reciprocity PDF that expressly warns it may be outdated.",
-      "last_link_check_date": "2027-01-01",
-      "last_text_review_date": "2027-01-01",
-      "effective_date": null,
-      "pinpoint_citation": "Employer FAQ: Insurance Coverage; subcontractor evidence; out-of-state reciprocity",
       "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
       "next_review_due": "2027-04-01",
       "supersedes": null,
