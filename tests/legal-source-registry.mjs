@@ -233,7 +233,7 @@ assert.ok(vaOutOfState.verified_facts.some(fact => fact.includes("Item 3A")));
 assert.ok(vaOutOfState.verified_facts.some(fact => fact.includes("Item 3C")));
 assert.equal(vaClass.status, "INCOMPLETE");
 assert.ok(vaClass.verified_facts.some(fact => fact.includes("common-law principles")));
-assert.ok(vaClass.verified_facts.some(fact => fact.includes("control over the means and method")));
+assert.ok(vaClass.verified_facts.some(fact => fact.includes("control is exercised over the means and method")));
 assert.ok([vaCoverage, vaStatutory, vaProof, vaOutOfState, vaClass].every(rule => rule.human_review_required === true));
 assert.ok(catalog.rules.find(rule => rule.id === "IL-WC-STATUTORY-EMPLOYER-001").status === "CONFIRMED");
 assert.ok(catalog.rules.find(rule => rule.id === "IL-WC-STATUTORY-EMPLOYER-001").verified_facts.some(fact => fact.includes("does not prescribe a certificate of insurance form")));
