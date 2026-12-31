@@ -4710,7 +4710,7 @@
     {
       "id": "VA-RCW-65-2-101",
       "jurisdiction": "VA",
-      "authority": "Commonwealth of Virginia / Virginia Workers' Compensation Commission",
+      "authority": "Code of Virginia / Legislative Automated Systems",
       "instrument": "Code of Virginia §65.2-101 — Definitions",
       "source_type": "STATE_STATUTE",
       "url": "https://law.lis.virginia.gov/vacode/title65.2/chapter1/section65.2-101/",
@@ -4746,7 +4746,7 @@
     {
       "id": "VA-RCW-65-2-300",
       "jurisdiction": "VA",
-      "authority": "Commonwealth of Virginia / Virginia Workers' Compensation Commission",
+      "authority": "Code of Virginia / Legislative Automated Systems",
       "instrument": "Code of Virginia §65.2-300 — Presumption of acceptance; executive-officer rejection",
       "source_type": "STATE_STATUTE",
       "url": "https://law.lis.virginia.gov/vacode/title65.2/chapter3/section65.2-300/",
@@ -4782,7 +4782,7 @@
     {
       "id": "VA-RCW-65-2-302",
       "jurisdiction": "VA",
-      "authority": "Commonwealth of Virginia / Virginia Workers' Compensation Commission",
+      "authority": "Code of Virginia / Legislative Automated Systems",
       "instrument": "Code of Virginia §65.2-302 — Statutory employer",
       "source_type": "STATE_STATUTE",
       "url": "https://law.lis.virginia.gov/vacode/title65.2/chapter3/section65.2-302/",
@@ -4818,7 +4818,7 @@
     {
       "id": "VA-RCW-65-2-303",
       "jurisdiction": "VA",
-      "authority": "Commonwealth of Virginia / Virginia Workers' Compensation Commission",
+      "authority": "Code of Virginia / Legislative Automated Systems",
       "instrument": "Code of Virginia §65.2-303 — Recovery from subcontractor; proceedings against owner/contractor",
       "source_type": "STATE_STATUTE",
       "url": "https://law.lis.virginia.gov/vacode/title65.2/chapter3/section65.2-303/",
@@ -4853,7 +4853,7 @@
     {
       "id": "VA-RCW-65-2-304",
       "jurisdiction": "VA",
-      "authority": "Commonwealth of Virginia / Virginia Workers' Compensation Commission",
+      "authority": "Code of Virginia / Legislative Automated Systems",
       "instrument": "Code of Virginia §65.2-304 — Indemnity of principal from subcontractor",
       "source_type": "STATE_STATUTE",
       "url": "https://law.lis.virginia.gov/vacode/title65.2/chapter3/section65.2-304/",
@@ -4888,7 +4888,7 @@
     {
       "id": "VA-RCW-65-2-305",
       "jurisdiction": "VA",
-      "authority": "Commonwealth of Virginia / Virginia Workers' Compensation Commission",
+      "authority": "Code of Virginia / Legislative Automated Systems",
       "instrument": "Code of Virginia §65.2-305 — Voluntary subjection; effect of insurance",
       "source_type": "STATE_STATUTE",
       "url": "https://law.lis.virginia.gov/vacode/title65.2/chapter3/section65.2-305/",
@@ -4923,7 +4923,7 @@
     {
       "id": "VA-RCW-65-2-508",
       "jurisdiction": "VA",
-      "authority": "Commonwealth of Virginia / Virginia Workers' Compensation Commission",
+      "authority": "Code of Virginia / Legislative Automated Systems",
       "instrument": "Code of Virginia §65.2-508 — Foreign injuries",
       "source_type": "STATE_STATUTE",
       "url": "https://law.lis.virginia.gov/vacode/title65.2/chapter5/section65.2-508/",
@@ -4958,7 +4958,7 @@
     {
       "id": "VA-RCW-65-2-800",
       "jurisdiction": "VA",
-      "authority": "Commonwealth of Virginia / Virginia Workers' Compensation Commission",
+      "authority": "Code of Virginia / Legislative Automated Systems",
       "instrument": "Code of Virginia §65.2-800 — Duty to insure",
       "source_type": "STATE_STATUTE",
       "url": "https://law.lis.virginia.gov/vacode/title65.2/chapter8/section65.2-800/",
@@ -4994,7 +4994,7 @@
     {
       "id": "VA-RCW-65-2-801",
       "jurisdiction": "VA",
-      "authority": "Commonwealth of Virginia / Virginia Workers' Compensation Commission",
+      "authority": "Code of Virginia / Legislative Automated Systems",
       "instrument": "Code of Virginia §65.2-801 — Insurance or proof of financial ability",
       "source_type": "STATE_STATUTE",
       "url": "https://law.lis.virginia.gov/vacode/title65.2/chapter8/section65.2-801/",
@@ -5030,7 +5030,7 @@
     {
       "id": "VA-RCW-65-2-805",
       "jurisdiction": "VA",
-      "authority": "Commonwealth of Virginia / Virginia Workers' Compensation Commission",
+      "authority": "Code of Virginia / Legislative Automated Systems",
       "instrument": "Code of Virginia §65.2-805 — Civil penalty for failure to insure",
       "source_type": "STATE_STATUTE",
       "url": "https://law.lis.virginia.gov/vacode/title65.2/chapter8/section65.2-805/",
@@ -5065,7 +5065,7 @@
     {
       "id": "VA-RCW-65-2-806",
       "jurisdiction": "VA",
-      "authority": "Commonwealth of Virginia / Virginia Workers' Compensation Commission",
+      "authority": "Code of Virginia / Legislative Automated Systems",
       "instrument": "Code of Virginia §65.2-806 — Criminal penalties",
       "source_type": "STATE_STATUTE",
       "url": "https://law.lis.virginia.gov/vacode/title65.2/chapter8/section65.2-806/",
@@ -5100,7 +5100,7 @@
     {
       "id": "VA-RCW-65-2-808",
       "jurisdiction": "VA",
-      "authority": "Commonwealth of Virginia / Virginia Workers' Compensation Commission",
+      "authority": "Code of Virginia / Legislative Automated Systems",
       "instrument": "Code of Virginia §65.2-808 — Self-insurance certificate",
       "source_type": "STATE_STATUTE",
       "url": "https://law.lis.virginia.gov/vacode/title65.2/chapter8/section65.2-808/",
@@ -5136,7 +5136,7 @@
     {
       "id": "VA-VAC-16VAC30-80-20",
       "jurisdiction": "VA",
-      "authority": "Commonwealth of Virginia / Virginia Workers' Compensation Commission",
+      "authority": "Virginia Administrative Code / Department of Labor and Industry",
       "instrument": "16VAC30-80-20 — Requirements for individual self-insurance",
       "source_type": "STATE_REGULATION",
       "url": "https://law.lis.virginia.gov/admincode/title16/agency30/chapter80/section20/",
@@ -5365,7 +5365,7 @@
       ],
       "review_state": "LINKED_NOT_FULL_TEXT_VALIDATED",
       "review_interval_days": 90,
-      "notes": "Official VWC form page reviewed. Only an eligible executive officer or LLC manager may reject coverage; occupational-disease coverage cannot be rejected. Current policy, officer/manager proof, signatures and Commission approval are required; the filing is not a general owner/subcontractor exemption.",
+      "notes": "Official VWC form page reviewed. Only an eligible executive officer or an LLC manager elected/appointed under the entity's governing documents may reject coverage; directors, LLC members and chairmen are not eligible solely by title. Occupational-disease coverage cannot be rejected. Current policy, status evidence, signatures and Commission review/approval are required; the filing is not a general owner/subcontractor exemption.",
       "last_link_check_date": "2027-01-01",
       "last_text_review_date": "2027-01-01",
       "effective_date": null,
@@ -5420,6 +5420,42 @@
           "date": "2027-01-01",
           "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
           "note": "Read the current available official statute, regulation, agency page or form and recorded the pinpoint citation; interpretation remains human-review-only."
+        }
+      ]
+    },
+    {
+      "id": "VA-VWC-FORM-17A",
+      "jurisdiction": "VA",
+      "authority": "Virginia Workers' Compensation Commission",
+      "instrument": "Virginia Workers' Compensation Commission — Notice Terminating Prior Rejection of Coverage (Form 17A)",
+      "source_type": "OFFICIAL_AGENCY_FORM",
+      "url": "https://workcomp.virginia.gov/forms/notice-terminating-prior-rejection-coverage-form-17a",
+      "supports": [
+        "VA-WC-EMPLOYER-COVERAGE-THRESHOLD-001",
+        "VA-WC-PROOF-AND-VERIFICATION-001"
+      ],
+      "review_state": "LINKED_NOT_FULL_TEXT_VALIDATED",
+      "review_interval_days": 90,
+      "notes": "Official VWC form page reviewed. Form 17A revokes an officer/manager's prior Form 16A rejection and must be completed, given to employer and filed with Commission. VWC states coverage is not extended for injuries occurring within five days of giving the revocation notice, under §65.2-300.",
+      "last_link_check_date": "2027-01-01",
+      "last_text_review_date": "2027-01-01",
+      "effective_date": null,
+      "pinpoint_citation": "Form 17A description/instructions; §65.2-300 five-day limitation",
+      "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+      "next_review_due": "2027-04-01",
+      "supersedes": null,
+      "review_events": [
+        {
+          "event_type": "LINK_CHECK",
+          "date": "2027-01-01",
+          "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+          "note": "Opened official VWC Form 17A page and confirmed canonical source."
+        },
+        {
+          "event_type": "TEXT_REVIEW",
+          "date": "2027-01-01",
+          "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+          "note": "Read the form instructions, approval process and five-day coverage limitation."
         }
       ]
     }
