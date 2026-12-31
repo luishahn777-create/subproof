@@ -49,7 +49,7 @@ for (const source of registry.sources) {
     assert.equal(source.reviewer, null);
     assert.equal(source.next_review_due, null);
     assert.deepEqual(source.review_events.map(event => event.event_type), ["LINK_CHECK"]);
-    assert.ok(source.notes.includes("not expose") || source.notes.includes("not expose"));
+    assert.match(source.notes, /operative text/i, "Explain that the official page did not expose operative rule text");
   } else {
     assert.equal(source.last_link_check_date, null, "Do not claim a link check that has not been performed");
     assert.equal(source.last_text_review_date, null, "Do not claim full-text review that has not been performed");
