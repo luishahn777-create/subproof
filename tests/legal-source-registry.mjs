@@ -81,8 +81,10 @@ assert.ok(catalog.rules.find(rule => rule.id === "FL-WC-SUBCONTRACTOR-EVIDENCE-0
 assert.ok(catalog.rules.find(rule => rule.id === "CA-CSLB-WC-CLASS-001").status === "INCOMPLETE");
 assert.ok(catalog.rules.find(rule => rule.id === "CA-CSLB-WC-CLASS-001").verified_facts.some(fact => fact.includes("D-49") && fact.includes("C-49")));
 assert.ok(catalog.rules.find(rule => rule.id === "CA-CSLB-WC-CLASS-001").limitations.some(fact => fact.includes("proposal, not current law")));
+assert.ok(catalog.rules.find(rule => rule.id === "CA-CSLB-WC-CLASS-001").limitations.some(fact => fact.includes("Form 13L-50 contains an internal instruction conflict")));
+assert.ok(catalog.rules.find(rule => rule.id === "CA-CSLB-WC-CLASS-001").verified_facts.some(fact => fact.includes("operative 2028-01-01")));
 assert.ok(catalog.rules.find(rule => rule.id === "CA-CSLB-WC-PENALTIES-001").verified_facts.some(fact => fact.includes("$10,000")));
-assert.ok(catalog.rules.find(rule => rule.id === "CA-CSLB-WC-CLASS-CODES-001").verified_facts.some(fact => fact.includes("not be required to verify")));
+assert.ok(catalog.rules.find(rule => rule.id === "CA-CSLB-WC-CLASS-CODES-001").verified_facts.some(fact => fact.includes("not required to verify")));
 assert.equal(schema.properties.sources.items.properties.last_text_review_date.type.includes("null"), true);
 assert.equal(schema.properties.review_policy.properties.require_human_legal_approval_before_rule_activation.const, true);
 console.log(`M5 source review queue: ${registry.sources.length} sources; review metadata, Florida reciprocity safeguards and human-review boundaries passed.`);
