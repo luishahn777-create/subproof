@@ -1,0 +1,158 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://subproof.app/schemas/legal-rule-catalog.schema.json",
+  "title": "SubProof legal rule research catalog",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "title",
+    "version",
+    "catalog_status",
+    "last_reviewed",
+    "catalog_schema",
+    "safety_policy",
+    "rules",
+    "explicitly_unresolved"
+  ],
+  "properties": {
+    "title": {
+      "type": "string",
+      "minLength": 1
+    },
+    "version": {
+      "type": "string",
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+-research$"
+    },
+    "catalog_status": {
+      "const": "RESEARCH_ONLY_NOT_ENABLED"
+    },
+    "last_reviewed": {
+      "type": "string",
+      "format": "date"
+    },
+    "catalog_schema": {
+      "const": "docs/schemas/legal-rule-catalog.schema.json"
+    },
+    "safety_policy": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "coi_is_not_policy",
+        "coi_alone_never_verifies_additional_insured",
+        "coi_alone_never_verifies_waiver_of_subrogation",
+        "uncertain_result",
+        "store_original_pdf_or_ocr_text",
+        "store_only_minimized_findings_and_evidence_metadata"
+      ],
+      "properties": {
+        "coi_is_not_policy": {
+          "const": true
+        },
+        "coi_alone_never_verifies_additional_insured": {
+          "const": true
+        },
+        "coi_alone_never_verifies_waiver_of_subrogation": {
+          "const": true
+        },
+        "uncertain_result": {
+          "const": "NEEDS_HUMAN_REVIEW"
+        },
+        "store_original_pdf_or_ocr_text": {
+          "const": false
+        },
+        "store_only_minimized_findings_and_evidence_metadata": {
+          "const": true
+        }
+      }
+    },
+    "rules": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "jurisdiction",
+          "status",
+          "legal_classification",
+          "applicability",
+          "verified_facts",
+          "validation",
+          "required_evidence",
+          "human_review_required",
+          "official_sources",
+          "limitations"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[A-Z0-9-]+$"
+          },
+          "jurisdiction": {
+            "type": "string",
+            "minLength": 2
+          },
+          "status": {
+            "enum": [
+              "CONFIRMED",
+              "INCORRECT",
+              "OUTDATED",
+              "INCOMPLETE",
+              "UNVERIFIED",
+              "CONTRACT_DEPENDENT",
+              "POLICY_DEPENDENT"
+            ]
+          },
+          "legal_classification": {
+            "type": "string",
+            "minLength": 2
+          },
+          "applicability": {
+            "type": "string",
+            "minLength": 1
+          },
+          "verified_facts": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "validation": {
+            "type": "string",
+            "minLength": 1
+          },
+          "required_evidence": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "human_review_required": {
+            "const": true
+          },
+          "official_sources": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "uri",
+              "pattern": "^https://"
+            }
+          },
+          "limitations": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    },
+    "explicitly_unresolved": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  }
+}
