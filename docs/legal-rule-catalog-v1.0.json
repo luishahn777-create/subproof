@@ -1,6 +1,6 @@
 {
   "title": "SubProof U.S. Construction Insurance Rule Research Catalog",
-  "version": "1.1.0-research",
+  "version": "1.2.0-research",
   "catalog_status": "RESEARCH_ONLY_NOT_ENABLED",
   "last_reviewed": "2027-01-01",
   "safety_policy": {
@@ -1513,6 +1513,248 @@
       ],
       "limitations": [
         "SWIF underwriting procedures are not necessarily identical to every private insurer's requirements."
+      ]
+    },
+    {
+      "id": "TN-WC-COVERAGE-REQUIREMENTS-001",
+      "jurisdiction": "TN",
+      "status": "CONFIRMED",
+      "legal_classification": "STATE_STATUTE_AND_OFFICIAL_AGENCY_GUIDANCE",
+      "applicability": "Tennessee employers and construction services providers (CSPs), including sole proprietors and business owners performing construction services.",
+      "verified_facts": [
+        "Tennessee generally requires WC coverage when an employer has five or more employees; construction services providers and coal-mining employers are subject at one or more employees.",
+        "A construction services provider must maintain WC coverage on the provider and employees unless a specific statutory exception applies, including an active individual exemption-registry listing or an approved arrangement to be covered under another person's policy.",
+        "An exemption-registry listing is personal to the qualifying individual owner; it does not exempt the business entity or its employees from coverage.",
+        "Tennessee employers may use an authorized WC insurer or approved self-insurance; the state does not operate a monopolistic WC fund."
+      ],
+      "validation": "Identify whether the work is construction services, count employees, verify the CSP owner's coverage or active personal exemption, and separately verify coverage for all employees. Do not treat an owner exemption as an entity or employee exemption.",
+      "required_evidence": [
+        "Employer legal name and FEIN",
+        "Employee roster and work classification",
+        "WC policy/declarations and effective dates",
+        "CSP owner identity and active exemption-registry record if claimed",
+        "GC policy and written I-15 arrangement if subcontractor is covered under GC policy",
+        "Approved self-insurance status if applicable"
+      ],
+      "human_review_required": true,
+      "official_sources": [
+        "https://lwdsupport.tn.gov/hc/en-us/articles/204304628-How-many-employees-do-I-have-to-have-before-I-am-required-to-have-workers-compensation-insurance",
+        "https://www.tn.gov/workforce/injuries-at-work/employers/employers/wc-exemption-registry/exemption-registry-forms-and-faqs.html",
+        "https://law.justia.com/codes/tennessee/title-50/chapter-6/part-9/section-50-6-902/"
+      ],
+      "limitations": [
+        "Employee count and CSP status require factual review; an exemption applies only to the named individual, not the business or its employees."
+      ]
+    },
+    {
+      "id": "TN-WC-COI-REQUIREMENT-001",
+      "jurisdiction": "TN",
+      "status": "CONTRACT_DEPENDENT",
+      "legal_classification": "CONTRACT_DEPENDENT_AND_OFFICIAL_AGENCY_GUIDANCE",
+      "applicability": "Tennessee general contractors and subcontractors in construction services projects.",
+      "verified_facts": [
+        "T.C.A. §50-6-916 permits a contractor to require a certificate of insurance from a subcontractor; the provision is permissive and does not create a universal statutory requirement that every subcontractor must deliver a COI before work.",
+        "The Tennessee Bureau of Workers' Compensation recommends obtaining the subcontractor COI directly from the insurance agent, keeping copies at the business and job sites, and having the GC retain copies of subcontractor COIs.",
+        "Under §50-6-405(j), an employer of a construction services provider must provide proof of valid WC coverage at the employer's business and job sites within one business day when requested by the Bureau. This is a Bureau inspection obligation, not a general COI delivery duty to a private GC.",
+        "The Bureau recommends reviewing subcontractor coverage regularly (including monthly checks); this is best practice, not a statutory COI validity period.",
+        "No fixed 30-, 60- or 90-day COI validity period is prescribed by the sources reviewed."
+      ],
+      "validation": "Require a COI when the subcontract or GC risk policy requires it. Obtain it from the insurer/agent, verify the referenced policy and current coverage, and do not treat a certificate holder as having cancellation-notice rights unless the policy/endorsement provides them.",
+      "required_evidence": [
+        "COI obtained from insurer/agent",
+        "Subcontract clause requiring proof, if applicable",
+        "Referenced policy and endorsements",
+        "Policy effective/expiration dates and current carrier confirmation",
+        "Timestamped coverage verification"
+      ],
+      "human_review_required": true,
+      "official_sources": [
+        "https://www.tn.gov/workforce/injuries-at-work/employers/employers/compliance/coi-workers-comp.html",
+        "https://law.justia.com/codes/tennessee/title-50/chapter-6/part-9/section-50-6-916/"
+      ],
+      "limitations": [
+        "The statute permits a contractor to require a COI; it does not make the requirement universal. Monthly review is agency best practice, not a legal expiry rule."
+      ]
+    },
+    {
+      "id": "TN-WC-I15-001",
+      "jurisdiction": "TN",
+      "status": "CONFIRMED",
+      "legal_classification": "STATE_STATUTE_AND_OFFICIAL_AGENCY_GUIDANCE",
+      "applicability": "Tennessee general contractors and subcontractors who agree to place subcontractor employees under the GC's WC policy.",
+      "verified_facts": [
+        "Under T.C.A. §50-6-902(c), a construction services provider may elect to be covered under the WC policy of the person/entity for whom the provider is providing services through a written agreement and the prescribed Bureau notice (Form I-15).",
+        "The GC is responsible for filing the required notice with the Bureau; the arrangement must be documented and cannot be inferred merely from a COI or subcontract clause.",
+        "The statute protects the insurer's liability where the subcontractor can show that the required premium was paid even if the GC failed to file the notice.",
+        "No agreement or form may waive the WC rights of employees of the subcontractor; coverage under the GC policy does not automatically change the independent-contractor status for other legal purposes."
+      ],
+      "validation": "Require the signed written agreement, filed I-15 notice, confirmation of premium treatment and a list of covered employees/work. Human review required if the form was not filed or the parties dispute premium payment.",
+      "required_evidence": [
+        "Written GC/subcontractor agreement",
+        "Filed Form I-15 and filing confirmation",
+        "GC policy and premium records",
+        "Covered subcontractor employee list",
+        "Any notice terminating the arrangement"
+      ],
+      "human_review_required": true,
+      "official_sources": [
+        "https://www.tn.gov/workforce/injuries-at-work/employers/employers/compliance/coi-workers-comp.html",
+        "https://lwdsupport.tn.gov/hc/en-us/articles/204304628-How-many-employees-do-I-have-to-have-before-I-am-required-to-have-workers-compensation-insurance",
+        "https://law.justia.com/codes/tennessee/title-50/chapter-6/part-9/section-50-6-902/"
+      ],
+      "limitations": [
+        "Do not infer I-15 coverage from a COI alone; require the written agreement and Bureau filing/premium evidence."
+      ]
+    },
+    {
+      "id": "TN-WC-EXEMPTION-REGISTRY-001",
+      "jurisdiction": "TN",
+      "status": "CONFIRMED",
+      "legal_classification": "STATE_STATUTE_AND_OFFICIAL_AGENCY_GUIDANCE",
+      "applicability": "Qualifying individual owners of Tennessee construction services provider businesses seeking personal exemption from WC coverage.",
+      "verified_facts": [
+        "The Tennessee exemption registry is for qualifying individual owners, not business entities; an exemption applies only to the named individual and does not exempt the business or its employees.",
+        "Eligible categories include sole proprietors, qualifying corporate officers, LLC members/partners meeting ownership thresholds, and qualifying family-business owners. The Bureau FAQ specifies ownership and per-business limits; no more than five individuals may be exempted for a qualifying entity and only one for a sole proprietorship.",
+        "The Bureau FAQ states an exemption is valid for no less than two years; use the actual registry notice for the exact expiration date and renewal deadline rather than assuming a fixed date.",
+        "An exemption is not effective merely because an application was submitted; the individual must appear on the active registry.",
+        "If an exemption is revoked, the CSP must notify each person/entity for whom the CSP is currently working within 24 hours. If the CSP fails to give the required notice, the contracting person/entity is not liable for WC for that CSP under the stated statutory provision.",
+        "For a commercial construction project, no more than three registered exempt CSPs performing direct labor may be selected by the GC. The GC must notify each selected CSP in writing and maintain a record available for inspection. This three-person limit does not apply in the same way to noncommercial projects."
+      ],
+      "validation": "Check the live registry for the named individual, exact business affiliation, effective/expiry dates and revocation status. On commercial projects, verify the GC's written selection and current list of no more than three direct-labor exempt CSPs. Human review required.",
+      "required_evidence": [
+        "Active registry result for the individual",
+        "Identity/ownership evidence matching registry entry",
+        "Actual exemption notice with expiration date",
+        "Renewal evidence",
+        "GC written selection notice and maintained list for commercial project",
+        "24-hour revocation notices to current contracting parties"
+      ],
+      "human_review_required": true,
+      "official_sources": [
+        "https://www.tn.gov/workforce/injuries-at-work/employers/employers/wc-exemption-registry/exemption-registry-forms-and-faqs.html",
+        "https://homebuilding.tn.gov/content/tn/commerce/insurance/types-of-insurance-companies/workers-compensation/wc-sample-notice.html",
+        "https://comptroller.extglb.tn.gov/content/dam/tn/commerce/documents/insurance/posts/WC_Exemption_Notice.pdf#page=1",
+        "https://law.justia.com/codes/tennessee/title-50/chapter-6/part-9/section-50-6-907/",
+        "https://law.justia.com/codes/tennessee/title-50/chapter-6/part-9/section-50-6-908/"
+      ],
+      "limitations": [
+        "An exemption is personal to the individual, not the company or employees. Do not use the 2029 future version of §50-6-914 before its effective date."
+      ]
+    },
+    {
+      "id": "TN-WC-STATUTORY-EMPLOYER-001",
+      "jurisdiction": "TN",
+      "status": "CONFIRMED",
+      "legal_classification": "STATE_STATUTE",
+      "applicability": "Tennessee construction services projects involving general contractors, intermediate contractors, subcontractors and employees of subcontractors.",
+      "verified_facts": [
+        "For construction services providers, Part 9 of the Tennessee Workers' Compensation Act supplies the specific statutory-employer framework; the general rule in §50-6-113 expressly excludes construction services providers.",
+        "Under the current version of §50-6-914 (the version in force through June 30, 2029), a general contractor, intermediate contractor or subcontractor may be liable for WC compensation to an employee of a subcontractor engaged on the subject matter of the contract, subject to the statute's premises/control and other conditions.",
+        "The exemption registry protects only the named CSP owner from the personal coverage obligation; it does not exempt the business's employees.",
+        "On a commercial project, no more than three registered exempt CSPs performing direct labor may be selected by the GC under §50-6-914(b)(2); the GC must give written notice and keep the required record.",
+        "Do not apply the separate future §50-6-914 version scheduled to take effect July 1, 2029 before that date."
+      ],
+      "validation": "Map the full contracting chain, work scope, injury/work location, premises/control facts, subcontractor coverage and CSP registry status. For commercial projects, check the three-person selection record. Human review required.",
+      "required_evidence": [
+        "Prime contract and all subcontract tiers",
+        "Project scope and location",
+        "Subcontractor WC policies and coverage status",
+        "CSP exemption-registry entries",
+        "GC written selection notices and commercial-project exempt-CSP list",
+        "Injury location and premises/control facts"
+      ],
+      "human_review_required": true,
+      "official_sources": [
+        "https://law.justia.com/codes/tennessee/2021/title-50/chapter-6/part-9/section-50-6-914/",
+        "https://www.tn.gov/workforce/injuries-at-work/employers/employers/compliance/coi-workers-comp.html",
+        "https://homebuilding.tn.gov/content/tn/commerce/insurance/types-of-insurance-companies/workers-compensation/wc-sample-notice.html",
+        "https://wapp.capitol.tn.gov/apps/BillInfo/Default?BillNumber=SB1312&ga=112",
+        "https://wapp.capitol.tn.gov/apps/BillInfo/Default?BillNumber=SB2094&ga=113"
+      ],
+      "limitations": [
+        "The consolidated current §50-6-914 text used here is a secondary reproduction corroborated by official Bureau materials and Public Chapters 189/532; obtain Tennessee counsel review before enabling any liability decision."
+      ]
+    },
+    {
+      "id": "TN-WC-OUT-OF-STATE-3A-001",
+      "jurisdiction": "TN",
+      "status": "CONFIRMED",
+      "legal_classification": "STATE_STATUTE_AND_OFFICIAL_AGENCY_GUIDANCE",
+      "applicability": "Out-of-state construction services providers and employers performing work in Tennessee.",
+      "verified_facts": [
+        "The Tennessee Bureau states an out-of-state construction services provider's WC policy must list Tennessee in Item 3A (states covered) from the first day of work; Item 3C (other states) alone is not accepted for this purpose.",
+        "If the out-of-state employer has no Tennessee address for the policy, the Bureau states a separate Tennessee WC policy is required.",
+        "The certificate itself may not show the 3A/3C schedule; obtain the policy information page or written carrier confirmation."
+      ],
+      "validation": "Do not accept 3C-only evidence for Tennessee construction. Inspect the policy information page and verify Tennessee in Item 3A before work begins.",
+      "required_evidence": [
+        "Out-of-state WC policy information page showing Item 3A",
+        "Carrier confirmation of Tennessee coverage effective from first work day",
+        "Tennessee address or separate Tennessee policy where required"
+      ],
+      "human_review_required": true,
+      "official_sources": [
+        "https://www.tn.gov/workforce/injuries-at-work/employers/employers/compliance/coi-workers-comp.html"
+      ],
+      "limitations": [
+        "The Item 3A requirement is specific to Tennessee construction services providers; do not apply it to unrelated non-construction employers without review."
+      ]
+    },
+    {
+      "id": "TN-WC-INSPECTION-PROOF-001",
+      "jurisdiction": "TN",
+      "status": "CONFIRMED",
+      "legal_classification": "STATE_STATUTE_AND_OFFICIAL_AGENCY_GUIDANCE",
+      "applicability": "Employers of Tennessee construction services providers subject to Bureau inspection.",
+      "verified_facts": [
+        "Under T.C.A. §50-6-405(j), an employer of a construction services provider must provide proof of valid WC coverage at the employer's place of business and job sites within one business day after a Bureau request.",
+        "The Bureau page states a first violation may result in a fine of $50-$500 and subsequent violations may result in $50-$5,000.",
+        "This is a proof-production duty to the Bureau, not a universal statutory requirement to deliver a COI to every private GC."
+      ],
+      "validation": "Keep current policy/coverage proof accessible at the business and job sites and respond to Bureau requests within one business day. Human review required for any penalty or disputed request.",
+      "required_evidence": [
+        "Current WC policy/certificate",
+        "Business and job-site records",
+        "Bureau request and response timestamp",
+        "BWC coverage verification"
+      ],
+      "human_review_required": true,
+      "official_sources": [
+        "https://www.tn.gov/workforce/injuries-at-work/employers/employers/compliance/coi-workers-comp.html"
+      ],
+      "limitations": [
+        "The one-business-day deadline is triggered by a Bureau request; it is not a general certificate validity period."
+      ]
+    },
+    {
+      "id": "TN-WC-EMPLOYEE-CLASSIFICATION-001",
+      "jurisdiction": "TN",
+      "status": "CONFIRMED",
+      "legal_classification": "STATE_STATUTE_AND_OFFICIAL_AGENCY_GUIDANCE",
+      "applicability": "Tennessee employers classifying workers as employees, subcontractors or independent contractors.",
+      "verified_facts": [
+        "Tennessee generally requires WC coverage at five or more employees, while construction services providers and coal-mining employers are subject at one or more employees.",
+        "The Bureau identifies seven factors for distinguishing employee from independent contractor: right to control work conduct; right to terminate; method of payment; furnishing tools/equipment; control of premises; whether work is part of the employer's regular business; and duration of the relationship.",
+        "The seven factors are considered together; no single factor or an LLC/1099 label alone establishes independent-contractor status.",
+        "The construction-services-provider owner exemption registry is a separate statutory mechanism and does not change the classification or coverage of the business's employees."
+      ],
+      "validation": "Collect evidence for all seven factors and route classification to human review. Keep worker classification separate from owner exemption registry status.",
+      "required_evidence": [
+        "Written contract and scope",
+        "Actual supervision/control evidence",
+        "Payment method and records",
+        "Tools/equipment responsibility",
+        "Worksite control",
+        "Regular-business relationship",
+        "Duration and other clients/business activity",
+        "Owner exemption registry result if relevant"
+      ],
+      "human_review_required": true,
+      "official_sources": [
+        "https://lwdsupport.tn.gov/hc/en-us/articles/204304628-How-many-employees-do-I-have-to-have-before-I-am-required-to-have-workers-compensation-insurance"
+      ],
+      "limitations": [
+        "The factors are a totality-of-circumstances analysis; do not convert them into a simple numeric pass/fail without legal review."
       ]
     }
   ],
