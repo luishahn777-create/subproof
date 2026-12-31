@@ -1,6 +1,6 @@
 {
   "title": "SubProof official legal source registry",
-  "version": "1.7.2-research",
+  "version": "1.8.1-research",
   "registry_status": "RESEARCH_ONLY_NOT_ENABLED",
   "review_policy": {
     "default_review_interval_days": 90,
@@ -2893,6 +2893,329 @@
           "note": "Read poster statements on employee presumption and mandatory posting."
         }
       ]
+    },
+    {
+      "id": "OH-ORC-4123-01",
+      "jurisdiction": "OH",
+      "authority": "Ohio General Assembly / Ohio Laws",
+      "instrument": "Ohio Rev. Code §4123.01 — employee/employer definitions, construction 20-factor test and statutory-employer rule",
+      "source_type": "STATE_STATUTE",
+      "url": "https://codes.ohio.gov/ohio-revised-code/section-4123.01",
+      "supports": [
+        "OH-WC-COVERAGE-REQUIREMENTS-001",
+        "OH-WC-20-FACTOR-001",
+        "OH-WC-STATUTORY-EMPLOYER-001"
+      ],
+      "review_state": "LINKED_NOT_FULL_TEXT_VALIDATED",
+      "review_interval_days": 90,
+      "notes": "Official Ohio Laws text reviewed (current section effective 2022-09-23). Employers generally have one or more employees; construction services are employee work if at least 10 of 20 criteria apply; employees of an independent contractor/subcontractor who fails to pay required state-fund premiums, or self-insurer fails to pay benefits, are deemed employees of the person who contracted with them unless they elect after injury/death to treat the subcontractor as employer. Sole proprietors/partners and individuals incorporated as corporations may elect coverage.",
+      "last_link_check_date": "2027-01-01",
+      "last_text_review_date": "2027-01-01",
+      "effective_date": null,
+      "pinpoint_citation": "§4123.01(A)(1)(b)-(c), final paragraph of (A)(1), (A)(2), (B)(1)(b)",
+      "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+      "next_review_due": "2027-04-01",
+      "supersedes": null,
+      "review_events": [
+        {
+          "event_type": "LINK_CHECK",
+          "date": "2027-01-01",
+          "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+          "note": "Opened the official Ohio source URL and confirmed publisher/authority."
+        },
+        {
+          "event_type": "TEXT_REVIEW",
+          "date": "2027-01-01",
+          "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+          "note": "Read current statute, BWC/AG guidance or official form and recorded pinpoint provisions. AI-assisted research only."
+        }
+      ]
+    },
+    {
+      "id": "OH-ORC-4123-35",
+      "jurisdiction": "OH",
+      "authority": "Ohio General Assembly / Ohio Laws",
+      "instrument": "Ohio Rev. Code §4123.35 — premiums, subcontractor payroll liability, self-insurance and construction-project certificate",
+      "source_type": "STATE_STATUTE",
+      "url": "https://codes.ohio.gov/ohio-revised-code/section-4123.35",
+      "supports": [
+        "OH-WC-COVERAGE-REQUIREMENTS-001",
+        "OH-WC-PROJECT-SELF-INSURANCE-001",
+        "OH-WC-SUBCONTRACTOR-PREMIUM-001"
+      ],
+      "review_state": "LINKED_NOT_FULL_TEXT_VALIDATED",
+      "review_interval_days": 90,
+      "notes": "Official Ohio Laws text reviewed. Private employer contracting with a subcontractor is liable for unpaid premiums due from subcontractor payroll for work under the contract. Self-insuring employer may obtain project-specific self-insurance for all or a substantial number of contractors/subcontractors on qualifying high-value projects; BWC issues a certificate to the self-insuring employer, maintains covered-contractor list and requires immediate notice of additions/removals.",
+      "last_link_check_date": "2027-01-01",
+      "last_text_review_date": "2027-01-01",
+      "effective_date": null,
+      "pinpoint_citation": "§4123.35(A), (B), (O)-(R)",
+      "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+      "next_review_due": "2027-04-01",
+      "supersedes": null,
+      "review_events": [
+        {
+          "event_type": "LINK_CHECK",
+          "date": "2027-01-01",
+          "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+          "note": "Opened the official Ohio source URL and confirmed publisher/authority."
+        },
+        {
+          "event_type": "TEXT_REVIEW",
+          "date": "2027-01-01",
+          "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+          "note": "Read current statute, BWC/AG guidance or official form and recorded pinpoint provisions. AI-assisted research only."
+        }
+      ]
+    },
+    {
+      "id": "OH-ORC-4123-79",
+      "jurisdiction": "OH",
+      "authority": "Ohio General Assembly / Ohio Laws",
+      "instrument": "Ohio Rev. Code §4123.79 — injunctions and construction contractor compliance period",
+      "source_type": "STATE_STATUTE",
+      "url": "https://codes.ohio.gov/ohio-revised-code/section-4123.79",
+      "supports": [
+        "OH-WC-CONTRACTOR-ENFORCEMENT-001",
+        "OH-WC-20-FACTOR-001"
+      ],
+      "review_state": "LINKED_NOT_FULL_TEXT_VALIDATED",
+      "review_interval_days": 90,
+      "notes": "Official Ohio Laws text reviewed. Interested parties may enjoin operation of an employer that failed to pay premiums. A construction contractor/subcontractor not in compliance with §4123.35 for at least nine consecutive months on the date of entering a construction contract may not bring an action to enforce rights arising from that contract. Construction contract is defined broadly.",
+      "last_link_check_date": "2027-01-01",
+      "last_text_review_date": "2027-01-01",
+      "effective_date": null,
+      "pinpoint_citation": "§4123.79(A)-(C)",
+      "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+      "next_review_due": "2027-04-01",
+      "supersedes": null,
+      "review_events": [
+        {
+          "event_type": "LINK_CHECK",
+          "date": "2027-01-01",
+          "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+          "note": "Opened the official Ohio source URL and confirmed publisher/authority."
+        },
+        {
+          "event_type": "TEXT_REVIEW",
+          "date": "2027-01-01",
+          "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+          "note": "Read current statute, BWC/AG guidance or official form and recorded pinpoint provisions. AI-assisted research only."
+        }
+      ]
+    },
+    {
+      "id": "OH-ORC-4123-83",
+      "jurisdiction": "OH",
+      "authority": "Ohio General Assembly / Ohio Laws",
+      "instrument": "Ohio Rev. Code §4123.83 — employer posting proof of coverage",
+      "source_type": "STATE_STATUTE",
+      "url": "https://codes.ohio.gov/ohio-revised-code/section-4123.83",
+      "supports": [
+        "OH-WC-CERTIFICATE-OF-COVERAGE-001"
+      ],
+      "review_state": "LINKED_NOT_FULL_TEXT_VALIDATED",
+      "review_interval_days": 90,
+      "notes": "Official Ohio Laws text reviewed (amended effective 2025-07-21). Employers must post BWC-furnished notice annually at the workplace or online accessible to employees. It states proof of coverage or self-insurance authorization/date; coverage is contingent on continued payment of premiums and assessments. This is employee-facing notice, not a subcontractor-to-GC COI.",
+      "last_link_check_date": "2027-01-01",
+      "last_text_review_date": "2027-01-01",
+      "effective_date": null,
+      "pinpoint_citation": "§4123.83, amended effective 2025-07-21",
+      "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+      "next_review_due": "2027-04-01",
+      "supersedes": null,
+      "review_events": [
+        {
+          "event_type": "LINK_CHECK",
+          "date": "2027-01-01",
+          "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+          "note": "Opened the official Ohio source URL and confirmed publisher/authority."
+        },
+        {
+          "event_type": "TEXT_REVIEW",
+          "date": "2027-01-01",
+          "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+          "note": "Read current statute, BWC/AG guidance or official form and recorded pinpoint provisions. AI-assisted research only."
+        }
+      ]
+    },
+    {
+      "id": "OH-ORC-3938",
+      "jurisdiction": "OH",
+      "authority": "Ohio General Assembly / Ohio Laws",
+      "instrument": "Ohio Rev. Code Chapter 3938 — Certificates of Insurance Act",
+      "source_type": "STATE_STATUTE",
+      "url": "https://codes.ohio.gov/ohio-revised-code/chapter-3938",
+      "supports": [
+        "OH-WC-COI-3938-001"
+      ],
+      "review_state": "LINKED_NOT_FULL_TEXT_VALIDATED",
+      "review_interval_days": 90,
+      "notes": "Official Ohio Laws text reviewed. Applies to certificates issued in connection with property/casualty risks located in Ohio. Defines certificate as insurer/agent-issued verification; COI is not policy and cannot alter coverage or confer new rights; misleading/false/coverage-altering language prohibited; cancellation/nonrenewal notice only if holder is named in policy/endorsement and that policy/endorsement requires notice. Do not automatically apply Chapter 3938 to BWC's separate statutory certificate.",
+      "last_link_check_date": "2027-01-01",
+      "last_text_review_date": "2027-01-01",
+      "effective_date": null,
+      "pinpoint_citation": "§§3938.01-.07, effective 2016-03-23",
+      "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+      "next_review_due": "2027-04-01",
+      "supersedes": null,
+      "review_events": [
+        {
+          "event_type": "LINK_CHECK",
+          "date": "2027-01-01",
+          "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+          "note": "Opened the official Ohio source URL and confirmed publisher/authority."
+        },
+        {
+          "event_type": "TEXT_REVIEW",
+          "date": "2027-01-01",
+          "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+          "note": "Read current statute, BWC/AG guidance or official form and recorded pinpoint provisions. AI-assisted research only."
+        }
+      ]
+    },
+    {
+      "id": "OH-BWC-EMPLOYER-LOOKUP",
+      "jurisdiction": "OH",
+      "authority": "Ohio Bureau of Workers' Compensation",
+      "instrument": "Employer/MCO Coverage Lookup",
+      "source_type": "OFFICIAL_AGENCY_GUIDANCE",
+      "url": "https://www.bwc.ohio.gov/Employer/Services/EmployerMCOLookup/nlbwc/employermcolookup0.aspx",
+      "supports": [
+        "OH-WC-COVERAGE-SEARCH-001",
+        "OH-WC-COVERAGE-REQUIREMENTS-001"
+      ],
+      "review_state": "LINKED_NOT_FULL_TEXT_VALIDATED",
+      "review_interval_days": 90,
+      "notes": "Official BWC lookup reviewed. Search shows whether an Ohio employer has WC coverage and provides name/address/MCO. Policy status reflects information at search time and changes with payment reporting and validation; BWC says check frequently.",
+      "last_link_check_date": "2027-01-01",
+      "last_text_review_date": "2027-01-01",
+      "effective_date": null,
+      "pinpoint_citation": "Employer/MCO lookup; policy status note",
+      "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+      "next_review_due": "2027-04-01",
+      "supersedes": null,
+      "review_events": [
+        {
+          "event_type": "LINK_CHECK",
+          "date": "2027-01-01",
+          "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+          "note": "Opened the official Ohio source URL and confirmed publisher/authority."
+        },
+        {
+          "event_type": "TEXT_REVIEW",
+          "date": "2027-01-01",
+          "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+          "note": "Read current statute, BWC/AG guidance or official form and recorded pinpoint provisions. AI-assisted research only."
+        }
+      ]
+    },
+    {
+      "id": "OH-BWC-CERTIFICATE-SAMPLE",
+      "jurisdiction": "OH",
+      "authority": "Ohio Bureau of Workers' Compensation",
+      "instrument": "Certificate of Ohio Workers' Compensation — official sample",
+      "source_type": "OFFICIAL_AGENCY_FORM",
+      "url": "https://dam.assets.ohio.gov/image/upload/info.bwc.ohio.gov/Employers/webinars/Monthly_Employer_Update_Webinar_2026.05.12.pdf#page=6",
+      "supports": [
+        "OH-WC-CERTIFICATE-OF-COVERAGE-001",
+        "OH-WC-COVERAGE-SEARCH-001"
+      ],
+      "review_state": "LINKED_NOT_FULL_TEXT_VALIDATED",
+      "review_interval_days": 90,
+      "notes": "Official BWC certificate sample reviewed. It certifies the employer participates in the Ohio State Insurance Fund for the stated period; it is valid only if premiums/assessments, including installments, are paid by due date; it must be displayed at the workplace or online accessible to employees. This is the employer's BWC coverage certificate, not a statutory third-party subcontractor COI.",
+      "last_link_check_date": "2027-01-01",
+      "last_text_review_date": "2027-01-01",
+      "effective_date": null,
+      "pinpoint_citation": "May 12, 2026 employer webinar, slide/page 6",
+      "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+      "next_review_due": "2027-04-01",
+      "supersedes": null,
+      "review_events": [
+        {
+          "event_type": "LINK_CHECK",
+          "date": "2027-01-01",
+          "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+          "note": "Opened the official Ohio source URL and confirmed publisher/authority."
+        },
+        {
+          "event_type": "TEXT_REVIEW",
+          "date": "2027-01-01",
+          "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+          "note": "Read current statute, BWC/AG guidance or official form and recorded pinpoint provisions. AI-assisted research only."
+        }
+      ]
+    },
+    {
+      "id": "OH-BWC-MANAGING-COVERAGE",
+      "jurisdiction": "OH",
+      "authority": "Ohio Bureau of Workers' Compensation",
+      "instrument": "Managing your coverage — maintaining policy and printing certificate",
+      "source_type": "OFFICIAL_AGENCY_GUIDANCE",
+      "url": "https://info.bwc.ohio.gov/for-employers/workers-compensation-coverage/managing-your-coverage",
+      "supports": [
+        "OH-WC-CERTIFICATE-OF-COVERAGE-001",
+        "OH-WC-COVERAGE-REQUIREMENTS-001"
+      ],
+      "review_state": "LINKED_NOT_FULL_TEXT_VALIDATED",
+      "review_interval_days": 90,
+      "notes": "Official BWC page reviewed. Employers can print their certificate of coverage and must maintain policy/pay premiums; cancellation requires written notification to BWC.",
+      "last_link_check_date": "2027-01-01",
+      "last_text_review_date": "2027-01-01",
+      "effective_date": null,
+      "pinpoint_citation": "Maintaining policy; printing certificate; payments and cancellation",
+      "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+      "next_review_due": "2027-04-01",
+      "supersedes": null,
+      "review_events": [
+        {
+          "event_type": "LINK_CHECK",
+          "date": "2027-01-01",
+          "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+          "note": "Opened the official Ohio source URL and confirmed publisher/authority."
+        },
+        {
+          "event_type": "TEXT_REVIEW",
+          "date": "2027-01-01",
+          "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+          "note": "Read current statute, BWC/AG guidance or official form and recorded pinpoint provisions. AI-assisted research only."
+        }
+      ]
+    },
+    {
+      "id": "OH-AG-FAQ",
+      "jurisdiction": "OH",
+      "authority": "Ohio Attorney General",
+      "instrument": "Workers' Compensation — state-fund and self-insured employers FAQ",
+      "source_type": "OFFICIAL_AGENCY_GUIDANCE",
+      "url": "https://www.ohioattorneygeneral.gov/FAQ",
+      "supports": [
+        "OH-WC-COVERAGE-REQUIREMENTS-001"
+      ],
+      "review_state": "LINKED_NOT_FULL_TEXT_VALIDATED",
+      "review_interval_days": 90,
+      "notes": "Official Ohio AG FAQ reviewed. Employers either pay premiums to BWC as state-fund employers or apply to BWC and qualify as self-insured; BWC pays allowed claims for state-fund employers, while self-insured employers pay benefits directly.",
+      "last_link_check_date": "2027-01-01",
+      "last_text_review_date": "2027-01-01",
+      "effective_date": null,
+      "pinpoint_citation": "Workers' compensation insurance FAQ",
+      "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+      "next_review_due": "2027-04-01",
+      "supersedes": null,
+      "review_events": [
+        {
+          "event_type": "LINK_CHECK",
+          "date": "2027-01-01",
+          "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+          "note": "Opened the official Ohio source URL and confirmed publisher/authority."
+        },
+        {
+          "event_type": "TEXT_REVIEW",
+          "date": "2027-01-01",
+          "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+          "note": "Read current statute, BWC/AG guidance or official form and recorded pinpoint provisions. AI-assisted research only."
+        }
+      ]
     }
   ],
   "excluded_sources": [
@@ -2908,5 +3231,5 @@
     }
   ],
   "last_registry_updated": "2027-01-01",
-  "registry_note": "Registry maintenance date only; not a legal review date. Illinois review distinguishes WC Act statutory-employer liability from the Employee Classification Act, distinguishes carrier-to-IWCC certificate filings from subcontractor-to-GC COIs, and records the 2026 amendment to §4 penalties plus the 3A/3C construction coverage caveat."
+  "registry_note": "Registry maintenance date only; not a legal review date. Ohio review distinguishes BWC's employer-facing Certificate of Ohio Workers' Compensation from ordinary third-party COIs, identifies statutory employer and unpaid subcontractor premium liability, records the 20-factor construction employee test, and separates the special high-value project self-insurance certificate from routine subcontractor evidence."
 }
