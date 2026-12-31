@@ -18,13 +18,14 @@ const allowedHosts = new Set([
   "www.acquisition.gov", "acquisition.gov", "statutes.capitol.texas.gov",
   "flrules.org", "www.flsenate.gov", "www.myfloridacfo.com",
   "www.cslb.ca.gov", "www2.cslb.ca.gov", "cslb.ca.gov", "www.cslb.ca.gov", "web.cslb.ca.gov", "leginfo.legislature.ca.gov", "www.nysenate.gov", "nysenate.gov", "www.wcb.ny.gov",
-  "apps.wcb.ny.gov", "content.govdelivery.com", "www.ncleg.gov"
+  "apps.wcb.ny.gov", "content.govdelivery.com", "www.ncleg.gov", "www3.ncleg.gov", "reports.oah.state.nc.us", "www.ic.nc.gov", "ic.nc.gov", "documents.ic.nc.gov", "ccms.ic.nc.gov"
 ]);
 const reviewedFederalIds = new Set(["US-FAR-28-307", "US-FAR-28-307-2", "US-FAR-28-310", "US-FAR-52-228-5"]);
 const reviewedTexasIds = new Set(["TX-INS-CH1811", "TX-LAB-CH406"]);
 const reviewedFloridaIds = new Set(["FL-STAT-44010", "FL-STAT-440094", "FL-STAT-44002", "FL-STAT-44005", "FL-CFO-COVERAGE", "FL-CFO-WC-FAQ", "FL-CFO-EXEMPT-CONSTRUCTION", "FL-CFO-RECIPROCITY-LIST"]);
 const reviewedCaliforniaIds = new Set(["CA-CSLB-WC", "CA-CSLB-13L50", "CA-BPC-7125", "CA-BPC-7125-1", "CA-BPC-7125-2", "CA-BPC-7125-4", "CA-BPC-7125-5", "CA-BPC-7125-6", "CA-BPC-7125-7", "CA-LAB-3600-5", "CA-CSLB-LAWBOOK-2026", "CA-CSLB-CLASS-DESCRIPTIONS", "CA-CSLB-SB291-REPORT", "CA-CSLB-ONLINE-EXEMPTION"]);
 const reviewedNewYorkIds = new Set(["NY-WCB-DB-PERMIT", "NY-WCB-WC-PERMIT", "NY-WCB-CE200", "NY-WCL-57", "NY-WCL-220", "NY-WCL-202", "NY-WCL-2", "NY-LAB-861-C", "NY-WCB-C105", "NY-WCB-DB120", "NY-WCB-WC-COVERAGE", "NY-WCB-DB-COVERAGE", "NY-WCB-OUT-OF-STATE", "NY-WCB-FAIR-PLAY", "NY-WCB-VIOLATIONS", "NY-WCB-2026-BULLETIN"]);
+const reviewedNorthCarolinaIds = new Set(["NC-GS-97-19", "NC-GS-97-2", "NC-GS-97-13", "NC-GS-97-93", "NC-ADMIN-11NCAC-23A-0301", "NC-ADMIN-23A-0301-2027-READOPTION", "NCIC-COVERAGE-SEARCH", "NCIC-BULLETIN", "NCIC-FAQ", "NCIC-ROBERTSON-CASE"]);
 const linkOnlyRuleIds = new Set(["FL-RULE-69L-6-032", "FL-RULE-69L-6-032-TEXT", "FL-RULE-69L-6-019"]);
 for (const source of registry.sources) {
   const url = new URL(source.url);
@@ -34,7 +35,7 @@ for (const source of registry.sources) {
   assert.ok(source.supports.length > 0);
   for (const ruleId of source.supports) assert.ok(ruleIds.has(ruleId), `Unknown rule reference: ${ruleId}`);
   assert.ok(source.review_interval_days > 0);
-  if (reviewedFederalIds.has(source.id) || reviewedTexasIds.has(source.id) || reviewedFloridaIds.has(source.id) || reviewedCaliforniaIds.has(source.id) || reviewedNewYorkIds.has(source.id)) {
+  if (reviewedFederalIds.has(source.id) || reviewedTexasIds.has(source.id) || reviewedFloridaIds.has(source.id) || reviewedCaliforniaIds.has(source.id) || reviewedNewYorkIds.has(source.id) || reviewedNorthCarolinaIds.has(source.id)) {
     assert.equal(source.last_link_check_date, "2027-01-01");
     assert.equal(source.last_text_review_date, "2027-01-01");
     assert.ok(source.pinpoint_citation);
@@ -93,6 +94,13 @@ assert.ok(catalog.rules.find(rule => rule.id === "NY-DB-PFL-30DAY-001").verified
 assert.ok(catalog.rules.find(rule => rule.id === "NY-CONSTRUCTION-FAIR-PLAY-001").verified_facts.some(fact => fact.includes("twelve statutory factors")));
 assert.ok(catalog.rules.find(rule => rule.id === "NY-CE200-ELIGIBILITY-001").status === "INCOMPLETE");
 assert.ok(catalog.rules.find(rule => rule.id === "NY-OUT-OF-STATE-3C-001").verified_facts.some(fact => fact.includes("not more than once per month")));
+assert.ok(catalog.rules.find(rule => rule.id === "NC-WC-9719-CERTIFICATE-001").status === "CONFIRMED");
+assert.ok(catalog.rules.find(rule => rule.id === "NC-WC-9719-CERTIFICATE-001").verified_facts.some(fact => fact.includes("specified term")));
+assert.ok(catalog.rules.find(rule => rule.id === "NC-WC-9719-CERTIFICATE-001").verified_facts.some(fact => fact.includes("24 hours")));
+assert.ok(catalog.rules.find(rule => rule.id === "NC-WC-9719-CERTIFICATE-001").limitations.some(fact => fact.includes("Never invent a 30-day certificate expiry")));
+assert.ok(catalog.rules.find(rule => rule.id === "NC-WC-THREE-EMPLOYEE-001").verified_facts.some(fact => fact.includes("three or more employees")));
+assert.ok(catalog.rules.find(rule => rule.id === "NC-WC-COVERAGE-SEARCH-001").verified_facts.some(fact => fact.includes("not proof")));
+assert.ok(catalog.rules.find(rule => rule.id === "NC-WC-COVERAGE-SEARCH-001").verified_facts.some(fact => fact.includes("last 30 days")));
 assert.equal(schema.properties.sources.items.properties.last_text_review_date.type.includes("null"), true);
 assert.equal(schema.properties.review_policy.properties.require_human_legal_approval_before_rule_activation.const, true);
 console.log(`M5 source review queue: ${registry.sources.length} sources; review metadata, Florida reciprocity safeguards and human-review boundaries passed.`);
