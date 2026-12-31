@@ -49,7 +49,7 @@ for (const source of registry.sources) {
     if (source.id === "CA-BPC-7125-5") assert.equal(source.effective_date, "2012-01-01");
     if (source.id === "CA-BPC-7125-6") assert.equal(source.effective_date, "2024-07-01");
     if (source.id === "CA-BPC-7125-7") assert.equal(source.effective_date, "2026-01-01");
-    if (source.id === "CA-LAB-3600-5") assert.equal(source.effective_date, "2014-01-01");
+    if (source.id === "CA-LAB-3600-5") assert.equal(source.effective_date, null, "Do not collapse multiple amendment dates into one section effective date");
   } else if (linkOnlyRuleIds.has(source.id)) {
     assert.equal(source.last_link_check_date, "2027-01-01");
     assert.equal(source.last_text_review_date, null, "Do not claim official operative rule text review when only rule metadata was available");
