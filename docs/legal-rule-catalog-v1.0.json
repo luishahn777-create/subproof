@@ -1576,7 +1576,9 @@
         "WAC 296-17-31004(4) defines state-fund account good standing through four elements: registration with L&I for industrial-insurance state-fund coverage; a certificate of coverage not revoked or canceled; all required reports/supplements filed within the past year; and current payments or a current approved written payment agreement.",
         "WAC 296-17-31004(6) says that if L&I notifies the prime that the subcontractor account is no longer in good standing, the prime may be liable for premiums from the date of notification forward.",
         "L&I's Contractor Tracking request is an optional notification tool for a subcontractor with active coverage. L&I says it can notify the prime within one year if the subcontractor fails to pay premiums or renew contractor registration, or an electrical/plumbing license is suspended or revoked. The tracking-request status updates on the 25th monthly, while the compliance field updates daily; the monthly tracking status may lag.",
-        "This is statutory premium liability and a limited premium-liability safe harbor; it is not a guarantee of insurance coverage, policy limits, additional-insured status or completed-operations coverage."
+        "This is statutory premium liability and a limited premium-liability safe harbor; it is not a guarantee of insurance coverage, policy limits, additional-insured status or completed-operations coverage.",
+        "RCW 51.12.070(1) also prohibits a county, city or town from issuing a construction building permit to a person who has not submitted an estimate of payroll and paid the premium under chapter 51.16 RCW, or provided proof of qualification as a self-insurer.",
+        "WAC 296-17-31004(7) says a prime that ensures it and its construction subcontractors meet RCW 51.12.070 is not liable solely because those subcontractors fail to ensure their own downstream subcontractors meet the section. Treat each contractual tier's own compliance as a separate review."
       ],
       "validation": "For the safe harbor, verify the prime's own registration/license, subcontractor registration/license, business-place and separate-books tests, work classification, and current L&I account good standing or self-insurer status. Save a dated Department result/confirmation number before contract award and repeat at least annually; monitor written status-change notices. A tracking request is supplemental and does not replace the statutory dated verification. Human review is required.",
       "required_evidence": [
@@ -1587,7 +1589,9 @@
         "Dated L&I verification document/printout and confirmation number issued within one year before contract, plus annual renewal checks.",
         "If self-insured: current L&I self-insurance certification.",
         "Any L&I written notice of account-status change, payment default, registration lapse or license suspension/revocation.",
-        "Optional Contractor Tracking request and current daily compliance field; do not rely on monthly tracking status alone."
+        "Optional Contractor Tracking request and current daily compliance field; do not rely on monthly tracking status alone.",
+        "For a construction building permit where RCW 51.12.070 applies: payroll estimate and proof premium was paid, or proof of qualification as a self-insurer.",
+        "For multi-tier subcontracting: evidence that the prime and each directly engaged construction subcontractor meet their own RCW 51.12.070 requirements; map the subcontracting chain."
       ],
       "human_review_required": true,
       "official_sources": [
