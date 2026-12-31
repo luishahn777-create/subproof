@@ -18,7 +18,7 @@ const allowedHosts = new Set([
   "www.acquisition.gov", "acquisition.gov", "statutes.capitol.texas.gov",
   "flrules.org", "www.flsenate.gov", "www.myfloridacfo.com",
   "www.cslb.ca.gov", "www2.cslb.ca.gov", "cslb.ca.gov", "www.cslb.ca.gov", "web.cslb.ca.gov", "leginfo.legislature.ca.gov", "www.nysenate.gov", "nysenate.gov", "www.wcb.ny.gov",
-  "apps.wcb.ny.gov", "content.govdelivery.com", "www.ncleg.gov", "www3.ncleg.gov", "reports.oah.state.nc.us", "www.ic.nc.gov", "ic.nc.gov", "documents.ic.nc.gov", "ccms.ic.nc.gov", "sbwc.georgia.gov", "oci.georgia.gov", "georgiacommons.org", "law.justia.com", "www.legis.ga.gov", "legis.ga.gov", "www.ilga.gov", "ilga.gov", "my.ilga.gov", "iwcc.illinois.gov", "labor.illinois.gov", "idoi.illinois.gov", "codes.ohio.gov", "www.bwc.ohio.gov", "www.ohioattorneygeneral.gov", "info.bwc.ohio.gov", "dam.assets.ohio.gov", "www.legis.state.pa.us", "www.pa.gov", "www.pacodeandbulletin.gov"
+  "apps.wcb.ny.gov", "content.govdelivery.com", "www.ncleg.gov", "www3.ncleg.gov", "reports.oah.state.nc.us", "www.ic.nc.gov", "ic.nc.gov", "documents.ic.nc.gov", "ccms.ic.nc.gov", "sbwc.georgia.gov", "oci.georgia.gov", "georgiacommons.org", "law.justia.com", "www.legis.ga.gov", "legis.ga.gov", "www.ilga.gov", "ilga.gov", "my.ilga.gov", "iwcc.illinois.gov", "labor.illinois.gov", "idoi.illinois.gov", "codes.ohio.gov", "www.bwc.ohio.gov", "www.ohioattorneygeneral.gov", "info.bwc.ohio.gov", "dam.assets.ohio.gov", "www.legis.state.pa.us", "www.pa.gov", "www.pacodeandbulletin.gov", "www.tn.gov", "tn.gov", "lwdsupport.tn.gov", "homebuilding.tn.gov", "comptroller.extglb.tn.gov", "wapp.capitol.tn.gov", "www.capitol.tn.gov"
 ]);
 const reviewedFederalIds = new Set(["US-FAR-28-307", "US-FAR-28-307-2", "US-FAR-28-310", "US-FAR-52-228-5"]);
 const reviewedTexasIds = new Set(["TX-INS-CH1811", "TX-LAB-CH406"]);
@@ -30,6 +30,7 @@ const reviewedGeorgiaIds = new Set(["GA-SBWC-EMPLOYER", "GA-SBWC-FAQ", "GA-SBWC-
 const reviewedIllinoisIds = new Set(["IL-WCA-1", "IL-WCA-3", "IL-WCA-4", "IL-ECA-10", "IL-ADMIN-56-240", "IL-IWCC-COVERAGE-SEARCH", "IL-IWCC-INSURANCE-ABOUT", "IL-IDOL-ECA-FAQ", "IL-IDOL-ECA-OVERVIEW", "IL-DOI-BULLETIN-2025-22", "IL-IWCC-HANDBOOK", "IL-IDOL-ECA-POSTER"]);
 const reviewedOhioIds = new Set(["OH-ORC-4123-01", "OH-ORC-4123-35", "OH-ORC-4123-79", "OH-ORC-4123-83", "OH-ORC-3938", "OH-BWC-EMPLOYER-LOOKUP", "OH-BWC-CERTIFICATE-SAMPLE", "OH-BWC-MANAGING-COVERAGE", "OH-AG-FAQ"]);
 const reviewedPennsylvaniaIds = new Set(["PA-WCA-302", "PA-WCA-3042", "PA-WCA-305", "PA-DLI-EMPLOYER-INFO", "PA-DLI-EXCLUSIONS", "PA-DLI-EMPLOYEE-CLASSIFICATION", "PA-ACT72-2010", "PA-DLI-ACT72", "PA-DLI-ACT72-REPORT-2026", "PA-DLI-COVERAGE-SEARCH", "PA-DLI-SWIF-OBTAIN", "PA-DLI-SWIF-FAQ", "PA-DLI-COI-NOTICE-2009-02"]);
+const reviewedTennesseeIds = new Set(["TN-BWC-COI", "TN-BWC-EMPLOYEE-COUNT", "TN-BWC-EXEMPTION-FAQ", "TN-BWC-SAMPLE-COMMERCIAL-NOTICE", "TN-BWC-GC-EXEMPTION-FORM", "TN-BWC-EXEMPTION-NOTICE", "TN-PC1149", "TN-PC422", "TN-PC88", "TN-PC189", "TN-PC532", "TN-STAT-50-6-914-CURRENT", "TN-STAT-50-6-916", "TN-STAT-50-6-902", "TN-STAT-50-6-907", "TN-STAT-50-6-908", "TN-STAT-50-6-102", "TN-STAT-50-6-113"]);
 const linkOnlyRuleIds = new Set(["FL-RULE-69L-6-032", "FL-RULE-69L-6-032-TEXT", "FL-RULE-69L-6-019"]);
 for (const source of registry.sources) {
   const url = new URL(source.url);
@@ -39,7 +40,7 @@ for (const source of registry.sources) {
   assert.ok(source.supports.length > 0);
   for (const ruleId of source.supports) assert.ok(ruleIds.has(ruleId), `Unknown rule reference: ${ruleId}`);
   assert.ok(source.review_interval_days > 0);
-  if (reviewedFederalIds.has(source.id) || reviewedTexasIds.has(source.id) || reviewedFloridaIds.has(source.id) || reviewedCaliforniaIds.has(source.id) || reviewedNewYorkIds.has(source.id) || reviewedNorthCarolinaIds.has(source.id) || reviewedGeorgiaIds.has(source.id) || reviewedIllinoisIds.has(source.id) || reviewedOhioIds.has(source.id) || reviewedPennsylvaniaIds.has(source.id)) {
+  if (reviewedFederalIds.has(source.id) || reviewedTexasIds.has(source.id) || reviewedFloridaIds.has(source.id) || reviewedCaliforniaIds.has(source.id) || reviewedNewYorkIds.has(source.id) || reviewedNorthCarolinaIds.has(source.id) || reviewedGeorgiaIds.has(source.id) || reviewedIllinoisIds.has(source.id) || reviewedOhioIds.has(source.id) || reviewedPennsylvaniaIds.has(source.id) || reviewedTennesseeIds.has(source.id)) {
     assert.equal(source.last_link_check_date, "2027-01-01");
     assert.equal(source.last_text_review_date, "2027-01-01");
     assert.ok(source.pinpoint_citation);
@@ -130,6 +131,14 @@ assert.ok(catalog.rules.find(rule => rule.id === "PA-WC-CONSTRUCTION-CLASSIFICAT
 assert.ok(catalog.rules.find(rule => rule.id === "PA-WC-COVERAGE-SEARCH-001").verified_facts.some(fact => fact.includes("not affiliated with state government")));
 assert.ok(catalog.rules.find(rule => rule.id === "PA-WC-COI-2009-02-001").verified_facts.some(fact => fact.includes("does not amend, extend or alter")));
 assert.ok(catalog.rules.find(rule => rule.id === "PA-WC-SWIF-AUDIT-001").verified_facts.some(fact => fact.includes("three years")));
+assert.ok(catalog.rules.find(rule => rule.id === "TN-WC-COVERAGE-REQUIREMENTS-001").verified_facts.some(fact => fact.includes("one or more employees")));
+assert.ok(catalog.rules.find(rule => rule.id === "TN-WC-COI-REQUIREMENT-001").status === "CONTRACT_DEPENDENT");
+assert.ok(catalog.rules.find(rule => rule.id === "TN-WC-I15-001").verified_facts.some(fact => fact.includes("Form I-15")));
+assert.ok(catalog.rules.find(rule => rule.id === "TN-WC-EXEMPTION-REGISTRY-001").verified_facts.some(fact => fact.includes("within 24 hours")));
+assert.ok(catalog.rules.find(rule => rule.id === "TN-WC-STATUTORY-EMPLOYER-001").verified_facts.some(fact => fact.includes("three registered exempt CSPs")));
+assert.ok(catalog.rules.find(rule => rule.id === "TN-WC-OUT-OF-STATE-3A-001").verified_facts.some(fact => fact.includes("Item 3A")));
+assert.ok(catalog.rules.find(rule => rule.id === "TN-WC-INSPECTION-PROOF-001").verified_facts.some(fact => fact.includes("one business day")));
+assert.ok(catalog.rules.find(rule => rule.id === "TN-WC-EMPLOYEE-CLASSIFICATION-001").verified_facts.some(fact => fact.includes("seven factors")));
 assert.ok(catalog.rules.find(rule => rule.id === "IL-WC-STATUTORY-EMPLOYER-001").status === "CONFIRMED");
 assert.ok(catalog.rules.find(rule => rule.id === "IL-WC-STATUTORY-EMPLOYER-001").verified_facts.some(fact => fact.includes("does not prescribe a certificate of insurance form")));
 assert.ok(catalog.rules.find(rule => rule.id === "IL-WC-EMPLOYEE-CLASSIFICATION-001").verified_facts.some(fact => fact.includes("all twelve statutory factors")));
