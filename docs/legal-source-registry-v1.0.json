@@ -1,6 +1,6 @@
 {
   "title": "SubProof official legal source registry",
-  "version": "1.2.1-research",
+  "version": "1.3.0-research",
   "registry_status": "RESEARCH_ONLY_NOT_ENABLED",
   "review_policy": {
     "default_review_interval_days": 90,
@@ -319,21 +319,34 @@
       "authority": "California Contractors State License Board",
       "instrument": "Workers' compensation requirements for licensees",
       "source_type": "OFFICIAL_AGENCY_GUIDANCE",
-      "url": "https://www.cslb.ca.gov/Contractors/Maintain_License/Workers_Compensation.aspx",
+      "url": "https://www.cslb.ca.gov/contractors/maintain_license/workers_compensation.aspx",
       "supports": [
         "CA-CSLB-WC-CLASS-001"
       ],
       "review_state": "LINKED_NOT_FULL_TEXT_VALIDATED",
       "review_interval_days": 90,
-      "notes": "Verify current class-specific exemption rules and license status.",
-      "last_link_check_date": null,
-      "last_text_review_date": null,
+      "notes": "Current CSLB page reviewed. Distinguishes ordinary zero-employee exemption from restricted classifications; lists C-8, C-20, C-22, C-39 and C-61/D-49; describes narrow out-of-state 13L-50 route; says CSLB does not verify accuracy of classification codes. CSLB webpage shorthand must be read with statutory text, including the joint-venture exception and D-49 vs C-49 distinction. CSLB webpage says the certificate must be received within 90 days of hire; BPC §7125.1 and Form 13L-50 instead say 90 days after the certificate effective date. This is an unresolved deadline conflict; statute controls for legal rule interpretation, but obtain human/legal review before product automation.",
+      "last_link_check_date": "2027-01-01",
+      "last_text_review_date": "2027-01-01",
       "effective_date": null,
-      "pinpoint_citation": null,
-      "reviewer": null,
-      "next_review_due": null,
+      "pinpoint_citation": "Workers' Compensation Requirements: Contractor Requirements; Exemption from Workers' Compensation; Out-of-State Contractors; Suspension; classification-code reporting",
+      "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+      "next_review_due": "2027-04-01",
       "supersedes": null,
-      "review_events": []
+      "review_events": [
+        {
+          "event_type": "LINK_CHECK",
+          "date": "2027-01-01",
+          "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+          "note": "Opened the current CSLB official page/form and confirmed it is still published."
+        },
+        {
+          "event_type": "TEXT_REVIEW",
+          "date": "2027-01-01",
+          "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+          "note": "Read current CSLB instructions and exact Form 13L-50 text; compared it with BPC §7125 and Labor Code §3600.5. AI-assisted research only."
+        }
+      ]
     },
     {
       "id": "CA-CSLB-13L50",
@@ -341,21 +354,34 @@
       "authority": "California Contractors State License Board",
       "instrument": "Form 13L-50",
       "source_type": "OFFICIAL_AGENCY_FORM",
-      "url": "https://www2.cslb.ca.gov/Resources/FormsAndApplications/ExemptionfromWorkersCompensationInsurance%2013L-50.pdf",
+      "url": "https://cslb.ca.gov/Resources/FormsAndApplications/ExemptionfromWorkersCompensationInsurance%2013L-50.pdf",
       "supports": [
         "CA-CSLB-WC-CLASS-001"
       ],
       "review_state": "LINKED_NOT_FULL_TEXT_VALIDATED",
       "review_interval_days": 90,
-      "notes": "Read current form instructions; do not generalize its narrow eligibility.",
-      "last_link_check_date": null,
-      "last_text_review_date": null,
+      "notes": "Current CSLB-linked PDF reviewed; revision shown as 11/2022. Section 2 contains an out-of-state contractor checkbox requiring that no employees reside in California and a home-state WC certificate. However, the form's opening instructions say DO NOT SUBMIT if the license holds C-8/C-20/C-22/C-39/C-61/D-49 or has an RME, while CSLB's current webpage directs certain out-of-state licensees with those classes and/or an RME to this same form. This internal conflict must be resolved by human/legal review; do not auto-accept or auto-reject. It also states the certificate must be submitted within 90 days after its effective date, which conflicts with the current CSLB webpage's 'within 90 days of the hire' wording.",
+      "last_link_check_date": "2027-01-01",
+      "last_text_review_date": "2027-01-01",
       "effective_date": null,
-      "pinpoint_citation": null,
-      "reviewer": null,
-      "next_review_due": null,
+      "pinpoint_citation": "Form 13L-50 (rev. 11/2022), Sections 1-3",
+      "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+      "next_review_due": "2027-04-01",
       "supersedes": null,
-      "review_events": []
+      "review_events": [
+        {
+          "event_type": "LINK_CHECK",
+          "date": "2027-01-01",
+          "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+          "note": "Opened the current CSLB official page/form and confirmed it is still published."
+        },
+        {
+          "event_type": "TEXT_REVIEW",
+          "date": "2027-01-01",
+          "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+          "note": "Read current CSLB instructions and exact Form 13L-50 text; compared it with BPC §7125 and Labor Code §3600.5. AI-assisted research only."
+        }
+      ]
     },
     {
       "id": "NY-WCB-DB-PERMIT",
@@ -718,6 +744,430 @@
           "note": "Read the operative 2026 Florida Statutes text and recorded pinpoint sections; AI-assisted research only."
         }
       ]
+    },
+    {
+      "id": "CA-BPC-7125",
+      "jurisdiction": "CA",
+      "authority": "California Legislature / Contractors State License Board",
+      "instrument": "Business and Professions Code §7125 — current version and 2028 operative version",
+      "source_type": "STATE_STATUTE",
+      "url": "https://www.cslb.ca.gov/contractors/maintain_license/Business_and_Professions_7125.aspx",
+      "supports": [
+        "CA-CSLB-WC-CLASS-001"
+      ],
+      "review_state": "LINKED_NOT_FULL_TEXT_VALIDATED",
+      "review_interval_days": 90,
+      "notes": "Official CSLB-hosted statutory text reviewed. Current §7125 remains in effect until 2028-01-01; ordinary no-employee exemption under (b) excludes C-8, C-20, C-22, C-39 and D-49 (a C-61 subcategory). §7125(c) separately exempts an employee-free joint venture that files the statement; (d) exempts inactive licenses. Subsections (f)-(g) provide class-removal/automatic-suspension consequences. Future text operative 2028-01-01 removes the ordinary exemption and leaves only employee-free joint ventures and inactive licenses as stated in the future version.",
+      "last_link_check_date": "2027-01-01",
+      "last_text_review_date": "2027-01-01",
+      "effective_date": null,
+      "pinpoint_citation": "BPC §7125(a)-(i); current text through 2027 and separate future operative text effective 2028-01-01",
+      "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+      "next_review_due": "2027-04-01",
+      "supersedes": null,
+      "review_events": [
+        {
+          "event_type": "LINK_CHECK",
+          "date": "2027-01-01",
+          "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+          "note": "Opened the exact official California source and confirmed publisher/issuing authority."
+        },
+        {
+          "event_type": "TEXT_REVIEW",
+          "date": "2027-01-01",
+          "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+          "note": "Read the operative official text or official agency form/guidance; recorded pinpoint provisions. AI-assisted research only, not qualified legal approval."
+        }
+      ]
+    },
+    {
+      "id": "CA-BPC-7125-1",
+      "jurisdiction": "CA",
+      "authority": "California Legislature / CSLB official law book",
+      "instrument": "Business and Professions Code §7125.1 — time limit for acceptance of certificate",
+      "source_type": "STATE_STATUTE",
+      "url": "https://web.cslb.ca.gov/Resources/GuidesAndPublications/2026/2026_CSLB_Law_Book.pdf",
+      "supports": [
+        "CA-CSLB-WC-CLASS-001"
+      ],
+      "review_state": "LINKED_NOT_FULL_TEXT_VALIDATED",
+      "review_interval_days": 90,
+      "notes": "Official CSLB 2026 law book reviewed. A certificate received within 90 days after its effective date must be accepted as of that effective date and, if otherwise eligible, the license reinstated retroactively. A later filing may be accepted if the licensee shows the delay was beyond the licensee's control.",
+      "last_link_check_date": "2027-01-01",
+      "last_text_review_date": "2027-01-01",
+      "effective_date": null,
+      "pinpoint_citation": "2026 CSLB Law Book, §7125.1, pp. 346-347",
+      "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+      "next_review_due": "2027-04-01",
+      "supersedes": null,
+      "review_events": [
+        {
+          "event_type": "LINK_CHECK",
+          "date": "2027-01-01",
+          "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+          "note": "Opened the exact official California source and confirmed publisher/issuing authority."
+        },
+        {
+          "event_type": "TEXT_REVIEW",
+          "date": "2027-01-01",
+          "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+          "note": "Read the operative official text or official agency form/guidance; recorded pinpoint provisions. AI-assisted research only, not qualified legal approval."
+        }
+      ]
+    },
+    {
+      "id": "CA-BPC-7125-2",
+      "jurisdiction": "CA",
+      "authority": "California Legislature, California Legislative Information",
+      "instrument": "Business and Professions Code §7125.2 — automatic license suspension",
+      "source_type": "STATE_STATUTE",
+      "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=BPC&sectionNum=7125.2",
+      "supports": [
+        "CA-CSLB-WC-CLASS-001",
+        "CA-CSLB-WC-PENALTIES-001"
+      ],
+      "review_state": "LINKED_NOT_FULL_TEXT_VALIDATED",
+      "review_interval_days": 90,
+      "notes": "Official LegInfo text reviewed. Failure to obtain or maintain required WC coverage causes automatic license suspension by operation of law; effective at the earlier of coverage lapse or date coverage is required. Reinstatement follows proof of compliance under §§7125 and 7125.1. CSLB may issue a stop-work citation to an unlicensed individual contractor under the stated conditions.",
+      "last_link_check_date": "2027-01-01",
+      "last_text_review_date": "2027-01-01",
+      "effective_date": "2003-01-01",
+      "pinpoint_citation": "BPC §7125.2(a)-(d)",
+      "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+      "next_review_due": "2027-04-01",
+      "supersedes": null,
+      "review_events": [
+        {
+          "event_type": "LINK_CHECK",
+          "date": "2027-01-01",
+          "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+          "note": "Opened the exact official California source and confirmed publisher/issuing authority."
+        },
+        {
+          "event_type": "TEXT_REVIEW",
+          "date": "2027-01-01",
+          "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+          "note": "Read the operative official text or official agency form/guidance; recorded pinpoint provisions. AI-assisted research only, not qualified legal approval."
+        }
+      ]
+    },
+    {
+      "id": "CA-BPC-7125-4",
+      "jurisdiction": "CA",
+      "authority": "California Legislature, California Legislative Information",
+      "instrument": "Business and Professions Code §7125.4 — penalties and discipline",
+      "source_type": "STATE_STATUTE",
+      "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=BPC&sectionNum=7125.4",
+      "supports": [
+        "CA-CSLB-WC-PENALTIES-001"
+      ],
+      "review_state": "LINKED_NOT_FULL_TEXT_VALIDATED",
+      "review_interval_days": 90,
+      "notes": "Official LegInfo text reviewed. False exemption, employing a covered worker after exemption without required certificate, or employing a covered worker without maintaining coverage triggers discipline. Minimum civil penalty is $10,000 per violation for a sole-owner licensee and $20,000 for partnership/corporation/LLC/tribal business; subsequent violations may add penalties up to $30,000 per occurrence. Qualifier may commit a misdemeanor; license cannot be renewed/reinstated until valid certificate/self-insurance proof is provided.",
+      "last_link_check_date": "2027-01-01",
+      "last_text_review_date": "2027-01-01",
+      "effective_date": "2026-01-01",
+      "pinpoint_citation": "BPC §7125.4(a)-(c)",
+      "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+      "next_review_due": "2027-04-01",
+      "supersedes": null,
+      "review_events": [
+        {
+          "event_type": "LINK_CHECK",
+          "date": "2027-01-01",
+          "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+          "note": "Opened the exact official California source and confirmed publisher/issuing authority."
+        },
+        {
+          "event_type": "TEXT_REVIEW",
+          "date": "2027-01-01",
+          "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+          "note": "Read the operative official text or official agency form/guidance; recorded pinpoint provisions. AI-assisted research only, not qualified legal approval."
+        }
+      ]
+    },
+    {
+      "id": "CA-BPC-7125-5",
+      "jurisdiction": "CA",
+      "authority": "California Legislature, California Legislative Information",
+      "instrument": "Business and Professions Code §7125.5 — exemption recertification at renewal",
+      "source_type": "STATE_STATUTE",
+      "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=BPC&sectionNum=7125.5",
+      "supports": [
+        "CA-CSLB-WC-CLASS-001"
+      ],
+      "review_state": "LINKED_NOT_FULL_TEXT_VALIDATED",
+      "review_interval_days": 90,
+      "notes": "Official LegInfo text reviewed. At each license renewal, an active licensee with an exemption on file must recertify the exemption on the renewal form or provide current WC/self-insurance proof. License cannot be renewed without one of these. If missing documents arrive within 30 days after renewal rejection notice, retroactive renewal may be granted as provided.",
+      "last_link_check_date": "2027-01-01",
+      "last_text_review_date": "2027-01-01",
+      "effective_date": "2012-01-01",
+      "pinpoint_citation": "BPC §7125.5(a)-(c)",
+      "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+      "next_review_due": "2027-04-01",
+      "supersedes": null,
+      "review_events": [
+        {
+          "event_type": "LINK_CHECK",
+          "date": "2027-01-01",
+          "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+          "note": "Opened the exact official California source and confirmed publisher/issuing authority."
+        },
+        {
+          "event_type": "TEXT_REVIEW",
+          "date": "2027-01-01",
+          "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+          "note": "Read the operative official text or official agency form/guidance; recorded pinpoint provisions. AI-assisted research only, not qualified legal approval."
+        }
+      ]
+    },
+    {
+      "id": "CA-BPC-7125-6",
+      "jurisdiction": "CA",
+      "authority": "California Legislature, California Legislative Information",
+      "instrument": "Business and Professions Code §7125.6 — classification-code reporting",
+      "source_type": "STATE_STATUTE",
+      "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=BPC&sectionNum=7125.6",
+      "supports": [
+        "CA-CSLB-WC-CLASS-CODES-001"
+      ],
+      "review_state": "LINKED_NOT_FULL_TEXT_VALIDATED",
+      "review_interval_days": 90,
+      "notes": "Official LegInfo text reviewed. At renewal, active licensees with current WC/self-insurance proof or required to provide it report up to three policy classification codes with highest estimated payroll; if fewer than three, report all. CSLB is not required to verify code accuracy and publishes reported codes on the public license detail. These are self-reported payroll codes, not proof of actual work scope or payroll accuracy.",
+      "last_link_check_date": "2027-01-01",
+      "last_text_review_date": "2027-01-01",
+      "effective_date": "2024-07-01",
+      "pinpoint_citation": "BPC §7125.6(a)-(d)",
+      "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+      "next_review_due": "2027-04-01",
+      "supersedes": null,
+      "review_events": [
+        {
+          "event_type": "LINK_CHECK",
+          "date": "2027-01-01",
+          "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+          "note": "Opened the exact official California source and confirmed publisher/issuing authority."
+        },
+        {
+          "event_type": "TEXT_REVIEW",
+          "date": "2027-01-01",
+          "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+          "note": "Read the operative official text or official agency form/guidance; recorded pinpoint provisions. AI-assisted research only, not qualified legal approval."
+        }
+      ]
+    },
+    {
+      "id": "CA-BPC-7125-7",
+      "jurisdiction": "CA",
+      "authority": "California Legislature / Contractors State License Board",
+      "instrument": "Business and Professions Code §7125.7 — exemption verification/reporting duty",
+      "source_type": "STATE_STATUTE",
+      "url": "https://web.cslb.ca.gov/Resources/GuidesAndPublications/2026/2026_CSLB_Law_Book.pdf",
+      "supports": [
+        "CA-CSLB-WC-CLASS-001"
+      ],
+      "review_state": "LINKED_NOT_FULL_TEXT_VALIDATED",
+      "review_interval_days": 90,
+      "notes": "Official CSLB 2026 law book reviewed. As amended by SB 291, CSLB must establish by 2027-01-01 a verification process including audit, proof or other evidence for applicants/licensees claiming no employees, and report its proposed process to the Legislature by that date. This statutory agency duty does not itself enact the staff-proposed eligibility criteria in the March 2026 report.",
+      "last_link_check_date": "2027-01-01",
+      "last_text_review_date": "2027-01-01",
+      "effective_date": "2026-01-01",
+      "pinpoint_citation": "2026 CSLB Law Book, §7125.7(a)-(b), p. 349",
+      "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+      "next_review_due": "2027-04-01",
+      "supersedes": null,
+      "review_events": [
+        {
+          "event_type": "LINK_CHECK",
+          "date": "2027-01-01",
+          "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+          "note": "Opened the exact official California source and confirmed publisher/issuing authority."
+        },
+        {
+          "event_type": "TEXT_REVIEW",
+          "date": "2027-01-01",
+          "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+          "note": "Read the operative official text or official agency form/guidance; recorded pinpoint provisions. AI-assisted research only, not qualified legal approval."
+        }
+      ]
+    },
+    {
+      "id": "CA-LAB-3600-5",
+      "jurisdiction": "CA",
+      "authority": "California Legislature, California Legislative Information",
+      "instrument": "Labor Code §3600.5 — out-of-state employees and reciprocity",
+      "source_type": "STATE_STATUTE",
+      "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=LAB&sectionNum=3600.5",
+      "supports": [
+        "CA-CSLB-WC-CLASS-001"
+      ],
+      "review_state": "LINKED_NOT_FULL_TEXT_VALIDATED",
+      "review_interval_days": 90,
+      "notes": "Official LegInfo text reviewed. An employee hired outside California and employer are exempt while the employee is temporarily in California doing work for that employer only if the home-state policy covers the California work, California's extraterritorial provisions are recognized in the other state, and the other state reciprocally exempts California-covered employers/employees. An authorized certificate from the other state's agency is prima facie evidence. No numeric day-count threshold appears in this section. The section has multiple amendment dates; no single effective date is assigned here.",
+      "last_link_check_date": "2027-01-01",
+      "last_text_review_date": "2027-01-01",
+      "effective_date": null,
+      "pinpoint_citation": "Labor Code §3600.5(b)(1)-(2), (f)",
+      "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+      "next_review_due": "2027-04-01",
+      "supersedes": null,
+      "review_events": [
+        {
+          "event_type": "LINK_CHECK",
+          "date": "2027-01-01",
+          "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+          "note": "Opened the exact official California source and confirmed publisher/issuing authority."
+        },
+        {
+          "event_type": "TEXT_REVIEW",
+          "date": "2027-01-01",
+          "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+          "note": "Read the operative official text or official agency form/guidance; recorded pinpoint provisions. AI-assisted research only, not qualified legal approval."
+        }
+      ]
+    },
+    {
+      "id": "CA-CSLB-LAWBOOK-2026",
+      "jurisdiction": "CA",
+      "authority": "California Contractors State License Board",
+      "instrument": "California Contractors License Law & Reference Book, 2026 edition",
+      "source_type": "OFFICIAL_AGENCY_GUIDANCE",
+      "url": "https://web.cslb.ca.gov/Resources/GuidesAndPublications/2026/2026_CSLB_Law_Book.pdf",
+      "supports": [
+        "CA-CSLB-WC-CLASS-001",
+        "CA-CSLB-WC-PENALTIES-001",
+        "CA-CSLB-WC-CLASS-CODES-001"
+      ],
+      "review_state": "LINKED_NOT_FULL_TEXT_VALIDATED",
+      "review_interval_days": 90,
+      "notes": "Official State of California CSLB publication, 2026 edition. Cross-checked current and future §7125 text, §§7125.1-.7, penalties, class removal/suspension and classification-code reporting.",
+      "last_link_check_date": "2027-01-01",
+      "last_text_review_date": "2027-01-01",
+      "effective_date": null,
+      "pinpoint_citation": "2026 edition, pp. 342-350 (BPC §§7125-7127)",
+      "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+      "next_review_due": "2027-04-01",
+      "supersedes": null,
+      "review_events": [
+        {
+          "event_type": "LINK_CHECK",
+          "date": "2027-01-01",
+          "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+          "note": "Opened the exact official California source and confirmed publisher/issuing authority."
+        },
+        {
+          "event_type": "TEXT_REVIEW",
+          "date": "2027-01-01",
+          "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+          "note": "Read the operative official text or official agency form/guidance; recorded pinpoint provisions. AI-assisted research only, not qualified legal approval."
+        }
+      ]
+    },
+    {
+      "id": "CA-CSLB-CLASS-DESCRIPTIONS",
+      "jurisdiction": "CA",
+      "authority": "California Contractors State License Board",
+      "instrument": "Description of CSLB License Classifications, May 2025",
+      "source_type": "OFFICIAL_AGENCY_GUIDANCE",
+      "url": "https://web.cslb.ca.gov/Resources/GuidesAndPublications/DescriptionClassifications_ENG0525_ADA.pdf",
+      "supports": [
+        "CA-CSLB-WC-CLASS-001"
+      ],
+      "review_state": "LINKED_NOT_FULL_TEXT_VALIDATED",
+      "review_interval_days": 90,
+      "notes": "Official CSLB classification guide reviewed. D-49 is listed as an obsolete C-61 subcategory (some existing licenses may still hold a valid, current and renewable D-49 license); D-49 is now under C-49 for new classification taxonomy. C-49 Tree and Palm is distinct from D-49 and is not named in current BPC §7125(b)(2).",
+      "last_link_check_date": "2027-01-01",
+      "last_text_review_date": "2027-01-01",
+      "effective_date": null,
+      "pinpoint_citation": "PDF pp. 6-14: C-8, C-20, C-22, C-39, C-49 and C-61/D-49 subcategory list",
+      "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+      "next_review_due": "2027-04-01",
+      "supersedes": null,
+      "review_events": [
+        {
+          "event_type": "LINK_CHECK",
+          "date": "2027-01-01",
+          "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+          "note": "Opened the exact official California source and confirmed publisher/issuing authority."
+        },
+        {
+          "event_type": "TEXT_REVIEW",
+          "date": "2027-01-01",
+          "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+          "note": "Read the operative official text or official agency form/guidance; recorded pinpoint provisions. AI-assisted research only, not qualified legal approval."
+        }
+      ]
+    },
+    {
+      "id": "CA-CSLB-SB291-REPORT",
+      "jurisdiction": "CA",
+      "authority": "California Contractors State License Board",
+      "instrument": "SB 291 workers' compensation exemption verification report and June 5, 2026 board minutes",
+      "source_type": "OFFICIAL_AGENCY_GUIDANCE",
+      "url": "https://cslb.ca.gov/Resources/BoardPackets/2026/June5MeetingPacket.pdf",
+      "supports": [
+        "CA-CSLB-WC-CLASS-001",
+        "CA-CSLB-WC-PENALTIES-001"
+      ],
+      "review_state": "LINKED_NOT_FULL_TEXT_VALIDATED",
+      "review_interval_days": 90,
+      "notes": "Official CSLB board packet reviewed. Board authorized staff to submit the report to the Legislature and seek a legislative author. Proposed criteria (individual owner only, no RME/HIS, exclude C-49 plus statutory classes, attestation, business plan, fee and audits) are proposals, not current law. Board minutes show approval to submit, but this review did not independently verify the report's filing receipt in the Legislature's report portal.",
+      "last_link_check_date": "2027-01-01",
+      "last_text_review_date": "2027-01-01",
+      "effective_date": null,
+      "pinpoint_citation": "June 5, 2026 Board Meeting Minutes, pp. 21-26; attached SB 291 report, pp. 80-83",
+      "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+      "next_review_due": "2027-04-01",
+      "supersedes": null,
+      "review_events": [
+        {
+          "event_type": "LINK_CHECK",
+          "date": "2027-01-01",
+          "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+          "note": "Opened the exact official California source and confirmed publisher/issuing authority."
+        },
+        {
+          "event_type": "TEXT_REVIEW",
+          "date": "2027-01-01",
+          "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+          "note": "Read the operative official text or official agency form/guidance; recorded pinpoint provisions. AI-assisted research only, not qualified legal approval."
+        }
+      ]
+    },
+    {
+      "id": "CA-CSLB-ONLINE-EXEMPTION",
+      "jurisdiction": "CA",
+      "authority": "California Contractors State License Board",
+      "instrument": "Online Workers' Compensation Exemption application",
+      "source_type": "OFFICIAL_AGENCY_FORM",
+      "url": "https://cslb.ca.gov/OnlineServices/WebApplication/InteractivePDFs/WorkersCompensationExemption.aspx",
+      "supports": [
+        "CA-CSLB-WC-CLASS-001"
+      ],
+      "review_state": "LINKED_NOT_FULL_TEXT_VALIDATED",
+      "review_interval_days": 90,
+      "notes": "Official CSLB interactive exemption form reviewed. It asks whether the qualifier is an RME, whether the license holds C-8/C-20/C-22/C-39/C-61/D-49, and whether the applicant has employees including Home Improvement Salespersons. This supports screening for RME/HIS but does not resolve the separate out-of-state Form 13L-50 conflict.",
+      "last_link_check_date": "2027-01-01",
+      "last_text_review_date": "2027-01-01",
+      "effective_date": null,
+      "pinpoint_citation": "Online Workers' Compensation Exemption: Required Information and exemption disclaimer",
+      "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+      "next_review_due": "2027-04-01",
+      "supersedes": null,
+      "review_events": [
+        {
+          "event_type": "LINK_CHECK",
+          "date": "2027-01-01",
+          "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+          "note": "Opened the current CSLB interactive exemption application."
+        },
+        {
+          "event_type": "TEXT_REVIEW",
+          "date": "2027-01-01",
+          "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+          "note": "Read current questions and eligibility statements, including RME, restricted classes and employees/HIS."
+        }
+      ]
     }
   ],
   "excluded_sources": [
@@ -733,5 +1183,5 @@
     }
   ],
   "last_registry_updated": "2027-01-01",
-  "registry_note": "Registry maintenance date only; not a legal review date. Florida Rule 69L-6.032 and 69L-6.019 official records were link-checked for adoption metadata, but the official page rendering did not expose operative rule text. The Florida rule entry remains incomplete; a non-official transcription and official agency guidance were used only as cross-checks. No legal rule is enabled."
+  "registry_note": "Registry maintenance date only; not a legal review date. California source review distinguishes current BPC §7125 through 2027 from the future version operative 2028-01-01; D-49 (legacy C-61 subcategory) is not C-49 Tree and Palm; CSLB's SB 291 exemption criteria remain proposals, not law. 13L-50 requires human review under Labor Code §3600.5; reported class codes are not proof of actual payroll classification."
 }

@@ -1,6 +1,6 @@
 {
   "title": "SubProof U.S. Construction Insurance Rule Research Catalog",
-  "version": "1.0.3-research",
+  "version": "1.0.4-research",
   "catalog_status": "RESEARCH_ONLY_NOT_ENABLED",
   "last_reviewed": "2027-01-01",
   "safety_policy": {
@@ -166,28 +166,64 @@
     {
       "id": "CA-CSLB-WC-CLASS-001",
       "jurisdiction": "CA",
-      "status": "CONFIRMED",
-      "legal_classification": "STATE_LAW_AND_AGENCY_GUIDANCE",
-      "applicability": "California contractor licensees holding C-8, C-20, C-22, C-39 or C-61/D-49 classifications.",
+      "status": "INCOMPLETE",
+      "legal_classification": "STATE_STATUTE_AND_OFFICIAL_AGENCY_GUIDANCE",
+      "applicability": "California CSLB applicants and licensees with an active license, license application, or reactivation/renewal, subject to current and future BPC §7125 versions, classification-specific rules, joint-venture/inactive-license exceptions and any out-of-state reciprocity facts.",
       "verified_facts": [
-        "CSLB states these five classifications cannot file the ordinary zero-employee workers' compensation exemption.",
-        "CSLB states that qualifying out-of-state licensees whose employees do not reside in California may use Form 13L-50 with a home-state workers' compensation certificate.",
-        "CSLB states workers' compensation coverage must be continuous and a lapse results in license suspension."
+        "Under current BPC §7125 (effective through 2027-12-31), an applicant/licensee generally must keep a current and valid California WC certificate or DIR Certification of Self-Insurance on file in the business name, unless an applicable statutory exception applies.",
+        "The ordinary no-employee exemption under §7125(b) requires no employees in a manner subject to California WC and a CSLB statement. It is unavailable to a license holding C-8 Concrete, C-20 Warm-Air Heating/Ventilating/Air-Conditioning, C-22 Asbestos Abatement, C-39 Roofing, or D-49, a subcategory of C-61. C-61 generally is not itself the listed restriction; the statute names D-49.",
+        "A separate §7125(c) exception applies to an employee-free joint venture organized under §7029 if it files the required statement. Section 7125(d) removes certificate/exemption filing requirements while a license is officially inactive. Do not overlook these statutory exceptions when applying the class-code restrictions.",
+        "The five restricted code labels in current §7125(b)(2) are C-8, C-20, C-22, C-39 and D-49. D-49 is a legacy C-61 subcategory; CSLB's 2025 classification guide says it no longer issues D-49 licenses but some licensees may still hold valid, current and renewable D-49 licenses. The current guide classifies Tree and Palm as C-49, which is distinct from D-49.",
+        "C-49 Tree and Palm is not named in current §7125(b)(2). CSLB's March 2026 SB 291 report proposes adding C-49 to the no-exemption classes, but this is a staff proposal and the Board authorized submission of the report and seeking a legislative author; it is not current law.",
+        "CSLB's ordinary exemption process does not accept an exemption where the license has an RME or employees, including Home Improvement Salespersons, according to its current official online instructions. The statutory no-employee test and any special out-of-state path must be assessed separately.",
+        "CSLB's current page and Form 13L-50 provide a narrow out-of-state filing route for out-of-state licensees in the listed restricted classes and/or with an RME when their employees do not reside in California. Form 13L-50 Section 2 requires the out-of-state statement and a home-state WC certificate. The currently linked form revision is 11/2022.",
+        "Form 13L-50 is not a blanket legal exemption. Labor Code §3600.5(b) requires an employee hired outside California, temporary work in California, home-state WC coverage that covers the California work, recognition of California extraterritorial provisions by the other state, and reciprocal exemption under the other state's law. An authorized certificate from the other state's agency is prima facie evidence under §3600.5(f). No numeric day-count test appears in §3600.5.",
+        "For a mixed-classification license, current §7125(f)-(g) provides for removal of the specified restricted classification instead of automatic suspension in the stated cases; if a license with a removed class is later found to have employees and lacks valid proof, the license is automatically suspended. Section 7125.2 also provides automatic suspension by operation of law when required coverage lapses or is not obtained, effective at the earlier statutory trigger.",
+        "Under §7125.5, an active licensee with an exemption on file must recertify at each renewal or provide current WC/self-insurance proof; renewal cannot proceed without one. Missing documentation received within 30 days after renewal rejection may support retroactive renewal.",
+        "Under §7125.1, a certificate received within 90 days after its effective date must be accepted as of that date and, if otherwise eligible, the license reinstated retroactively. A later certificate may be accepted on proof that the delay was beyond the licensee's control.",
+        "Under §7125.6, active licensees with WC/self-insurance proof report at renewal the top three policy classification codes by highest estimated payroll, or every code if fewer than three. CSLB is not required to verify code accuracy and displays the licensee-reported codes publicly. These codes do not prove actual trade, job duties, payroll allocation or policy coverage for a particular project.",
+        "SB 291 amended §7125.4 effective 2026-01-01: minimum civil penalty $10,000 per violation for a sole-owner licensee and $20,000 for a partnership/corporation/LLC/tribal business licensee found to employ workers without coverage; additional penalties for subsequent violations may total up to $30,000 per occurrence. A responsible qualifier may also face misdemeanor liability, and CSLB cannot renew/reinstate a violating license until current valid proof is provided.",
+        "Section 7125.7, as amended effective 2026-01-01, requires CSLB by 2027-01-01 to establish a process including audit, proof or other evidence to verify no-employee exemption eligibility and report its proposed process to the Legislature. The Board packet approved for submission in June 2026 proposes individual-owner-only criteria, no RME/HIS, excludes C-49 as well as current restricted codes, requires attestation/business plan/fee and proposes audits. These are proposed policy criteria, not enacted eligibility law.",
+        "The future version of §7125 is operative 2028-01-01. It removes the ordinary no-employee exemption and provides an exception for an employee-free joint venture under §7029; inactive licenses are separately exempt from filing. Unless amended before then, this changes the current 2027 exemption structure.",
+        "There is an unresolved conflict between the current CSLB webpage and Form 13L-50 itself: the webpage directs certain out-of-state licensees holding restricted classes and/or an RME to Form 13L-50, but the form's opening instructions say not to submit it if the license holds C-8/C-20/C-22/C-39/C-61/D-49 or has an RME. The form also contains an out-of-state checkbox in Section 2. Until CSLB clarifies this discrepancy, do not auto-accept or auto-reject the form; require human/legal review.",
+        "CSLB's current Workers' Compensation Requirements webpage says the certificate must be received within 90 days of hire, but BPC §7125.1 and Form 13L-50 Section 3 state 90 days after the certificate's effective date. This wording conflict is unresolved; do not code a '90 days after hire' deadline as statutory law without qualified legal review."
       ],
-      "validation": "Check current CSLB license status and the exact exemption/insurance record. Route Form 13L-50 cases to human review. Do not infer payroll classification from CSLB-reported classification codes.",
+      "validation": "Check CSLB's live license record and exact business name/license number. Determine the applicable version of §7125 by project/license date. Verify actual employee status and class code; do not treat D-49 as C-49 or C-61 generally. For 13L-50 cases, require the form, home-state certificate, evidence that the employee was hired outside California and that policy covers California work, and human confirmation of both reciprocity conditions under Labor Code §3600.5. Do not activate automatic legal pass/fail while 13L-50 scope and 2028 transition require legal review.",
       "required_evidence": [
-        "CSLB license and current workers' compensation status",
-        "Certificate of workers' compensation or self-insurance",
-        "For potentially eligible out-of-state cases: Form 13L-50 and home-state certificate"
+        "Current CSLB license record: legal business name, license number, status (active/inactive/suspended), all classifications and qualifier type (RME/RMO/RMM/RME).",
+        "Current WC Certificate of Insurance or DIR Certification of Self-Insurance in the exact licensee business name, with policy number, effective/expiration dates and CSLB certificate-holder details as required by CSLB.",
+        "For ordinary no-employee exemption: current signed CSLB exemption statement, employee/HIS status, RME status, classifications and any joint-venture status under §7029.",
+        "For restricted class codes: inspect C-8, C-20, C-22, C-39 and legacy D-49 specifically; do not treat all C-61 licenses or C-49 Tree and Palm as currently restricted by §7125(b)(2).",
+        "For 13L-50: signed Form 13L-50 (currently linked rev. 11/2022), proof employees do not reside in California, home-state WC certificate, evidence employees were hired outside California and policy covers work in California, and evidence of reciprocity under Labor Code §3600.5.",
+        "At renewal: exemption recertification or current WC/self-insurance certificate; for insured licensees, top three highest-estimated-payroll class codes from the policy (or all if fewer than three).",
+        "For code reporting: original policy schedule/payroll classifications and renewal-submitted code list; the CSLB public display is self-reported and not verified by CSLB.",
+        "For 2028 onward: determine whether the future §7125 version has become operative or has been amended by later legislation."
       ],
       "human_review_required": true,
       "official_sources": [
-        "https://www.cslb.ca.gov/Contractors/Maintain_License/Workers_Compensation.aspx",
-        "https://www2.cslb.ca.gov/Resources/FormsAndApplications/ExemptionfromWorkersCompensationInsurance%2013L-50.pdf"
+        "https://www.cslb.ca.gov/contractors/maintain_license/workers_compensation.aspx",
+        "https://cslb.ca.gov/Resources/FormsAndApplications/ExemptionfromWorkersCompensationInsurance%2013L-50.pdf",
+        "https://www.cslb.ca.gov/contractors/maintain_license/Business_and_Professions_7125.aspx",
+        "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=LAB&sectionNum=3600.5",
+        "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=BPC&sectionNum=7125.2",
+        "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=BPC&sectionNum=7125.4",
+        "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=BPC&sectionNum=7125.5",
+        "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=BPC&sectionNum=7125.6",
+        "https://web.cslb.ca.gov/Resources/GuidesAndPublications/2026/2026_CSLB_Law_Book.pdf",
+        "https://web.cslb.ca.gov/Resources/GuidesAndPublications/DescriptionClassifications_ENG0525_ADA.pdf",
+        "https://cslb.ca.gov/Resources/BoardPackets/2026/June5MeetingPacket.pdf",
+        "https://cslb.ca.gov/OnlineServices/WebApplication/InteractivePDFs/WorkersCompensationExemption.aspx"
       ],
       "limitations": [
-        "The 13L-50 route is not a blanket exemption for all out-of-state contractors.",
-        "License classification codes do not prove actual payroll allocation."
+        "The out-of-state Form 13L-50 route is not a general waiver based solely on employee residence. It must be assessed against Labor Code §3600.5(b) conditions; the section contains no numeric day-count safe harbor.",
+        "C-61 is not categorically prohibited under current §7125(b)(2); the statute names D-49, a C-61 subcategory. D-49 is a legacy renewable subcategory, while C-49 Tree and Palm is distinct and not currently listed in the statute.",
+        "The §7125(c) no-employee joint-venture exception and §7125(d) inactive-license exception must be evaluated even when a license contains a class code listed in §7125(b)(2).",
+        "The SB 291 report's C-49 exclusion, individual-owner-only proposal, $500 proposed fee, business plan and audit model are proposals, not current law. Do not apply these as active rules.",
+        "The 2028 operative version of §7125 is future-dated; do not apply it to a 2027 decision unless a later law changes the effective date.",
+        "CSLB-reported workers' compensation classification codes are self-reported and are not verified by CSLB; they cannot prove actual payroll, work scope, employee status or coverage.",
+        "The source review is AI-assisted and is not a substitute for qualified California legal counsel; 13L-50 and reciprocity decisions require human review.",
+        "Form 13L-50 contains an internal instruction conflict: its opening 'DO NOT SUBMIT' list includes the restricted classes and RME, while the current CSLB webpage directs some out-of-state licensees with those characteristics to the same form. Human/legal review is mandatory until CSLB clarifies.",
+        "Deadline conflict: CSLB's webpage says 90 days from hire, while BPC §7125.1 and Form 13L-50 say 90 days after the certificate effective date. Treat the statute's wording as the legal rule, preserve the agency guidance discrepancy, and require human review before deadline automation."
       ]
     },
     {
@@ -296,6 +332,63 @@
         "This is a public-project rule; do not apply it automatically to private construction contracts.",
         "A COI alone may not establish that the statutory certificate was delivered through the required chain or that an alternative coverage method was accepted.",
         "The statute addresses coverage for employees employed on the public project; it does not by itself establish every contractual requirement for independent owners or subcontractors."
+      ]
+    },
+    {
+      "id": "CA-CSLB-WC-PENALTIES-001",
+      "jurisdiction": "CA",
+      "status": "CONFIRMED",
+      "legal_classification": "STATE_STATUTE",
+      "applicability": "California CSLB licensees who file a false WC exemption or employ workers subject to California WC without required coverage.",
+      "verified_facts": [
+        "BPC §7125.4(a) treats a false exemption, employing a covered person after filing an exemption without first filing required proof, or employing a covered person without maintaining coverage as grounds for discipline.",
+        "Effective 2026-01-01, §7125.4(a)(1) sets a minimum $10,000 civil penalty per violation for a sole-owner licensee found to have employed workers without maintaining WC coverage.",
+        "Section 7125.4(a)(2) sets a minimum $20,000 per violation for partnership, corporation, LLC or tribal business licensees found to have employed workers without coverage; subsequent violations may add penalties up to $30,000 per occurrence.",
+        "Section 7125.4(b) makes a responsible qualifier who commits or fails to prevent the specified violations guilty of a misdemeanor; §7125.4(c) bars renewal/reinstatement until current valid WC or self-insurance proof is provided."
+      ],
+      "validation": "Flag false exemption or missing/expired coverage for human review. Do not calculate legal liability or assert a violation from document extraction alone; confirm employee status, coverage obligation, entity type, effective dates and any defenses.",
+      "required_evidence": [
+        "Licensee entity type and current CSLB license record",
+        "Current and historical exemption statements",
+        "Employee/payroll records and work dates",
+        "WC policy or DIR self-insurance evidence and coverage dates",
+        "Notice/case/disciplinary record if any"
+      ],
+      "human_review_required": true,
+      "official_sources": [
+        "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=BPC&sectionNum=7125.4",
+        "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=BPC&sectionNum=7125.2"
+      ],
+      "limitations": [
+        "Minimum penalty provisions are not a software verdict; actual enforcement requires legal fact-finding.",
+        "Do not infer an employee or coverage violation from a COI or class code alone."
+      ]
+    },
+    {
+      "id": "CA-CSLB-WC-CLASS-CODES-001",
+      "jurisdiction": "CA",
+      "status": "CONFIRMED",
+      "legal_classification": "STATE_STATUTE_AND_OFFICIAL_AGENCY_GUIDANCE",
+      "applicability": "Active California CSLB licensees with a current WC certificate or Certification of Self-Insurance, at license renewal.",
+      "verified_facts": [
+        "BPC §7125.6 requires the licensee to report the three WC classification codes with the highest estimated payroll on the policy at renewal, or all codes if fewer than three are listed.",
+        "The board is not required to verify or investigate the accuracy of codes supplied by the licensee and publishes the reported codes in public license details.",
+        "CSLB expressly warns that one policy may cover multiple businesses/subsidiaries and that the class codes reported for a license may not correspond to that license's trade classification."
+      ],
+      "validation": "Use class codes as an administrative cross-check only. Never infer that a code proves actual trade, actual payroll, employees, scope of work, or that a particular project is insured.",
+      "required_evidence": [
+        "Underlying WC policy class-code/payroll schedule",
+        "License renewal's self-reported top-three class codes",
+        "Current CSLB public license detail"
+      ],
+      "human_review_required": true,
+      "official_sources": [
+        "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=BPC&sectionNum=7125.6",
+        "https://www.cslb.ca.gov/contractors/maintain_license/workers_compensation.aspx"
+      ],
+      "limitations": [
+        "CSLB does not verify code accuracy; codes can be misreported and may not correspond to the licensed trade.",
+        "Codes are not evidence of coverage for a particular subcontractor, employee, or project."
       ]
     }
   ],

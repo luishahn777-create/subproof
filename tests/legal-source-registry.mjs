@@ -17,12 +17,13 @@ const ruleIds = new Set(catalog.rules.map(rule => rule.id));
 const allowedHosts = new Set([
   "www.acquisition.gov", "acquisition.gov", "statutes.capitol.texas.gov",
   "flrules.org", "www.flsenate.gov", "www.myfloridacfo.com",
-  "www.cslb.ca.gov", "www2.cslb.ca.gov", "www.wcb.ny.gov",
+  "www.cslb.ca.gov", "www2.cslb.ca.gov", "cslb.ca.gov", "www.cslb.ca.gov", "web.cslb.ca.gov", "leginfo.legislature.ca.gov", "www.wcb.ny.gov",
   "apps.wcb.ny.gov", "www.ncleg.gov"
 ]);
 const reviewedFederalIds = new Set(["US-FAR-28-307", "US-FAR-28-307-2", "US-FAR-28-310", "US-FAR-52-228-5"]);
 const reviewedTexasIds = new Set(["TX-INS-CH1811", "TX-LAB-CH406"]);
 const reviewedFloridaIds = new Set(["FL-STAT-44010", "FL-STAT-440094", "FL-STAT-44002", "FL-STAT-44005", "FL-CFO-COVERAGE", "FL-CFO-WC-FAQ", "FL-CFO-EXEMPT-CONSTRUCTION", "FL-CFO-RECIPROCITY-LIST"]);
+const reviewedCaliforniaIds = new Set(["CA-CSLB-WC", "CA-CSLB-13L50", "CA-BPC-7125", "CA-BPC-7125-1", "CA-BPC-7125-2", "CA-BPC-7125-4", "CA-BPC-7125-5", "CA-BPC-7125-6", "CA-BPC-7125-7", "CA-LAB-3600-5", "CA-CSLB-LAWBOOK-2026", "CA-CSLB-CLASS-DESCRIPTIONS", "CA-CSLB-SB291-REPORT", "CA-CSLB-ONLINE-EXEMPTION"]);
 const linkOnlyRuleIds = new Set(["FL-RULE-69L-6-032", "FL-RULE-69L-6-032-TEXT", "FL-RULE-69L-6-019"]);
 for (const source of registry.sources) {
   const url = new URL(source.url);
@@ -32,7 +33,7 @@ for (const source of registry.sources) {
   assert.ok(source.supports.length > 0);
   for (const ruleId of source.supports) assert.ok(ruleIds.has(ruleId), `Unknown rule reference: ${ruleId}`);
   assert.ok(source.review_interval_days > 0);
-  if (reviewedFederalIds.has(source.id) || reviewedTexasIds.has(source.id) || reviewedFloridaIds.has(source.id)) {
+  if (reviewedFederalIds.has(source.id) || reviewedTexasIds.has(source.id) || reviewedFloridaIds.has(source.id) || reviewedCaliforniaIds.has(source.id)) {
     assert.equal(source.last_link_check_date, "2027-01-01");
     assert.equal(source.last_text_review_date, "2027-01-01");
     assert.ok(source.pinpoint_citation);
@@ -43,6 +44,12 @@ for (const source of registry.sources) {
     if (source.id === "TX-INS-CH1811") assert.equal(source.effective_date, "2011-09-01");
     if (source.id === "TX-LAB-CH406") assert.equal(source.effective_date, null, "Do not collapse different section amendment dates into one chapter date");
     if (source.id === "FL-STAT-440094") assert.equal(source.effective_date, "2011-07-01");
+    if (source.id === "CA-BPC-7125-2") assert.equal(source.effective_date, "2003-01-01");
+    if (source.id === "CA-BPC-7125-4") assert.equal(source.effective_date, "2026-01-01");
+    if (source.id === "CA-BPC-7125-5") assert.equal(source.effective_date, "2012-01-01");
+    if (source.id === "CA-BPC-7125-6") assert.equal(source.effective_date, "2024-07-01");
+    if (source.id === "CA-BPC-7125-7") assert.equal(source.effective_date, "2026-01-01");
+    if (source.id === "CA-LAB-3600-5") assert.equal(source.effective_date, null, "Do not collapse multiple amendment dates into one section effective date");
   } else if (linkOnlyRuleIds.has(source.id)) {
     assert.equal(source.last_link_check_date, "2027-01-01");
     assert.equal(source.last_text_review_date, null, "Do not claim official operative rule text review when only rule metadata was available");
@@ -71,6 +78,14 @@ assert.ok(catalog.rules.find(rule => rule.id === "TX-INS-CH1811-COI-001").verifi
 assert.ok(catalog.rules.find(rule => rule.id === "FL-WC-SUBCONTRACTOR-EVIDENCE-001").status === "INCOMPLETE");
 assert.ok(catalog.rules.find(rule => rule.id === "FL-WC-SUBCONTRACTOR-EVIDENCE-001").verified_facts.some(fact => fact.includes("10 consecutive days OR no more than 25 total days")));
 assert.ok(catalog.rules.find(rule => rule.id === "FL-WC-SUBCONTRACTOR-EVIDENCE-001").limitations.some(fact => fact.includes("may be outdated")));
+assert.ok(catalog.rules.find(rule => rule.id === "CA-CSLB-WC-CLASS-001").status === "INCOMPLETE");
+assert.ok(catalog.rules.find(rule => rule.id === "CA-CSLB-WC-CLASS-001").verified_facts.some(fact => fact.includes("D-49") && fact.includes("C-49")));
+assert.ok(catalog.rules.find(rule => rule.id === "CA-CSLB-WC-CLASS-001").limitations.some(fact => fact.includes("proposals, not current law")));
+assert.ok(catalog.rules.find(rule => rule.id === "CA-CSLB-WC-CLASS-001").limitations.some(fact => fact.includes("Form 13L-50 contains an internal instruction conflict")));
+assert.ok(catalog.rules.find(rule => rule.id === "CA-CSLB-WC-CLASS-001").limitations.some(fact => fact.includes("Deadline conflict")));
+assert.ok(catalog.rules.find(rule => rule.id === "CA-CSLB-WC-CLASS-001").verified_facts.some(fact => fact.includes("operative 2028-01-01")));
+assert.ok(catalog.rules.find(rule => rule.id === "CA-CSLB-WC-PENALTIES-001").verified_facts.some(fact => fact.includes("$10,000")));
+assert.ok(catalog.rules.find(rule => rule.id === "CA-CSLB-WC-CLASS-CODES-001").verified_facts.some(fact => fact.includes("not required to verify")));
 assert.equal(schema.properties.sources.items.properties.last_text_review_date.type.includes("null"), true);
 assert.equal(schema.properties.review_policy.properties.require_human_legal_approval_before_rule_activation.const, true);
 console.log(`M5 source review queue: ${registry.sources.length} sources; review metadata, Florida reciprocity safeguards and human-review boundaries passed.`);
