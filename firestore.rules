@@ -595,5 +595,19 @@ service cloud.firestore {
         && isValidId(id)
         && isTenantOwner(resource.data.tenantId);
     }
+    
+    // M4.2 Private Document Storage collections: explicitly default-deny
+    // browser access until a server-authorized storage API is implemented.
+    match /documents/{documentId} {
+      allow read, write: if false;
+    }
+
+    match /documentUploadIntents/{intentId} {
+      allow read, write: if false;
+    }
+
+    match /documentAuditEvents/{eventId} {
+      allow read, write: if false;
+    }
   }
 }
