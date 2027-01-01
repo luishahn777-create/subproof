@@ -49,7 +49,7 @@ Section 8-41-404(4)(b) preserves the entity's duty to cover its employees. Do no
 - "Governmental entity" includes the state, county, municipality, city and county, or another political subdivision, but excludes a special district.
 - Before any work begins under a qualifying permit, the applicant must file a signed declaration under penalty of perjury with the permitting agency ensuring every person, including subcontractors, maintains compliant workers' compensation coverage for the duration of the work.
 - A person may complain to the Division if coverage is noncompliant.
-- The official agency page contains a summary saying "$1 million or more" in one location, while the operative statute and 2026 CRS say **more than $1 million**. SubProof must follow the statute; a project costing exactly $1,000,000 does not meet the stated threshold.
+- A search-indexed CDLE page on a NXT development subdomain summarizes the threshold as "$1 million or more"; that page is not treated as a verified operative source. The operative statute and 2026 CRS say **more than $1 million**. SubProof must follow the statute; a project costing exactly $1,000,000 does not meet the stated threshold.
 
 ### 6. Out-of-state reciprocity — §8-41-212
 
@@ -78,6 +78,7 @@ Section 8-41-404(4)(b) preserves the entity's duty to cover its employees. Do no
 - 2026 Colorado Revised Statutes, Title 8: `https://olls.info/crs/crs2026-title-08.htm`
 - Colorado General Assembly, 2026 CRS download index: `https://content.leg.colorado.gov/agencies/office-legislative-legal-services/2026-crs-titles-download`
 - SB 26-093 official bill page: `https://leg.colorado.gov/bills/sb26-093`
+- Unverified CDLE page containing a conflicting threshold summary (not relied upon): `https://cdle.nxt-dev.colorado.gov/dwc/employers`
 - Colorado Supreme Court, *Pinnacol Assurance v. Hoff*, 2016 CO 53: `https://www.coloradojudicial.gov/sites/default/files/2024-05/15SC87.pdf`
 
 ## Review limitations
