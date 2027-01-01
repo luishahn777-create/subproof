@@ -1,6 +1,6 @@
 {
   "title": "SubProof official legal source registry",
-  "version": "1.14.3-research",
+  "version": "1.15.0-research",
   "registry_status": "RESEARCH_ONLY_NOT_ENABLED",
   "review_policy": {
     "default_review_interval_days": 90,
@@ -6376,6 +6376,253 @@
       "next_review_due": null,
       "supersedes": null,
       "review_events": []
+    },
+    {
+      "id": "AZ-ARS-23-902",
+      "jurisdiction": "AZ",
+      "authority": "Arizona Legislature, Arizona Revised Statutes online text",
+      "instrument": "A.R.S. §23-902 — Employers subject to chapter; exceptions",
+      "source_type": "STATE_STATUTE",
+      "url": "https://www.azleg.gov/ars/23/00902.htm",
+      "supports": [
+        "AZ-WC-EMPLOYER-COVERAGE-001",
+        "AZ-WC-STATUTORY-EMPLOYER-001",
+        "AZ-WC-INDEPENDENT-CONTRACTOR-AGREEMENT-001",
+        "AZ-WC-SOLE-PROPRIETOR-WAIVER-001"
+      ],
+      "review_state": "LINKED_NOT_FULL_TEXT_VALIDATED",
+      "review_interval_days": 90,
+      "notes": "Arizona Legislature online statutory text reviewed. The Legislature's viewDocument disclaimer states the online version is maintained primarily for legislative drafting and reflects law effective January 1 after the most recent session; the official published version is Thomson Reuters. Reconfirm current text with the official publisher before legal activation.",
+      "last_link_check_date": "2027-01-01",
+      "last_text_review_date": "2027-01-01",
+      "effective_date": null,
+      "pinpoint_citation": "A.R.S. §23-902(A)-(G), especially (A)-(F)",
+      "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+      "next_review_due": "2027-04-01",
+      "supersedes": null,
+      "review_events": [
+        {
+          "event_type": "LINK_CHECK",
+          "date": "2027-01-01",
+          "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+          "note": "Opened Arizona Legislature §23-902 page."
+        },
+        {
+          "event_type": "TEXT_REVIEW",
+          "date": "2027-01-01",
+          "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+          "note": "Reviewed employer scope, statutory employer test, independent-contractor agreement, sole-proprietor cross-reference and nullification conditions."
+        }
+      ]
+    },
+    {
+      "id": "AZ-ARS-23-961",
+      "jurisdiction": "AZ",
+      "authority": "Arizona Legislature, Arizona Revised Statutes online text",
+      "instrument": "A.R.S. §23-961 — Methods of securing compensation by employers",
+      "source_type": "STATE_STATUTE",
+      "url": "https://www.azleg.gov/ars/23/00961.htm",
+      "supports": [
+        "AZ-WC-SOLE-PROPRIETOR-WAIVER-001",
+        "AZ-WC-COVERAGE-METHODS-001",
+        "AZ-WC-CANCELLATION-NOTICE-001",
+        "AZ-WC-PREMIUM-AUDIT-001"
+      ],
+      "review_state": "LINKED_NOT_FULL_TEXT_VALIDATED",
+      "review_interval_days": 90,
+      "notes": "Arizona Legislature online statutory text reviewed. The Legislature's viewDocument disclaimer states the online version is maintained primarily for legislative drafting and reflects law effective January 1 after the most recent session; the official published version is Thomson Reuters. Reconfirm current text with the official publisher before legal activation.",
+      "last_link_check_date": "2027-01-01",
+      "last_text_review_date": "2027-01-01",
+      "effective_date": null,
+      "pinpoint_citation": "A.R.S. §23-961(A), (E), (F), (M), (N)",
+      "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+      "next_review_due": "2027-04-01",
+      "supersedes": null,
+      "review_events": [
+        {
+          "event_type": "LINK_CHECK",
+          "date": "2027-01-01",
+          "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+          "note": "Opened Arizona Legislature §23-961 page."
+        },
+        {
+          "event_type": "TEXT_REVIEW",
+          "date": "2027-01-01",
+          "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+          "note": "Reviewed accepted coverage methods, policy-period/cancellation notice, premium audit and sole-proprietor waiver."
+        }
+      ]
+    },
+    {
+      "id": "AZ-ARS-23-907",
+      "jurisdiction": "AZ",
+      "authority": "Arizona Legislature, Arizona Revised Statutes online text",
+      "instrument": "A.R.S. §23-907 — Liability of employer failing to secure compensation",
+      "source_type": "STATE_STATUTE",
+      "url": "https://www.azleg.gov/ars/23/00907.htm",
+      "supports": [
+        "AZ-WC-UNINSURED-EMPLOYER-ENFORCEMENT-001"
+      ],
+      "review_state": "LINKED_NOT_FULL_TEXT_VALIDATED",
+      "review_interval_days": 90,
+      "notes": "Arizona Legislature online statutory text reviewed. The Legislature's viewDocument disclaimer states the online version is maintained primarily for legislative drafting and reflects law effective January 1 after the most recent session; the official published version is Thomson Reuters. Reconfirm current text with the official publisher before legal activation.",
+      "last_link_check_date": "2027-01-01",
+      "last_text_review_date": "2027-01-01",
+      "effective_date": null,
+      "pinpoint_citation": "A.R.S. §23-907(A), (F), (H)-(J)",
+      "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+      "next_review_due": "2027-04-01",
+      "supersedes": null,
+      "review_events": [
+        {
+          "event_type": "LINK_CHECK",
+          "date": "2027-01-01",
+          "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+          "note": "Opened Arizona Legislature §23-907 page."
+        },
+        {
+          "event_type": "TEXT_REVIEW",
+          "date": "2027-01-01",
+          "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+          "note": "Reviewed uninsured employer consequences, injunction threshold and civil penalty provisions."
+        }
+      ]
+    },
+    {
+      "id": "AZ-ICA-SOLE-PROPRIETOR-FORM",
+      "jurisdiction": "AZ",
+      "authority": "Industrial Commission of Arizona",
+      "instrument": "Sole Proprietor / Independent Contractor Statement (official form PDF)",
+      "source_type": "OFFICIAL_AGENCY_GUIDANCE",
+      "url": "https://www.azica.gov/sites/default/files/migrated_pdf/Claims_SoleProprietorStatement.pdf",
+      "supports": [
+        "AZ-WC-SOLE-PROPRIETOR-WAIVER-001"
+      ],
+      "review_state": "LINKED_NOT_FULL_TEXT_VALIDATED",
+      "review_interval_days": 90,
+      "notes": "Official ICA form PDF reviewed. It includes the sole proprietor and insurance carrier signature/date fields and states that any employees of the sole proprietor must be covered. The governing requirements are in A.R.S. §§23-961(N) and 23-902(E).",
+      "last_link_check_date": "2027-01-01",
+      "last_text_review_date": "2027-01-01",
+      "effective_date": null,
+      "pinpoint_citation": "Form text and signature block, pages 1",
+      "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+      "next_review_due": "2027-04-01",
+      "supersedes": null,
+      "review_events": [
+        {
+          "event_type": "LINK_CHECK",
+          "date": "2027-01-01",
+          "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+          "note": "Opened official ICA PDF form."
+        },
+        {
+          "event_type": "TEXT_REVIEW",
+          "date": "2027-01-01",
+          "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+          "note": "Reviewed form declaration and both signature/date blocks."
+        }
+      ]
+    },
+    {
+      "id": "AZ-ICA-COVERAGE-INFO-UNVERIFIED",
+      "jurisdiction": "AZ",
+      "authority": "Industrial Commission of Arizona",
+      "instrument": "Obtaining Workers' Compensation Coverage Information for an Employer",
+      "source_type": "OFFICIAL_AGENCY_GUIDANCE",
+      "url": "https://www.azica.gov/obtaining-workers-compensation-coverage-information",
+      "supports": [
+        "AZ-WC-COVERAGE-METHODS-001"
+      ],
+      "review_state": "LINKED_NOT_FULL_TEXT_VALIDATED",
+      "review_interval_days": 90,
+      "notes": "Search-indexed as an ICA page describing an NCCI coverage verification service and stating that it does not show self-insured employers or TPA names. The page could not be opened during this review; verify canonical page and current service behavior before product integration.",
+      "last_link_check_date": null,
+      "last_text_review_date": null,
+      "effective_date": null,
+      "pinpoint_citation": null,
+      "reviewer": null,
+      "next_review_due": null,
+      "supersedes": null,
+      "review_events": []
+    },
+    {
+      "id": "AZ-ICA-SOLE-PROPRIETOR-PAGE-UNVERIFIED",
+      "jurisdiction": "AZ",
+      "authority": "Industrial Commission of Arizona",
+      "instrument": "Filing a Sole Proprietor / Independent Contractor Statement",
+      "source_type": "OFFICIAL_AGENCY_GUIDANCE",
+      "url": "https://www.azica.gov/claims-filing-sole-proprietorindependent-contractor-statement",
+      "supports": [
+        "AZ-WC-SOLE-PROPRIETOR-WAIVER-001"
+      ],
+      "review_state": "LINKED_NOT_FULL_TEXT_VALIDATED",
+      "review_interval_days": 90,
+      "notes": "Search-indexed ICA page says the form is only for a sole proprietor working for an insured employer and is not valid until both the sole proprietor and the employer's insurance carrier sign/date. The page could not be opened; statute and PDF form were reviewed separately.",
+      "last_link_check_date": null,
+      "last_text_review_date": null,
+      "effective_date": null,
+      "pinpoint_citation": null,
+      "reviewer": null,
+      "next_review_due": null,
+      "supersedes": null,
+      "review_events": []
+    },
+    {
+      "id": "AZ-ROC-BEFORE-HIRE-UNVERIFIED",
+      "jurisdiction": "AZ",
+      "authority": "Arizona Registrar of Contractors",
+      "instrument": "Before You Hire a Contractor — licensed, bonded and insured",
+      "source_type": "OFFICIAL_AGENCY_GUIDANCE",
+      "url": "https://roc.az.gov/before-hire",
+      "supports": [
+        "AZ-WC-COVERAGE-METHODS-001"
+      ],
+      "review_state": "LINKED_NOT_FULL_TEXT_VALIDATED",
+      "review_interval_days": 90,
+      "notes": "Search-indexed ROC guidance states that, with the exception of workers' compensation, ROC does not require an entity to possess insurance to be licensed. The page could not be opened; do not treat license status as proof of current WC coverage or use this source for an automated conclusion until reviewed.",
+      "last_link_check_date": null,
+      "last_text_review_date": null,
+      "effective_date": null,
+      "pinpoint_citation": null,
+      "reviewer": null,
+      "next_review_due": null,
+      "supersedes": null,
+      "review_events": []
+    },
+    {
+      "id": "AZ-COURT-JAFRAMING-2021-NONPRECEDENTIAL",
+      "jurisdiction": "AZ",
+      "authority": "Arizona Court of Appeals, Division One",
+      "instrument": "JA Framing, LLC v. CopperPoint Casualty Insurance Co., No. 1 CA-IC 20-0035 (Apr. 22, 2021)",
+      "source_type": "CASE_LAW",
+      "url": "https://www.azcourts.gov/Portals/0/OpinionFiles/Div1/2021/1%20CA-IC%2020-0035.pdf",
+      "supports": [
+        "AZ-WC-STATUTORY-EMPLOYER-001"
+      ],
+      "review_state": "LINKED_NOT_FULL_TEXT_VALIDATED",
+      "review_interval_days": 90,
+      "notes": "Official court PDF reviewed. The opinion is expressly marked NOT FOR OFFICIAL PUBLICATION and nonprecedential under Arizona Supreme Court Rule 111(c); it may be cited only as authorized by that rule. Use only as an illustrative fact pattern, not binding precedent.",
+      "last_link_check_date": "2027-01-01",
+      "last_text_review_date": "2027-01-01",
+      "effective_date": null,
+      "pinpoint_citation": "¶¶1-2, 8-19; Rule 111(c) notice at p. 1",
+      "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+      "next_review_due": "2027-04-01",
+      "supersedes": null,
+      "review_events": [
+        {
+          "event_type": "LINK_CHECK",
+          "date": "2027-01-01",
+          "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+          "note": "Opened official Arizona Court of Appeals PDF."
+        },
+        {
+          "event_type": "TEXT_REVIEW",
+          "date": "2027-01-01",
+          "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+          "note": "Reviewed statutory-employer discussion and confirmed the decision is expressly nonprecedential."
+        }
+      ]
     }
   ],
   "excluded_sources": [
