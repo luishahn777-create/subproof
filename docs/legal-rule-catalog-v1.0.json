@@ -2175,7 +2175,7 @@
         "Eligible categories include sole proprietors, qualifying corporate officers, LLC members/partners meeting ownership thresholds, and qualifying family-business owners. The Bureau FAQ specifies ownership and per-business limits; no more than five individuals may be exempted for a qualifying entity and only one for a sole proprietorship.",
         "The Bureau FAQ states an exemption is valid for no less than two years; use the actual registry notice for the exact expiration date and renewal deadline rather than assuming a fixed date.",
         "An exemption is not effective merely because an application was submitted; the individual must appear on the active registry.",
-        "If an exemption is revoked, the CSP must notify each person/entity for whom the CSP is currently working within 24 hours. If the CSP fails to give the required notice, the contracting person/entity is not liable for WC for that CSP under the stated statutory provision.",
+        "For voluntary revocation, the CSP must notify each person/entity for whom the CSP is currently working within 24 hours (§50-6-908(a)(1)(C)). For Bureau-initiated revocation, the Bureau notifies the CSP that it must notify current contracting parties within 24 hours; only this Bureau-initiated path includes an express statutory protection from liability for the contracting person/entity if the CSP fails to notify (§50-6-908(b)(3)(B)).",
         "For a commercial construction project, no more than three registered exempt CSPs performing direct labor may be selected by the GC. The GC must notify each selected CSP in writing and maintain a record available for inspection. This three-person limit does not apply in the same way to noncommercial projects."
       ],
       "validation": "Check the live registry for the named individual, exact business affiliation, effective/expiry dates and revocation status. On commercial projects, verify the GC's written selection and current list of no more than three direct-labor exempt CSPs. Human review required.",
@@ -2196,7 +2196,8 @@
         "https://law.justia.com/codes/tennessee/title-50/chapter-6/part-9/section-50-6-908/"
       ],
       "limitations": [
-        "An exemption is personal to the individual, not the company or employees. Do not use the 2029 future version of §50-6-914 before its effective date."
+        "An exemption is personal to the individual, not the company or employees. Do not use the 2029 future version of §50-6-914 before its effective date.",
+        "The no-liability consequence for failure to give 24-hour notice is specific to Bureau-initiated revocation under §50-6-908(b)(3)(B); do not extend it to voluntary revocation under §50-6-908(a)."
       ]
     },
     {
