@@ -256,7 +256,8 @@ await test('M4.2 authorization matrix enforces tenant, project, subcontractor, e
   assert.equal(authorizeDocumentAction({ actor: viewer, tenant, membership: viewerMem, project, subcontractor: sub, document: docByOwner, action: 'download' }).allowed, true);
   assert.equal(authorizeDocumentAction({ actor: viewer, tenant, membership: viewerMem, project, subcontractor: sub, action: 'upload_intent' }).allowed, false);
   assert.equal(authorizeDocumentAction({ actor: viewer, tenant, membership: viewerMem, project, subcontractor: sub, action: 'finalize_upload' }).allowed, false);
-  assert.equal(authorizeDocumentAction({ actor: viewer, tenant, membership: viewerMem, project, document: docByOwner, action: 'delete' }).allowed, false);
+  assert.equal(authorizeDocumentAction({ actor: viewer, tenant, membership: viewerMem, project, subcontractor: sub, document: docByOwner, action: 'delete' }).allowed, false);
+  assert.equal(authorizeDocumentAction({ actor: viewer, tenant, membership: viewerMem, project, document: docByOwner, action: 'download' }).allowed, false, 'document access must fail closed when subcontractor lookup is omitted');
 
   // Assigned member: upload/download allowed; delete own allowed; delete other member's doc denied by default
   assert.equal(authorizeDocumentAction({ actor: member, tenant, membership: memberMem, project, subcontractor: sub, action: 'upload_intent' }).allowed, true);
@@ -265,12 +266,12 @@ await test('M4.2 authorization matrix enforces tenant, project, subcontractor, e
   assert.equal(authorizeDocumentAction({ actor: member, tenant, membership: memberMem, project, subcontractor: sub, document: docByOwner, action: 'delete' }).allowed, false);
 
   // Owner can delete any tenant document; deleting already-deleted doc is idempotent
-  assert.equal(authorizeDocumentAction({ actor: owner, tenant, membership: ownerMem, project, document: docByMember, action: 'delete' }).allowed, true);
-  assert.equal(authorizeDocumentAction({ actor: owner, tenant, membership: ownerMem, project, document: { ...docByMember, status: 'deleted' }, action: 'delete' }).idempotent, true);
+  assert.equal(authorizeDocumentAction({ actor: owner, tenant, membership: ownerMem, project, subcontractor: sub, document: docByMember, action: 'delete' }).allowed, true);
+  assert.equal(authorizeDocumentAction({ actor: owner, tenant, membership: ownerMem, project, subcontractor: sub, document: { ...docByMember, status: 'deleted' }, action: 'delete' }).idempotent, true);
 
   // Non-available documents cannot be downloaded
   for (const st of ['pending', 'deleting', 'deleted', 'rejected']) {
-    assert.equal(authorizeDocumentAction({ actor: owner, tenant, membership: ownerMem, project, document: { ...docByOwner, status: st }, action: 'download' }).code, 'document_unavailable');
+    assert.equal(authorizeDocumentAction({ actor: owner, tenant, membership: ownerMem, project, subcontractor: sub, document: { ...docByOwner, status: st }, action: 'download' }).code, 'document_unavailable');
   }
 });
 
