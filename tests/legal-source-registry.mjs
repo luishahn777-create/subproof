@@ -255,6 +255,7 @@ assert.ok(catalog.rules.find(rule => rule.id === "TN-WC-COVERAGE-REQUIREMENTS-00
 assert.ok(catalog.rules.find(rule => rule.id === "TN-WC-COI-REQUIREMENT-001").status === "CONTRACT_DEPENDENT");
 assert.ok(catalog.rules.find(rule => rule.id === "TN-WC-I15-001").verified_facts.some(fact => fact.includes("Form I-15")));
 assert.ok(catalog.rules.find(rule => rule.id === "TN-WC-EXEMPTION-REGISTRY-001").verified_facts.some(fact => fact.includes("within 24 hours")));
+assert.ok(catalog.rules.find(rule => rule.id === "TN-WC-EXEMPTION-REGISTRY-001").verified_facts.some(fact => fact.includes("only this Bureau-initiated path") && fact.includes("§50-6-908(b)(3)(B)")));
 assert.ok(catalog.rules.find(rule => rule.id === "TN-WC-STATUTORY-EMPLOYER-001").verified_facts.some(fact => fact.includes("three registered exempt CSPs")));
 assert.ok(catalog.rules.find(rule => rule.id === "TN-WC-OUT-OF-STATE-3A-001").verified_facts.some(fact => fact.includes("Item 3A")));
 assert.ok(catalog.rules.find(rule => rule.id === "TN-WC-INSPECTION-PROOF-001").verified_facts.some(fact => fact.includes("one business day")));
