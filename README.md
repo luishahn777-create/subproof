@@ -112,6 +112,7 @@ See [DEPLOY.md](DEPLOY.md) for deployment details.
 - `npm run test:file-security` — local PDF filename, MIME, size, and signature validation
 - `npm run test:m8` — M8 verdict normalization, contract-basis PDF export, report escaping/checklist helper, end-to-end zero-cost Demo Mode workflow, and accessibility/guard invariants
 - `npm run test:m11` — M11/M11.1 OCR cancellation, PDF page cleanup, late-promise handling, and workspace async race regressions
+- `npm run test:m12` — M12 first-customer workflow, mode clarity, onboarding, validation, summary isolation, and history-count regressions
 - `npm run test:m3` — Auth state, Firestore schema, tenant isolation, and UI integration checks
 - `npm run test:firebase-emulator` — Firebase Auth sign-up/sign-in/email verification/password reset plus Firestore security-rule integration tests against local emulators (no production Firebase writes)
 - `npm run test:packaging` — deterministic ZIP, exclusion, extraction, and server smoke tests

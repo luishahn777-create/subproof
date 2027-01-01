@@ -316,15 +316,16 @@ function renderResultView({ result, text, file, extracted, job, ocrUsed, ocrConf
         return;
       }
       if (!ctx.projectId || !ctx.subId) {
-        exportStatus.textContent = 'Select or create a project and subcontractor in Workspace first.';
+        exportStatus.textContent = 'Create or select a project and subcontractor in Workspace above before saving a summary.';
         return;
       }
       if (!ctx.canWrite) {
         exportStatus.textContent = 'Read-only or unverified account cannot save workspace summaries.';
         return;
       }
+      const destLabel = ctx.mode === 'demo' ? 'Local Demo (this browser only)' : 'Firebase cloud';
       saveBtn.disabled = true;
-      exportStatus.textContent = 'Saving minimized summary (no PDF/OCR text)…';
+      exportStatus.textContent = `Saving minimized summary to ${destLabel} (no PDF/OCR text)…`;
       try {
         const saved = await workspace.saveSummary({
           result,
@@ -340,7 +341,7 @@ function renderResultView({ result, text, file, extracted, job, ocrUsed, ocrConf
         analysisRef.savedSummaryTargetFp = startTargetFp;
         analysisRef.targetFp = startTargetFp;
         updateStaleBanner();
-        exportStatus.textContent = `Saved summary ${saved.id} (verdict & metrics only; original PDF/text stayed in browser).`;
+        exportStatus.textContent = `Saved summary ${saved.id} to ${destLabel} (verdict & metrics only; original PDF/text stayed in browser).`;
       } catch (err) {
         if (activeAnalysisState !== analysisRef) return;
         exportStatus.textContent = 'Could not save summary: ' + (err?.message || 'unknown error');
@@ -376,6 +377,7 @@ function renderResultView({ result, text, file, extracted, job, ocrUsed, ocrConf
           ? analysisRef.savedSummaryId
           : '';
         if (ctx.projectId && ctx.subId && ctx.canWrite && jobFingerprint(getJobMeta()) === analysisRef.jobFp) {
+          const destLabel = ctx.mode === 'demo' ? 'Local Demo (this browser only)' : 'Firebase cloud';
           try {
             await workspace.saveReportMeta({
               filename: info.filename,
@@ -386,7 +388,7 @@ function renderResultView({ result, text, file, extracted, job, ocrUsed, ocrConf
               summaryId: matchingSummaryId
             });
             if (activeAnalysisState !== analysisRef) return;
-            msg += ' Report metadata saved (no PDF bytes stored).';
+            msg += ` Report metadata saved to ${destLabel} (no PDF bytes stored).`;
           } catch (metaErr) {
             if (activeAnalysisState !== analysisRef) return;
             msg += ` Report downloaded, but metadata could not be saved: ${metaErr?.message || 'unknown error'}`;

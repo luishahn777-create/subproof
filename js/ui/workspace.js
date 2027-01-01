@@ -188,6 +188,7 @@ export function createWorkspaceController({ getJobMeta, initFirebaseFn = initFir
   function renderDashboardHeader() {
     const userEl = $('ws-user-email');
     const roleEl = $('ws-user-role');
+    const modeBadge = $('ws-mode-badge');
     const demoBanner = $('demo-banner');
     const demoReason = $('demo-banner-reason');
     const verifyBanner = $('verify-banner');
@@ -195,6 +196,18 @@ export function createWorkspaceController({ getJobMeta, initFirebaseFn = initFir
 
     if (userEl) userEl.textContent = authState.user?.email || '';
     if (roleEl) roleEl.textContent = currentMembership?.role ? currentMembership.role.toUpperCase() : '—';
+    if (modeBadge) {
+      if (authState.mode === 'demo') {
+        modeBadge.textContent = 'LOCAL DEMO (BROWSER ONLY)';
+        modeBadge.className = 'ws-chip ws-chip-demo';
+      } else if (authState.mode === 'firebase') {
+        modeBadge.textContent = 'FIREBASE CLOUD (SUMMARIES ONLY)';
+        modeBadge.className = 'ws-chip ws-chip-cloud';
+      } else {
+        modeBadge.textContent = '—';
+        modeBadge.className = 'ws-chip';
+      }
+    }
     if (tidEl) tidEl.textContent = currentTenant?.id || '—';
 
     if (demoBanner) {
@@ -248,14 +261,40 @@ export function createWorkspaceController({ getJobMeta, initFirebaseFn = initFir
     }
 
     const projCreateBtn = $('ws-project-create-btn');
+    const projNameInput = $('ws-project-name');
     if (projCreateBtn) projCreateBtn.disabled = !currentTenant || !isEditor;
+    if (projNameInput) projNameInput.disabled = !currentTenant || !isEditor;
     if (subFormCard) {
       const subBtn = $('ws-sub-create-btn');
+      const subNameInput = $('ws-sub-name');
       if (subBtn) subBtn.disabled = !selectedProjectId || !isEditor;
+      if (subNameInput) subNameInput.disabled = !selectedProjectId || !isEditor;
     }
     if (reviewTaskForm) {
       const disabled = !currentTenant || !selectedProjectId || !selectedSubId || !isEditor;
       for (const control of reviewTaskForm.elements) control.disabled = disabled;
+    }
+    const saveContractBtn = $('ws-save-contract-btn');
+    if (saveContractBtn) saveContractBtn.disabled = !selectedProjectId || !isEditor;
+
+    const onboardingEl = $('ws-onboarding-hint');
+    if (onboardingEl) {
+      let stepMsg = '';
+      if (!currentTenant) {
+        stepMsg = 'Loading workspace…';
+      } else if (authState.mode === 'firebase' && authState.needsEmailVerification) {
+        stepMsg = 'Verify your email address above before creating projects or saving summaries to Firebase cloud. You can still screen PDFs locally in your browser.';
+      } else if (!isEditor) {
+        stepMsg = 'Read-only access: you can screen PDFs locally and view existing history, but cannot modify projects or save summaries.';
+      } else if (projects.length === 0) {
+        stepMsg = authState.mode === 'demo'
+          ? 'Step 1 of 3: Add a project below (using the Job settings), or load the fictional demo project to explore right away.'
+          : 'Step 1 of 3: Add your first project below (using the Job settings) to organize subcontractor reviews.';
+      } else if (subcontractors.length === 0) {
+        stepMsg = 'Step 2 of 3: Add a subcontractor to this project so you can save summaries and exported report metadata.';
+      }
+      onboardingEl.textContent = stepMsg;
+      onboardingEl.hidden = !stepMsg;
     }
 
     if (memberCard) {
@@ -354,12 +393,22 @@ export function createWorkspaceController({ getJobMeta, initFirebaseFn = initFir
       }
     }
 
+    const visibleSummaries = summaries
+      .filter(s => !selectedProjectId || s.projectId === selectedProjectId)
+      .filter(s => !selectedSubId || s.subId === selectedSubId);
+    const visibleReports = reportMetas
+      .filter(r => !selectedProjectId || r.projectId === selectedProjectId)
+      .filter(r => !selectedSubId || r.subId === selectedSubId);
+    const historySummaryEl = $('ws-history-summary');
+    if (historySummaryEl) {
+      historySummaryEl.textContent = `Analysis history (${visibleSummaries.length}) & report metadata (${visibleReports.length})`;
+    }
+
     if (summaryList) {
-      const visibleSummaries = summaries
-        .filter(s => !selectedProjectId || s.projectId === selectedProjectId)
-        .filter(s => !selectedSubId || s.subId === selectedSubId);
-      if (!visibleSummaries.length) {
-        summaryList.innerHTML = '<p class="hint">No saved analysis summaries for this project and subcontractor yet.</p>';
+      if (!selectedProjectId || !selectedSubId) {
+        summaryList.innerHTML = '<p class="hint">Create or select a project and subcontractor above to view saved analyses.</p>';
+      } else if (!visibleSummaries.length) {
+        summaryList.innerHTML = '<p class="hint">No saved analysis summaries for this project and subcontractor yet. Analyse a PDF below and click "Save summary to workspace".</p>';
       } else {
         const endorsementLabels = {
           ai: 'Additional insured — GL',
@@ -413,10 +462,9 @@ export function createWorkspaceController({ getJobMeta, initFirebaseFn = initFir
     }
 
     if (reportList) {
-      const visibleReports = reportMetas
-        .filter(r => !selectedProjectId || r.projectId === selectedProjectId)
-        .filter(r => !selectedSubId || r.subId === selectedSubId);
-      if (!visibleReports.length) {
+      if (!selectedProjectId || !selectedSubId) {
+        reportList.innerHTML = '<p class="hint">Create or select a project and subcontractor above to view exported report metadata.</p>';
+      } else if (!visibleReports.length) {
         reportList.innerHTML = reportMetas.length
           ? '<p class="hint">No exported reports for the selected project and subcontractor.</p>'
           : '<p class="hint">No exported report metadata recorded yet.</p>';
@@ -505,11 +553,12 @@ export function createWorkspaceController({ getJobMeta, initFirebaseFn = initFir
     if (toggle) toggle.checked = enabled;
     const fields = $('contract-profile-fields');
     if (fields) fields.open = enabled;
-    $('contract-source').value = enabled ? (profile.source || '') : '';
-    $('contract-effective-date').value = enabled ? (profile.effectiveDate || '') : '';
-    $('contract-gl-each').value = enabled ? String(profile.limits?.glEach ?? '') : '';
-    $('contract-gl-aggregate').value = enabled ? String(profile.limits?.glAgg ?? '') : '';
-    $('contract-umbrella').value = enabled ? String(profile.limits?.umb ?? 0) : '0';
+    const setVal = (id, val) => { const el = $(id); if (el) el.value = val; };
+    setVal('contract-source', enabled ? (profile.source || '') : '');
+    setVal('contract-effective-date', enabled ? (profile.effectiveDate || '') : '');
+    setVal('contract-gl-each', enabled ? String(profile.limits?.glEach ?? '') : '');
+    setVal('contract-gl-aggregate', enabled ? String(profile.limits?.glAgg ?? '') : '');
+    setVal('contract-umbrella', enabled ? String(profile.limits?.umb ?? 0) : '0');
     for (const id of ['ai', 'ai_umb', 'wos', 'pnc', 'notice', 'wc', 'co', 'ppa']) {
       const checkbox = $('contract-' + id);
       if (checkbox) checkbox.checked = enabled && Array.isArray(profile.endorsements) && profile.endorsements.includes(id);
@@ -1076,7 +1125,14 @@ export function createWorkspaceController({ getJobMeta, initFirebaseFn = initFir
           setStatus('ws-msg', 'Enter a valid Workspace ID (letters, numbers, _ or -).', true);
           return;
         }
-        await loadDefaultOrSavedWorkspace(tid);
+        const btn = typeof switchForm.querySelector === 'function' ? switchForm.querySelector('button[type="submit"]') : null;
+        if (btn) btn.disabled = true;
+        setStatus('ws-msg', `Opening workspace "${tid}"…`);
+        try {
+          await loadDefaultOrSavedWorkspace(tid);
+        } finally {
+          if (btn) btn.disabled = false;
+        }
       });
     }
 
@@ -1098,7 +1154,12 @@ export function createWorkspaceController({ getJobMeta, initFirebaseFn = initFir
         const expectedTenantId = currentTenant?.id || '';
         if (!expectedTenantId || !client) return;
         const name = $('ws-project-name').value.trim();
-        if (!name) return;
+        if (!name) {
+          setStatus('ws-msg', 'Enter a project name.', true);
+          return;
+        }
+        const projBtn = $('ws-project-create-btn');
+        if (projBtn) projBtn.disabled = true;
         const job = typeof getJobMeta === 'function' ? getJobMeta() : { state: 'TX', trade: 'Roofing', value: 'b', tier: 'p' };
         try {
           const created = await client.createProject(expectedTenantId, {
@@ -1112,11 +1173,18 @@ export function createWorkspaceController({ getJobMeta, initFirebaseFn = initFir
           if (activeClient !== client || currentTenant?.id !== expectedTenantId) return;
           $('ws-project-name').value = '';
           selectedProjectId = created.id;
-          setStatus('ws-msg', `Project "${created.name}" created.`);
+          selectedSubId = '';
+          lastSavedSummaryId = '';
+          setStatus('ws-msg', `Project "${created.name}" created. Next step: add a subcontractor.`);
           await refreshTenantData();
         } catch (err) {
           if (activeClient !== client || currentTenant?.id !== expectedTenantId) return;
           setStatus('ws-msg', err.message || 'Could not create project.', true);
+        } finally {
+          if (projBtn) projBtn.disabled = !currentTenant || !(
+            (currentMembership?.role === 'owner' || currentMembership?.role === 'member') &&
+            (authState.mode === 'demo' || authState.user?.emailVerified)
+          );
         }
       });
     }
@@ -1143,10 +1211,11 @@ export function createWorkspaceController({ getJobMeta, initFirebaseFn = initFir
           if (activeClient !== client || currentTenant?.id !== expectedTenantId || authState.mode !== 'demo') return;
           selectedProjectId = outcome.project.id;
           selectedSubId = outcome.subcontractors[0]?.id || '';
+          lastSavedSummaryId = '';
           await refreshTenantData();
           if (activeClient !== client || currentTenant?.id !== expectedTenantId) return;
           setStatus('ws-msg', outcome.seeded
-            ? `Loaded fictional demo project "${outcome.project.name}" with ${outcome.subcontractors.length} fictional subcontractors and minimized summaries.`
+            ? `Loaded fictional demo project "${outcome.project.name}" with ${outcome.subcontractors.length} fictional subcontractors and minimized summaries (Local Demo only).`
             : `Fictional demo project "${outcome.project.name}" is already loaded.`);
         } catch (err) {
           if (activeClient !== client || currentTenant?.id !== expectedTenantId) return;
@@ -1175,6 +1244,7 @@ export function createWorkspaceController({ getJobMeta, initFirebaseFn = initFir
           setStatus('ws-msg', validationErr.message || 'Check your contract requirement entries before saving.', true);
           return;
         }
+        saveContractBtn.disabled = true;
         try {
           const updated = await client.saveProjectContractRequirements(expectedTenantId, expectedProjectId, profile);
           if (activeClient !== client || currentTenant?.id !== expectedTenantId) return;
@@ -1188,6 +1258,11 @@ export function createWorkspaceController({ getJobMeta, initFirebaseFn = initFir
         } catch (err) {
           if (activeClient !== client || currentTenant?.id !== expectedTenantId) return;
           setStatus('ws-msg', err.message || 'Could not save project contract requirements.', true);
+        } finally {
+          if (saveContractBtn) saveContractBtn.disabled = !selectedProjectId || !(
+            (currentMembership?.role === 'owner' || currentMembership?.role === 'member') &&
+            (authState.mode === 'demo' || authState.user?.emailVerified)
+          );
         }
       });
     }
@@ -1200,7 +1275,12 @@ export function createWorkspaceController({ getJobMeta, initFirebaseFn = initFir
         const expectedProjectId = selectedProjectId;
         if (!expectedTenantId || !expectedProjectId || !client) return;
         const name = $('ws-sub-name').value.trim();
-        if (!name) return;
+        if (!name) {
+          setStatus('ws-msg', 'Enter a subcontractor name.', true);
+          return;
+        }
+        const subBtn = $('ws-sub-create-btn');
+        if (subBtn) subBtn.disabled = true;
         const job = typeof getJobMeta === 'function' ? getJobMeta() : { trade: 'Roofing', tier: 'p' };
         try {
           const created = await client.createSubcontractor(expectedTenantId, expectedProjectId, {
@@ -1211,11 +1291,17 @@ export function createWorkspaceController({ getJobMeta, initFirebaseFn = initFir
           if (activeClient !== client || currentTenant?.id !== expectedTenantId || selectedProjectId !== expectedProjectId) return;
           $('ws-sub-name').value = '';
           selectedSubId = created.id;
-          setStatus('ws-msg', `Subcontractor "${created.name}" added.`);
+          lastSavedSummaryId = '';
+          setStatus('ws-msg', `Subcontractor "${created.name}" added. Review Job settings below, then select a local PDF to analyse.`);
           await refreshSubcontractors();
         } catch (err) {
           if (activeClient !== client || currentTenant?.id !== expectedTenantId || selectedProjectId !== expectedProjectId) return;
           setStatus('ws-msg', err.message || 'Could not add subcontractor.', true);
+        } finally {
+          if (subBtn) subBtn.disabled = !selectedProjectId || !(
+            (currentMembership?.role === 'owner' || currentMembership?.role === 'member') &&
+            (authState.mode === 'demo' || authState.user?.emailVerified)
+          );
         }
       });
     }
@@ -1228,9 +1314,15 @@ export function createWorkspaceController({ getJobMeta, initFirebaseFn = initFir
         const expectedTenantId = currentTenant?.id || '';
         if (!expectedTenantId || !client) return;
         const userId = $('ws-member-uid').value.trim();
+        if (!userId) {
+          setStatus('ws-msg', 'Enter a member Firebase UID.', true);
+          return;
+        }
         const email = $('ws-member-email').value.trim();
         const displayName = $('ws-member-name').value.trim();
         const role = $('ws-member-role').value;
+        const btn = typeof memberForm.querySelector === 'function' ? memberForm.querySelector('button[type="submit"]') : null;
+        if (btn) btn.disabled = true;
         try {
           await client.addMember(expectedTenantId, { userId, email, displayName, role });
           if (activeClient !== client || currentTenant?.id !== expectedTenantId) return;
@@ -1242,6 +1334,8 @@ export function createWorkspaceController({ getJobMeta, initFirebaseFn = initFir
         } catch (err) {
           if (activeClient !== client || currentTenant?.id !== expectedTenantId) return;
           setStatus('ws-msg', err.message || 'Could not add member.', true);
+        } finally {
+          if (btn) btn.disabled = false;
         }
       });
     }
@@ -1284,11 +1378,13 @@ export function createWorkspaceController({ getJobMeta, initFirebaseFn = initFir
     if (!client || !expectedTenantId || !expectedProjectId || !expectedSubId) {
       return null;
     }
+    // Honor an explicit empty summaryId so an unsaved certificate report never inherits a prior analysis summary ID.
+    const resolvedSummaryId = summaryId !== undefined ? (summaryId || '') : (lastSavedSummaryId || '');
     const saved = await client.saveReportMetadata({
       tenantId: expectedTenantId,
       projectId: expectedProjectId,
       subId: expectedSubId,
-      summaryId: summaryId || lastSavedSummaryId || '',
+      summaryId: resolvedSummaryId,
       filename,
       reportSizeBytes,
       pageCount,

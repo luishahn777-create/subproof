@@ -77,6 +77,7 @@
       <div class="ws-bar-info">
         <strong id="ws-user-email">—</strong>
         <span class="ws-chip" id="ws-user-role">—</span>
+        <span class="ws-chip" id="ws-mode-badge">—</span>
         <span class="ws-sub">Workspace: <code id="ws-tenant-id">—</code></span>
       </div>
       <button type="button" id="ws-signout-btn" class="secondary ws-mini-btn">Sign out</button>
@@ -84,7 +85,8 @@
 
     <section class="card">
       <h2>Workspace (Summaries, Metadata &amp; Review Tasks)</h2>
-      <p class="hint">Workspace records, verdict/metric summaries, report metadata, and short manual review tasks are stored. Original PDFs, OCR text, policy text, and extracted document contents never leave your browser.</p>
+      <p class="hint">Cloud PDF storage is disabled. Workspace records, minimized verdict/metric summaries, report metadata, and short manual review tasks are saved according to the selected workspace mode. Original PDFs, OCR text, policy text, and extracted document contents stay strictly in your browser.</p>
+      <p id="ws-onboarding-hint" class="ws-onboarding" role="status" aria-live="polite" hidden></p>
 
       <div class="grid ws-grid">
         <label>Project<select id="ws-project-select"><option value="">No projects yet</option></select></label>
@@ -119,8 +121,8 @@
 
       <p id="ws-msg" class="ws-msg" role="status" aria-live="polite" hidden></p>
 
-      <details class="ws-details">
-        <summary>Analysis history &amp; report metadata</summary>
+      <details id="ws-history-details" class="ws-details">
+        <summary id="ws-history-summary">Analysis history &amp; report metadata</summary>
         <div class="ws-subsec">
           <h3>Analysis history — selected project / subcontractor</h3>
           <div id="ws-summaries-list"><p class="hint">No saved analysis summaries yet.</p></div>

@@ -93,6 +93,27 @@ Reported M11.1 staging verification:
 
 **Canonical acceptance remains pending:** run the complete Node 24 CI suite against this branch. Human visual inspection in the AI Studio iframe, live Firebase Auth/Firestore verification, and real customer scanned-PDF QA remain outstanding. This evidence does not authorize a live multi-user pilot.
 
+## M12 First Customer Workflow Hardening Evidence
+
+**Evidence provenance:** Google AI Studio staging report; these M12 results are not yet canonical CI results. The 6 deterministic tests and headless Chromium journey were reported as passing in staging. Canonical Node 24 CI must pass before this milestone is accepted.
+
+| ID | Check | Result | Observed Evidence |
+| --- | --- | --- | --- |
+| W12-01 | Clear mode badge & cloud PDF storage disabled notice | **PASS** | `#ws-mode-badge` renders `LOCAL DEMO (BROWSER ONLY)` vs `FIREBASE CLOUD (SUMMARIES ONLY)`; Workspace card states `Cloud PDF storage is disabled.`; save/download messages explicitly name destination (`Local Demo (this browser only)` vs `Firebase cloud`, zero PDF/OCR bytes stored) |
+| W12-02 | Onboarding step progression & disabled states | **PASS** | Empty workspace shows `Step 1 of 3` with `#ws-sub-name`, `#ws-sub-create-btn`, and `#ws-save-contract-btn` disabled; creating a project advances to `Step 2 of 3` and enables them; adding a subcontractor hides `#ws-onboarding-hint`; viewer role shows read-only hint and unverified Firebase user shows email verification hint with write controls disabled |
+| W12-03 | Whitespace validation & double-submit protection | **PASS** | Whitespace-only project name, subcontractor name, and member UID are rejected in `#ws-msg` with zero backend calls; submit buttons disable while pending and restore afterward |
+| W12-04 | Unsaved PDF report `summaryId` isolation & cross-project reset | **PASS** | Fixed in M12: `saveReportMeta()` honors explicit empty `summaryId: ''` (unsaved Cert 2 does not inherit Cert 1's `lastSavedSummaryId`); omitted `summaryId` still falls back to `lastSavedSummaryId`; creating a new project clears `selectedSubId` and `lastSavedSummaryId` |
+| W12-05 | Dynamic history counts & empty states | **PASS** | `#ws-history-summary` updates dynamically (`Analysis history (0) & report metadata (0)` → `(1)` / `(1)` → `(0)` on empty project) with actionable empty-state guidance |
+| W12-06 | Real Chromium full first-customer journey E2E | **PASS** | First visit → Local Demo entry → whitespace rejection → `Oakwood Clinic` (`MSA § 4.1`, `1M/2M/2M`) → `Summit Roofing LLC` → local text PDF 1 (`NOT COMPLIANT`) → save summary → PDF report 1 (`9,087` bytes, `%PDF-`, `summaryId: sum_8f1a3a958eb24c5888c8`) → open history (zero leaked policy/PDF text) → unsaved PDF 2 report (`8,949` bytes, `%PDF-`, `summaryId: ''`); **0 console errors, 0 page errors, 0 POST requests after entering Demo Mode** |
+| W12-07 | Zero forbidden cloud-storage SDKs or billing triggers | **PASS** | Verified `index.html`, `js/ui/app.js`, and `js/ui/workspace.js` contain no R2/S3/`firebase/storage`/Stripe SDKs or fake upload endpoints |
+
+### M12 Defects Reported Fixed in Staging
+1. **Ambiguous workspace mode & storage status (`index.html`, `css/app.css`, `js/ui/workspace.js`, `js/ui/app.js`):** Added `#ws-mode-badge`, explicit `Cloud PDF storage is disabled.` notice, and destination-specific save/download feedback (`Local Demo (this browser only)` vs `Firebase cloud`).
+2. **Write controls stayed enabled when unavailable (`js/ui/workspace.js`):** Disabled `#ws-project-name`/`#ws-project-create-btn` when `!currentTenant || !isEditor`, and `#ws-sub-name`/`#ws-sub-create-btn`/`#ws-save-contract-btn` when `!selectedProjectId || !isEditor`.
+3. **Stale `summaryId` inherited by unsaved second PDF report (`js/ui/workspace.js`):** Fixed `saveReportMeta()` from `summaryId || lastSavedSummaryId || ''` to `summaryId !== undefined ? (summaryId || '') : (lastSavedSummaryId || '')` and cleared `selectedSubId`/`lastSavedSummaryId` when creating a new project.
+4. **Silent whitespace submissions & missing double-submit protection (`js/ui/workspace.js`):** Added explicit trim validation messages and pending button disable/restore on workspace switch, project create, contract save, subcontractor create, and member add forms (plus null guards in `applyProjectContractProfile()`).
+5. **Missing first-run guidance & invisible history counts (`index.html`, `css/app.css`, `js/ui/workspace.js`):** Added `#ws-onboarding-hint` step progression, dynamic `#ws-history-summary` counts per active project/subcontractor, and improved empty-state copy.
+
 ## Pilot Go / No-Go Summary
 
 - **Automated code/CI gate:** **PASS** — canonical Node 24 CI run `53193625147` passed, including M9 tests, Firebase Emulator tests, real PDF fixtures, packaging, and static build.
