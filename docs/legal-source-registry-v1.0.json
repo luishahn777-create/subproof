@@ -6788,7 +6788,7 @@
       "notes": "Official WDCA page reproduces §418.161(1)(n), confirms the 20-factor test in IRS Revenue Ruling 87-41 applies from Jan. 1, 2013, and says an individual subject to federal income-tax withholding is prima facie an employee. The Agency notes the original ruling is no longer posted on IRS.gov and that its copy was obtained from San Jose State University.",
       "last_link_check_date": "2027-01-01",
       "last_text_review_date": "2027-01-01",
-      "effective_date": "2013-01-01",
+      "effective_date": null,
       "pinpoint_citation": "IRS Revenue Ruling 87-41 page, lines 385-395",
       "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
       "next_review_due": "2027-04-01",
@@ -6930,15 +6930,15 @@
       "last_text_review_date": null,
       "effective_date": null,
       "pinpoint_citation": "WC-338 Notice to Terminate Exclusion page",
-      "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
-      "next_review_due": "2027-04-01",
+      "reviewer": null,
+      "next_review_due": null,
       "supersedes": null,
       "review_events": [
         {
           "event_type": "LINK_CHECK",
           "date": "2027-01-01",
           "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
-          "note": "Opened official WDCA WC-338 page; page content is limited and form process requires confirmation."
+          "note": "Opened official WDCA WC-338 page; only link metadata was reviewed, not the underlying form."
         }
       ]
     },
