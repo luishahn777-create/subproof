@@ -42,6 +42,7 @@ Section 8-41-404(4)(b) preserves the entity's duty to cover its employees. Do no
 - If the downstream contractor/subcontractor is itself an employer and insures its liability before work begins, §8-41-401(2) removes contribution/action rights against the upstream person described in subsection (1).
 - Section 8-41-402 separately addresses a property owner contracting out work to a contractor/subcontractor/person who hires or uses employees, subject to the qualified-residence exception.
 - Section 8-41-403 separately excludes certain lessors/sublessors who lease property to a lessee/sublessee to conduct that lessee's business, unless the lessee/sublessee is itself an employee under §8-40-202.
+- Section 8-41-401(1)(a)(II) presumes a buyer of goods is not a statutory employer when a delivery worker is injured off the buyer's premises; the presumption may be overcome if the worker performed a function normally performed by the buyer's employee. The statute creates no such presumption for an injury on the buyer's premises.
 - These are not automatic conclusions from a party's label as "GC", "owner" or "subcontractor". The statutory-employer analysis is fact-sensitive; keep this rule INCOMPLETE and human-review-only.
 
 ### 5. Building/construction permit declaration — §8-41-213 and SB 26-093
