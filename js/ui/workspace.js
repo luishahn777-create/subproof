@@ -1,3 +1,31 @@
+    const homeBtn = $('ws-home-btn');
+    if (homeBtn) {
+      homeBtn.addEventListener('click', async () => {
+        if (!authState.user?.uid) return;
+        const ownTid = deriveDefaultTenantId(authState.user.uid);
+        $('ws-switch-input').value = '';
+        await loadDefaultOrSavedWorkspace(ownTid);
+      });
+    }
+
+    const homeBtn = $('ws-home-btn');
+    if (homeBtn) {
+      let isSwitched = false;
+      if (currentTenant && authState.user?.uid) {
+        try {
+          isSwitched = currentTenant.id !== deriveDefaultTenantId(authState.user.uid);
+        } catch {
+          isSwitched = false;
+        }
+      }
+      homeBtn.hidden = !isSwitched;
+    }
+function formatVerdictLabel(verdict) {
+  if (!verdict || verdict === 'none') return 'none';
+  if (verdict === 'non_compliant' || verdict === 'not_compliant') return 'NOT COMPLIANT';
+  return String(verdict).replace(/_/g, ' ').toUpperCase();
+}
+
 // M3 Auth Gate & Tenant Workspace Controller.
 // Manages onAuthStateChanged, login/signup/password-reset UI, protected-dashboard redirect,
 // clearly labeled Local Demo Mode fallback, and minimal summary/report-metadata persistence.
@@ -11,7 +39,7 @@ import {
 } from '../cloud/auth-state.js';
 import { createDemoClient } from '../cloud/demo-store.js';
 import { formatAuthError, initFirebase } from '../cloud/firebase-client.js';
-import { deriveDefaultTenantId, isValidId } from '../cloud/schema.js';
+import { buildContractProfilePayload, deriveDefaultTenantId, isValidId } from '../cloud/schema.js';
 
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -146,7 +174,11 @@ export function createWorkspaceController({ getJobMeta } = {}) {
     for (const name of ['login', 'signup', 'reset']) {
       const btn = $(`tab-${name}`);
       const panel = $(`form-${name}`);
-      if (btn) btn.classList.toggle('active', name === tab);
+      if (btn) {
+        btn.classList.toggle('active', name === tab);
+        btn.setAttribute('aria-selected', String(name === tab));
+        btn.setAttribute('tabindex', name === tab ? '0' : '-1');
+      }
       if (panel) panel.hidden = name !== tab;
     }
     if (updateHash) {
@@ -212,7 +244,7 @@ export function createWorkspaceController({ getJobMeta } = {}) {
 
     if (subSel) {
       subSel.innerHTML = subcontractors.length
-        ? subcontractors.map(s => `<option value="${esc(s.id)}"${s.id === selectedSubId ? ' selected' : ''}>${esc(s.name)} — ${esc(s.latestVerdict || 'none')}</option>`).join('')
+        ? subcontractors.map(s => `<option value="${esc(s.id)}"${s.id === selectedSubId ? ' selected' : ''}>${esc(s.name)} — ${esc(formatVerdictLabel(s.latestVerdict))}</option>`).join('')
         : '<option value="">No subcontractors yet</option>';
       subSel.disabled = !selectedProjectId || subcontractors.length === 0;
     }
@@ -258,8 +290,18 @@ export function createWorkspaceController({ getJobMeta } = {}) {
               const projectId = sel.getAttribute('data-project-assignees');
               const project = projects.find(p => p.id === projectId);
               const selected = [...sel.selectedOptions].map(o => o.value);
-              if (project?.createdBy && !selected.includes(project.createdBy)) selected.push(project.createdBy);
-              try { await activeClient.updateProjectAccess(currentTenant.id, projectId, selected); await refreshTenantData(); setStatus('ws-msg', 'Project access updated.'); }
+              let creatorRestored = false;
+              if (project?.createdBy && !selected.includes(project.createdBy)) {
+                selected.push(project.createdBy);
+                creatorRestored = true;
+              }
+              try {
+                await activeClient.updateProjectAccess(currentTenant.id, projectId, selected);
+                await refreshTenantData({ preserveForm: true });
+                setStatus('ws-msg', creatorRestored
+                  ? 'Project access updated. Project creator must remain assigned and was kept selected.'
+                  : 'Project access updated.');
+              }
               catch (err) { setStatus('ws-msg', err.message || 'Could not update project access.', true); renderWorkspacePanels(); }
             });
           });
@@ -333,7 +375,7 @@ export function createWorkspaceController({ getJobMeta } = {}) {
             <div class="ws-history-heading">
               <div>
                 <strong>${esc(projectName)} · ${esc(subName)}</strong>
-                <span class="ws-sub">${esc(String(s.verdict || '').replace(/_/g, ' ').toUpperCase())} · confidence: ${esc(s.confidence)} · ${s.ocrUsed ? 'OCR' : 'text'}</span>
+                <span class="ws-sub">${esc(formatVerdictLabel(s.verdict))} · confidence: ${esc(s.confidence)} · ${s.ocrUsed ? 'OCR' : 'text'}</span>
                 <span class="ws-sub">${esc(m.verifiedCount ?? 0)} verified / ${esc(m.needsReviewCount ?? 0)} review / ${esc(m.gapCount ?? 0)} gap / ${esc(m.missingCount ?? 0)} missing</span>
               </div>
               <span class="ws-sub">${esc(fmtDate(s.createdAt))}</span>
@@ -368,7 +410,7 @@ export function createWorkspaceController({ getJobMeta } = {}) {
             <div>
               <strong>${esc(r.filename)}</strong>
               <span class="ws-sub">${esc(projectName)} · ${esc(subcontractorName)}</span>
-              <span class="ws-sub">${Math.round((r.reportSizeBytes || 0) / 1024)} KB · ${esc(r.pageCount)} pg · ${esc(String(r.verdict || '').replace(/_/g, ' '))}${r.ocrUsed ? ' · OCR' : ''}</span>
+              <span class="ws-sub">${Math.round((r.reportSizeBytes || 0) / 1024)} KB · ${esc(r.pageCount)} pg · ${esc(formatVerdictLabel(r.verdict))}${r.ocrUsed ? ' · OCR' : ''}</span>
             </div>
             <span class="ws-sub">${esc(fmtDate(r.generatedAt))}</span>
           </div>`;
@@ -550,14 +592,14 @@ export function createWorkspaceController({ getJobMeta } = {}) {
     }
   }
 
-  async function refreshTenantData() {
+  async function refreshTenantData({ preserveForm = false } = {}) {
     if (!activeClient || !currentTenant) return;
     try {
       projects = await activeClient.listProjects(currentTenant.id);
       if (!projects.some(p => p.id === selectedProjectId)) {
         selectedProjectId = projects[0]?.id || '';
       }
-      applySelectedProjectContractProfile();
+      if (!preserveForm) applySelectedProjectContractProfile();
       const visibleProjectIds = currentMembership?.role === 'owner' ? null : projects.map(p => p.id);
       const summaryPage = await activeClient.listAnalysisSummaries(currentTenant.id, { pageSize: 20, projectIds: visibleProjectIds });
       summaries = summaryPage.items;
@@ -990,7 +1032,13 @@ export function createWorkspaceController({ getJobMeta } = {}) {
           return;
         }
         const job = typeof getJobMeta === 'function' ? getJobMeta() : null;
-        const profile = job?.contractProfile || null;
+        let profile = null;
+        try {
+          profile = buildContractProfilePayload(job?.contractProfile || null);
+        } catch (validationErr) {
+          setStatus('ws-msg', validationErr.message || 'Check your contract requirement entries before saving.', true);
+          return;
+        }
         try {
           const updated = await activeClient.saveProjectContractRequirements(currentTenant.id, selectedProjectId, profile);
           projects = projects.map(p => p.id === updated.id ? updated : p);
@@ -1069,7 +1117,7 @@ export function createWorkspaceController({ getJobMeta } = {}) {
       ocrConfidence
     });
     lastSavedSummaryId = saved.id;
-    await refreshTenantData();
+    await refreshTenantData({ preserveForm: true });
     return saved;
   }
 
@@ -1088,7 +1136,7 @@ export function createWorkspaceController({ getJobMeta } = {}) {
       ocrUsed,
       verdict
     });
-    await refreshTenantData();
+    await refreshTenantData({ preserveForm: true });
     return saved;
   }
 
