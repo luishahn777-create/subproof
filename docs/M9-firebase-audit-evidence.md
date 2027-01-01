@@ -3,7 +3,7 @@
 **Target Firebase Project:** `gen-lang-client-0775253430`  
 **Target Firestore Database:** `ai-studio-subproof-077fd220-60a0-44d5-963c-2bef73cbbb05`  
 **Target Region / Plan:** `us-west2` — Spark free plan  
-**Audit Date:** 2027-01-01 (staging workspace `luishahn777-create/subproof-ai-studio-staging-2026-12-30`)
+**Repository source of truth:** canonical `luishahn777-create/subproof` (`main`)  \n**Initial audit date:** 2027-01-01 (AI Studio staging workspace)  \n**Live Console update:** 2027-01-02
 
 ## 1. Live Access Status
 
@@ -64,3 +64,32 @@ All steps below are performed directly in your web browser inside Firebase Conso
 
 ## M14 Manual Pilot Verification
 The read-only operator walkthrough and separately gated actions are documented in [M14 Manual Pilot Verification & Operator Checklist](M14-manual-pilot-operator-checklist.md). Live rules, indexes, Auth providers, authorized domains, billing plan, and Storage state remain unverified until inspected in Firebase Console. No live Firebase changes are authorized by this document.
+
+
+## 5. Owner-Provided Live Console Evidence — 2027-01-02
+
+This section supersedes the earlier "unverified live" status only for the specific checks listed below. Evidence is based on screenshots supplied by the project owner; no Firebase administrative API or CLI credentials were used.
+
+| Check | Live status | Evidence / limitation |
+| --- | --- | --- |
+| Billing plan | **PASS — Spark / No-cost ($0/month)** | Firebase Usage and billing page showed Spark and $0/month. No upgrade or billing activation performed. |
+| Firestore database | **PASS — ID and region confirmed** | Database ID `ai-studio-subproof-077fd220-60a0-44d5-963c-2bef73cbbb05`, region `us-west2`. |
+| Composite indexes | **FAIL / MISSING — 0 listed** | Indexes page showed the empty-state panel with no composite index rows. Canonical `firestore.indexes.json` defines four required collection-scope indexes. |
+| Published Firestore Rules | **BLOCKED — suspected drift** | Console history entries shown were dated Dec 30. A previously pasted Rules excerpt appeared older than canonical `main`, but the complete active/published source and selected revision were not captured together. Do not publish until the exact live source is compared with canonical `main`. |
+| Auth providers / authorized domains | **NOT YET CHECKED** | Must be inspected in Firebase Console. |
+| Cloud Storage initialization / existing project data | **NOT YET CHECKED** | Must be inspected read-only. |
+
+### Canonical composite index definitions
+
+The authoritative definitions are in the repository's `firestore.indexes.json` (collection scope; `fieldOverrides: []`):
+
+1. `analysisSummaries`: `tenantId ASCENDING`, `createdAt DESCENDING`, `__name__ DESCENDING`.
+2. `reportMetadata`: `tenantId ASCENDING`, `generatedAt DESCENDING`, `__name__ DESCENDING`.
+3. `analysisSummaries`: `tenantId ASCENDING`, `projectId ASCENDING`, `createdAt DESCENDING`, `__name__ DESCENDING`.
+4. `reportMetadata`: `tenantId ASCENDING`, `projectId ASCENDING`, `generatedAt DESCENDING`, `__name__ DESCENDING`.
+
+Firestore index creation is a live database configuration change. The owner must explicitly approve it; after creation, wait for each index to reach **Enabled** before pilot testing. Firebase documents that index builds can take several minutes or longer depending on setup and backfill: https://firebase.google.com/docs/firestore/query-data/indexing.
+
+### Safety decision
+
+**Pilot remains NOT APPROVED.** No Rules publication, index creation, Auth change, Storage initialization, billing activation, or customer-data operation was performed during this audit. Continue with read-only checks, then request explicit authorization before live mutations.
