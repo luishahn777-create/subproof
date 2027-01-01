@@ -1,4 +1,4 @@
-# SubProof — implementation status (M1–M9 zero-cost pilot readiness)
+# SubProof — implementation status (M1–M15 zero-cost pilot readiness)
 
 SubProof is a browser-based assistant for reviewing subcontractor Certificates of Insurance (ACORD 25) against configurable project requirements. It is an informational workflow tool, not legal advice and not a determination that an insurer will provide coverage.
 
@@ -80,6 +80,12 @@ SubProof is a browser-based assistant for reviewing subcontractor Certificates o
 ### M14 — Manual pilot verification
 - Added a read-only operator checklist for Firebase configuration, rules/index review, authentication settings, document-storage boundaries, privacy, tenant access, PDF locality, mobile, keyboard and screen-reader checks: [M14 operator checklist](docs/M14-manual-pilot-operator-checklist.md).
 - The checklist does not approve a live pilot. Live settings remain unverified; any publishing, account creation, index changes, data migration, billing or infrastructure action requires separate explicit authorization. No Firebase changes are made by this documentation milestone.
+
+### M15 — Checklist validation
+- Corrected the operator checklist using a source-code review of the connected staging workspace; changes were documentation-only.
+- Reconciled the checklist into canonical `main` without copying the older staging rules, legal data, application code, or tests.
+- Canonical post-merge Node 24 CI run `53207576285` passed all 33 steps. This verifies repository tests/builds, not live Firebase Console settings or human pilot checks.
+- Live Firebase rules/Auth/indexes, physical-device accessibility checks, and any production deployment remain unverified or unauthorized.
 
 ## Build and deploy
 
