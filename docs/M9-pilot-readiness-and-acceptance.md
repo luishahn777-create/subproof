@@ -1,7 +1,7 @@
 # M9 Pilot Readiness & Acceptance Checklist
 
-**Workspace:** `luishahn777-create/subproof-ai-studio-staging-2026-12-30`  
-**Last verified:** 2027-01-01 (local Gemini container Node `v22.24.0`; canonical GitHub Actions Node 24 run `53193625147` completed successfully)  
+**Canonical repository:** `luishahn777-create/subproof`  
+**Last verified:** 2027-01-02 (canonical post-M15 GitHub Actions Node 24 run `53207576285`; all 33 workflow steps passed)  
 **Cost constraint:** Zero budget (Spark free plan; no Cloudflare R2, no billing, no paid APIs)
 
 ## Acceptance Matrix
@@ -15,18 +15,18 @@
 | P-05 | Privacy | Private storage readiness (`npm run test:storage-readiness`) | Storage adapter disabled fail-closed; rules lock `/documents*` closed | **PASS** | 9/9 passed |
 | P-06 | Engine | Unit & regression fixtures (`tests/unit.mjs`, `tests/regressions.mjs`) | Conservative verdicts, AI-checkbox never verified, contract validation | **PASS** | 31/31 unit, 45/45 regressions |
 | P-07 | OCR / PDF | M2 OCR & PDF report suite (`tests/m2.mjs`) | Scanned detection, OCR forced `inferred`/`needs_review`, safe PDF export | **PASS** | 14/14 passed |
-| P-08 | Workspace | M3 auth state, schema, minimization, pagination (`tests/m3.mjs`) | Exact keys, zero PDF/OCR leakage, tenant/RBAC demo isolation, ID sync | **PASS** | 11/11 passed |
+| P-08 | Workspace | M3 auth state, schema, minimization, pagination (`tests/m3.mjs`) | Exact keys, zero PDF/OCR leakage, tenant/RBAC demo isolation, ID sync | **PASS** | 13/13 passed in canonical CI |
 | P-09 | M8 MVP | Verdict integrity, contract PDF basis, stale guard, a11y (`npm run test:m8`) | `not_compliant` persists as `non_compliant`, contract basis shown in PDF | **PASS** | 5/5 passed |
 | P-10 | M9 Support | Safe local support/defect report (`npm run test:m9`) | No invented email, no network calls, redacts emails/phones/`%PDF-` | **PASS — automated** | `tests/m9-pilot.mjs` passed in canonical Node 24 CI; manual browser UX check still pending |
 | P-11 | M9/M10 Demo | Fictional synthetic-data demo (`npm run test:m9`) | 100% fictional data, retry-safe idempotent seed, Redwood=`needs_review`, demo-only gating, zero leakage | **PASS — automated** | Canonical Node 24 CI plus M10 regression assertions; manual visual check still pending |
 | P-12 | Packaging | Deterministic ZIP (`node tests/packaging.mjs`) | Identical SHA-256, serves all `/vendor/*` + M9 modules, blocks secrets | **PASS** | 5/5 passed |
 | P-13 | Static Build | Cloudflare Pages dist check (`npm run test:static-build`) | All required assets present, no `server.js`/`tests`/`node_modules` | **PASS** | 33 required assets verified |
-| P-14 | Emulator | Firebase Auth & Firestore emulator tests (`npm run test:firebase-emulator`) | All emulator auth & rules tests pass | **PASS — CI** | Canonical Node 24 GitHub Actions run `53193625147` completed successfully |
-| P-15 | Real PDFs | Real PDF parser fixtures (`npm run test:parser`) | Public sample PDFs parse with expected extraction | **PASS — CI** | CI downloaded and verified the three source PDFs; Tier B parser tests passed in run `53193625147` |
-| P-16 | Live Rules | Deploy verified rules to `ai-studio-subproof-077fd220-60a0-44d5-963c-2bef73cbbb05` | Canonical `main` rules (incl. `reviewTasks` & M5–M6) deployed | **BLOCKED** | Staging workspace lacks M5–M7; live deploy stopped intentionally. See `docs/M9-firebase-audit-evidence.md` |
+| P-14 | Emulator | Firebase Auth & Firestore emulator tests (`npm run test:firebase-emulator`) | All emulator auth & rules tests pass | **PASS — CI** | Canonical post-M15 Node 24 GitHub Actions run `53207576285` completed successfully |
+| P-15 | Real PDFs | Real PDF parser fixtures (`npm run test:parser`) | Public sample PDFs parse with expected extraction | **PASS — CI** | CI downloaded and verified the three source PDFs; Tier B parser tests passed in run `53207576285` |
+| P-16 | Live Rules | Deploy verified rules to `ai-studio-subproof-077fd220-60a0-44d5-963c-2bef73cbbb05` | Canonical `main` rules (incl. `reviewTasks` & M5–M6) deployed | **BLOCKED — live verification** | Canonical `main` contains M5–M7 and CI validates the rules, but the currently deployed Console rules have not been compared or published. Complete checklist A3 first; publish only after explicit owner authorization. See `docs/M9-firebase-audit-evidence.md` |
 | P-17 | Live Auth | Confirm Email/Password enabled & authorized domains in Console | Email/Password ON; only verified domains allowlisted | **BLOCKED** | Manual browser check required in Firebase Console |
 | P-18 | Live Indexes | Confirm 4 composite indexes Enabled on target database | History pagination queries succeed without index errors | **BLOCKED** | Manual browser check required in Firebase Console |
-| P-19 | Legal Scope | Preserve 18-state research, 113 catalog rules, 241 source records | No states added; legal thresholds untouched; research-only non-automated | **DEFERRED / CANONICAL** | Not present in this staging snapshot; **no** legal rules or thresholds were modified here |
+| P-19 | Legal Scope | Preserve 18-state research, 113 catalog rules, 241 source records | No states added; legal thresholds untouched; research-only non-automated | **PASS — canonical source only** | Canonical `main` retains 18 researched states, 113 research-only catalog rules, and 241 source records; all remain human-review-only and are not activated as legal decisions |
 | P-20 | Cloud Storage | Private cloud PDF storage (Cloudflare R2 / Worker API) | Original PDFs remain browser-local until funded | **DEFERRED** | Requires paid/external account; intentionally disabled |
 
 ## M10 Real-Browser QA Evidence (Headless Chromium vs `dist/`)
@@ -114,16 +114,22 @@ Reported M11.1 staging verification:
 4. **Silent whitespace submissions & missing double-submit protection (`js/ui/workspace.js`):** Added explicit trim validation messages and pending button disable/restore on workspace switch, project create, contract save, subcontractor create, and member add forms (plus null guards in `applyProjectContractProfile()`).
 5. **Missing first-run guidance & invisible history counts (`index.html`, `css/app.css`, `js/ui/workspace.js`):** Added `#ws-onboarding-hint` step progression, dynamic `#ws-history-summary` counts per active project/subcontractor, and improved empty-state copy.
 
-### M13 Release Candidate Audit (staging evidence; canonical CI pending)
+### M13 Release Candidate Audit (canonical integration and CI verified)
 
 - **Reported staging fixes:** Firestore error sanitization (no email/UID/providerData/path in thrown messages or logs), keyboard navigation for auth tabs, narrow-screen select overflow constraints, and explicit labels for eight controls.
 - **Reported staging checks:** Headless Chromium at 1280×800, 390×844, and 320×568; `npm run test:m13` (3/3); full local Node/static suite. These are staging results, not canonical acceptance evidence.
 - **Canonical reconciliation:** M13 changes were selectively integrated while preserving M12, M11/M11.1, M10, canonical M9 fifth retry-safe test, M5–M7 reviewTasks, and the 18-state/113-rule/241-source legal research catalog.
-- **Remaining gate:** Node 24 CI must run the new `test:m13` suite alongside the complete canonical suite. Live Firebase verification and human visual/screen-reader checks remain blocked; no live rules deployment is authorized by this milestone.
+- **Canonical CI:** `test:m13` is included in the canonical workflow and passed in the full Node 24 run `53207576285`. Live Firebase verification and human visual/screen-reader checks remain blocked; no live rules deployment is authorized by this milestone.
+
+### M14/M15 Canonical Evidence Refresh
+
+- M14 added the manual operator checklist; M15 corrected it using a staging source review and integrated only the documentation into canonical `main`.
+- PR #64 passed its pre-merge CI; the separate post-merge run `53207576285` also passed all 33 steps, including Firestore rules lint, M3 emulator tests, M5 legal-catalog/source-registry validation, real-PDF parser fixtures, packaging, and static build.
+- This CI does not establish that the live Firebase project has matching rules, enabled indexes/authentication, or that physical-device/screen-reader checks passed.
 
 ## Pilot Go / No-Go Summary
 
-- **Automated code/CI gate:** **PASS** — canonical Node 24 CI run `53193625147` passed, including M9 tests, Firebase Emulator tests, real PDF fixtures, packaging, and static build.
+- **Automated code/CI gate:** **PASS** — canonical post-M15 Node 24 CI run `53207576285` passed, including M9 tests, Firebase Emulator tests, real PDF fixtures, packaging, and static build.
 - **Browser-local & Local Demo Mode pilot:** **NOT YET APPROVED** — M10 passed 9 headless-Chromium E2E scenarios against the built `dist/` bundle, but human visual inspection in the AI Studio iframe and OCR-cancel testing remain outstanding. Automated browser tests do not replace these checks.
 - **Live multi-user Firebase pilot:** **BLOCKED** — live Firestore rules, Auth providers, authorized domains, and index state remain unverified in Firebase Console. No live Firebase changes were made. See `docs/M9-firebase-audit-evidence.md`.
 - **Legal disclaimer:** SubProof is a screening aid only. It does **not** guarantee legal compliance, operative endorsement wording, or insurance coverage.
