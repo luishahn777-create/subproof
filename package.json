@@ -24,6 +24,7 @@
     "test:storage-readiness": "node tests/storage-readiness.mjs",
     "test:m8": "node tests/m8-mvp.mjs",
     "test:m9": "node tests/m9-pilot.mjs",
+    "test:m11": "node tests/m11-async.mjs",
     "test:m9-pilot-notice": "node tests/m9-pilot-notice.mjs"
   },
   "dependencies": {

@@ -57,7 +57,7 @@ export function getProjectJobSettings(project) {
   };
 }
 
-export function createWorkspaceController({ getJobMeta } = {}) {
+export function createWorkspaceController({ getJobMeta, initFirebaseFn = initFirebase, createDemoClientFn = createDemoClient } = {}) {
   let authState = createInitialAuthState();
   let fbClient = null;
   let activeClient = null;
@@ -82,6 +82,11 @@ export function createWorkspaceController({ getJobMeta } = {}) {
   let selectedSubId = '';
   let lastSavedSummaryId = '';
   let firebaseUnavailableReason = '';
+  let workspaceLoadVersion = 0;
+  let tenantRefreshVersion = 0;
+  let subRefreshVersion = 0;
+  let membersRefreshVersion = 0;
+  let firebaseConnectVersion = 0;
 
   const listeners = new Set();
   function emit() {
@@ -280,6 +285,9 @@ export function createWorkspaceController({ getJobMeta } = {}) {
           }).join('')}`);
           listEl.querySelectorAll('[data-project-assignees]').forEach(sel => {
             sel.addEventListener('change', async () => {
+              const client = activeClient;
+              const expectedTenantId = currentTenant?.id || '';
+              if (!client || !expectedTenantId) return;
               const projectId = sel.getAttribute('data-project-assignees');
               const project = projects.find(p => p.id === projectId);
               const selected = [...sel.selectedOptions].map(o => o.value);
@@ -289,24 +297,35 @@ export function createWorkspaceController({ getJobMeta } = {}) {
                 creatorRestored = true;
               }
               try {
-                await activeClient.updateProjectAccess(currentTenant.id, projectId, selected);
+                await client.updateProjectAccess(expectedTenantId, projectId, selected);
+                if (activeClient !== client || currentTenant?.id !== expectedTenantId) return;
                 await refreshTenantData({ preserveForm: true });
+                if (activeClient !== client || currentTenant?.id !== expectedTenantId) return;
                 setStatus('ws-msg', creatorRestored
                   ? 'Project access updated. Project creator must remain assigned and was kept selected.'
                   : 'Project access updated.');
+              } catch (err) {
+                if (activeClient !== client || currentTenant?.id !== expectedTenantId) return;
+                setStatus('ws-msg', err.message || 'Could not update project access.', true);
+                renderWorkspacePanels();
               }
-              catch (err) { setStatus('ws-msg', err.message || 'Could not update project access.', true); renderWorkspacePanels(); }
             });
           });
 
           listEl.querySelectorAll('[data-member-role]').forEach(sel => {
             sel.addEventListener('change', async () => {
+              const client = activeClient;
+              const expectedTenantId = currentTenant?.id || '';
+              if (!client || !expectedTenantId) return;
               const targetUid = sel.getAttribute('data-member-role');
               try {
-                await activeClient.updateMember(currentTenant.id, targetUid, { role: sel.value });
+                await client.updateMember(expectedTenantId, targetUid, { role: sel.value });
+                if (activeClient !== client || currentTenant?.id !== expectedTenantId) return;
                 await refreshMembers();
+                if (activeClient !== client || currentTenant?.id !== expectedTenantId) return;
                 setStatus('ws-msg', 'Member role updated.');
               } catch (err) {
+                if (activeClient !== client || currentTenant?.id !== expectedTenantId) return;
                 setStatus('ws-msg', err.message || 'Could not update role.', true);
                 renderWorkspacePanels();
               }
@@ -314,13 +333,19 @@ export function createWorkspaceController({ getJobMeta } = {}) {
           });
           listEl.querySelectorAll('[data-member-toggle]').forEach(btn => {
             btn.addEventListener('click', async () => {
+              const client = activeClient;
+              const expectedTenantId = currentTenant?.id || '';
+              if (!client || !expectedTenantId) return;
               const targetUid = btn.getAttribute('data-member-toggle');
               const nextActive = btn.getAttribute('data-next-active') === 'true';
               try {
-                await activeClient.updateMember(currentTenant.id, targetUid, { isActive: nextActive });
+                await client.updateMember(expectedTenantId, targetUid, { isActive: nextActive });
+                if (activeClient !== client || currentTenant?.id !== expectedTenantId) return;
                 await refreshMembers();
+                if (activeClient !== client || currentTenant?.id !== expectedTenantId) return;
                 setStatus('ws-msg', `Member ${nextActive ? 'activated' : 'deactivated'}.`);
               } catch (err) {
+                if (activeClient !== client || currentTenant?.id !== expectedTenantId) return;
                 setStatus('ws-msg', err.message || 'Could not update member status.', true);
               }
             });
@@ -456,13 +481,19 @@ export function createWorkspaceController({ getJobMeta } = {}) {
   }
 
   async function refreshMembers() {
-    if (!activeClient || !currentTenant || currentMembership?.role !== 'owner') {
+    const version = ++membersRefreshVersion;
+    const expectedTenantId = currentTenant?.id || '';
+    const client = activeClient;
+    if (!client || !expectedTenantId || currentMembership?.role !== 'owner') {
       members = [];
       return;
     }
     try {
-      members = await activeClient.listMembers(currentTenant.id);
+      const nextMembers = await client.listMembers(expectedTenantId);
+      if (version !== membersRefreshVersion || currentTenant?.id !== expectedTenantId || activeClient !== client) return;
+      members = nextMembers;
     } catch {
+      if (version !== membersRefreshVersion || currentTenant?.id !== expectedTenantId || activeClient !== client) return;
       members = [];
     }
     renderWorkspacePanels();
@@ -523,7 +554,11 @@ export function createWorkspaceController({ getJobMeta } = {}) {
   }
 
   async function refreshSubcontractors() {
-    if (!activeClient || !currentTenant || !selectedProjectId) {
+    const version = ++subRefreshVersion;
+    const client = activeClient;
+    const expectedTenantId = currentTenant?.id || '';
+    const expectedProjectId = selectedProjectId;
+    if (!client || !expectedTenantId || !expectedProjectId) {
       subcontractors = [];
       reviewTasks = [];
       reviewTasksLoading = false;
@@ -533,11 +568,18 @@ export function createWorkspaceController({ getJobMeta } = {}) {
       return;
     }
     try {
-      subcontractors = await activeClient.listSubcontractors(currentTenant.id, selectedProjectId);
+      const nextSubs = await client.listSubcontractors(expectedTenantId, expectedProjectId);
+      if (version !== subRefreshVersion || activeClient !== client || currentTenant?.id !== expectedTenantId || selectedProjectId !== expectedProjectId) {
+        return;
+      }
+      subcontractors = nextSubs;
       if (!subcontractors.some(s => s.id === selectedSubId)) {
         selectedSubId = subcontractors[0]?.id || '';
       }
     } catch (err) {
+      if (version !== subRefreshVersion || activeClient !== client || currentTenant?.id !== expectedTenantId || selectedProjectId !== expectedProjectId) {
+        return;
+      }
       setStatus('ws-msg', err.message || 'Could not load subcontractors.', true);
       subcontractors = [];
       selectedSubId = '';
@@ -548,70 +590,99 @@ export function createWorkspaceController({ getJobMeta } = {}) {
   }
 
   async function loadMoreSummaries() {
-    if (!activeClient || !currentTenant || !summaryHasMore || summaryLoading) return;
+    const client = activeClient;
+    const expectedTenantId = currentTenant?.id || '';
+    const expectedRefreshVersion = tenantRefreshVersion;
+    if (!client || !expectedTenantId || !summaryHasMore || summaryLoading) return;
     summaryLoading = true;
     renderWorkspacePanels();
     try {
-      const page = await activeClient.listAnalysisSummaries(currentTenant.id, { pageSize: 20, cursor: summaryCursor, projectIds: currentMembership?.role === 'owner' ? null : projects.map(p => p.id) });
+      const page = await client.listAnalysisSummaries(expectedTenantId, { pageSize: 20, cursor: summaryCursor, projectIds: currentMembership?.role === 'owner' ? null : projects.map(p => p.id) });
+      if (expectedRefreshVersion !== tenantRefreshVersion || activeClient !== client || currentTenant?.id !== expectedTenantId) return;
       const existing = new Set(summaries.map(item => item.id));
       summaries.push(...page.items.filter(item => !existing.has(item.id)));
       summaries.sort((a, b) => tsMs(b.createdAt) - tsMs(a.createdAt) || String(b.id).localeCompare(String(a.id)));
       summaryCursor = page.nextCursor;
       summaryHasMore = Boolean(page.hasMore);
     } catch (err) {
+      if (expectedRefreshVersion !== tenantRefreshVersion || activeClient !== client || currentTenant?.id !== expectedTenantId) return;
       setStatus('ws-msg', err.message || 'Could not load older analysis history.', true);
     } finally {
-      summaryLoading = false;
-      renderWorkspacePanels();
+      if (expectedRefreshVersion === tenantRefreshVersion && activeClient === client && currentTenant?.id === expectedTenantId) {
+        summaryLoading = false;
+        renderWorkspacePanels();
+      }
     }
   }
 
   async function loadMoreReportMetas() {
-    if (!activeClient || !currentTenant || !reportHasMore || reportLoading) return;
+    const client = activeClient;
+    const expectedTenantId = currentTenant?.id || '';
+    const expectedRefreshVersion = tenantRefreshVersion;
+    if (!client || !expectedTenantId || !reportHasMore || reportLoading) return;
     reportLoading = true;
     renderWorkspacePanels();
     try {
-      const page = await activeClient.listReportMetadata(currentTenant.id, { pageSize: 12, cursor: reportCursor, projectIds: currentMembership?.role === 'owner' ? null : projects.map(p => p.id) });
+      const page = await client.listReportMetadata(expectedTenantId, { pageSize: 12, cursor: reportCursor, projectIds: currentMembership?.role === 'owner' ? null : projects.map(p => p.id) });
+      if (expectedRefreshVersion !== tenantRefreshVersion || activeClient !== client || currentTenant?.id !== expectedTenantId) return;
       const existing = new Set(reportMetas.map(item => item.id));
       reportMetas.push(...page.items.filter(item => !existing.has(item.id)));
       reportMetas.sort((a, b) => tsMs(b.generatedAt) - tsMs(a.generatedAt) || String(b.id).localeCompare(String(a.id)));
       reportCursor = page.nextCursor;
       reportHasMore = Boolean(page.hasMore);
     } catch (err) {
+      if (expectedRefreshVersion !== tenantRefreshVersion || activeClient !== client || currentTenant?.id !== expectedTenantId) return;
       setStatus('ws-msg', err.message || 'Could not load older report history.', true);
     } finally {
-      reportLoading = false;
-      renderWorkspacePanels();
+      if (expectedRefreshVersion === tenantRefreshVersion && activeClient === client && currentTenant?.id === expectedTenantId) {
+        reportLoading = false;
+        renderWorkspacePanels();
+      }
     }
   }
 
   async function refreshTenantData({ preserveForm = false } = {}) {
-    if (!activeClient || !currentTenant) return;
+    const version = ++tenantRefreshVersion;
+    const client = activeClient;
+    const expectedTenantId = currentTenant?.id || '';
+    if (!client || !expectedTenantId) return;
+    const isStale = () => version !== tenantRefreshVersion || activeClient !== client || currentTenant?.id !== expectedTenantId;
     try {
-      projects = await activeClient.listProjects(currentTenant.id);
+      const nextProjects = await client.listProjects(expectedTenantId);
+      if (isStale()) return;
+      projects = nextProjects;
       if (!projects.some(p => p.id === selectedProjectId)) {
         selectedProjectId = projects[0]?.id || '';
       }
       if (!preserveForm) applySelectedProjectContractProfile();
       const visibleProjectIds = currentMembership?.role === 'owner' ? null : projects.map(p => p.id);
-      const summaryPage = await activeClient.listAnalysisSummaries(currentTenant.id, { pageSize: 20, projectIds: visibleProjectIds });
+      const summaryPage = await client.listAnalysisSummaries(expectedTenantId, { pageSize: 20, projectIds: visibleProjectIds });
+      if (isStale()) return;
+      const reportPage = await client.listReportMetadata(expectedTenantId, { pageSize: 12, projectIds: visibleProjectIds });
+      if (isStale()) return;
       summaries = summaryPage.items;
       summaryCursor = summaryPage.nextCursor;
       summaryHasMore = Boolean(summaryPage.hasMore);
-      const reportPage = await activeClient.listReportMetadata(currentTenant.id, { pageSize: 12, projectIds: visibleProjectIds });
       reportMetas = reportPage.items;
       reportCursor = reportPage.nextCursor;
       reportHasMore = Boolean(reportPage.hasMore);
       summaries.sort((a, b) => tsMs(b.createdAt) - tsMs(a.createdAt) || String(b.id).localeCompare(String(a.id)));
       reportMetas.sort((a, b) => tsMs(b.generatedAt) - tsMs(a.generatedAt) || String(b.id).localeCompare(String(a.id)));
     } catch (err) {
+      if (isStale()) return;
       setStatus('ws-msg', err.message || 'Could not load workspace data.', true);
     }
+    if (isStale()) return;
     await refreshSubcontractors();
+    if (isStale()) return;
     await refreshMembers();
   }
 
   function resetWorkspaceState() {
+    workspaceLoadVersion += 1;
+    tenantRefreshVersion += 1;
+    subRefreshVersion += 1;
+    membersRefreshVersion += 1;
     currentTenant = null;
     currentMembership = null;
     projects = [];
@@ -634,22 +705,27 @@ export function createWorkspaceController({ getJobMeta } = {}) {
 
   async function loadDefaultOrSavedWorkspace(overrideTenantId = '') {
     resetWorkspaceState();
+    const version = workspaceLoadVersion;
+    const client = activeClient;
+    const user = authState.user;
+    const isStale = () => version !== workspaceLoadVersion || activeClient !== client || authState.user !== user;
 
-    if (!activeClient || !authState.user) {
+    if (!client || !user) {
       renderDashboardHeader();
       renderWorkspacePanels();
       emit();
       return;
     }
 
-    const storageKey = `subproof_active_tenant_${authState.user.uid}`;
+    const storageKey = `subproof_active_tenant_${user.uid}`;
     let targetTid = overrideTenantId;
     if (!targetTid) {
       try { targetTid = localStorage.getItem(storageKey) || ''; } catch { targetTid = ''; }
     }
     if (targetTid && isValidId(targetTid)) {
       try {
-        const loaded = await activeClient.loadWorkspace(targetTid);
+        const loaded = await client.loadWorkspace(targetTid);
+        if (isStale()) return;
         if (loaded) {
           currentTenant = loaded.tenant;
           currentMembership = loaded.membership;
@@ -659,10 +735,12 @@ export function createWorkspaceController({ getJobMeta } = {}) {
           return;
         }
       } catch {
+        if (isStale()) return;
         // Fall through to default workspace bootstrap
       }
     }
 
+    if (isStale()) return;
     if (overrideTenantId) {
       setStatus('ws-msg', `No active membership found for workspace "${overrideTenantId}".`, true);
       renderDashboardHeader();
@@ -672,7 +750,8 @@ export function createWorkspaceController({ getJobMeta } = {}) {
 
     try {
       const wsName = authState.mode === 'demo' ? 'Local Demo Workspace' : 'My Workspace';
-      const loaded = await activeClient.ensureDefaultWorkspace(wsName);
+      const loaded = await client.ensureDefaultWorkspace(wsName);
+      if (isStale()) return;
       if (loaded) {
         currentTenant = loaded.tenant;
         currentMembership = loaded.membership;
@@ -682,6 +761,7 @@ export function createWorkspaceController({ getJobMeta } = {}) {
         await refreshTenantData();
       }
     } catch (err) {
+      if (isStale()) return;
       if (err?.code === 'email_unverified') {
         setStatus('ws-msg', 'Verify your email address to create and write to your cloud workspace.');
       } else {
@@ -693,26 +773,31 @@ export function createWorkspaceController({ getJobMeta } = {}) {
   }
 
   function enterDemoMode(reason = 'User selected Local Demo Mode') {
+    firebaseConnectVersion += 1;
     if (unsubAuth) {
       unsubAuth();
       unsubAuth = null;
     }
     authState = reduceAuthState(authState, { type: 'ENTER_DEMO', reason });
-    activeClient = createDemoClient(authState.user);
+    activeClient = createDemoClientFn(authState.user);
     applyRouting();
     loadDefaultOrSavedWorkspace();
   }
 
   async function connectFirebase() {
+    const version = ++firebaseConnectVersion;
     firebaseUnavailableReason = '';
     try {
-      fbClient = await initFirebase();
+      const client = await initFirebaseFn();
+      if (version !== firebaseConnectVersion || authState.mode === 'demo') return;
+      fbClient = client;
       activeClient = fbClient;
       if (fbClient.offline) {
         firebaseUnavailableReason = 'Firestore reported offline mode. You can still try signing in or use Local Demo Mode.';
       }
       if (unsubAuth) unsubAuth();
       unsubAuth = fbClient.subscribeAuth(async user => {
+        if (version !== firebaseConnectVersion || authState.mode === 'demo') return;
         authState = reduceAuthState(authState, { type: 'AUTH_USER', user });
         activeClient = fbClient;
         applyRouting();
@@ -724,6 +809,7 @@ export function createWorkspaceController({ getJobMeta } = {}) {
         }
       });
     } catch (err) {
+      if (version !== firebaseConnectVersion || authState.mode === 'demo') return;
       firebaseUnavailableReason = err?.message || 'Unable to connect to Firebase.';
       authState = reduceAuthState(authState, { type: 'AUTH_USER', user: null });
       applyRouting();
@@ -878,9 +964,12 @@ export function createWorkspaceController({ getJobMeta } = {}) {
     const refreshVerifyBtn = $('verify-refresh-btn');
     if (refreshVerifyBtn) {
       refreshVerifyBtn.addEventListener('click', async () => {
-        if (!fbClient) return;
+        const client = fbClient;
+        if (!client || authState.mode !== 'firebase') return;
+        const connectVersion = firebaseConnectVersion;
         try {
-          const user = await fbClient.refreshUser();
+          const user = await client.refreshUser();
+          if (connectVersion !== firebaseConnectVersion || authState.mode !== 'firebase') return;
           authState = reduceAuthState(authState, { type: 'AUTH_USER', user });
           renderDashboardHeader();
           if (user?.emailVerified) {
@@ -890,6 +979,7 @@ export function createWorkspaceController({ getJobMeta } = {}) {
             setStatus('ws-msg', 'Email is still not verified. Click the link in your email first.', true);
           }
         } catch (err) {
+          if (connectVersion !== firebaseConnectVersion || authState.mode !== 'firebase') return;
           setStatus('ws-msg', formatAuthError(err), true);
         }
       });
@@ -1004,12 +1094,14 @@ export function createWorkspaceController({ getJobMeta } = {}) {
     if (projForm) {
       projForm.addEventListener('submit', async e => {
         e.preventDefault();
-        if (!currentTenant || !activeClient) return;
+        const client = activeClient;
+        const expectedTenantId = currentTenant?.id || '';
+        if (!expectedTenantId || !client) return;
         const name = $('ws-project-name').value.trim();
         if (!name) return;
         const job = typeof getJobMeta === 'function' ? getJobMeta() : { state: 'TX', trade: 'Roofing', value: 'b', tier: 'p' };
         try {
-          const created = await activeClient.createProject(currentTenant.id, {
+          const created = await client.createProject(expectedTenantId, {
             name,
             state: job.state,
             trade: job.trade,
@@ -1017,11 +1109,13 @@ export function createWorkspaceController({ getJobMeta } = {}) {
             tier: job.tier,
             contractProfile: job.contractProfile
           });
+          if (activeClient !== client || currentTenant?.id !== expectedTenantId) return;
           $('ws-project-name').value = '';
           selectedProjectId = created.id;
           setStatus('ws-msg', `Project "${created.name}" created.`);
           await refreshTenantData();
         } catch (err) {
+          if (activeClient !== client || currentTenant?.id !== expectedTenantId) return;
           setStatus('ws-msg', err.message || 'Could not create project.', true);
         }
       });
@@ -1037,20 +1131,25 @@ export function createWorkspaceController({ getJobMeta } = {}) {
     const seedDemoBtn = $('ws-seed-demo-btn');
     if (seedDemoBtn) {
       seedDemoBtn.addEventListener('click', async () => {
-        if (authState.mode !== 'demo' || !activeClient || !currentTenant) {
+        const client = activeClient;
+        const expectedTenantId = currentTenant?.id || '';
+        if (authState.mode !== 'demo' || !client || !expectedTenantId) {
           setStatus('ws-msg', 'Fictional demo seeding is only available in Local Demo Mode.', true);
           return;
         }
         seedDemoBtn.disabled = true;
         try {
-          const outcome = await seedSyntheticDemo(activeClient, currentTenant.id);
+          const outcome = await seedSyntheticDemo(client, expectedTenantId);
+          if (activeClient !== client || currentTenant?.id !== expectedTenantId || authState.mode !== 'demo') return;
           selectedProjectId = outcome.project.id;
           selectedSubId = outcome.subcontractors[0]?.id || '';
           await refreshTenantData();
+          if (activeClient !== client || currentTenant?.id !== expectedTenantId) return;
           setStatus('ws-msg', outcome.seeded
             ? `Loaded fictional demo project "${outcome.project.name}" with ${outcome.subcontractors.length} fictional subcontractors and minimized summaries.`
             : `Fictional demo project "${outcome.project.name}" is already loaded.`);
         } catch (err) {
+          if (activeClient !== client || currentTenant?.id !== expectedTenantId) return;
           setStatus('ws-msg', err?.message || 'Could not load fictional demo workspace.', true);
         } finally {
           seedDemoBtn.disabled = false;
@@ -1061,7 +1160,10 @@ export function createWorkspaceController({ getJobMeta } = {}) {
     const saveContractBtn = $('ws-save-contract-btn');
     if (saveContractBtn) {
       saveContractBtn.addEventListener('click', async () => {
-        if (!currentTenant || !selectedProjectId || !activeClient) {
+        const client = activeClient;
+        const expectedTenantId = currentTenant?.id || '';
+        const expectedProjectId = selectedProjectId;
+        if (!expectedTenantId || !expectedProjectId || !client) {
           setStatus('ws-msg', 'Select a project before saving contract requirements.', true);
           return;
         }
@@ -1074,15 +1176,17 @@ export function createWorkspaceController({ getJobMeta } = {}) {
           return;
         }
         try {
-          const updated = await activeClient.saveProjectContractRequirements(currentTenant.id, selectedProjectId, profile);
+          const updated = await client.saveProjectContractRequirements(expectedTenantId, expectedProjectId, profile);
+          if (activeClient !== client || currentTenant?.id !== expectedTenantId) return;
           projects = projects.map(p => p.id === updated.id ? updated : p);
-          applySelectedProjectContractProfile();
+          if (selectedProjectId === expectedProjectId) applySelectedProjectContractProfile();
           setStatus('ws-msg', profile
             ? 'Contract requirements saved to this project. They will be restored when you reopen it.'
             : 'Saved contract requirements cleared from this project.');
           renderWorkspacePanels();
           emit();
         } catch (err) {
+          if (activeClient !== client || currentTenant?.id !== expectedTenantId) return;
           setStatus('ws-msg', err.message || 'Could not save project contract requirements.', true);
         }
       });
@@ -1091,21 +1195,26 @@ export function createWorkspaceController({ getJobMeta } = {}) {
     if (subForm) {
       subForm.addEventListener('submit', async e => {
         e.preventDefault();
-        if (!currentTenant || !selectedProjectId || !activeClient) return;
+        const client = activeClient;
+        const expectedTenantId = currentTenant?.id || '';
+        const expectedProjectId = selectedProjectId;
+        if (!expectedTenantId || !expectedProjectId || !client) return;
         const name = $('ws-sub-name').value.trim();
         if (!name) return;
         const job = typeof getJobMeta === 'function' ? getJobMeta() : { trade: 'Roofing', tier: 'p' };
         try {
-          const created = await activeClient.createSubcontractor(currentTenant.id, selectedProjectId, {
+          const created = await client.createSubcontractor(expectedTenantId, expectedProjectId, {
             name,
             trade: job.trade,
             tier: job.tier
           });
+          if (activeClient !== client || currentTenant?.id !== expectedTenantId || selectedProjectId !== expectedProjectId) return;
           $('ws-sub-name').value = '';
           selectedSubId = created.id;
           setStatus('ws-msg', `Subcontractor "${created.name}" added.`);
           await refreshSubcontractors();
         } catch (err) {
+          if (activeClient !== client || currentTenant?.id !== expectedTenantId || selectedProjectId !== expectedProjectId) return;
           setStatus('ws-msg', err.message || 'Could not add subcontractor.', true);
         }
       });
@@ -1115,19 +1224,23 @@ export function createWorkspaceController({ getJobMeta } = {}) {
     if (memberForm) {
       memberForm.addEventListener('submit', async e => {
         e.preventDefault();
-        if (!currentTenant || !activeClient) return;
+        const client = activeClient;
+        const expectedTenantId = currentTenant?.id || '';
+        if (!expectedTenantId || !client) return;
         const userId = $('ws-member-uid').value.trim();
         const email = $('ws-member-email').value.trim();
         const displayName = $('ws-member-name').value.trim();
         const role = $('ws-member-role').value;
         try {
-          await activeClient.addMember(currentTenant.id, { userId, email, displayName, role });
+          await client.addMember(expectedTenantId, { userId, email, displayName, role });
+          if (activeClient !== client || currentTenant?.id !== expectedTenantId) return;
           $('ws-member-uid').value = '';
           $('ws-member-email').value = '';
           $('ws-member-name').value = '';
           setStatus('ws-msg', `Added member ${userId} as ${role}.`);
           await refreshMembers();
         } catch (err) {
+          if (activeClient !== client || currentTenant?.id !== expectedTenantId) return;
           setStatus('ws-msg', err.message || 'Could not add member.', true);
         }
       });
@@ -1135,13 +1248,17 @@ export function createWorkspaceController({ getJobMeta } = {}) {
   }
 
   async function saveSummary({ result, job, pageCount, pagesProcessed, truncated, ocrUsed, ocrConfidence }) {
-    if (!activeClient || !currentTenant || !selectedProjectId || !selectedSubId) {
+    const client = activeClient;
+    const expectedTenantId = currentTenant?.id || '';
+    const expectedProjectId = selectedProjectId;
+    const expectedSubId = selectedSubId;
+    if (!client || !expectedTenantId || !expectedProjectId || !expectedSubId) {
       throw new Error('Select a project and subcontractor in Workspace first.');
     }
-    const saved = await activeClient.saveAnalysisSummary({
-      tenantId: currentTenant.id,
-      projectId: selectedProjectId,
-      subId: selectedSubId,
+    const saved = await client.saveAnalysisSummary({
+      tenantId: expectedTenantId,
+      projectId: expectedProjectId,
+      subId: expectedSubId,
       result,
       job,
       pageCount,
@@ -1150,19 +1267,27 @@ export function createWorkspaceController({ getJobMeta } = {}) {
       ocrUsed,
       ocrConfidence
     });
-    lastSavedSummaryId = saved.id;
-    await refreshTenantData({ preserveForm: true });
+    if (activeClient === client && currentTenant?.id === expectedTenantId) {
+      if (selectedProjectId === expectedProjectId && selectedSubId === expectedSubId) {
+        lastSavedSummaryId = saved.id;
+      }
+      await refreshTenantData({ preserveForm: true });
+    }
     return saved;
   }
 
   async function saveReportMeta({ filename, reportSizeBytes, pageCount, ocrUsed, verdict, summaryId }) {
-    if (!activeClient || !currentTenant || !selectedProjectId || !selectedSubId) {
+    const client = activeClient;
+    const expectedTenantId = currentTenant?.id || '';
+    const expectedProjectId = selectedProjectId;
+    const expectedSubId = selectedSubId;
+    if (!client || !expectedTenantId || !expectedProjectId || !expectedSubId) {
       return null;
     }
-    const saved = await activeClient.saveReportMetadata({
-      tenantId: currentTenant.id,
-      projectId: selectedProjectId,
-      subId: selectedSubId,
+    const saved = await client.saveReportMetadata({
+      tenantId: expectedTenantId,
+      projectId: expectedProjectId,
+      subId: expectedSubId,
       summaryId: summaryId || lastSavedSummaryId || '',
       filename,
       reportSizeBytes,
@@ -1170,7 +1295,9 @@ export function createWorkspaceController({ getJobMeta } = {}) {
       ocrUsed,
       verdict
     });
-    await refreshTenantData({ preserveForm: true });
+    if (activeClient === client && currentTenant?.id === expectedTenantId) {
+      await refreshTenantData({ preserveForm: true });
+    }
     return saved;
   }
 

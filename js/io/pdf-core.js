@@ -35,11 +35,44 @@ export function validatePdfBuffer(buf, opts = {}) {
   return { ok: true, code: null, error: null };
 }
 
+function makeAnalysisAbortError(message = 'Analysis cancelled.') {
+  const err = new Error(message);
+  err.name = 'AbortError';
+  err.code = 'analysis_cancelled';
+  return err;
+}
+
+function raceWithAbort(promise, signal) {
+  if (!signal) return promise;
+  if (signal.aborted) return Promise.reject(makeAnalysisAbortError());
+  return new Promise((resolve, reject) => {
+    const onAbort = () => reject(makeAnalysisAbortError());
+    signal.addEventListener('abort', onAbort, { once: true });
+    Promise.resolve(promise).then(
+      val => { signal.removeEventListener('abort', onAbort); resolve(val); },
+      err => { signal.removeEventListener('abort', onAbort); reject(err); }
+    );
+  });
+}
+
+function cleanupPageOnce(page) {
+  let cleaned = false;
+  return () => {
+    if (!cleaned && page && typeof page.cleanup === 'function') {
+      cleaned = true;
+      try { page.cleanup(); } catch { /* ignore */ }
+    }
+  };
+}
+
 export async function extractTextFromDoc(doc, opts = {}) {
   const maxPages = opts.maxPages ?? DEFAULT_MAX_PAGES;
   const includePageMarkers = opts.includePageMarkers !== false;
   const yieldControl = !!opts.yieldControl;
   const onProgress = typeof opts.onProgress === 'function' ? opts.onProgress : null;
+  const signal = opts.signal || null;
+
+  if (signal && signal.aborted) throw makeAnalysisAbortError();
 
   const pageCount = Number(doc.numPages) || 0;
   const pagesProcessed = Math.min(pageCount, maxPages);
@@ -47,28 +80,57 @@ export async function extractTextFromDoc(doc, opts = {}) {
   const pages = [];
 
   for (let i = 1; i <= pagesProcessed; i++) {
+    if (signal && signal.aborted) throw makeAnalysisAbortError();
     if (onProgress) onProgress({ page: i, total: pagesProcessed, pageCount });
-    const page = await doc.getPage(i);
-    const content = await page.getTextContent();
-    const rows = new Map();
-    const seen = new Set();
-    content.items.forEach(it => {
-      const s = it.str;
-      if (!s) return;
-      const y = Math.round(it.transform[5]);
-      const x = Math.round(it.transform[4] / 2) * 2;
-      const trimmed = s.trim();
-      const key = `${y}:${x}:${trimmed}`;
-      if (trimmed && seen.has(key)) return;
-      if (trimmed) seen.add(key);
-      if (!rows.has(y)) rows.set(y, []);
-      rows.get(y).push(s);
-    });
-    if (includePageMarkers) pages.push('--- PAGE ' + i + ' ---');
-    [...rows.keys()].sort((a, b) => b - a).forEach(y => pages.push(rows.get(y).join(' ')));
-    if (typeof page.cleanup === 'function') page.cleanup();
+    const pagePromise = doc.getPage(i);
+    // Ensure a late-resolving page after abort is cleaned up and late rejections are handled.
+    Promise.resolve(pagePromise).then(latePage => {
+      if (signal && signal.aborted && latePage && typeof latePage.cleanup === 'function') {
+        try { latePage.cleanup(); } catch { /* ignore */ }
+      }
+    }, () => {});
+    const page = await raceWithAbort(pagePromise, signal);
+    const cleanupPage = cleanupPageOnce(page);
+    try {
+      if (signal && signal.aborted) throw makeAnalysisAbortError();
+      const content = await raceWithAbort(page.getTextContent(), signal);
+      if (signal && signal.aborted) throw makeAnalysisAbortError();
+      const rows = new Map();
+      const seen = new Set();
+      content.items.forEach(it => {
+        const s = it.str;
+        if (!s) return;
+        const y = Math.round(it.transform[5]);
+        const x = Math.round(it.transform[4] / 2) * 2;
+        const trimmed = s.trim();
+        const key = `${y}:${x}:${trimmed}`;
+        if (trimmed && seen.has(key)) return;
+        if (trimmed) seen.add(key);
+        if (!rows.has(y)) rows.set(y, []);
+        rows.get(y).push(s);
+      });
+      if (includePageMarkers) pages.push('--- PAGE ' + i + ' ---');
+      [...rows.keys()].sort((a, b) => b - a).forEach(y => pages.push(rows.get(y).join(' ')));
+    } finally {
+      cleanupPage();
+    }
     if (yieldControl && i < pagesProcessed) {
-      await new Promise(resolve => setTimeout(resolve, 0));
+      if (signal) {
+        if (signal.aborted) throw makeAnalysisAbortError();
+        await new Promise((resolve, reject) => {
+          const timer = setTimeout(() => {
+            signal.removeEventListener('abort', onAbort);
+            resolve();
+          }, 0);
+          const onAbort = () => {
+            clearTimeout(timer);
+            reject(makeAnalysisAbortError());
+          };
+          signal.addEventListener('abort', onAbort, { once: true });
+        });
+      } else {
+        await new Promise(resolve => setTimeout(resolve, 0));
+      }
     }
   }
 
