@@ -164,6 +164,31 @@ initSupportPanel({
   }
 });
 
+function applyJobMetaToForm(job) {
+  if (!job) return;
+  for (const [id, val] of [['state', job.state], ['trade', job.trade], ['value', job.value], ['tier', job.tier]]) {
+    const el = $(id);
+    if (el && val !== undefined && val !== null) el.value = val;
+  }
+  const cp = job.contractProfile;
+  const enabled = Boolean(cp?.enabled);
+  const toggle = $('contract-profile-enabled');
+  if (toggle) toggle.checked = enabled;
+  const fields = $('contract-profile-fields');
+  if (fields) fields.open = enabled;
+  const setVal = (id, val) => { const el = $(id); if (el) el.value = val; };
+  setVal('contract-source', enabled ? (cp.source || '') : '');
+  setVal('contract-effective-date', enabled ? (cp.effectiveDate || '') : '');
+  setVal('contract-gl-each', enabled ? String(cp.limits?.glEach ?? '') : '');
+  setVal('contract-gl-aggregate', enabled ? String(cp.limits?.glAgg ?? '') : '');
+  setVal('contract-umbrella', enabled ? String(cp.limits?.umb ?? 0) : '0');
+  const endorsed = enabled && Array.isArray(cp.endorsements) ? cp.endorsements : [];
+  for (const id of ['ai', 'ai_umb', 'wos', 'pnc', 'notice', 'wc', 'co', 'ppa']) {
+    const cb = $(`contract-${id}`);
+    if (cb) cb.checked = endorsed.includes(id);
+  }
+}
+
 const runSampleBtn = $('demo-run-sample-btn');
 if (runSampleBtn) {
   runSampleBtn.addEventListener('click', () => {
@@ -172,6 +197,7 @@ if (runSampleBtn) {
     cancelActiveOcr();
     const sampleId = $('demo-sample-select')?.value;
     const evaluated = evaluateSyntheticSample(sampleId);
+    applyJobMetaToForm(evaluated.job);
     out.hidden = false;
     renderResultView({
       result: evaluated.result,
