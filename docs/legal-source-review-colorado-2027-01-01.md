@@ -52,7 +52,7 @@ Section 8-41-404(4)(b) preserves the entity's duty to cover its employees. Do no
 - Effective **May 29, 2026**, §8-41-213 applies to a building or construction permit for a project with a total construction cost of **more than $1,000,000**. A permit issued by the Division of Professions and Occupations is excluded.
 - "Governmental entity" includes the state, county, municipality, city and county, or another political subdivision, but excludes a special district.
 - The statutory declaration is a form designated by the Division and available on the Division's website; an ordinary COI is not a substitute for this permit filing.
-- The DOWC's July 2026 newsletter confirms the Division published a Declaration of Compliance form. Broomfield's July 2026 commercial building application identifies the DOWC form as WC205 and also requests a separate local acknowledgment. This is a local example, not proof that every Colorado permitting agency uses WC205 or the same attachments.
+- The DOWC's July 2026 newsletter confirms the Division published a Declaration of Compliance form. Broomfield's July 2026 application identifies the DOWC form as WC205 and requests it for the permit holder and contractors/subcontractors as applicable, along with Broomfield's own acknowledgment. This is a local example, not proof that every Colorado permitting agency uses WC205 or the same attachments. The DOWC newsletter's direct Box link to the form could not be opened during this review, so the form itself has not been text-validated.
 - Before any work begins under a qualifying permit, the applicant must file the Division-designated form, signed under penalty of perjury, with the permitting agency, ensuring every person, including subcontractors, maintains compliant workers' compensation coverage for the duration of the work.
 - A person may complain to the Division if coverage is noncompliant.
 - The final codified section requires the Division-designated declaration and allows complaints. It does not itself prescribe a universal per-tier COI attachment rule or automatic permit revocation/suspension; do not import broader provisions from earlier bill drafts. Local permitting agencies may request additional application documents.
@@ -89,6 +89,7 @@ Section 8-41-404(4)(b) preserves the entity's duty to cover its employees. Do no
 - SB 26-093 official bill page: `https://leg.colorado.gov/bills/sb26-093`
 - DOWC July 2026 newsletter announcing the Declaration of Compliance: `https://content.govdelivery.com/accounts/CODLE/bulletins/41f3d96`
 - Broomfield's July 2026 local permit application identifying DOWC Form WC205: `https://broomfield.org/DocumentCenter/View/2528/New-Commercial-Building-Application`
+- DOWC's direct Declaration of Compliance form link (Box share target inaccessible during review; not text-validated): `https://codwc.box.com/s/bzxfonrb9e3altldgk9hil711nrgjb4t`
 - Unverified CDLE page containing a conflicting threshold summary (not relied upon): `https://cdle.nxt-dev.colorado.gov/dwc/employers`
 - Colorado Supreme Court, *Pinnacol Assurance v. Hoff*, 2016 CO 53: `https://www.coloradojudicial.gov/sites/default/files/2024-05/15SC87.pdf`
 
