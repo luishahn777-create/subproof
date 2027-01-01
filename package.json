@@ -6,7 +6,7 @@
   "scripts": {
     "dev": "node server.js",
     "start": "node server.js",
-    "build": "node --check server.js && node --check js/ui/app.js && node --check js/ui/workspace.js && node --check js/cloud/schema.js && node --check js/cloud/auth-state.js && node --check js/cloud/demo-store.js && node --check js/cloud/firebase-client.js && node --check js/io/pdf.js && node --check js/io/pdf-core.js && node --check js/io/ocr-core.js && node --check js/io/ocr.js && node --check js/engine/compare.js && node --check js/engine/extract.js && node --check js/engine/guard.js && node --check js/engine/requirements.js && node --check js/report/render.js && node --check js/report/pdf-export.js",
+    "build": "node --check server.js && node --check js/ui/app.js && node --check js/ui/workspace.js && node --check js/cloud/schema.js && node --check js/cloud/auth-state.js && node --check js/cloud/demo-store.js && node --check js/cloud/firebase-client.js && node --check js/io/file-security.js && node --check js/io/pdf.js && node --check js/io/pdf-core.js && node --check js/io/ocr-core.js && node --check js/io/ocr.js && node --check js/storage/document-policy.js && node --check js/storage/document-store.js && node --check js/engine/compare.js && node --check js/engine/extract.js && node --check js/engine/guard.js && node --check js/engine/requirements.js && node --check js/report/render.js && node --check js/report/pdf-export.js",
     "serve": "node scripts/serve.mjs",
     "test:unit": "node tests/unit.mjs",
     "test:regressions": "node tests/regressions.mjs",
@@ -20,7 +20,8 @@
     "test:static-build": "node tests/static-build.mjs",
     "test:file-security": "node tests/file-security.mjs",
     "test:legal-catalog": "node tests/legal-catalog.mjs",
-    "test:legal-source-registry": "node tests/legal-source-registry.mjs"
+    "test:legal-source-registry": "node tests/legal-source-registry.mjs",
+    "test:storage-readiness": "node tests/storage-readiness.mjs"
   },
   "dependencies": {
     "@tesseract.js-data/eng": "^1.0.0",
