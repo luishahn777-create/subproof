@@ -51,8 +51,47 @@ Executed via `playwright-core` using container Chromium (`chrome-headless-shell-
 
 ### Not Tested / Blocked in M10
 - **Live Firebase Auth sign-up/sign-in & live Firestore writes:** **BLOCKED** (no live test credentials or console access; see `docs/M9-firebase-audit-evidence.md`).
-- **OCR cancellation button (`#cancel-ocr`) & real-world customer scanned PDFs:** **BLOCKED / SKIPPED** (no real scanned fixtures in `tests/pdfs/`; local canvas-generated scanned PDF completed cleanly).
+- **OCR cancellation:** **AUTOMATED PASS — canonical CI pending** (M11/M11.1 cancellation and late-settlement regressions are included in `tests/m11-async.mjs`; real-world customer scanned PDFs remain **SKIPPED** because no customer fixtures are available).
 - **AI Studio iframe preview UI visually inspected by a human:** **BLOCKED** (verified in headless Chromium against `dist/`, not interactively inside the live AI Studio iframe).
+
+## M11 OCR Cancellation & Async Reliability Evidence
+
+**Evidence provenance:** the results below were reported by Gemini from the Google AI Studio staging workspace. They are not yet canonical CI results; canonical Node 24 CI must pass on this integration branch before merge.
+
+M11 staging verification reported 7/7 deterministic tests and headless Chromium scenarios covering cancellation during PDF extraction and OCR, stale analysis prevention, file switching, retry, and workspace asynchronous guards. Reported browser scenarios include:
+- Delayed PDF extraction interrupted by a synthetic sample; the newer sample remained visible.
+- Contract edits during extraction triggered the stale-result guard and blocked saving stale summaries.
+- Clearing or switching files prevented late extraction results from replacing the current UI.
+- OCR cancellation restored controls promptly even while the language asset was delayed; retry completed after the asset became available.
+
+M11.1 staging verification reported `npm run test:m11`: **13 passed, 0 unhandled rejections**. Added behavioral and late-settlement regressions cover:
+- Cancellation during pending `doc.getPage()` in PDF extraction and OCR, including late resolve/reject behavior and cleanup.
+- Cancellation during pending `page.getTextContent()`, with page cleanup and loading-task destruction.
+- Delayed Firebase initialization resolving after Local Demo Mode entry.
+- Stale workspace reads, saves, member updates, and project-access updates after tenant/project changes.
+- Preservation of the canonical fifth M9 retry-safe partial-seeding regression; staging's M9 suite has 4 tests while canonical main has 5.
+
+Reported M11.1 staging verification:
+| Command | Staging result |
+| --- | --- |
+| `npm run build` | PASS |
+| `npx eslint firestore.rules` | PASS |
+| `npm run test:m11` | 13 passed; 0 unhandled rejections |
+| `npm run test:m9` | 4 passed (staging snapshot only) |
+| `npm run test:m8` | 5 passed |
+| `npm run test:unit` | 31 passed |
+| `npm run test:regressions` | 45 passed |
+| `npm run test:m2` | 14 passed |
+| `npm run test:m3` | 11 passed |
+| `npm run test:storage-readiness` | 9 passed |
+| `npm run test:file-security` | 6 passed |
+| `npm run test:packaging` | 5 passed |
+| `npm run test:static-build` | PASS; 33 assets |
+| `npm audit --omit=dev` | 0 vulnerabilities |
+| Firebase emulator | SKIPPED: Java unavailable in staging container |
+| PDF parser fixtures | SKIPPED: `tests/pdfs/*.pdf` absent in staging container |
+
+**Canonical acceptance remains pending:** run the complete Node 24 CI suite against this branch. Human visual inspection in the AI Studio iframe, live Firebase Auth/Firestore verification, and real customer scanned-PDF QA remain outstanding. This evidence does not authorize a live multi-user pilot.
 
 ## Pilot Go / No-Go Summary
 
