@@ -9,10 +9,10 @@ const ROOT = resolve(new URL('..', import.meta.url).pathname);
 const DIST = join(ROOT, 'dist');
 const REQUIRED = [
   'index.html', 'css/app.css', 'firebase-applet-config.json',
-  'js/cloud/auth-state.js', 'js/cloud/demo-store.js', 'js/cloud/firebase-client.js', 'js/cloud/schema.js',
+  'js/cloud/auth-state.js', 'js/cloud/demo-store.js', 'js/cloud/firebase-client.js', 'js/cloud/schema.js', 'js/cloud/synthetic-demo.js',
   'js/engine/compare.js', 'js/engine/extract.js', 'js/engine/guard.js', 'js/engine/requirements.js',
   'js/io/file-security.js', 'js/io/ocr-core.js', 'js/io/ocr.js', 'js/io/pdf-core.js', 'js/io/pdf.js',
-  'js/report/pdf-export.js', 'js/report/render.js', 'js/storage/document-policy.js', 'js/storage/document-store.js', 'js/ui/app.js', 'js/ui/workspace.js',
+  'js/report/pdf-export.js', 'js/report/render.js', 'js/storage/document-policy.js', 'js/storage/document-store.js', 'js/ui/app.js', 'js/ui/support.js', 'js/ui/workspace.js',
   'vendor/jspdf/jspdf.umd.min.js', 'vendor/pdfjs/pdf.min.mjs', 'vendor/pdfjs/pdf.worker.min.mjs',
   'vendor/tesseract-core/tesseract-core-lstm.wasm.js',
   'vendor/tesseract-core/tesseract-core-relaxedsimd-lstm.wasm.js',

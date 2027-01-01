@@ -18,6 +18,7 @@ const ASSET_MAP = [
   ['js/cloud/demo-store.js', 'js/cloud/demo-store.js'],
   ['js/cloud/firebase-client.js', 'js/cloud/firebase-client.js'],
   ['js/cloud/schema.js', 'js/cloud/schema.js'],
+  ['js/cloud/synthetic-demo.js', 'js/cloud/synthetic-demo.js'],
   ['js/engine/compare.js', 'js/engine/compare.js'],
   ['js/engine/extract.js', 'js/engine/extract.js'],
   ['js/engine/guard.js', 'js/engine/guard.js'],
@@ -32,6 +33,7 @@ const ASSET_MAP = [
   ['js/report/pdf-export.js', 'js/report/pdf-export.js'],
   ['js/report/render.js', 'js/report/render.js'],
   ['js/ui/app.js', 'js/ui/app.js'],
+  ['js/ui/support.js', 'js/ui/support.js'],
   ['js/ui/workspace.js', 'js/ui/workspace.js'],
 
   // Minimal Node runtime + deployment docs

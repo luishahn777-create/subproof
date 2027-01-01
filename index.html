@@ -108,6 +108,15 @@
         </form>
       </div>
 
+      <div id="ws-demo-tools" class="ws-demo-tools" hidden>
+        <p class="hint"><b>Fictional synthetic demo only:</b> Load a pre-built fictional project &amp; 3 subcontractors into Local Demo Mode, or screen a fictional certificate in your browser. Zero real customer data; never sent to Firebase.</p>
+        <div class="actions">
+          <button type="button" id="ws-seed-demo-btn" class="secondary ws-mini-btn">Load fictional demo project</button>
+          <select id="demo-sample-select" class="ws-inline-sel" aria-label="Fictional synthetic certificate sample"></select>
+          <button type="button" id="demo-run-sample-btn" class="secondary ws-mini-btn">Analyse synthetic sample</button>
+        </div>
+      </div>
+
       <p id="ws-msg" class="ws-msg" role="status" aria-live="polite" hidden></p>
 
       <details class="ws-details">
@@ -267,6 +276,35 @@
     </section>
     <section id="out" aria-live="polite" hidden></section>
   </div>
+  <details id="support-panel" class="card ws-support">
+    <summary>Support &amp; report a defect (stays local; no PDFs sent)</summary>
+    <p class="hint">Generate a redacted plain-text report to share through your organization’s approved pilot feedback channel. Do not include real customer certificates, emails, or personal information.</p>
+    <div class="grid support-grid">
+      <label>Category<select id="support-category">
+        <option value="bug">Bug or unexpected error</option>
+        <option value="finding">Confusing or incorrect screening finding</option>
+        <option value="pdf_ocr">PDF reading or local OCR issue</option>
+        <option value="workspace_auth">Sign-in or workspace access issue</option>
+        <option value="feedback">Usability or pilot feedback</option>
+        <option value="question">General question</option>
+      </select></label>
+      <label>Severity<select id="support-severity">
+        <option value="low">Low — minor inconvenience</option>
+        <option value="normal" selected>Normal — workaround exists</option>
+        <option value="high">High — blocks pilot workflow</option>
+      </select></label>
+    </div>
+    <label class="support-field">What happened?<textarea id="support-description" rows="3" maxlength="2000" placeholder="Describe the issue or feedback without customer names, emails, or PDF text."></textarea></label>
+    <label class="support-field">Steps to reproduce (optional)<textarea id="support-steps" rows="2" maxlength="1200" placeholder="1. Selected trade… 2. Clicked Analyse…"></textarea></label>
+    <label class="contract-toggle support-ctx"><input type="checkbox" id="support-include-context" checked> Include non-sensitive app context (mode, role, last verdict/OCR flag only)</label>
+    <div class="actions">
+      <button type="button" id="support-copy-btn" class="secondary ws-mini-btn">Copy redacted report</button>
+      <button type="button" id="support-download-btn" class="secondary ws-mini-btn">Download .txt report</button>
+      <button type="button" id="support-clear-btn" class="secondary ws-mini-btn">Clear</button>
+    </div>
+    <p id="support-status" class="ws-msg" role="status" aria-live="polite" hidden></p>
+    <pre id="support-preview" hidden></pre>
+  </details>
 </main>
 <script type="module" src="/js/ui/app.js"></script>
 </body>

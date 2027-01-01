@@ -69,6 +69,14 @@ SubProof is a browser-based assistant for reviewing subcontractor Certificates o
 - Paid OCR or AI/LLM APIs, automated malware scanning services, and transactional email beyond Firebase Auth defaults.
 - Custom-domain paid hosting, production monitoring/alerting, customer support/billing systems, and attorney-reviewed 50-state legal rulebooks.
 
+## M9 — Zero-Cost Pilot Readiness
+
+- Browser-local support and defect report builder with conservative redaction; no external submission or invented contact address.
+- Fictional synthetic demo workspace and certificate fixtures, restricted to Local Demo Mode; only minimized analysis summaries are saved.
+- Firebase live audit evidence and pilot acceptance checklist: see `docs/M9-firebase-audit-evidence.md` and `docs/M9-pilot-readiness-and-acceptance.md`.
+- Firebase live rules, Auth and index state remain unverified; no live Firebase changes were made. Publish only the canonical CI-verified Firestore rules after live-console reconciliation.
+- No billing, Cloudflare/R2, paid APIs, PDF upload, OCR upload, or legal-rule activation.
+
 ## Build and deploy
 
 ### Cloudflare Pages (static deployment)
