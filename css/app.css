@@ -51,7 +51,7 @@ input[type=email],input[type=password],input[type=text]{width:100%;margin-top:4p
 .ws-member-form{display:grid;grid-template-columns:1.2fr 1.2fr 1fr .7fr auto;gap:6px;align-items:center;margin:8px 0 10px}
 .ws-member-form input,.ws-member-form select{margin-top:0;padding:7px;font-size:13px}
 .ws-mini-btn{margin-top:0;padding:7px 12px;font-size:12px;white-space:nowrap}
-.ws-inline-sel{width:auto;margin-top:0;padding:4px 6px;font-size:12px}
+.ws-inline-sel{width:auto;max-width:100%;min-width:0;margin-top:0;padding:4px 6px;font-size:12px}
 .ws-msg{font-size:12px;color:#166534;background:#f0fdf4;border-left:3px solid #16a34a;padding:8px 10px;border-radius:0 8px 8px 0;margin:10px 0 0}
 .ws-msg.ws-err{color:#991b1b;background:#fef2f2;border-left-color:#dc2626}
 .ws-details{margin-top:12px;border-top:1px solid var(--line);padding-top:10px}

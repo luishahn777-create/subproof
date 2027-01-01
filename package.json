@@ -26,7 +26,8 @@
     "test:static-build": "node tests/static-build.mjs",
     "test:storage-readiness": "node tests/storage-readiness.mjs",
     "test:unit": "node tests/unit.mjs",
-    "zip": "node scripts/make-zip.mjs"
+    "zip": "node scripts/make-zip.mjs",
+    "test:m13": "node tests/m13-release.mjs"
   },
   "dependencies": {
     "@tesseract.js-data/eng": "^1.0.0",
