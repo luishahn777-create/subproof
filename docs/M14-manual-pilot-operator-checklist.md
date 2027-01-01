@@ -1,7 +1,7 @@
 # M14 Manual Pilot Verification & Operator Checklist
 
-**Workspace:** `luishahn777-create/subproof-ai-studio-staging-2026-12-30`  
-**Prepared:** 2027-01-01  
+**Canonical operator target:** `luishahn777-create/subproof` (`main`)  
+**Prepared:** 2027-01-02  
 **Pilot Status:** **NOT APPROVED YET.** Do not invite real customers until every **STOP** and **MANUAL CHECK** item below is verified and signed off by the project owner.  
 **Cost Constraint:** Zero budget (Spark free plan; no billing, no Cloudflare R2, no paid services).
 
@@ -167,5 +167,13 @@ Use dedicated **non-customer test accounts** and **fictional/synthetic PDFs only
 ## 6. M15 Validation Against Staging Source Code
 - **Validated against:** staging `firestore.rules` (561 lines), `firestore.indexes.json`, `firebase-applet-config.json`, `js/cloud/firebase-client.js`, `js/cloud/auth-state.js`, `js/io/ocr.js`, `js/ui/workspace.js`, `js/ui/app.js`, `js/ui/support.js`, and `index.html`.
 - **Confirmed inaccuracies fixed above:** (1) added `Switch workspace ID` step for Test Member in C1; (2) clarified unverified new-account behavior (`currentTenant === null`, `#ws-onboarding-hint` shows `Loading workspace…`) in C1; (3) added refresh-to-recover instruction after failed cross-tenant switch in C1; (4) clarified `support.js` redaction limits (`%PDF-` truncates remainder; names/policy numbers are not auto-redacted) and initial `testConnection()` probe note in C2; (5) clarified self-hosted `/vendor/*` `GET`s during OCR and `gstatic`/Firestore payloads in C3; (6) specified `COLLECTION` scope/`fieldOverrides: []` in A4 and all remaining `firebase-applet-config.json` fields in Section 1.
-- **Still unverified from staging:** canonical `main`'s `firestore.rules` (M5 18-state schema, M7 `reviewTasks`, and 5th M9 regression) and all live Firebase Console settings.
+- **Historical staging limitation:** At the time of the M15 source review, the connected staging snapshot did not contain canonical M5–M7 or the 5th M9 regression. Those canonical changes were deliberately preserved during integration.
+- **Canonical integration check:** canonical `main` contains the M5 legal catalog, M7 `reviewTasks` rules, `assignedUserIds` project isolation, and explicit default-deny `/documents*` collections. The M15 PR and separate post-merge Node 24 CI run `53207576285` passed all 33 workflow steps.
+- **Still unverified live:** deployed Firebase Console rules, Auth providers, authorized domains, composite index state, Storage initialization, and existing project data. Complete Part A read-only checks before any authorized live change.
 
+
+## 7. M15 Canonical Integration Verification
+- **Canonical commit:** `b00101b796cb6562a50148d69bd008e6a6d11ced` (M15 checklist-only reconciliation).
+- **Post-merge CI:** GitHub Actions run `53207576285` completed successfully; all 33 steps passed on Node 24.
+- **Scope:** Only this checklist document was changed in the M15 PR. No application code, legal catalog, Firestore rules, live Firebase settings, user data, billing, Cloudflare, or R2 were changed.
+- **Pilot status remains NOT APPROVED:** CI success does not replace live Console inspection or human browser/accessibility verification.
