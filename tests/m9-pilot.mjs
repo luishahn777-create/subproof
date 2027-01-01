@@ -150,6 +150,38 @@ await test('synthetic demo seeding is idempotent, stores zero PDF/OCR text, and 
   assert.notEqual(verdicts.get('Redwood Electrical Group (Fictional)'), 'verified');
 });
 
+await test('synthetic demo seeding recovers safely after an interrupted partial attempt', async () => {
+  const demo = createDemoClient({ uid: 'm9_retry_owner', email: 'retry@local.invalid', displayName: 'Demo Owner' });
+  const ws = await demo.ensureDefaultWorkspace('M9 Retry Demo');
+  let failOnce = true;
+  const flakyClient = {
+    ...demo,
+    createSubcontractor: async (...args) => {
+      if (failOnce) {
+        failOnce = false;
+        throw new Error('simulated interruption');
+      }
+      return demo.createSubcontractor(...args);
+    }
+  };
+
+  await assert.rejects(
+    () => seedSyntheticDemo(flakyClient, ws.tenant.id),
+    /simulated interruption/
+  );
+  const recovered = await seedSyntheticDemo(demo, ws.tenant.id);
+  assert.equal(recovered.seeded, true);
+  assert.equal(recovered.subcontractors.length, 3);
+  const summaries = await demo.listAnalysisSummaries(ws.tenant.id, { pageSize: 20 });
+  assert.equal(summaries.items.filter(item => item.projectId === recovered.project.id).length, 3);
+
+  const repeated = await seedSyntheticDemo(demo, ws.tenant.id);
+  assert.equal(repeated.seeded, false);
+  assert.equal(repeated.subcontractors.length, 3);
+  const after = await demo.listAnalysisSummaries(ws.tenant.id, { pageSize: 20 });
+  assert.equal(after.items.filter(item => item.projectId === recovered.project.id).length, 3);
+});
+
 await test('M9 security, privacy, and UI wiring invariants hold', async () => {
   const supportSrc = await readFile(`${ROOT}/js/ui/support.js`, 'utf8');
   const demoSrc = await readFile(`${ROOT}/js/cloud/synthetic-demo.js`, 'utf8');
