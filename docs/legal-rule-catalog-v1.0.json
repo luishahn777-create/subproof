@@ -1,6 +1,6 @@
 {
   "title": "SubProof U.S. Construction Insurance Rule Research Catalog",
-  "version": "1.5.0-research",
+  "version": "1.6.0-research",
   "catalog_status": "RESEARCH_ONLY_NOT_ENABLED",
   "last_reviewed": "2027-01-01",
   "safety_policy": {
@@ -3000,6 +3000,342 @@
       ],
       "limitations": [
         "These consequences are not an automated COI pass/fail test and require human legal review."
+      ]
+    },
+    {
+      "id": "MA-WC-EMPLOYER-COVERAGE-001",
+      "jurisdiction": "MA",
+      "status": "CONFIRMED",
+      "legal_classification": "STATE_STATUTE_AND_OFFICIAL_AGENCY_GUIDANCE",
+      "applicability": "Massachusetts employers with employees, subject to statutory exclusions and domestic-service threshold.",
+      "verified_facts": [
+        "M.G.L. c.152, §1(4) defines an employee broadly as every person in the service of another under a contract of hire, express or implied, oral or written, subject to enumerated exceptions.",
+        "The DIA states that employers operating in Massachusetts must cover employees regardless of the number of employees or hours worked; the domestic-service exception applies only when domestic employees work at least 16 hours per week.",
+        "Family members must be covered even if they are the only employees of the business.",
+        "Members of an LLC, partners of an LLP and sole proprietors of unincorporated businesses are not required to insure themselves personally, but this does not exempt their non-member/non-partner employees.",
+        "Corporate officers owning at least 25% may request a statutory exemption; this does not exempt non-officer employees."
+      ],
+      "validation": "Determine every person in service under a contract of hire and apply only the specific statutory exceptions. Do not import a three-employee or 35-hour threshold from other states.",
+      "required_evidence": [
+        "Employee roster and contracts of hire",
+        "Domestic-service hours where applicable",
+        "Entity type and ownership records",
+        "Any approved corporate-officer exemption",
+        "Coverage for all non-exempt employees"
+      ],
+      "human_review_required": true,
+      "official_sources": [
+        "https://malegislature.gov/Laws/GeneralLaws/PartI/TitleXXI/Chapter152/Section1",
+        "https://www.mass.gov/info-details/who-is-covered-by-workers-compensation-insurance",
+        "https://www.mass.gov/info-details/workers-compensation-insurance-requirements"
+      ],
+      "limitations": [
+        "The employee definition contains additional specific exceptions not exhaustively listed here; legal review is required for unusual occupations or federal coverage."
+      ]
+    },
+    {
+      "id": "MA-WC-HOMEOWNER-EMPLOYER-EXCEPTION-001",
+      "jurisdiction": "MA",
+      "status": "CONFIRMED",
+      "legal_classification": "STATE_STATUTE",
+      "applicability": "A homeowner or dwelling occupant hiring people for work on a residence or its grounds.",
+      "verified_facts": [
+        "M.G.L. c.152, §1(5) excludes from the employer definition an owner of a dwelling house with not more than three apartments who resides there, with respect to employment arising from the dwelling.",
+        "Section 1(5) also excludes an occupant of another dwelling who hires individuals to perform maintenance, construction or repair work on the dwelling or appurtenant grounds/buildings, with respect to that employment.",
+        "The DIA warns that homeowners may nevertheless face liability when a contractor working in the home is injured; the statutory facts and the contractor's own employer status must be reviewed."
+      ],
+      "validation": "Do not assume every homeowner is exempt. Confirm apartment count, owner/occupant status, residence, the work performed and whether the worker is an employee of a contractor rather than the homeowner.",
+      "required_evidence": [
+        "Property ownership and occupancy evidence",
+        "Number of dwelling apartments",
+        "Work order and scope (maintenance/construction/repair)",
+        "Contractor/subcontractor chain and insurance evidence"
+      ],
+      "human_review_required": true,
+      "official_sources": [
+        "https://malegislature.gov/Laws/GeneralLaws/PartI/TitleXXI/Chapter152/Section1",
+        "https://www.mass.gov/info-details/who-is-covered-by-workers-compensation-insurance"
+      ],
+      "limitations": [
+        "The exception is fact-specific and does not remove a contractor's own obligation to insure its employees."
+      ]
+    },
+    {
+      "id": "MA-WC-INDEPENDENT-CONTRACTOR-001",
+      "jurisdiction": "MA",
+      "status": "INCOMPLETE",
+      "legal_classification": "STATE_STATUTE_AND_OFFICIAL_AGENCY_GUIDANCE",
+      "applicability": "Classification of a worker as an employee or independent contractor for Massachusetts workers' compensation.",
+      "verified_facts": [
+        "The DIA states that independent-contractor status is always a question of fact and applies the three-part test in M.G.L. c.149, §148B: (1) freedom from direction and control; (2) service outside the usual course of the employer's business; and (3) the worker is customarily engaged in an independently established business of the same nature.",
+        "All three §148B conditions must be satisfied to treat the worker as an independent contractor under the DIA's stated approach; failure of any one means employee status for that test.",
+        "Section 148B(b) provides that failure to withhold federal/state income taxes or to pay workers' compensation premiums is not considered in determining independent-contractor status.",
+        "Section 148B(a) expressly describes its scope as the purpose of chapter 149 and chapter 151, while §148B(d) imposes penalties where misclassification also violates chapter 152. The DIA nevertheless expressly presents §148B as the test for workers' compensation disputes."
+      ],
+      "validation": "Keep this rule INCOMPLETE and human-review-only until qualified Massachusetts counsel resolves the exact statutory interaction between c.149 §148B and c.152. Never auto-classify from a 1099, invoice, LLC name or written contract alone.",
+      "required_evidence": [
+        "Actual direction/control in contract and practice",
+        "Whether services are outside the employer's usual business",
+        "Evidence of the worker's independent business serving the public",
+        "Tax withholding facts (not determinative by themselves)",
+        "Any DIA or court determination"
+      ],
+      "human_review_required": true,
+      "official_sources": [
+        "https://malegislature.gov/Laws/GeneralLaws/PartI/TitleXXI/Chapter149/Section148B",
+        "https://malegislature.gov/Laws/GeneralLaws/PartI/TitleXXI/Chapter152/Section1",
+        "https://www.mass.gov/info-details/who-is-covered-by-workers-compensation-insurance"
+      ],
+      "limitations": [
+        "DIA guidance and the wording of §148B(a)/(d) create a scope issue for c.152; do not mark the classification result legally final without counsel review."
+      ]
+    },
+    {
+      "id": "MA-WC-SECTION18-STATUTORY-EMPLOYER-001",
+      "jurisdiction": "MA",
+      "status": "CONFIRMED",
+      "legal_classification": "STATE_STATUTE",
+      "applicability": "An insured contractor engaging an independent contractor or subcontractor to perform all or part of work undertaken by the insured.",
+      "verified_facts": [
+        "Under M.G.L. c.152, §18, when an insured contractor contracts with an independent contractor/subcontractor for all or part of the work, and the insurer would be liable if the work were performed by employees immediately employed by the insured, the insurer must pay compensation to the contractor/subcontractor's employees as if the contractor/subcontractor were insured.",
+        "Section 18 applies to work that is part or process in the trade or business of the insured and to an injury occurring on, in or about premises on which the contractor undertook the work or that are under the insured's control or management; public highways are included where the contract requires or necessitates their use.",
+        "Section 18 excludes work that is merely ancillary or incidental and not part or process of the insured's trade or business.",
+        "The insurer may recover indemnity from any other person who would have been liable independently of §18 and may enforce the liability of an uninsured contractor/subcontractor for compensation and expenses paid."
+      ],
+      "validation": "Do not treat §18 as proof that the subcontractor has its own policy. Check the insured's policy, the subcontractor's own coverage, the work's relation to the insured's trade/business, the injury location/control and the contract chain.",
+      "required_evidence": [
+        "Prime contract and subcontract",
+        "Insured's trade/business and scope of work",
+        "Named insured and policy period",
+        "Subcontractor employee status",
+        "Injury location and control/management facts",
+        "Insurer payment and recovery/indemnity records"
+      ],
+      "human_review_required": true,
+      "official_sources": [
+        "https://malegislature.gov/Laws/GeneralLaws/PartI/TitleXXI/Chapter152/Section18",
+        "https://www.mass.gov/info-details/who-is-covered-by-workers-compensation-insurance"
+      ],
+      "limitations": [
+        "Section 18 is a statutory payment mechanism for specified subcontractor employees; it does not automatically make the general contractor their direct employer for every purpose."
+      ]
+    },
+    {
+      "id": "MA-WC-SECTION18-TORT-IMMUNITY-001",
+      "jurisdiction": "MA",
+      "status": "CONFIRMED",
+      "legal_classification": "STATE_STATUTE_AND_CASE_LAW",
+      "applicability": "Whether a general contractor is immune from common-law claims after its insurer pays benefits under §18 to an uninsured subcontractor's employee.",
+      "verified_facts": [
+        "M.G.L. c.152, §23 releases an insured from common-law claims when the injured employee accepts compensation, but the immunity is tied to the insured employer employing that employee.",
+        "In Wentworth v. Henry C. Becker Custom Building Ltd., 459 Mass. 768 (2011), the Supreme Judicial Court held that a general contractor whose insurer paid benefits under §18 to employees of an uninsured subcontractor was not thereby immune from those employees' common-law negligence/wrongful-death claims.",
+        "The SJC explained that §23 immunity is limited to the insured person's direct employees; §18 payment does not create direct employment or §23 immunity for the general contractor."
+      ],
+      "validation": "Do not display a general contractor as tort-immune merely because its insurer may owe §18 benefits. Keep the distinction between statutory compensation payment, direct-employer status and third-party tort liability.",
+      "required_evidence": [
+        "Direct employer identity",
+        "Insured status and policy",
+        "§18 payment records",
+        "Contractor/subcontractor employee relationship",
+        "Relevant §15, §18 and §23 facts"
+      ],
+      "human_review_required": true,
+      "official_sources": [
+        "https://malegislature.gov/Laws/GeneralLaws/PartI/TitleXXI/Chapter152/Section18",
+        "https://malegislature.gov/Laws/GeneralLaws/PartI/TitleXXI/Chapter152/Section23",
+        "https://law.justia.com/cases/massachusetts/supreme-court/volumes/459/459mass768.html",
+        "https://malegislature.gov/Laws/GeneralLaws/PartI/TitleXXI/Chapter152/Section15"
+      ],
+      "limitations": [
+        "Wentworth is a published SJC decision; the linked text is a case-law mirror. Verify the official reporter text for formal legal reliance."
+      ]
+    },
+    {
+      "id": "MA-WC-CORPORATE-OFFICER-EXEMPTION-001",
+      "jurisdiction": "MA",
+      "status": "INCOMPLETE",
+      "legal_classification": "STATE_STATUTE_AND_REGULATORY_GUIDANCE",
+      "applicability": "A Massachusetts corporate officer or director owning at least 25% of issued and outstanding stock who seeks exclusion from workers' compensation.",
+      "verified_facts": [
+        "M.G.L. c.152, §1(4) and 452 CMR 8.06 allow a corporate officer/director owning at least 25% of issued and outstanding stock to seek exemption by submitting DIA Form 153.",
+        "Under the Mass.gov-posted 452 CMR 8.06 text, all officers/directors owning 25% or more must be named on Form 153, no more than four may be listed, and all eligible named officers/directors must sign; the DIA checks the form against corporate filings.",
+        "The posted regulation says the exemption takes effect only after DIA approval and carrier receipt; a copy must be supplied to the carrier annually before renewal, and changes in eligibility/status must be reported within 10 calendar days.",
+        "If exempt officers/directors are the corporation's only employees, the corporation may operate without a policy; if it hires other employees or subcontractors for whom §18 coverage may be required, coverage must be in place."
+      ],
+      "validation": "Keep procedural requirements human-reviewed. The Mass.gov page expressly labels its 452 CMR text an unofficial version and says the official version is published by the Massachusetts Register; cross-check the official Register before activating Form 153 logic.",
+      "required_evidence": [
+        "Corporate articles and current annual report",
+        "Issued/outstanding share register and 25% ownership",
+        "Officer/director positions",
+        "DIA-approved Form 153 with all eligible signatures",
+        "Carrier receipt and annual renewal copy",
+        "Any status change and 10-day notification",
+        "All other employees and §18 subcontractors"
+      ],
+      "human_review_required": true,
+      "official_sources": [
+        "https://malegislature.gov/Laws/GeneralLaws/PartI/TitleXXI/Chapter152/Section1",
+        "https://www.mass.gov/regulations/452-CMR-800-office-of-investigations",
+        "https://www.mass.gov/dia-office-of-investigations",
+        "https://www.mass.gov/info-details/list-of-exempted-corporate-officers",
+        "https://www.mass.gov/doc/form-153-affidavit-of-exemption-for-certain-corporate-officers/download"
+      ],
+      "limitations": [
+        "The detailed regulation text is an unofficial Mass.gov version dated 2017; its current official Register version was not independently obtained."
+      ]
+    },
+    {
+      "id": "MA-WC-SOLE-PROPRIETOR-PARTNER-OPTIONAL-COVERAGE-001",
+      "jurisdiction": "MA",
+      "status": "INCOMPLETE",
+      "legal_classification": "STATE_STATUTE_AND_REGULATORY_GUIDANCE",
+      "applicability": "A sole proprietor or partner who wants to be included as an employee under a Massachusetts workers' compensation policy.",
+      "verified_facts": [
+        "M.G.L. c.152, §1(4) and 452 CMR 8.07 permit a sole proprietor or partner of a legal partnership to elect coverage as an employee; they are not automatically covered merely because the business purchases a policy.",
+        "The posted regulation requires a written/electronic request to the carrier in the voluntary market or to the rating organization for assigned-risk coverage, and annual reaffirmation before policy renewal.",
+        "The posted regulation sets coverage effective on the next policy effective date or the day after a carrier receives a written mid-term request; once elected, the sole proprietor/partner cannot opt out until the current policy term ends.",
+        "Regardless of whether the proprietor or partner elects personal coverage, the business must insure its other employees."
+      ],
+      "validation": "Do not treat a sole proprietor or partner as covered under a policy without evidence of the explicit election. Keep the annual reaffirmation and effective-date process human-reviewed pending official Register verification.",
+      "required_evidence": [
+        "Entity type and partner identity",
+        "Written/electronic inclusion election",
+        "Carrier or rating-organization receipt date",
+        "Policy effective/renewal dates",
+        "Employee coverage for all other workers"
+      ],
+      "human_review_required": true,
+      "official_sources": [
+        "https://malegislature.gov/Laws/GeneralLaws/PartI/TitleXXI/Chapter152/Section1",
+        "https://www.mass.gov/regulations/452-CMR-800-office-of-investigations",
+        "https://www.mass.gov/info-details/workers-compensation-insurance-requirements"
+      ],
+      "limitations": [
+        "The detailed procedure comes from the unofficial Mass.gov version of 452 CMR 8.07; official Register text must be checked before activation."
+      ]
+    },
+    {
+      "id": "MA-WC-OUT-OF-STATE-COVERAGE-001",
+      "jurisdiction": "MA",
+      "status": "CONFIRMED",
+      "legal_classification": "OFFICIAL_AGENCY_GUIDANCE_AND_REGULATORY_GUIDANCE",
+      "applicability": "An employer located outside Massachusetts that conducts business or employs workers in Massachusetts.",
+      "verified_facts": [
+        "Out-of-state employers must provide Massachusetts workers' compensation coverage for all employees working in the Commonwealth.",
+        "If Massachusetts is listed in Section 3A of the policy information page, the DIA accepts the existing policy as satisfying the Massachusetts coverage requirement.",
+        "If Massachusetts appears only under Section 3C/all-states wording, the insurer must prove Massachusetts coverage by completing and submitting Form 154 to the DIA Office of Investigations; generic all-states wording alone is not enough.",
+        "452 CMR 8.08 states the same Section 3A/3C distinction and requires the insurer to file Form 154 upon request of the Office of Investigations."
+      ],
+      "validation": "Inspect the actual policy information page. Do not accept Section 3C/all-states language without Form 154 evidence from the insurer and DIA confirmation.",
+      "required_evidence": [
+        "Policy information page showing Section 3A or 3C",
+        "Carrier-completed Form 154 when Section 3C is used",
+        "DIA Office of Investigations confirmation",
+        "Employee work locations and dates"
+      ],
+      "human_review_required": true,
+      "official_sources": [
+        "https://www.mass.gov/info-details/out-of-state-workers-compensation-coverage",
+        "https://www.mass.gov/info-details/workers-compensation-insurance-requirements",
+        "https://www.mass.gov/regulations/452-CMR-800-office-of-investigations",
+        "https://www.mass.gov/doc/form-154-verification-of-workers-compensation-coverage-by-out-of-state-employers-operating-in-massachusetts/download"
+      ],
+      "limitations": [
+        "Form 154 direct PDF link was inaccessible during this review; the current DIA guidance page and regulation text describe the requirement."
+      ]
+    },
+    {
+      "id": "MA-WC-COVERAGE-METHODS-VERIFICATION-001",
+      "jurisdiction": "MA",
+      "status": "CONFIRMED",
+      "legal_classification": "STATE_STATUTE_AND_OFFICIAL_AGENCY_GUIDANCE",
+      "applicability": "Massachusetts employers securing payment of workers' compensation benefits.",
+      "verified_facts": [
+        "M.G.L. c.152, §25A permits coverage by insurance with an insurer, membership in a workers' compensation self-insurance group under §§25E-25U, or an annual DIA license as a self-insurer subject to statutory security/reinsurance requirements.",
+        "The DIA Office of Insurance maintains an insurance register for every employer; WCRIBMA became the official repository of policy coverage in 1991, and DIA has computer access to policy information from 1986 to present.",
+        "The DIA links the Workers' Compensation Proof of Coverage and Verification Search at mapoc.org; for a current injury not found in the search or an injury more than three years old, the DIA directs users to an online insurance inquiry form.",
+        "The DIA self-insured employer list states a minimum of 300 employees and $750,000 annual standard premium for a self-insurance license; the list is quarterly and expressly informational only. A separate list identifies self-insurance groups."
+      ],
+      "validation": "Use the DIA/WCRIB proof-of-coverage search for current policies, and separately verify DIA self-insurance or group status. If no current result appears, use the DIA inquiry process; do not conclude uninsured from a failed search.",
+      "required_evidence": [
+        "Carrier policy and dates",
+        "MAPOC proof-of-coverage result",
+        "DIA insurance inquiry result where no record is found",
+        "DIA self-insurance license or current list confirmation",
+        "Approved self-insurance group membership"
+      ],
+      "human_review_required": true,
+      "official_sources": [
+        "https://malegislature.gov/Laws/GeneralLaws/PartI/TitleXXI/Chapter152/Section25a",
+        "https://www.mass.gov/info-details/department-of-industrial-accidents-office-of-insurance",
+        "https://www.mass.gov/dia-office-of-investigations",
+        "https://www.mass.gov/info-details/list-of-self-insured-employers-in-massachusetts",
+        "https://www.mass.gov/info-details/list-of-self-insurance-groups-in-massachusetts",
+        "https://www.mapoc.org/"
+      ],
+      "limitations": [
+        "Self-insured lists are informational and quarterly; confirm status directly with DIA. The MAPOC tool itself was not exercised in this review."
+      ]
+    },
+    {
+      "id": "MA-WC-STOP-WORK-PUBLIC-PROJECT-001",
+      "jurisdiction": "MA",
+      "status": "CONFIRMED",
+      "legal_classification": "STATE_STATUTE_AND_OFFICIAL_AGENCY_GUIDANCE",
+      "applicability": "Massachusetts employers without required workers' compensation coverage and applicants for business/building permits or public works contracts.",
+      "verified_facts": [
+        "M.G.L. c.152, §25C authorizes the DIA to issue a Stop Work Order to an employer that fails to provide required coverage; the DIA states minimum fines of $100 per day from service of the order until coverage begins and the fine is paid.",
+        "If the employer appeals the Stop Work Order, the DIA states fines increase to $250 per day while the business may continue pending final agency disposition; without appeal, the business must close until proof and fines are provided.",
+        "Upon conviction, an employer may face up to one year imprisonment and/or a fine up to $1,500; uninsured employers may be debarred from public contracts for three years.",
+        "Section 25C requires state/local licensing agencies to withhold a license or permit to operate a business or construct buildings if acceptable evidence of coverage is not produced, and prohibits public works contracts until acceptable evidence is provided."
+      ],
+      "validation": "Require current evidence of coverage before displaying a Massachusetts contractor as compliant for a public permit or public works procurement. Stop-work/debarment consequences require DIA process; do not infer them from an automated lookup alone.",
+      "required_evidence": [
+        "Current policy/self-insurance proof",
+        "Permit or licensing application",
+        "Public works procurement records",
+        "Any DIA Stop Work Order, appeal or compliance notice",
+        "Debarment-list status"
+      ],
+      "human_review_required": true,
+      "official_sources": [
+        "https://malegislature.gov/Laws/GeneralLaws/PartI/TitleXXI/Chapter152/Section25c",
+        "https://www.mass.gov/info-details/workers-compensation-insurance-requirements",
+        "https://www.mass.gov/dia-office-of-investigations"
+      ],
+      "limitations": [
+        "Penalty amounts and appeal effects are summarized from current DIA guidance; verify the exact statutory subsection and order date before any legal enforcement conclusion."
+      ]
+    },
+    {
+      "id": "MA-WC-CANCELLATION-NOTICE-001",
+      "jurisdiction": "MA",
+      "status": "INCOMPLETE",
+      "legal_classification": "STATE_STATUTE_AND_POLICY",
+      "applicability": "Cancellation or termination of Massachusetts workers' compensation coverage and any requested notice to certificate holders.",
+      "verified_facts": [
+        "M.G.L. c.152, §63 requires the insurer to notify the authorized rating organization of policy issuance within five days; cancellation/termination is not effective until ten days after written notice to the rating organization or until replacement coverage information is received.",
+        "Section 22 requires employer notice to employees under contracts of hire when coverage is provided and when the employer ceases to be insured; these are employee notices, not a general certificate-holder notice rule.",
+        "Section 55A restricts permissible grounds for mid-term cancellation; §65B addresses assigned-risk policy cancellation/termination and an employer objection process.",
+        "These provisions do not establish a general statutory right for every project owner or certificate holder to receive cancellation notice."
+      ],
+      "validation": "Keep cancellation status human-reviewed. Inspect the policy, endorsements, contract, insurer notice and any assigned-risk status. Do not promise a certificate-holder notice period from §63 or employee-notice provisions.",
+      "required_evidence": [
+        "Policy cancellation/nonrenewal terms",
+        "Named insured and certificate holder",
+        "Carrier notice to rating organization",
+        "Employer notices to employees",
+        "Assigned-risk status and any §65B appeal"
+      ],
+      "human_review_required": true,
+      "official_sources": [
+        "https://malegislature.gov/Laws/GeneralLaws/PartI/TitleXXI/Chapter152/Section22",
+        "https://malegislature.gov/Laws/GeneralLaws/PartI/TitleXXI/Chapter152/Section55a",
+        "https://malegislature.gov/Laws/GeneralLaws/PartI/TitleXXI/Chapter152/Section63",
+        "https://malegislature.gov/Laws/GeneralLaws/PartI/TitleXXI/Chapter152/Section65b"
+      ],
+      "limitations": [
+        "Sections 22, 55A and 65B were not fully text-reviewed in this pass; regulatory and policy-form requirements remain unresolved."
       ]
     }
   ],

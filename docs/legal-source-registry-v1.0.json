@@ -1,6 +1,6 @@
 {
   "title": "SubProof official legal source registry",
-  "version": "1.16.0-research",
+  "version": "1.17.0-research",
   "registry_status": "RESEARCH_ONLY_NOT_ENABLED",
   "review_policy": {
     "default_review_interval_days": 90,
@@ -6955,6 +6955,715 @@
       "review_state": "LINKED_NOT_FULL_TEXT_VALIDATED",
       "review_interval_days": 90,
       "notes": "Direct tool link from the official WDCA Insurance Requirements page. The tool itself was not independently exercised; verify current access, query fields, date coverage and usage restrictions before product integration.",
+      "last_link_check_date": null,
+      "last_text_review_date": null,
+      "effective_date": null,
+      "pinpoint_citation": null,
+      "reviewer": null,
+      "next_review_due": null,
+      "supersedes": null,
+      "review_events": []
+    },
+    {
+      "id": "MA-GL-C152-SECTION1",
+      "jurisdiction": "MA",
+      "authority": "Massachusetts General Court",
+      "instrument": "M.G.L. c.152 §1 — definitions of employee/employer and homeowner exception",
+      "source_type": "STATE_STATUTE",
+      "url": "https://malegislature.gov/Laws/GeneralLaws/PartI/TitleXXI/Chapter152/Section1",
+      "supports": [
+        "MA-WC-EMPLOYER-COVERAGE-001",
+        "MA-WC-HOMEOWNER-EMPLOYER-EXCEPTION-001",
+        "MA-WC-INDEPENDENT-CONTRACTOR-001",
+        "MA-WC-CORPORATE-OFFICER-EXEMPTION-001",
+        "MA-WC-SOLE-PROPRIETOR-PARTNER-OPTIONAL-COVERAGE-001"
+      ],
+      "review_state": "LINKED_NOT_FULL_TEXT_VALIDATED",
+      "review_interval_days": 90,
+      "notes": "Official General Court statute page; direct full text could not be opened during this review. Confirm all exceptions and subsections before legal activation.",
+      "last_link_check_date": null,
+      "last_text_review_date": null,
+      "effective_date": null,
+      "pinpoint_citation": null,
+      "reviewer": null,
+      "next_review_due": null,
+      "supersedes": null,
+      "review_events": []
+    },
+    {
+      "id": "MA-GL-C152-SECTION18",
+      "jurisdiction": "MA",
+      "authority": "Massachusetts General Court",
+      "instrument": "M.G.L. c.152 §18 — insurer liability for employees of uninsured contractors/subcontractors",
+      "source_type": "STATE_STATUTE",
+      "url": "https://malegislature.gov/Laws/GeneralLaws/PartI/TitleXXI/Chapter152/Section18",
+      "supports": [
+        "MA-WC-SECTION18-STATUTORY-EMPLOYER-001",
+        "MA-WC-SECTION18-TORT-IMMUNITY-001",
+        "MA-WC-CORPORATE-OFFICER-EXEMPTION-001"
+      ],
+      "review_state": "LINKED_NOT_FULL_TEXT_VALIDATED",
+      "review_interval_days": 90,
+      "notes": "Official General Court statute page; search-indexed text reviewed for part/process, premises/control, incidental-work exception and insurer recovery. Full page could not be opened.",
+      "last_link_check_date": null,
+      "last_text_review_date": null,
+      "effective_date": null,
+      "pinpoint_citation": null,
+      "reviewer": null,
+      "next_review_due": null,
+      "supersedes": null,
+      "review_events": []
+    },
+    {
+      "id": "MA-GL-C152-SECTION22",
+      "jurisdiction": "MA",
+      "authority": "Massachusetts General Court",
+      "instrument": "M.G.L. c.152 §22 — employer notices to employees",
+      "source_type": "STATE_STATUTE",
+      "url": "https://malegislature.gov/Laws/GeneralLaws/PartI/TitleXXI/Chapter152/Section22",
+      "supports": [
+        "MA-WC-CANCELLATION-NOTICE-001"
+      ],
+      "review_state": "LINKED_NOT_FULL_TEXT_VALIDATED",
+      "review_interval_days": 90,
+      "notes": "Official statute link; full text not independently opened in this review.",
+      "last_link_check_date": null,
+      "last_text_review_date": null,
+      "effective_date": null,
+      "pinpoint_citation": null,
+      "reviewer": null,
+      "next_review_due": null,
+      "supersedes": null,
+      "review_events": []
+    },
+    {
+      "id": "MA-GL-C152-SECTION23",
+      "jurisdiction": "MA",
+      "authority": "Massachusetts General Court",
+      "instrument": "M.G.L. c.152 §23 — release to insured employer",
+      "source_type": "STATE_STATUTE",
+      "url": "https://malegislature.gov/Laws/GeneralLaws/PartI/TitleXXI/Chapter152/Section23",
+      "supports": [
+        "MA-WC-SECTION18-TORT-IMMUNITY-001"
+      ],
+      "review_state": "LINKED_NOT_FULL_TEXT_VALIDATED",
+      "review_interval_days": 90,
+      "notes": "Official statute link; Wentworth SJC opinion discusses its direct-employer limitation.",
+      "last_link_check_date": null,
+      "last_text_review_date": null,
+      "effective_date": null,
+      "pinpoint_citation": null,
+      "reviewer": null,
+      "next_review_due": null,
+      "supersedes": null,
+      "review_events": []
+    },
+    {
+      "id": "MA-GL-C152-SECTION25A",
+      "jurisdiction": "MA",
+      "authority": "Massachusetts General Court",
+      "instrument": "M.G.L. c.152 §25A — methods of securing compensation",
+      "source_type": "STATE_STATUTE",
+      "url": "https://malegislature.gov/Laws/GeneralLaws/PartI/TitleXXI/Chapter152/Section25a",
+      "supports": [
+        "MA-WC-COVERAGE-METHODS-VERIFICATION-001"
+      ],
+      "review_state": "LINKED_NOT_FULL_TEXT_VALIDATED",
+      "review_interval_days": 90,
+      "notes": "Opened and reviewed current General Court text: insurer, self-insurance group, or annual self-insurer license with security/reinsurance.",
+      "last_link_check_date": "2027-01-01",
+      "last_text_review_date": "2027-01-01",
+      "effective_date": null,
+      "pinpoint_citation": "M.G.L. c.152 §25A, subsections 1-3",
+      "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+      "next_review_due": "2027-04-01",
+      "supersedes": null,
+      "review_events": [
+        {
+          "event_type": "LINK_CHECK",
+          "date": "2027-01-01",
+          "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+          "note": "Opened official source page."
+        },
+        {
+          "event_type": "TEXT_REVIEW",
+          "date": "2027-01-01",
+          "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+          "note": "Reviewed relevant operative text and noted limitations."
+        }
+      ]
+    },
+    {
+      "id": "MA-GL-C152-SECTION25C",
+      "jurisdiction": "MA",
+      "authority": "Massachusetts General Court",
+      "instrument": "M.G.L. c.152 §25C — Stop Work Orders, penalties, permits and public works",
+      "source_type": "STATE_STATUTE",
+      "url": "https://malegislature.gov/Laws/GeneralLaws/PartI/TitleXXI/Chapter152/Section25c",
+      "supports": [
+        "MA-WC-STOP-WORK-PUBLIC-PROJECT-001"
+      ],
+      "review_state": "LINKED_NOT_FULL_TEXT_VALIDATED",
+      "review_interval_days": 90,
+      "notes": "Official statute search result reviewed for stop-work, license/permit withholding, public works and penalties; full page not opened.",
+      "last_link_check_date": null,
+      "last_text_review_date": null,
+      "effective_date": null,
+      "pinpoint_citation": null,
+      "reviewer": null,
+      "next_review_due": null,
+      "supersedes": null,
+      "review_events": []
+    },
+    {
+      "id": "MA-GL-C152-SECTION55A",
+      "jurisdiction": "MA",
+      "authority": "Massachusetts General Court",
+      "instrument": "M.G.L. c.152 §55A — permissible grounds for mid-term cancellation",
+      "source_type": "STATE_STATUTE",
+      "url": "https://malegislature.gov/Laws/GeneralLaws/PartI/TitleXXI/Chapter152/Section55a",
+      "supports": [
+        "MA-WC-CANCELLATION-NOTICE-001"
+      ],
+      "review_state": "LINKED_NOT_FULL_TEXT_VALIDATED",
+      "review_interval_days": 90,
+      "notes": "Official statute link; full text not independently opened in this review.",
+      "last_link_check_date": null,
+      "last_text_review_date": null,
+      "effective_date": null,
+      "pinpoint_citation": null,
+      "reviewer": null,
+      "next_review_due": null,
+      "supersedes": null,
+      "review_events": []
+    },
+    {
+      "id": "MA-GL-C152-SECTION63",
+      "jurisdiction": "MA",
+      "authority": "Massachusetts General Court",
+      "instrument": "M.G.L. c.152 §63 — insurer notice to rating organization",
+      "source_type": "STATE_STATUTE",
+      "url": "https://malegislature.gov/Laws/GeneralLaws/PartI/TitleXXI/Chapter152/Section63",
+      "supports": [
+        "MA-WC-CANCELLATION-NOTICE-001"
+      ],
+      "review_state": "LINKED_NOT_FULL_TEXT_VALIDATED",
+      "review_interval_days": 90,
+      "notes": "Opened and reviewed current General Court text: policy issuance notice within five days and cancellation/termination ineffective until ten days after notice to rating organization or replacement coverage.",
+      "last_link_check_date": "2027-01-01",
+      "last_text_review_date": "2027-01-01",
+      "effective_date": null,
+      "pinpoint_citation": "M.G.L. c.152 §63, policy issuance and cancellation notice",
+      "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+      "next_review_due": "2027-04-01",
+      "supersedes": null,
+      "review_events": [
+        {
+          "event_type": "LINK_CHECK",
+          "date": "2027-01-01",
+          "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+          "note": "Opened official source page."
+        },
+        {
+          "event_type": "TEXT_REVIEW",
+          "date": "2027-01-01",
+          "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+          "note": "Reviewed relevant operative text and noted limitations."
+        }
+      ]
+    },
+    {
+      "id": "MA-GL-C152-SECTION65B",
+      "jurisdiction": "MA",
+      "authority": "Massachusetts General Court",
+      "instrument": "M.G.L. c.152 §65B — assigned-risk cancellation/termination",
+      "source_type": "STATE_STATUTE",
+      "url": "https://malegislature.gov/Laws/GeneralLaws/PartI/TitleXXI/Chapter152/Section65b",
+      "supports": [
+        "MA-WC-CANCELLATION-NOTICE-001"
+      ],
+      "review_state": "LINKED_NOT_FULL_TEXT_VALIDATED",
+      "review_interval_days": 90,
+      "notes": "Official statute link; assigned-risk process not fully text-validated in this pass.",
+      "last_link_check_date": null,
+      "last_text_review_date": null,
+      "effective_date": null,
+      "pinpoint_citation": null,
+      "reviewer": null,
+      "next_review_due": null,
+      "supersedes": null,
+      "review_events": []
+    },
+    {
+      "id": "MA-GL-C149-SECTION148B",
+      "jurisdiction": "MA",
+      "authority": "Massachusetts General Court",
+      "instrument": "M.G.L. c.149 §148B — independent contractor ABC test",
+      "source_type": "STATE_STATUTE",
+      "url": "https://malegislature.gov/Laws/GeneralLaws/PartI/TitleXXI/Chapter149/Section148B",
+      "supports": [
+        "MA-WC-INDEPENDENT-CONTRACTOR-001"
+      ],
+      "review_state": "LINKED_NOT_FULL_TEXT_VALIDATED",
+      "review_interval_days": 90,
+      "notes": "Official statute search result reviewed for three-prong test and statutory scope; full page not opened. Compare §148B(a) and (d) before activation.",
+      "last_link_check_date": null,
+      "last_text_review_date": null,
+      "effective_date": null,
+      "pinpoint_citation": null,
+      "reviewer": null,
+      "next_review_due": null,
+      "supersedes": null,
+      "review_events": []
+    },
+    {
+      "id": "MA-452-CMR-8.00-UNOFFICIAL",
+      "jurisdiction": "MA",
+      "authority": "Massachusetts Department of Industrial Accidents",
+      "instrument": "452 CMR 8.00 — Office of Investigations (Mass.gov unofficial version dated 01/27/2017)",
+      "source_type": "OFFICIAL_AGENCY_GUIDANCE",
+      "url": "https://www.mass.gov/regulations/452-CMR-800-office-of-investigations",
+      "supports": [
+        "MA-WC-CORPORATE-OFFICER-EXEMPTION-001",
+        "MA-WC-SOLE-PROPRIETOR-PARTNER-OPTIONAL-COVERAGE-001",
+        "MA-WC-OUT-OF-STATE-COVERAGE-001",
+        "MA-WC-STOP-WORK-PUBLIC-PROJECT-001"
+      ],
+      "review_state": "LINKED_NOT_FULL_TEXT_VALIDATED",
+      "review_interval_days": 90,
+      "notes": "Full text reviewed. The page expressly states it is an unofficial version and the official version is published by the Massachusetts Register. Do not activate procedural requirements until cross-checked against the official Register.",
+      "last_link_check_date": "2027-01-01",
+      "last_text_review_date": "2027-01-01",
+      "effective_date": null,
+      "pinpoint_citation": "452 CMR 8.06 (corporate officers), 8.07 (sole proprietors/partners), 8.08 (out-of-state employers)",
+      "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+      "next_review_due": "2027-04-01",
+      "supersedes": null,
+      "review_events": [
+        {
+          "event_type": "LINK_CHECK",
+          "date": "2027-01-01",
+          "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+          "note": "Opened official source page."
+        },
+        {
+          "event_type": "TEXT_REVIEW",
+          "date": "2027-01-01",
+          "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+          "note": "Reviewed relevant operative text and noted limitations."
+        }
+      ]
+    },
+    {
+      "id": "MA-DIA-WHO-COVERED",
+      "jurisdiction": "MA",
+      "authority": "Massachusetts Department of Industrial Accidents",
+      "instrument": "Who is covered by workers' compensation insurance",
+      "source_type": "OFFICIAL_AGENCY_GUIDANCE",
+      "url": "https://www.mass.gov/info-details/who-is-covered-by-workers-compensation-insurance",
+      "supports": [
+        "MA-WC-EMPLOYER-COVERAGE-001",
+        "MA-WC-INDEPENDENT-CONTRACTOR-001",
+        "MA-WC-SECTION18-STATUTORY-EMPLOYER-001",
+        "MA-WC-HOMEOWNER-EMPLOYER-EXCEPTION-001"
+      ],
+      "review_state": "LINKED_NOT_FULL_TEXT_VALIDATED",
+      "review_interval_days": 90,
+      "notes": "Opened and reviewed DIA guidance: broad employee coverage, 16-hour domestic threshold, ABC test, fact-specific subcontractor status and potential §18 liability.",
+      "last_link_check_date": "2027-01-01",
+      "last_text_review_date": "2027-01-01",
+      "effective_date": null,
+      "pinpoint_citation": "DIA page: who is covered; ABC test; subcontractor status and §18",
+      "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+      "next_review_due": "2027-04-01",
+      "supersedes": null,
+      "review_events": [
+        {
+          "event_type": "LINK_CHECK",
+          "date": "2027-01-01",
+          "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+          "note": "Opened official source page."
+        },
+        {
+          "event_type": "TEXT_REVIEW",
+          "date": "2027-01-01",
+          "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+          "note": "Reviewed relevant operative text and noted limitations."
+        }
+      ]
+    },
+    {
+      "id": "MA-DIA-INSURANCE-REQUIREMENTS",
+      "jurisdiction": "MA",
+      "authority": "Massachusetts Department of Industrial Accidents",
+      "instrument": "Workers' Compensation Insurance Requirements",
+      "source_type": "OFFICIAL_AGENCY_GUIDANCE",
+      "url": "https://www.mass.gov/info-details/workers-compensation-insurance-requirements",
+      "supports": [
+        "MA-WC-EMPLOYER-COVERAGE-001",
+        "MA-WC-OUT-OF-STATE-COVERAGE-001",
+        "MA-WC-STOP-WORK-PUBLIC-PROJECT-001"
+      ],
+      "review_state": "LINKED_NOT_FULL_TEXT_VALIDATED",
+      "review_interval_days": 90,
+      "notes": "Opened and reviewed DIA guidance: no general headcount/hour threshold, 16-hour domestic exception, 3A/3C out-of-state coverage, stop-work fines and public-contract debarment.",
+      "last_link_check_date": "2027-01-01",
+      "last_text_review_date": "2027-01-01",
+      "effective_date": null,
+      "pinpoint_citation": "DIA page: insurance requirements, domestic-service threshold, penalties and public contracts",
+      "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+      "next_review_due": "2027-04-01",
+      "supersedes": null,
+      "review_events": [
+        {
+          "event_type": "LINK_CHECK",
+          "date": "2027-01-01",
+          "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+          "note": "Opened official source page."
+        },
+        {
+          "event_type": "TEXT_REVIEW",
+          "date": "2027-01-01",
+          "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+          "note": "Reviewed relevant operative text and noted limitations."
+        }
+      ]
+    },
+    {
+      "id": "MA-DIA-OUT-OF-STATE-COVERAGE",
+      "jurisdiction": "MA",
+      "authority": "Massachusetts Department of Industrial Accidents",
+      "instrument": "Out-of-state workers' compensation coverage",
+      "source_type": "OFFICIAL_AGENCY_GUIDANCE",
+      "url": "https://www.mass.gov/info-details/out-of-state-workers-compensation-coverage",
+      "supports": [
+        "MA-WC-OUT-OF-STATE-COVERAGE-001"
+      ],
+      "review_state": "LINKED_NOT_FULL_TEXT_VALIDATED",
+      "review_interval_days": 90,
+      "notes": "Opened and reviewed current DIA guidance: Section 3A accepted; Section 3C requires carrier Form 154 proof.",
+      "last_link_check_date": "2027-01-01",
+      "last_text_review_date": "2027-01-01",
+      "effective_date": null,
+      "pinpoint_citation": "DIA page: policy Information Page Sections 3A/3C and Form 154",
+      "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+      "next_review_due": "2027-04-01",
+      "supersedes": null,
+      "review_events": [
+        {
+          "event_type": "LINK_CHECK",
+          "date": "2027-01-01",
+          "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+          "note": "Opened official source page."
+        },
+        {
+          "event_type": "TEXT_REVIEW",
+          "date": "2027-01-01",
+          "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+          "note": "Reviewed relevant operative text and noted limitations."
+        }
+      ]
+    },
+    {
+      "id": "MA-DIA-OFFICE-INSURANCE",
+      "jurisdiction": "MA",
+      "authority": "Massachusetts Department of Industrial Accidents",
+      "instrument": "Office of Insurance — insurance register and coverage inquiry",
+      "source_type": "OFFICIAL_AGENCY_GUIDANCE",
+      "url": "https://www.mass.gov/info-details/department-of-industrial-accidents-office-of-insurance",
+      "supports": [
+        "MA-WC-COVERAGE-METHODS-VERIFICATION-001"
+      ],
+      "review_state": "LINKED_NOT_FULL_TEXT_VALIDATED",
+      "review_interval_days": 90,
+      "notes": "Opened and reviewed: DIA maintains employer insurance register; WCRIBMA official repository since 1991; DIA computer access to 1986-present; inquiry form for current missing or older-than-three-year records.",
+      "last_link_check_date": "2027-01-01",
+      "last_text_review_date": "2027-01-01",
+      "effective_date": null,
+      "pinpoint_citation": "DIA Office of Insurance: WCRIBMA repository and coverage inquiry",
+      "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+      "next_review_due": "2027-04-01",
+      "supersedes": null,
+      "review_events": [
+        {
+          "event_type": "LINK_CHECK",
+          "date": "2027-01-01",
+          "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+          "note": "Opened official source page."
+        },
+        {
+          "event_type": "TEXT_REVIEW",
+          "date": "2027-01-01",
+          "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+          "note": "Reviewed relevant operative text and noted limitations."
+        }
+      ]
+    },
+    {
+      "id": "MA-DIA-OFFICE-INVESTIGATIONS",
+      "jurisdiction": "MA",
+      "authority": "Massachusetts Department of Industrial Accidents",
+      "instrument": "Office of Investigations — coverage search, exemptions and self-insured lists",
+      "source_type": "OFFICIAL_AGENCY_GUIDANCE",
+      "url": "https://www.mass.gov/dia-office-of-investigations",
+      "supports": [
+        "MA-WC-COVERAGE-METHODS-VERIFICATION-001",
+        "MA-WC-CORPORATE-OFFICER-EXEMPTION-001",
+        "MA-WC-OUT-OF-STATE-COVERAGE-001",
+        "MA-WC-STOP-WORK-PUBLIC-PROJECT-001"
+      ],
+      "review_state": "LINKED_NOT_FULL_TEXT_VALIDATED",
+      "review_interval_days": 90,
+      "notes": "Opened and reviewed: links to MAPOC, Form 153, Form 154, exempt-officer list, self-insured employer list and self-insured group list.",
+      "last_link_check_date": "2027-01-01",
+      "last_text_review_date": "2027-01-01",
+      "effective_date": null,
+      "pinpoint_citation": "DIA Office of Investigations: coverage search, Form 153/154 and lists",
+      "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+      "next_review_due": "2027-04-01",
+      "supersedes": null,
+      "review_events": [
+        {
+          "event_type": "LINK_CHECK",
+          "date": "2027-01-01",
+          "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+          "note": "Opened official source page."
+        },
+        {
+          "event_type": "TEXT_REVIEW",
+          "date": "2027-01-01",
+          "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+          "note": "Reviewed relevant operative text and noted limitations."
+        }
+      ]
+    },
+    {
+      "id": "MA-DIA-SELF-INSURED-EMPLOYERS",
+      "jurisdiction": "MA",
+      "authority": "Massachusetts Department of Industrial Accidents",
+      "instrument": "List of self-insured employers in Massachusetts",
+      "source_type": "OFFICIAL_AGENCY_GUIDANCE",
+      "url": "https://www.mass.gov/info-details/list-of-self-insured-employers-in-massachusetts",
+      "supports": [
+        "MA-WC-COVERAGE-METHODS-VERIFICATION-001"
+      ],
+      "review_state": "LINKED_NOT_FULL_TEXT_VALIDATED",
+      "review_interval_days": 90,
+      "notes": "Opened and reviewed. List states it is quarterly and informational only; effective 11/24/2026. DIA page states self-insurance license requires at least 300 employees and $750,000 annual standard premium plus capital/security.",
+      "last_link_check_date": "2027-01-01",
+      "last_text_review_date": "2027-01-01",
+      "effective_date": null,
+      "pinpoint_citation": "Self-insured employer list, effective 2026-11-24; DIA license thresholds",
+      "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+      "next_review_due": "2027-04-01",
+      "supersedes": null,
+      "review_events": [
+        {
+          "event_type": "LINK_CHECK",
+          "date": "2027-01-01",
+          "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+          "note": "Opened official source page."
+        },
+        {
+          "event_type": "TEXT_REVIEW",
+          "date": "2027-01-01",
+          "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+          "note": "Reviewed relevant operative text and noted limitations."
+        }
+      ]
+    },
+    {
+      "id": "MA-DIA-SELF-INSURED-GROUPS",
+      "jurisdiction": "MA",
+      "authority": "Massachusetts Department of Industrial Accidents",
+      "instrument": "List of self-insurance groups in Massachusetts",
+      "source_type": "OFFICIAL_AGENCY_GUIDANCE",
+      "url": "https://www.mass.gov/info-details/list-of-self-insurance-groups-in-massachusetts",
+      "supports": [
+        "MA-WC-COVERAGE-METHODS-VERIFICATION-001"
+      ],
+      "review_state": "LINKED_NOT_FULL_TEXT_VALIDATED",
+      "review_interval_days": 90,
+      "notes": "Official DIA list linked from Office of Investigations; full list contents not reviewed in this pass.",
+      "last_link_check_date": null,
+      "last_text_review_date": null,
+      "effective_date": null,
+      "pinpoint_citation": null,
+      "reviewer": null,
+      "next_review_due": null,
+      "supersedes": null,
+      "review_events": []
+    },
+    {
+      "id": "MA-DIA-EXEMPTED-OFFICERS-LIST",
+      "jurisdiction": "MA",
+      "authority": "Massachusetts Department of Industrial Accidents",
+      "instrument": "List of exempted corporate officers (as of March 16, 2026)",
+      "source_type": "OFFICIAL_AGENCY_GUIDANCE",
+      "url": "https://www.mass.gov/info-details/list-of-exempted-corporate-officers",
+      "supports": [
+        "MA-WC-CORPORATE-OFFICER-EXEMPTION-001"
+      ],
+      "review_state": "LINKED_NOT_FULL_TEXT_VALIDATED",
+      "review_interval_days": 90,
+      "notes": "Opened and reviewed page date; list is dated March 16, 2026 and should be treated as a snapshot, not proof of current exemption status.",
+      "last_link_check_date": "2027-01-01",
+      "last_text_review_date": "2027-01-01",
+      "effective_date": null,
+      "pinpoint_citation": "Exempted corporate officers list, dated 2026-03-16",
+      "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+      "next_review_due": "2027-04-01",
+      "supersedes": null,
+      "review_events": [
+        {
+          "event_type": "LINK_CHECK",
+          "date": "2027-01-01",
+          "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+          "note": "Opened official source page."
+        },
+        {
+          "event_type": "TEXT_REVIEW",
+          "date": "2027-01-01",
+          "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+          "note": "Reviewed relevant operative text and noted limitations."
+        }
+      ]
+    },
+    {
+      "id": "MA-DIA-FORM153-LINK-ONLY",
+      "jurisdiction": "MA",
+      "authority": "Massachusetts Department of Industrial Accidents",
+      "instrument": "Form 153 — Affidavit of Exemption for Certain Corporate Officers",
+      "source_type": "OFFICIAL_AGENCY_GUIDANCE",
+      "url": "https://www.mass.gov/doc/form-153-affidavit-of-exemption-for-certain-corporate-officers/download",
+      "supports": [
+        "MA-WC-CORPORATE-OFFICER-EXEMPTION-001"
+      ],
+      "review_state": "LINKED_NOT_FULL_TEXT_VALIDATED",
+      "review_interval_days": 90,
+      "notes": "Official DIA page links to Form 153, but the PDF did not expose operative text in this review; regulation text and DIA guidance were reviewed separately.",
+      "last_link_check_date": "2027-01-01",
+      "last_text_review_date": null,
+      "effective_date": null,
+      "pinpoint_citation": null,
+      "reviewer": null,
+      "next_review_due": null,
+      "supersedes": null,
+      "review_events": [
+        {
+          "event_type": "LINK_CHECK",
+          "date": "2027-01-01",
+          "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+          "note": "Official page linked to this resource, but the resource itself did not expose operative text in this review."
+        }
+      ]
+    },
+    {
+      "id": "MA-DIA-FORM154-LINK-ONLY",
+      "jurisdiction": "MA",
+      "authority": "Massachusetts Department of Industrial Accidents",
+      "instrument": "Form 154 — Verification of Workers' Compensation Coverage by Out-of-State Employers",
+      "source_type": "OFFICIAL_AGENCY_GUIDANCE",
+      "url": "https://www.mass.gov/doc/form-154-verification-of-workers-compensation-coverage-by-out-of-state-employers-operating-in-massachusetts/download",
+      "supports": [
+        "MA-WC-OUT-OF-STATE-COVERAGE-001"
+      ],
+      "review_state": "LINKED_NOT_FULL_TEXT_VALIDATED",
+      "review_interval_days": 90,
+      "notes": "Official DIA page links to Form 154, but the PDF did not expose operative text in this review; current DIA guidance explains the Section 3C proof requirement.",
+      "last_link_check_date": "2027-01-01",
+      "last_text_review_date": null,
+      "effective_date": null,
+      "pinpoint_citation": null,
+      "reviewer": null,
+      "next_review_due": null,
+      "supersedes": null,
+      "review_events": [
+        {
+          "event_type": "LINK_CHECK",
+          "date": "2027-01-01",
+          "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+          "note": "Official page linked to this resource, but the resource itself did not expose operative text in this review."
+        }
+      ]
+    },
+    {
+      "id": "MA-DIA-POC-TOOL-LINK-ONLY",
+      "jurisdiction": "MA",
+      "authority": "Massachusetts Department of Industrial Accidents / Workers' Compensation Rating and Inspection Bureau of Massachusetts",
+      "instrument": "Workers' Compensation Proof of Coverage and Verification Search",
+      "source_type": "OFFICIAL_AGENCY_GUIDANCE",
+      "url": "https://www.mapoc.org/",
+      "supports": [
+        "MA-WC-COVERAGE-METHODS-VERIFICATION-001"
+      ],
+      "review_state": "LINKED_NOT_FULL_TEXT_VALIDATED",
+      "review_interval_days": 90,
+      "notes": "Official DIA Office of Insurance page links to MAPOC, but the tool itself did not expose operative text in this review; use manual verification and the DIA inquiry route.",
+      "last_link_check_date": "2027-01-01",
+      "last_text_review_date": null,
+      "effective_date": null,
+      "pinpoint_citation": null,
+      "reviewer": null,
+      "next_review_due": null,
+      "supersedes": null,
+      "review_events": [
+        {
+          "event_type": "LINK_CHECK",
+          "date": "2027-01-01",
+          "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+          "note": "Official page linked to this resource, but the resource itself did not expose operative text in this review."
+        }
+      ]
+    },
+    {
+      "id": "MA-WENTWORTH-2011",
+      "jurisdiction": "MA",
+      "authority": "Massachusetts Supreme Judicial Court",
+      "instrument": "Wentworth v. Henry C. Becker Custom Building Ltd., 459 Mass. 768 (2011)",
+      "source_type": "CASE_LAW",
+      "url": "https://law.justia.com/cases/massachusetts/supreme-court/volumes/459/459mass768.html",
+      "supports": [
+        "MA-WC-SECTION18-TORT-IMMUNITY-001"
+      ],
+      "review_state": "LINKED_NOT_FULL_TEXT_VALIDATED",
+      "review_interval_days": 90,
+      "notes": "Published SJC decision reviewed via a case-law mirror. Holds that §18 compensation paid to an uninsured subcontractor's employee does not give the general contractor §23 immunity because the worker was not the GC's direct employee.",
+      "last_link_check_date": "2027-01-01",
+      "last_text_review_date": "2027-01-01",
+      "effective_date": null,
+      "pinpoint_citation": "Wentworth v. Henry C. Becker Custom Building Ltd., 459 Mass. 768 (2011), §§18 and 23 analysis",
+      "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+      "next_review_due": "2027-04-01",
+      "supersedes": null,
+      "review_events": [
+        {
+          "event_type": "LINK_CHECK",
+          "date": "2027-01-01",
+          "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+          "note": "Opened official source page."
+        },
+        {
+          "event_type": "TEXT_REVIEW",
+          "date": "2027-01-01",
+          "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+          "note": "Reviewed relevant operative text and noted limitations."
+        }
+      ]
+    },
+    {
+      "id": "MA-GL-C152-SECTION15",
+      "jurisdiction": "MA",
+      "authority": "Massachusetts General Court",
+      "instrument": "M.G.L. c.152 §15 — third-party actions",
+      "source_type": "STATE_STATUTE",
+      "url": "https://malegislature.gov/Laws/GeneralLaws/PartI/TitleXXI/Chapter152/Section15",
+      "supports": [
+        "MA-WC-SECTION18-TORT-IMMUNITY-001"
+      ],
+      "review_state": "LINKED_NOT_FULL_TEXT_VALIDATED",
+      "review_interval_days": 90,
+      "notes": "Official General Court statute link; full text not independently opened in this review. Wentworth SJC opinion discusses third-party actions and the distinction between §18 benefits and §23 employer immunity.",
       "last_link_check_date": null,
       "last_text_review_date": null,
       "effective_date": null,
