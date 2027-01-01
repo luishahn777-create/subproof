@@ -19,7 +19,8 @@
 | **Historical staging limitation** | The AI Studio staging snapshot was behind canonical M5–M7 and the 5th M9 regression test during M15 review | Historical note only; do not use staging as the Firebase deployment source |
 | **Verified Fact (auto)** | Automated checks & headless Chromium QA (`1280×800`, `390×844`, `320×568`) passed in M13 (`docs/M13-release-acceptance-report.md`) | Automated evidence only (not real Firebase or human visual QA) |
 | **Verified Fact (live, 2027-01-02)** | Firebase project is on **Spark / No-cost ($0/month)**; Firestore database ID is `ai-studio-subproof-077fd220-60a0-44d5-963c-2bef73cbbb05`, region `us-west2` | Confirmed from owner's Firebase Console screenshots; no billing upgrade was made |
-| **Verified Fact (live, 2027-01-02)** | Firestore Indexes tab shows the empty-state panel; no composite indexes are listed | Confirmed from owner's screenshot; all 4 repo-defined composite indexes are currently absent from the visible list |\n| **Unresolved Live Setting** | Exact active/published Firestore Rules revision; Email/Password provider, Anonymous provider, Authorized domains, Storage initialization, and legacy project data | Rules history shown in Console is dated Dec 30 and the previously pasted excerpt appears older than canonical `main`; exact active revision still needs final source-to-source confirmation |
+| **Verified Fact (live, 2027-01-02)** | Firestore Indexes tab shows the empty-state panel; no composite indexes are listed | Confirmed from owner's screenshot; all 4 repo-defined composite indexes are currently absent from the visible list |
+| **Unresolved Live Setting** | Exact active/published Firestore Rules revision; Email/Password provider, Anonymous provider, Authorized domains, Storage initialization, and legacy project data | Rules history shown in Console is dated Dec 30 and the previously pasted excerpt appears older than canonical `main`; exact active revision still needs final source-to-source confirmation |
 
 ---
 
@@ -48,12 +49,14 @@ Do **not** click Publish, Save, Enable, Add, or Delete in this section.
   - M7 `reviewTasks` access controls (canonical `main`)
   - Explicit deny on `/documents`, `/documentUploadIntents`, `/documentAuditEvents`
   - Email-verification check (`email_verified == true`) on writes
-- **Failure indicators:** Open test-mode rule (`allow read, write: if true;`), missing `reviewTasks`, missing `assignedUserIds`, missing `/documents` deny blocks, or older 5-state staging rules deployed.
-- **Safe evidence:** Note match/mismatch status and last published timestamp shown in Console.
+- **Observed (2027-01-02):** Console history entries shown were dated Dec 30. The Rules excerpt previously pasted appears to omit newer canonical protections (including `reviewTasks` and contract-profile snapshot validation). Because the full active/published source and selected revision were not captured in one complete view, treat this as a **suspected rules drift / deployment blocker**, not a fully confirmed line-by-line diff.
+- **Required next check:** Confirm the editor is displaying the currently published revision, then compare the complete Rules source against canonical `main` `firestore.rules`. Do not click Publish until that comparison is complete and the project owner explicitly authorizes it.
+- **Safe evidence:** Record selected revision, last-published timestamp, and exact match/mismatch for the full source.
 
 ### A4. Verify All 4 Composite Indexes Are Enabled
 - **Where:** **Firestore Database → Indexes → Composite**.
-- **Observed (2027-01-02):** The Indexes tab displays the empty-state panel and no composite-index rows. Therefore all four required indexes are currently absent from the visible list. Do not treat the application as pilot-ready until all four are created and reach **Enabled**.\n- **Required definitions** from canonical `firestore.indexes.json` (`fieldOverrides: []`):
+- **Observed (2027-01-02):** The Indexes tab displays the empty-state panel and no composite-index rows. Therefore all four required indexes are currently absent from the visible list. Do not treat the application as pilot-ready until all four are created and reach **Enabled**.
+- **Required definitions** from canonical `firestore.indexes.json` (`fieldOverrides: []`):
   1. `analysisSummaries`: `tenantId` (ASC), `createdAt` (DESC), `__name__` (DESC)
   2. `analysisSummaries`: `tenantId` (ASC), `projectId` (ASC), `createdAt` (DESC), `__name__` (DESC)
   3. `reportMetadata`: `tenantId` (ASC), `generatedAt` (DESC), `__name__` (DESC)
