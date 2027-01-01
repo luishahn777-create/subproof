@@ -1,6 +1,6 @@
 {
   "title": "SubProof official legal source registry",
-  "version": "1.17.0-research",
+  "version": "1.18.0-research",
   "registry_status": "RESEARCH_ONLY_NOT_ENABLED",
   "review_policy": {
     "default_review_interval_days": 90,
@@ -7672,6 +7672,683 @@
       "next_review_due": null,
       "supersedes": null,
       "review_events": []
+    },
+    {
+      "id": "MD-LE-9-201",
+      "jurisdiction": "MD",
+      "authority": "Maryland General Assembly",
+      "instrument": "Labor & Employment Article §9-201 — covered employers",
+      "source_type": "STATE_STATUTE",
+      "url": "https://mgaleg.maryland.gov/2026RS/Statute_Web/gle/9-201.pdf",
+      "supports": [
+        "MD-WC-EMPLOYER-COVERAGE-001"
+      ],
+      "review_state": "LINKED_NOT_FULL_TEXT_VALIDATED",
+      "review_interval_days": 90,
+      "notes": "Current 2026RS official statute PDF: title applies to each person and governmental unit/quasi-public corporation with at least one covered employee.",
+      "last_link_check_date": "2027-01-01",
+      "last_text_review_date": "2027-01-01",
+      "effective_date": null,
+      "pinpoint_citation": "§9-201",
+      "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+      "next_review_due": "2027-04-01",
+      "supersedes": null,
+      "review_events": [
+        {
+          "event_type": "LINK_CHECK",
+          "date": "2027-01-01",
+          "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+          "note": "Opened official Maryland source."
+        },
+        {
+          "event_type": "TEXT_REVIEW",
+          "date": "2027-01-01",
+          "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+          "note": "Reviewed the relevant statutory/case/agency text and recorded source limitations."
+        }
+      ]
+    },
+    {
+      "id": "MD-LE-9-202",
+      "jurisdiction": "MD",
+      "authority": "Maryland General Assembly",
+      "instrument": "Labor & Employment Article §9-202 — presumption of covered employee",
+      "source_type": "STATE_STATUTE",
+      "url": "https://mgaleg.maryland.gov/2026RS/Statute_Web/gle/9-202.pdf",
+      "supports": [
+        "MD-WC-EMPLOYER-COVERAGE-001",
+        "MD-WC-EMPLOYEE-CLASSIFICATION-001"
+      ],
+      "review_state": "LINKED_NOT_FULL_TEXT_VALIDATED",
+      "review_interval_days": 90,
+      "notes": "Current 2026RS official statute PDF: individual including minor presumed covered under express/implied contract of hire; employer must prove common-law independent contractor or specific exemption.",
+      "last_link_check_date": "2027-01-01",
+      "last_text_review_date": "2027-01-01",
+      "effective_date": null,
+      "pinpoint_citation": "§9-202(a)-(c)",
+      "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+      "next_review_due": "2027-04-01",
+      "supersedes": null,
+      "review_events": [
+        {
+          "event_type": "LINK_CHECK",
+          "date": "2027-01-01",
+          "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+          "note": "Opened official Maryland source."
+        },
+        {
+          "event_type": "TEXT_REVIEW",
+          "date": "2027-01-01",
+          "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+          "note": "Reviewed the relevant statutory/case/agency text and recorded source limitations."
+        }
+      ]
+    },
+    {
+      "id": "MD-LE-9-206",
+      "jurisdiction": "MD",
+      "authority": "Maryland General Assembly",
+      "instrument": "Labor & Employment Article §9-206 — corporate officers and LLC members",
+      "source_type": "STATE_STATUTE",
+      "url": "https://mgaleg.maryland.gov/2026RS/Statute_Web/gle/9-206.pdf",
+      "supports": [
+        "MD-WC-OWNER-ELECTIONS-001",
+        "MD-WC-STATUTORY-EMPLOYER-001"
+      ],
+      "review_state": "LINKED_NOT_FULL_TEXT_VALIDATED",
+      "review_interval_days": 90,
+      "notes": "Current 2026RS official statute PDF: exact categories, 20% thresholds for farm/professional corporations and LLC profit interests, five-officer limit for general corporations, written notice.",
+      "last_link_check_date": "2027-01-01",
+      "last_text_review_date": "2027-01-01",
+      "effective_date": null,
+      "pinpoint_citation": "§9-206(a)-(d)",
+      "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+      "next_review_due": "2027-04-01",
+      "supersedes": null,
+      "review_events": [
+        {
+          "event_type": "LINK_CHECK",
+          "date": "2027-01-01",
+          "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+          "note": "Opened official Maryland source."
+        },
+        {
+          "event_type": "TEXT_REVIEW",
+          "date": "2027-01-01",
+          "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+          "note": "Reviewed the relevant statutory/case/agency text and recorded source limitations."
+        }
+      ]
+    },
+    {
+      "id": "MD-LE-9-219",
+      "jurisdiction": "MD",
+      "authority": "Maryland General Assembly",
+      "instrument": "Labor & Employment Article §9-219 — partnership election",
+      "source_type": "STATE_STATUTE",
+      "url": "https://mgaleg.maryland.gov/2026RS/Statute_Web/gle/9-219.pdf",
+      "supports": [
+        "MD-WC-OWNER-ELECTIONS-001",
+        "MD-WC-STATUTORY-EMPLOYER-001"
+      ],
+      "review_state": "LINKED_NOT_FULL_TEXT_VALIDATED",
+      "review_interval_days": 90,
+      "notes": "Current 2026RS official statute PDF: partner not covered unless partnership elects, partner devotes full time, and written notice is filed with Commission and insurer.",
+      "last_link_check_date": "2027-01-01",
+      "last_text_review_date": "2027-01-01",
+      "effective_date": null,
+      "pinpoint_citation": "§9-219(a)-(c)",
+      "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+      "next_review_due": "2027-04-01",
+      "supersedes": null,
+      "review_events": [
+        {
+          "event_type": "LINK_CHECK",
+          "date": "2027-01-01",
+          "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+          "note": "Opened official Maryland source."
+        },
+        {
+          "event_type": "TEXT_REVIEW",
+          "date": "2027-01-01",
+          "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+          "note": "Reviewed the relevant statutory/case/agency text and recorded source limitations."
+        }
+      ]
+    },
+    {
+      "id": "MD-LE-9-227",
+      "jurisdiction": "MD",
+      "authority": "Maryland General Assembly",
+      "instrument": "Labor & Employment Article §9-227 — sole proprietor election",
+      "source_type": "STATE_STATUTE",
+      "url": "https://mgaleg.maryland.gov/2026RS/Statute_Web/gle/9-227.pdf",
+      "supports": [
+        "MD-WC-OWNER-ELECTIONS-001",
+        "MD-WC-STATUTORY-EMPLOYER-001"
+      ],
+      "review_state": "LINKED_NOT_FULL_TEXT_VALIDATED",
+      "review_interval_days": 90,
+      "notes": "Current 2026RS official statute PDF: sole proprietor not covered unless full-time devotion and written notice to Commission and insurer.",
+      "last_link_check_date": "2027-01-01",
+      "last_text_review_date": "2027-01-01",
+      "effective_date": null,
+      "pinpoint_citation": "§9-227(a)-(c)",
+      "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+      "next_review_due": "2027-04-01",
+      "supersedes": null,
+      "review_events": [
+        {
+          "event_type": "LINK_CHECK",
+          "date": "2027-01-01",
+          "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+          "note": "Opened official Maryland source."
+        },
+        {
+          "event_type": "TEXT_REVIEW",
+          "date": "2027-01-01",
+          "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+          "note": "Reviewed the relevant statutory/case/agency text and recorded source limitations."
+        }
+      ]
+    },
+    {
+      "id": "MD-LE-9-402",
+      "jurisdiction": "MD",
+      "authority": "Maryland General Assembly",
+      "instrument": "Labor & Employment Article §9-402 — methods to secure compensation",
+      "source_type": "STATE_STATUTE",
+      "url": "https://mgaleg.maryland.gov/2026RS/Statute_Web/gle/9-402.pdf",
+      "supports": [
+        "MD-WC-COVERAGE-METHODS-001"
+      ],
+      "review_state": "LINKED_NOT_FULL_TEXT_VALIDATED",
+      "review_interval_days": 90,
+      "notes": "Current 2026RS official statute PDF: authorized insurer, governmental group, private group under Insurance Article Title 25 Subtitle 3, individual employer self-insurance and specified educational exceptions.",
+      "last_link_check_date": "2027-01-01",
+      "last_text_review_date": "2027-01-01",
+      "effective_date": null,
+      "pinpoint_citation": "§9-402(a)-(f)",
+      "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+      "next_review_due": "2027-04-01",
+      "supersedes": null,
+      "review_events": [
+        {
+          "event_type": "LINK_CHECK",
+          "date": "2027-01-01",
+          "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+          "note": "Opened official Maryland source."
+        },
+        {
+          "event_type": "TEXT_REVIEW",
+          "date": "2027-01-01",
+          "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+          "note": "Reviewed the relevant statutory/case/agency text and recorded source limitations."
+        }
+      ]
+    },
+    {
+      "id": "MD-LE-9-404",
+      "jurisdiction": "MD",
+      "authority": "Maryland General Assembly",
+      "instrument": "Labor & Employment Article §9-404 — governmental self-insurance groups",
+      "source_type": "STATE_STATUTE",
+      "url": "https://mgaleg.maryland.gov/2026RS/Statute_Web/gle/9-404.pdf",
+      "supports": [
+        "MD-WC-COVERAGE-METHODS-001"
+      ],
+      "review_state": "LINKED_NOT_FULL_TEXT_VALIDATED",
+      "review_interval_days": 90,
+      "notes": "Current 2026RS official statute PDF: governmental group eligibility, certificate of authority, financial ability, $250,000 annual gross premium threshold and excess insurance.",
+      "last_link_check_date": "2027-01-01",
+      "last_text_review_date": "2027-01-01",
+      "effective_date": null,
+      "pinpoint_citation": "§9-404(b)-(f)",
+      "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+      "next_review_due": "2027-04-01",
+      "supersedes": null,
+      "review_events": [
+        {
+          "event_type": "LINK_CHECK",
+          "date": "2027-01-01",
+          "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+          "note": "Opened official Maryland source."
+        },
+        {
+          "event_type": "TEXT_REVIEW",
+          "date": "2027-01-01",
+          "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+          "note": "Reviewed the relevant statutory/case/agency text and recorded source limitations."
+        }
+      ]
+    },
+    {
+      "id": "MD-LE-9-405",
+      "jurisdiction": "MD",
+      "authority": "Maryland General Assembly",
+      "instrument": "Labor & Employment Article §9-405 — individual employer self-insurance",
+      "source_type": "STATE_STATUTE",
+      "url": "https://mgaleg.maryland.gov/2026RS/Statute_Web/gle/9-405.pdf",
+      "supports": [
+        "MD-WC-COVERAGE-METHODS-001"
+      ],
+      "review_state": "LINKED_NOT_FULL_TEXT_VALIDATED",
+      "review_interval_days": 90,
+      "notes": "Current 2026RS official statute PDF: financial ability, security/letters of credit, excess insurance, local claims handling, annual reporting and revocation.",
+      "last_link_check_date": "2027-01-01",
+      "last_text_review_date": "2027-01-01",
+      "effective_date": null,
+      "pinpoint_citation": "§9-405(a)-(g)",
+      "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+      "next_review_due": "2027-04-01",
+      "supersedes": null,
+      "review_events": [
+        {
+          "event_type": "LINK_CHECK",
+          "date": "2027-01-01",
+          "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+          "note": "Opened official Maryland source."
+        },
+        {
+          "event_type": "TEXT_REVIEW",
+          "date": "2027-01-01",
+          "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+          "note": "Reviewed the relevant statutory/case/agency text and recorded source limitations."
+        }
+      ]
+    },
+    {
+      "id": "MD-LE-9-407",
+      "jurisdiction": "MD",
+      "authority": "Maryland General Assembly",
+      "instrument": "Labor & Employment Article §9-407 — failure to secure compensation",
+      "source_type": "STATE_STATUTE",
+      "url": "https://mgaleg.maryland.gov/2026RS/Statute_Web/gle/9-407.pdf",
+      "supports": [
+        "MD-WC-UNINSURED-EMPLOYER-PENALTY-001"
+      ],
+      "review_state": "LINKED_NOT_FULL_TEXT_VALIDATED",
+      "review_interval_days": 90,
+      "notes": "Current 2026RS official statute PDF: Commission hearing, mandatory order to secure coverage, penalty up to $25,000, additional penalty after failure to comply within 30 days, and officer/LLC member liability.",
+      "last_link_check_date": "2027-01-01",
+      "last_text_review_date": "2027-01-01",
+      "effective_date": null,
+      "pinpoint_citation": "§9-407(a)-(d)",
+      "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+      "next_review_due": "2027-04-01",
+      "supersedes": null,
+      "review_events": [
+        {
+          "event_type": "LINK_CHECK",
+          "date": "2027-01-01",
+          "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+          "note": "Opened official Maryland source."
+        },
+        {
+          "event_type": "TEXT_REVIEW",
+          "date": "2027-01-01",
+          "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+          "note": "Reviewed the relevant statutory/case/agency text and recorded source limitations."
+        }
+      ]
+    },
+    {
+      "id": "MD-LE-9-508",
+      "jurisdiction": "MD",
+      "authority": "Maryland General Assembly",
+      "instrument": "Labor & Employment Article §9-508 — principal contractor liability",
+      "source_type": "STATE_STATUTE",
+      "url": "https://mgaleg.maryland.gov/2026RS/Statute_Web/gle/9-508.pdf",
+      "supports": [
+        "MD-WC-STATUTORY-EMPLOYER-001"
+      ],
+      "review_state": "LINKED_NOT_FULL_TEXT_VALIDATED",
+      "review_interval_days": 90,
+      "notes": "Current 2026RS official statute PDF: three statutory conditions, joinder, indemnity, alternative recovery from subcontractor, owner/sole-proprietor exceptions and Schedule C/F presumption.",
+      "last_link_check_date": "2027-01-01",
+      "last_text_review_date": "2027-01-01",
+      "effective_date": null,
+      "pinpoint_citation": "§9-508(a)-(f)",
+      "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+      "next_review_due": "2027-04-01",
+      "supersedes": null,
+      "review_events": [
+        {
+          "event_type": "LINK_CHECK",
+          "date": "2027-01-01",
+          "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+          "note": "Opened official Maryland source."
+        },
+        {
+          "event_type": "TEXT_REVIEW",
+          "date": "2027-01-01",
+          "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+          "note": "Reviewed the relevant statutory/case/agency text and recorded source limitations."
+        }
+      ]
+    },
+    {
+      "id": "MD-LE-9-105",
+      "jurisdiction": "MD",
+      "authority": "Maryland General Assembly",
+      "instrument": "Labor & Employment Article §9-105 — Certificate of Compliance",
+      "source_type": "STATE_STATUTE",
+      "url": "https://mgaleg.maryland.gov/2026RS/Statute_Web/gle/9-105.pdf",
+      "supports": [
+        "MD-WC-CERTIFICATE-OF-COMPLIANCE-001"
+      ],
+      "review_state": "LINKED_NOT_FULL_TEXT_VALIDATED",
+      "review_interval_days": 90,
+      "notes": "Current 2026RS official statute PDF: CoC or policy/binder required before governmental unit issues certain license/permit; Commission must determine within 10 days.",
+      "last_link_check_date": "2027-01-01",
+      "last_text_review_date": "2027-01-01",
+      "effective_date": null,
+      "pinpoint_citation": "§9-105(a)-(g)",
+      "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+      "next_review_due": "2027-04-01",
+      "supersedes": null,
+      "review_events": [
+        {
+          "event_type": "LINK_CHECK",
+          "date": "2027-01-01",
+          "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+          "note": "Opened official Maryland source."
+        },
+        {
+          "event_type": "TEXT_REVIEW",
+          "date": "2027-01-01",
+          "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+          "note": "Reviewed the relevant statutory/case/agency text and recorded source limitations."
+        }
+      ]
+    },
+    {
+      "id": "MD-SG-10-401",
+      "jurisdiction": "MD",
+      "authority": "Maryland General Assembly",
+      "instrument": "State Government Article §10-401 — state agency license/permit evidence",
+      "source_type": "STATE_STATUTE",
+      "url": "https://mgaleg.maryland.gov/2026RS/Statute_Web/gsg/10-401.pdf",
+      "supports": [
+        "MD-WC-CERTIFICATE-OF-COMPLIANCE-001"
+      ],
+      "review_state": "LINKED_NOT_FULL_TEXT_VALIDATED",
+      "review_interval_days": 90,
+      "notes": "Current 2026RS official statute PDF: CoC or policy/binder number required before a State agency issues specified license/permit.",
+      "last_link_check_date": "2027-01-01",
+      "last_text_review_date": "2027-01-01",
+      "effective_date": null,
+      "pinpoint_citation": "§10-401",
+      "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+      "next_review_due": "2027-04-01",
+      "supersedes": null,
+      "review_events": [
+        {
+          "event_type": "LINK_CHECK",
+          "date": "2027-01-01",
+          "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+          "note": "Opened official Maryland source."
+        },
+        {
+          "event_type": "TEXT_REVIEW",
+          "date": "2027-01-01",
+          "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+          "note": "Reviewed the relevant statutory/case/agency text and recorded source limitations."
+        }
+      ]
+    },
+    {
+      "id": "MD-COURT-ELMS-2014",
+      "jurisdiction": "MD",
+      "authority": "Supreme Court of Maryland (then Court of Appeals)",
+      "instrument": "Elms v. Renewal by Andersen, 439 Md. 381 (2014)",
+      "source_type": "CASE_LAW",
+      "url": "https://www.courts.state.md.us/data/opinions/coa/2014/89a13.pdf",
+      "supports": [
+        "MD-WC-EMPLOYEE-CLASSIFICATION-001",
+        "MD-WC-STATUTORY-EMPLOYER-001"
+      ],
+      "review_state": "LINKED_NOT_FULL_TEXT_VALIDATED",
+      "review_interval_days": 90,
+      "notes": "Official Court of Appeals opinion PDF: common-law direct-employer inquiry first; right to control most important; five factors; two-contract requirement; §9-508 only after direct employer cannot provide recovery; sole-proprietor limitations.",
+      "last_link_check_date": "2027-01-01",
+      "last_text_review_date": "2027-01-01",
+      "effective_date": null,
+      "pinpoint_citation": "Opinion pp. 7-22, especially pp. 8-14 and 19-22",
+      "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+      "next_review_due": "2027-04-01",
+      "supersedes": null,
+      "review_events": [
+        {
+          "event_type": "LINK_CHECK",
+          "date": "2027-01-01",
+          "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+          "note": "Opened official Maryland source."
+        },
+        {
+          "event_type": "TEXT_REVIEW",
+          "date": "2027-01-01",
+          "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+          "note": "Reviewed the relevant statutory/case/agency text and recorded source limitations."
+        }
+      ]
+    },
+    {
+      "id": "MD-WCC-EMPLOYERS",
+      "jurisdiction": "MD",
+      "authority": "Maryland Workers' Compensation Commission",
+      "instrument": "Employers — WCC guidance and exclusion-form filing",
+      "source_type": "OFFICIAL_AGENCY_GUIDANCE",
+      "url": "https://newweb.wcc.state.md.us/employers.html",
+      "supports": [
+        "MD-WC-EMPLOYER-COVERAGE-001",
+        "MD-WC-OWNER-ELECTIONS-001",
+        "MD-WC-UNINSURED-EMPLOYER-PENALTY-001"
+      ],
+      "review_state": "LINKED_NOT_FULL_TEXT_VALIDATED",
+      "review_interval_days": 90,
+      "notes": "Opened current WCC page. It states exclusions for LLC owners, partners and officers are CompHub-only since Aug. 2023; its FAQ still says $10,000, which is outdated against current §9-407 and the Insurers page.",
+      "last_link_check_date": "2027-01-01",
+      "last_text_review_date": "2027-01-01",
+      "effective_date": null,
+      "pinpoint_citation": "Employers page, lines 47-80",
+      "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+      "next_review_due": "2027-04-01",
+      "supersedes": null,
+      "review_events": [
+        {
+          "event_type": "LINK_CHECK",
+          "date": "2027-01-01",
+          "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+          "note": "Opened official Maryland source."
+        },
+        {
+          "event_type": "TEXT_REVIEW",
+          "date": "2027-01-01",
+          "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+          "note": "Reviewed the relevant statutory/case/agency text and recorded source limitations."
+        }
+      ]
+    },
+    {
+      "id": "MD-WCC-INSURERS",
+      "jurisdiction": "MD",
+      "authority": "Maryland Workers' Compensation Commission",
+      "instrument": "Insurers — compliance and reporting",
+      "source_type": "OFFICIAL_AGENCY_GUIDANCE",
+      "url": "https://newweb.wcc.state.md.us/insurers.html",
+      "supports": [
+        "MD-WC-COVERAGE-METHODS-001",
+        "MD-WC-UNINSURED-EMPLOYER-PENALTY-001",
+        "MD-WC-OWNER-ELECTIONS-001"
+      ],
+      "review_state": "LINKED_NOT_FULL_TEXT_VALIDATED",
+      "review_interval_days": 90,
+      "notes": "Opened current WCC page. States $25,000 maximum effective July 1, 2024; lists insurer designees for every insurer and self-insurer; forms filed through CompHub; identifies statutes and regulations.",
+      "last_link_check_date": "2027-01-01",
+      "last_text_review_date": "2027-01-01",
+      "effective_date": null,
+      "pinpoint_citation": "Insurers page, lines 63-126",
+      "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+      "next_review_due": "2027-04-01",
+      "supersedes": null,
+      "review_events": [
+        {
+          "event_type": "LINK_CHECK",
+          "date": "2027-01-01",
+          "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+          "note": "Opened official Maryland source."
+        },
+        {
+          "event_type": "TEXT_REVIEW",
+          "date": "2027-01-01",
+          "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+          "note": "Reviewed the relevant statutory/case/agency text and recorded source limitations."
+        }
+      ]
+    },
+    {
+      "id": "MD-WCC-COVERAGE-VERIFICATION",
+      "jurisdiction": "MD",
+      "authority": "Maryland Workers' Compensation Commission",
+      "instrument": "Employer Coverage Verification — NCCI external search",
+      "source_type": "OFFICIAL_AGENCY_GUIDANCE",
+      "url": "https://www.wcc.state.md.us/WFMS/Online_CVS.html",
+      "supports": [
+        "MD-WC-COVERAGE-VERIFICATION-001"
+      ],
+      "review_state": "LINKED_NOT_FULL_TEXT_VALIDATED",
+      "review_interval_days": 90,
+      "notes": "Opened current WCC page. Search is external/NCCI, date-specific, FEIN best; WCC disclaims third-party accuracy; no result may mean missing/unreported data rather than no insurance.",
+      "last_link_check_date": "2027-01-01",
+      "last_text_review_date": "2027-01-01",
+      "effective_date": null,
+      "pinpoint_citation": "Coverage Verification page, lines 69-78",
+      "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+      "next_review_due": "2027-04-01",
+      "supersedes": null,
+      "review_events": [
+        {
+          "event_type": "LINK_CHECK",
+          "date": "2027-01-01",
+          "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+          "note": "Opened official Maryland source."
+        },
+        {
+          "event_type": "TEXT_REVIEW",
+          "date": "2027-01-01",
+          "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+          "note": "Reviewed the relevant statutory/case/agency text and recorded source limitations."
+        }
+      ]
+    },
+    {
+      "id": "MD-WCC-COMPHUB-EXCLUSION",
+      "jurisdiction": "MD",
+      "authority": "Maryland Workers' Compensation Commission",
+      "instrument": "CompHub Exclusion Request",
+      "source_type": "OFFICIAL_AGENCY_GUIDANCE",
+      "url": "https://comphub.wcc.state.md.us/Web/Public/Exclusion",
+      "supports": [
+        "MD-WC-OWNER-ELECTIONS-001",
+        "MD-WC-STATUTORY-EMPLOYER-001"
+      ],
+      "review_state": "LINKED_NOT_FULL_TEXT_VALIDATED",
+      "review_interval_days": 90,
+      "notes": "Opened live CompHub public exclusion form: identifies §9-206 categories, requires owner/business/insurance information, generated signature document and upload; owner affirms under penalties of perjury.",
+      "last_link_check_date": "2027-01-01",
+      "last_text_review_date": "2027-01-01",
+      "effective_date": null,
+      "pinpoint_citation": "CompHub Exclusion Request, lines 20-65 and 155-200",
+      "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+      "next_review_due": "2027-04-01",
+      "supersedes": null,
+      "review_events": [
+        {
+          "event_type": "LINK_CHECK",
+          "date": "2027-01-01",
+          "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+          "note": "Opened official Maryland source."
+        },
+        {
+          "event_type": "TEXT_REVIEW",
+          "date": "2027-01-01",
+          "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+          "note": "Reviewed the relevant statutory/case/agency text and recorded source limitations."
+        }
+      ]
+    },
+    {
+      "id": "MD-WCC-COMPHUB-COC",
+      "jurisdiction": "MD",
+      "authority": "Maryland Workers' Compensation Commission",
+      "instrument": "CompHub Certificate of Compliance Request",
+      "source_type": "OFFICIAL_AGENCY_GUIDANCE",
+      "url": "https://comphub.wcc.state.md.us/Public/CertificateOfCompliance",
+      "supports": [
+        "MD-WC-CERTIFICATE-OF-COMPLIANCE-001"
+      ],
+      "review_state": "LINKED_NOT_FULL_TEXT_VALIDATED",
+      "review_interval_days": 90,
+      "notes": "Opened live CompHub application: requires business type, FEIN/SSN, address, insurance information and affirmation under penalties of perjury; generated signed document must be uploaded.",
+      "last_link_check_date": "2027-01-01",
+      "last_text_review_date": "2027-01-01",
+      "effective_date": null,
+      "pinpoint_citation": "CompHub Certificate of Compliance Request, lines 17-54 and 188-229",
+      "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+      "next_review_due": "2027-04-01",
+      "supersedes": null,
+      "review_events": [
+        {
+          "event_type": "LINK_CHECK",
+          "date": "2027-01-01",
+          "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+          "note": "Opened official Maryland source."
+        },
+        {
+          "event_type": "TEXT_REVIEW",
+          "date": "2027-01-01",
+          "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+          "note": "Reviewed the relevant statutory/case/agency text and recorded source limitations."
+        }
+      ]
+    },
+    {
+      "id": "MD-WCC-IC1-MANUAL",
+      "jurisdiction": "MD",
+      "authority": "Maryland Workers' Compensation Commission",
+      "instrument": "IC-1 Annual Information Report — self-insured employer instructions",
+      "source_type": "OFFICIAL_AGENCY_GUIDANCE",
+      "url": "https://www.wcc.state.md.us/PDF/ICR/IC_1_instructions.pdf",
+      "supports": [
+        "MD-WC-COVERAGE-VERIFICATION-001",
+        "MD-WC-EMPLOYEE-CLASSIFICATION-001",
+        "MD-WC-COVERAGE-METHODS-001"
+      ],
+      "review_state": "LINKED_NOT_FULL_TEXT_VALIDATED",
+      "review_interval_days": 90,
+      "notes": "Official WCC manual (2023): self-insured employers are expected to verify contractors' coverage online and require COIs for subcontractors with employees; 1099 classification does not prevent employee finding where control exists.",
+      "last_link_check_date": "2027-01-01",
+      "last_text_review_date": "2027-01-01",
+      "effective_date": null,
+      "pinpoint_citation": "IC-1 manual, pp. 1-2 and 11-12",
+      "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+      "next_review_due": "2027-04-01",
+      "supersedes": null,
+      "review_events": [
+        {
+          "event_type": "LINK_CHECK",
+          "date": "2027-01-01",
+          "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+          "note": "Opened official Maryland source."
+        },
+        {
+          "event_type": "TEXT_REVIEW",
+          "date": "2027-01-01",
+          "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+          "note": "Reviewed the relevant statutory/case/agency text and recorded source limitations."
+        }
+      ]
     }
   ],
   "excluded_sources": [
