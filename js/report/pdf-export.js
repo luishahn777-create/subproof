@@ -1,3 +1,46 @@
+  const reqMeta = result.requirements || {};
+  const isContractBasis = reqMeta.basis === 'user_supplied_contract';
+  const fmtMoney = value => '$' + Number(value || 0).toLocaleString('en-US');
+  if (isContractBasis) {
+    metaLines.push(`Requirements basis: User-entered contract terms (human verification required)`);
+    metaLines.push(`Contract reference: ${cleanPdfText(reqMeta.source || 'not specified', 180)} | Effective date: ${cleanPdfText(reqMeta.effectiveDate || 'not stated', 40)}`);
+    const contractLimits = meta.job?.contractProfile?.limits;
+    if (contractLimits) {
+      const limitParts = [
+        `GL each: ${fmtMoney(contractLimits.glEach)}`,
+        `GL agg: ${fmtMoney(contractLimits.glAgg)}`
+      ];
+      if (Number(contractLimits.umb || 0) > 0) limitParts.push(`Umbrella: ${fmtMoney(contractLimits.umb)}`);
+      metaLines.push(`Contract limits: ${limitParts.join(' | ')}`);
+    }
+    const contractEndorsements = Array.isArray(meta.job?.contractProfile?.endorsements) ? meta.job.contractProfile.endorsements : null;
+    if (contractEndorsements) {
+      const labelList = contractEndorsements.length
+        ? contractEndorsements.map(id => ENDORSEMENT_LABELS[id] || id).join(', ')
+        : 'None selected';
+      metaLines.push(`Contract endorsements: ${labelList}`);
+    }
+  } else {
+    metaLines.push(`Requirements basis: Preliminary illustrative example only (jurisdiction: ${cleanPdfText(reqMeta.jurisdiction || meta.job?.state || 'not specified', 40)}; state-specific legal rules not loaded)`);
+  }
+  const findingsList = Array.isArray(result.findings) ? result.findings : [];
+  if (!['not_a_certificate', 'unreadable', 'invalid_requirements'].includes(result.verdict)) {
+    const countOf = status => findingsList.filter(f => f.status === status).length;
+    metaLines.push(`Findings summary: ${countOf('verified')} verified | ${countOf('gap')} gaps | ${countOf('expired')} expired | ${countOf('missing')} missing | ${countOf('needs_review')} needs review`);
+  }
+  non_compliant: { bg: [254, 226, 226], fg: [185, 28, 28] },
+const ENDORSEMENT_LABELS = {
+  ai: 'Additional insured - GL',
+  ai_umb: 'Additional insured - umbrella',
+  wos: 'Waiver of subrogation',
+  pnc: 'Primary and non-contributory',
+  notice: 'Cancellation notice',
+  wc: "Workers' compensation",
+  co: 'Completed operations',
+  ppa: 'Per-project aggregate'
+};
+
+  non_compliant: 'NOT COMPLIANT',
 const VERDICT_LABELS = {
   verified: 'VERIFIED',
   needs_review: 'NEEDS HUMAN REVIEW',
@@ -181,7 +224,9 @@ export function renderReportToDoc(doc, result, meta = {}) {
     'Limitations & Disclaimer:',
     '1. Only items tagged basis: endorsement come from an attached endorsement page. Name and policy matches do not prove operative endorsement wording or active coverage.',
     '2. If local browser OCR was used, recognized text may contain character errors; all OCR-derived fields are downgraded to inferred / needs_review and must be verified against the original scanned document.',
-    '3. Preliminary requirement thresholds shown are configurable examples only, not state-specific legal advice. State selection does not currently alter requirements.'
+    isContractBasis
+      ? '3. Requirements shown were entered by the user from a referenced contract and were not independently verified against the complete agreement, amendments, current law, or insurer policy.'
+      : '3. Preliminary requirement thresholds shown are configurable examples only, not state-specific legal advice. State selection does not currently alter requirements.'
   ];
   const wrappedDisc = disclaimerText.flatMap(p => doc.splitTextToSize(cleanPdfText(p), maxW - 16));
   const boxH = wrappedDisc.length * 11 + 14;
