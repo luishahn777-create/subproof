@@ -1,6 +1,6 @@
 {
   "title": "SubProof official legal source registry",
-  "version": "1.13.0-research",
+  "version": "1.14.3-research",
   "registry_status": "RESEARCH_ONLY_NOT_ENABLED",
   "review_policy": {
     "default_review_interval_days": 90,
@@ -6108,6 +6108,274 @@
           "note": "Read official Tennessee Bureau guidance, enacted public act or secondary code reproduction and recorded the pinpoint. AI-assisted research only."
         }
       ]
+    },
+    {
+      "id": "CO-CRS-2026-TITLE8",
+      "jurisdiction": "CO",
+      "authority": "Colorado General Assembly, Office of Legislative Legal Services / official 2026 CRS printer",
+      "instrument": "Colorado Revised Statutes 2026, Title 8 — Labor and Industry",
+      "source_type": "STATE_STATUTE",
+      "url": "https://olls.info/crs/crs2026-title-08.htm",
+      "supports": [
+        "CO-WC-EMPLOYER-COVERAGE-001",
+        "CO-WC-EMPLOYEE-CLASSIFICATION-001",
+        "CO-WC-CONSTRUCTION-COVERAGE-PROOF-001",
+        "CO-WC-CONSTRUCTION-EXCEPTIONS-001",
+        "CO-WC-STATUTORY-EMPLOYER-001",
+        "CO-WC-BUILDING-PERMIT-DECLARATION-001",
+        "CO-WC-OUT-OF-STATE-RECIPROCITY-001",
+        "CO-WC-CERTIFICATE-CANCELLATION-NOTICE-001"
+      ],
+      "review_state": "LINKED_NOT_FULL_TEXT_VALIDATED",
+      "review_interval_days": 90,
+      "notes": "Current 2026 codified Title 8 text, linked from the Colorado General Assembly's official 2026 CRS download page. Operative sections reviewed: §§8-40-102, 8-40-202, 8-40-203, 8-41-202, 8-41-212, 8-41-213, 8-41-401, 8-41-402 and 8-41-404. Do not confuse older annotations or summaries with current statutory text.",
+      "last_link_check_date": "2027-01-01",
+      "last_text_review_date": "2027-01-01",
+      "effective_date": null,
+      "pinpoint_citation": "Title 8, §§8-40-102(2), 8-40-202(2), 8-40-203(1), 8-41-202, 8-41-212, 8-41-213, 8-41-401, 8-41-402, 8-41-403, 8-41-404",
+      "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+      "next_review_due": "2027-04-01",
+      "supersedes": null,
+      "review_events": [
+        {
+          "event_type": "LINK_CHECK",
+          "date": "2027-01-01",
+          "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+          "note": "Opened the 2026 Title 8 codification and confirmed it is linked from the Colorado General Assembly's official 2026 CRS download page."
+        },
+        {
+          "event_type": "TEXT_REVIEW",
+          "date": "2027-01-01",
+          "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+          "note": "Read operative statutory text and pinpoint sections; interpretations and application remain subject to qualified Colorado counsel."
+        }
+      ]
+    },
+    {
+      "id": "CO-GA-2026-CRS-PAGE",
+      "jurisdiction": "CO",
+      "authority": "Colorado General Assembly / Office of Legislative Legal Services",
+      "instrument": "2026 Colorado Revised Statutes — official title download index",
+      "source_type": "OFFICIAL_LEGISLATIVE_RECORD",
+      "url": "https://content.leg.colorado.gov/agencies/office-legislative-legal-services/2026-crs-titles-download",
+      "supports": [
+        "CO-WC-EMPLOYER-COVERAGE-001",
+        "CO-WC-EMPLOYEE-CLASSIFICATION-001",
+        "CO-WC-CONSTRUCTION-COVERAGE-PROOF-001",
+        "CO-WC-CONSTRUCTION-EXCEPTIONS-001",
+        "CO-WC-STATUTORY-EMPLOYER-001",
+        "CO-WC-BUILDING-PERMIT-DECLARATION-001",
+        "CO-WC-OUT-OF-STATE-RECIPROCITY-001",
+        "CO-WC-CERTIFICATE-CANCELLATION-NOTICE-001"
+      ],
+      "review_state": "LINKED_NOT_FULL_TEXT_VALIDATED",
+      "review_interval_days": 90,
+      "notes": "Official General Assembly page states the 2026 CRS is current with changes made by amendments, additions and repeals through the Second Regular Session of 2026; links the Title 8 codification hosted by the official printer.",
+      "last_link_check_date": "2027-01-01",
+      "last_text_review_date": "2027-01-01",
+      "effective_date": null,
+      "pinpoint_citation": "2026 CRS Titles for Download, Title 8 — Labor and Industry",
+      "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+      "next_review_due": "2027-04-01",
+      "supersedes": null,
+      "review_events": [
+        {
+          "event_type": "LINK_CHECK",
+          "date": "2027-01-01",
+          "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+          "note": "Opened official Colorado General Assembly 2026 CRS download index."
+        },
+        {
+          "event_type": "TEXT_REVIEW",
+          "date": "2027-01-01",
+          "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+          "note": "Confirmed publication currency statement and Title 8 download reference; this page is publication metadata, not a substitute for operative section text."
+        }
+      ]
+    },
+    {
+      "id": "CO-SB26-093",
+      "jurisdiction": "CO",
+      "authority": "Colorado General Assembly",
+      "instrument": "SB 26-093, Workers' Compensation Insurance Coverage Verification",
+      "source_type": "OFFICIAL_LEGISLATIVE_RECORD",
+      "url": "https://leg.colorado.gov/bills/sb26-093",
+      "supports": [
+        "CO-WC-BUILDING-PERMIT-DECLARATION-001"
+      ],
+      "review_state": "LINKED_NOT_FULL_TEXT_VALIDATED",
+      "review_interval_days": 90,
+      "notes": "Official bill page records enactment, signed-act date 2026-06-01, session-law Chapter 213, effective date 2026-05-29, and the bill summary. The codified §8-41-213 text in the 2026 CRS is used for operative wording.",
+      "last_link_check_date": "2027-01-01",
+      "last_text_review_date": "2027-01-01",
+      "effective_date": "2026-05-29",
+      "pinpoint_citation": "SB 26-093, Session Laws of Colorado 2026, ch. 213; C.R.S. §8-41-213",
+      "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+      "next_review_due": "2027-04-01",
+      "supersedes": null,
+      "review_events": [
+        {
+          "event_type": "LINK_CHECK",
+          "date": "2027-01-01",
+          "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+          "note": "Opened the official Colorado General Assembly bill page and checked status/session-law record."
+        },
+        {
+          "event_type": "TEXT_REVIEW",
+          "date": "2027-01-01",
+          "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+          "note": "Compared bill summary/effective-date record with the codified §8-41-213 text in the 2026 CRS."
+        }
+      ]
+    },
+    {
+      "id": "CO-SUPREME-2016-CO53",
+      "jurisdiction": "CO",
+      "authority": "Supreme Court of the State of Colorado",
+      "instrument": "Pinnacol Assurance v. Hoff, 2016 CO 53, No. 15SC87",
+      "source_type": "CASE_LAW",
+      "url": "https://www.coloradojudicial.gov/sites/default/files/2024-05/15SC87.pdf",
+      "supports": [
+        "CO-WC-CERTIFICATE-CANCELLATION-NOTICE-001"
+      ],
+      "review_state": "LINKED_NOT_FULL_TEXT_VALIDATED",
+      "review_interval_days": 90,
+      "notes": "Official Colorado Judicial Branch opinion. Holds no statutory or contractual cancellation-notice duty to a non-insured certificate holder on the certificate/policy facts before the Court; different policy wording or an express agreement may change the result.",
+      "last_link_check_date": "2027-01-01",
+      "last_text_review_date": "2027-01-01",
+      "effective_date": null,
+      "pinpoint_citation": "2016 CO 53, No. 15SC87, opinion pp. 1–2 and analysis",
+      "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+      "next_review_due": "2027-04-01",
+      "supersedes": null,
+      "review_events": [
+        {
+          "event_type": "LINK_CHECK",
+          "date": "2027-01-01",
+          "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+          "note": "Opened the official Colorado Judicial Branch PDF opinion."
+        },
+        {
+          "event_type": "TEXT_REVIEW",
+          "date": "2027-01-01",
+          "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+          "note": "Reviewed the holding on non-insured certificate-holder cancellation notice; applicability remains policy- and fact-dependent."
+        }
+      ]
+    },
+    {
+      "id": "CO-CDLE-EMPLOYER-PAGE-UNVERIFIED",
+      "jurisdiction": "CO",
+      "authority": "Colorado Department of Labor and Employment — Division of Workers' Compensation (indexed page; host requires verification)",
+      "instrument": "Employers — workers' compensation insurance requirements and SB 26-093 summary",
+      "source_type": "OFFICIAL_AGENCY_GUIDANCE",
+      "url": "https://cdle.nxt-dev.colorado.gov/dwc/employers",
+      "supports": [
+        "CO-WC-BUILDING-PERMIT-DECLARATION-001"
+      ],
+      "review_state": "LINKED_NOT_FULL_TEXT_VALIDATED",
+      "review_interval_days": 90,
+      "notes": "Search-indexed as a Colorado Department of Labor and Employment page, but the hostname is a NXT development subdomain and was not independently opened or validated. Its indexed summary uses '$1 million or more' for the permit declaration. Do not rely on this summary; the operative 2026 CRS §8-41-213 says 'more than $1,000,000'. This source remains unreviewed pending confirmation of the canonical production URL.",
+      "last_link_check_date": null,
+      "last_text_review_date": null,
+      "effective_date": null,
+      "pinpoint_citation": null,
+      "reviewer": null,
+      "next_review_due": null,
+      "supersedes": null,
+      "review_events": []
+    },
+    {
+      "id": "CO-DOWC-NEWSLETTER-2026-07",
+      "jurisdiction": "CO",
+      "authority": "Colorado Department of Labor and Employment, Division of Workers' Compensation",
+      "instrument": "DOWC Quarterly Newsletter, July 2026 — New Declaration of Compliance Form for Building Permit Applications",
+      "source_type": "OFFICIAL_AGENCY_GUIDANCE",
+      "url": "https://content.govdelivery.com/accounts/CODLE/bulletins/41f3d96",
+      "supports": [
+        "CO-WC-BUILDING-PERMIT-DECLARATION-001"
+      ],
+      "review_state": "LINKED_NOT_FULL_TEXT_VALIDATED",
+      "review_interval_days": 90,
+      "notes": "Official DOWC newsletter confirms the Division published a Declaration of Compliance form for qualifying permit applications and that it is filed with the permitting agency, not DOWC. It does not specify the form number in the newsletter excerpt.",
+      "last_link_check_date": "2027-01-01",
+      "last_text_review_date": "2027-01-01",
+      "effective_date": null,
+      "pinpoint_citation": "July 2026 newsletter, heading 'New Declaration of Compliance Form for Building Permit Applications'",
+      "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+      "next_review_due": "2027-04-01",
+      "supersedes": null,
+      "review_events": [
+        {
+          "event_type": "LINK_CHECK",
+          "date": "2027-01-01",
+          "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+          "note": "Opened official CDLE/DOWC newsletter hosted by the state's GovDelivery account."
+        },
+        {
+          "event_type": "TEXT_REVIEW",
+          "date": "2027-01-01",
+          "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+          "note": "Reviewed the declaration-form announcement and filing destination; operative legal scope remains governed by §8-41-213."
+        }
+      ]
+    },
+    {
+      "id": "CO-BROOMFIELD-WC205-APPLICATION-2026-07",
+      "jurisdiction": "CO",
+      "authority": "City and County of Broomfield, Colorado — Community Development",
+      "instrument": "New Commercial Building Application, July 2026, page 2",
+      "source_type": "OFFICIAL_AGENCY_GUIDANCE",
+      "url": "https://broomfield.org/DocumentCenter/View/2528/New-Commercial-Building-Application",
+      "supports": [
+        "CO-WC-BUILDING-PERMIT-DECLARATION-001"
+      ],
+      "review_state": "LINKED_NOT_FULL_TEXT_VALIDATED",
+      "review_interval_days": 90,
+      "notes": "Official local permitting application identifies the DOWC Declaration of Compliance as Form WC205 and requests it for the permit holder and contractors/subcontractors as applicable, along with Broomfield's own acknowledgment. This is a local example only, not a statewide universal form or attachment rule.",
+      "last_link_check_date": "2027-01-01",
+      "last_text_review_date": "2027-01-01",
+      "effective_date": null,
+      "pinpoint_citation": "Page 2, 'CCOB Form Ensuring Compliance with Workers' Compensation Insurance Coverage Requirements', July 2026",
+      "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+      "next_review_due": "2027-04-01",
+      "supersedes": null,
+      "review_events": [
+        {
+          "event_type": "LINK_CHECK",
+          "date": "2027-01-01",
+          "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+          "note": "Opened official City and County of Broomfield commercial building application PDF."
+        },
+        {
+          "event_type": "TEXT_REVIEW",
+          "date": "2027-01-01",
+          "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+          "note": "Confirmed local application references DOWC Form WC205; not generalized to other jurisdictions."
+        }
+      ]
+    },
+    {
+      "id": "CO-DOWC-WC205-FORM-LINK-UNVERIFIED",
+      "jurisdiction": "CO",
+      "authority": "Colorado Department of Labor and Employment, Division of Workers' Compensation (link supplied in official DOWC newsletter)",
+      "instrument": "Declaration of Compliance form for building permit applications (DOWC Box share link; full text not reviewed)",
+      "source_type": "OFFICIAL_AGENCY_GUIDANCE",
+      "url": "https://codwc.box.com/s/bzxfonrb9e3altldgk9hil711nrgjb4t",
+      "supports": [
+        "CO-WC-BUILDING-PERMIT-DECLARATION-001"
+      ],
+      "review_state": "LINKED_NOT_FULL_TEXT_VALIDATED",
+      "review_interval_days": 90,
+      "notes": "Direct link 16 from the official DOWC July 2026 newsletter. The Box share target was inaccessible during review; form contents, version, fields and whether it is WC205 were not independently inspected. Do not rely on this record for form-field validation until the actual file is accessible.",
+      "last_link_check_date": null,
+      "last_text_review_date": null,
+      "effective_date": null,
+      "pinpoint_citation": null,
+      "reviewer": null,
+      "next_review_due": null,
+      "supersedes": null,
+      "review_events": []
     }
   ],
   "excluded_sources": [
