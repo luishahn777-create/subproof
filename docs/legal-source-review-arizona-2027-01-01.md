@@ -38,9 +38,9 @@ This is AI-assisted legal research, not a legal opinion or qualified Arizona cou
   6. The business does not dictate time of performance.
   7. The business pays in the name appearing on the written agreement.
   8. The parties maintain separate business operations.
-- A rebuttable presumption arises only if the agreement also contains a disclosure that the independent contractor is not entitled to workers' compensation benefits from the business.
+- A rebuttable presumption arises only if the agreement also contains a disclosure that the independent contractor is not entitled to workers' compensation benefits from the business. If a fully completed compliant agreement is submitted to the carrier and the presumption is not overcome, the carrier may not collect a premium on the business's payments to the independent contractor (§23-902(D)).
 - Section 23-902(D) requires a dated agreement and signatures of both parties; it does not state a notarization requirement.
-- Under §23-902(F), the agreement is null and void and creates no presumption if consent was obtained through misrepresentation, false statements, fraud, intimidation, coercion or duress.
+- Under §23-902(F), the agreement is null and void and creates no presumption if consent was obtained through misrepresentation, false statements, fraud, intimidation, coercion or duress. If the agreement is found null and void, the carrier is entitled to collect a premium under §23-902(G).
 - Section 23-902(G) allows the carrier to collect a premium if the agreement is found null and void.
 
 ### 4. Sole-proprietor waiver — §§23-961(N) and 23-902(E)
@@ -55,8 +55,8 @@ This is AI-assisted legal research, not a legal opinion or qualified Arizona cou
 
 - Employers must secure workers' compensation through an insurer authorized by the Arizona Department of Insurance and Financial Institutions, or by furnishing satisfactory proof of financial ability to pay directly, or through a workers' compensation pool approved by the Commission.
 - Section 23-961(B) prohibits using an unapproved substitute mechanism to satisfy the statutory obligation.
-- The ICA coverage-information page describes an NCCI verification service but states that the tool does not show whether an employer is self-insured or identify its TPA. The page also provides separate authorized self-insured employer information.
-- The coverage-information page could not be opened during this review. Treat the NCCI/self-insured lookup as a useful manual verification route, not a fully validated API integration. A missing NCCI result does not prove lack of coverage.
+- The ICA coverage-information page's search-indexed summary describes an NCCI verification service and says it does not show self-insured employers or TPA names. The page could not be opened during this review, so this operational limitation remains unverified.
+- Do not use an absent NCCI result as proof of no coverage. Confirm directly with the insurer or ICA and separately verify authorized self-insurance or approved-pool status before any conclusion.
 
 ### 6. Cancellation and nonrenewal notice — §23-961(E)-(F)
 
