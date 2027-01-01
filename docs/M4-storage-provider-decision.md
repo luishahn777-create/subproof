@@ -19,6 +19,10 @@ This is the best fit for SubProof's intended architecture because the applicatio
 | Cloudflare R2 Standard | 10 GB-month storage, 1 million Class A operations/month, 10 million Class B operations/month, free egress. Overage rates and billing units apply. R2 requires an account subscription and checkout flow. | Preferred technically, but conditional on billing eligibility and acceptance. |
 | Firebase Storage | Cloud Storage for Firebase requires Firebase Blaze. On Spark, storage bucket access is unavailable and requests fail with 402/403. | Rejected for this project while the user requires no paid-plan upgrade. |
 | Supabase Storage | Free plan lists 1 GB file storage and 5 GB egress (plus 5 GB cached egress); free projects pause after one week of inactivity. | Possible fallback for a prototype, but less suitable for this project and introduces another provider alongside Firebase and planned Cloudflare hosting. |
+| Backblaze B2 (S3-compatible) | Low-cost object storage with S3-compatible API; requires account/billing setup for production scale and a separate authenticated API proxy to avoid exposing credentials or public buckets. Re-check current free-tier and egress caps before provisioning. | Viable low-cost alternative, but adds an extra vendor outside Cloudflare/Firebase and requires S3 signing credentials instead of a native Worker binding. |
+| AWS S3 | Mature private-bucket ecosystem (SSE, IAM, Object Lock, lifecycle rules); paid metered storage, requests, and internet egress after any account-specific free tier. Re-check current AWS pricing before provisioning. | Strong enterprise compliance option later, but higher operational complexity and egress cost than R2 for an early-stage low-cost SaaS. |
+| Google Cloud Storage (GCS) | Tight GCP/Firebase IAM alignment and regional controls; requires GCP billing account (Blaze-level exposure) and metered storage/egress/operations. Re-check current GCS pricing before provisioning. | Reasonable later enterprise option if consolidating on GCP, but rejected while no-billing / low-cost constraints apply. |
+
 
 ### Official sources checked
 

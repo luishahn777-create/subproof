@@ -1,6 +1,6 @@
 # M4.2 — Private Document Storage: Security Architecture
 
-**Status:** Design proposal only. No provider, bucket, upload API, or production setting has been enabled.
+**Status:** M4.2 local readiness implemented (policy, adapter contract, disabled fail-closed adapter, local SHA-256 helper, explicit default-deny Firestore rule blocks, and tests). **No storage provider, bucket, Worker, upload API, or production setting has been enabled.** Original PDFs remain strictly browser-local.
 
 ## 1. Current boundary
 
@@ -13,7 +13,7 @@ SubProof currently processes the original PDF and OCR text in the browser. Fires
 1. **Private by default:** no public bucket, public object URL, directory listing, or unauthenticated download.
 2. **Server-authorized tenant access:** every document operation validates a Firebase ID token server-side, requires a verified email, and checks current active membership in the requested tenant using trusted server-side Firestore access. Never trust a tenant ID, role, owner flag, or object key supplied by the browser.
 3. **Project association:** upload and download authorization must verify that the referenced project and subcontractor belong to the same tenant. A tenant ID alone is not sufficient when a project/subcontractor ID is supplied.
-4. **Least privilege:** owner/member may upload and delete; active viewer may read only if the product's tenant-wide document visibility policy is explicitly retained. Do not silently grant write access to viewers. Any narrower project-level access model must be enforced server-side.
+4. **Least privilege:** owner and assigned member may upload; active assigned member may delete only documents they created by default (`allowAssignedMemberDeleteAny: false`), while active workspace owner may delete any document in the tenant; active assigned viewer may read only `available` documents if the product's document visibility policy is retained. Never grant write access to viewers. Legacy projects lacking `assignedUserIds` remain owner-only.
 5. **Opaque object keys:** generate random immutable object IDs on the server. Never use a user filename or user-provided path as an object key.
 6. **Server-side file validation:** enforce the existing 15 MiB application limit (or a separately reviewed limit), PDF signature, allowed content type, and exact upload size on the server after upload. Browser validation is only a usability layer.
 7. **No document contents in Firestore/logs:** do not store PDF bytes, base64, OCR text, extracted text, parsed findings, or signed URLs in Firestore. Do not log tokens, document bytes, OCR text, or raw request bodies.
@@ -61,9 +61,9 @@ A future `documents/{documentId}` record may contain only:
 - `filename` (sanitized display-only metadata)
 - `contentType` (must be `application/pdf`), `sizeBytes`, `sha256`
 - `status` (`pending`, `available`, `deleting`, `rejected`)
-- `createdAt`, `updatedAt`, and optional minimal deletion/audit timestamps
+- `deletedAt`, `deletedBy` (nullable deletion metadata)
 
-The server must construct this allowlisted payload. Browser clients must not be allowed to create or update document records directly. Firestore rules must default-deny this collection until server-side authorization and emulator tests are added. Never put signed URLs, PDF/OCR contents, extracted text, or arbitrary client fields in the record.
+The server must construct this allowlisted payload. Browser clients must not be allowed to create or update document records directly. `firestore.rules` explicitly locks down `/documents/{documentId}`, `/documentUploadIntents/{intentId}`, and `/documentAuditEvents/{eventId}` with `allow read, write: if false;` (in addition to the global catch-all) until server-side authorization and emulator tests are added. Never put signed URLs, PDF/OCR contents, extracted text, or arbitrary client fields in the record.
 
 ## 5. API contract (proposal, not implemented)
 
@@ -92,8 +92,28 @@ All endpoints require a Firebase ID token in the Authorization bearer header. Th
 5. Decide whether malware scanning is required and how it can be provided without making unsupported claims.
 6. Verify Firebase project/database identifiers and deployed Firestore rules before adding any production integration.
 
-## 8. Explicitly out of scope for this PR
+## 8. Completed locally in M4.2 readiness
+
+- `js/storage/document-policy.js` — pure, zero-network policy constants, CSPRNG opaque object key generator/validator, canonical upload-intent & finalize validators, fail-closed RBAC/tenant/project/subcontractor/email-verification authorization matrix, finite state machines for document & intent lifecycles, strict allowlist builders (metadata, intents, minimal audit events), explicit retention default (`policyDefined: false`), safe error sanitizer, and readiness gate evaluator.
+- `js/storage/document-store.js` — provider-neutral adapter contract (`assertValidStorageAdapter`), provider config guard (`validateStorageProviderConfig` blocking public buckets, `r2.dev` URLs, leaked secret keys, wildcard CORS, oversized TTLs, and unapproved activation), and the active fail-closed `createDisabledStorageAdapter()` default (`StorageNotConfiguredError`, HTTP 503 — zero fake uploads).
+- `js/io/file-security.js` — added local Web Crypto `computeFileSha256(file)` helper without changing existing local PDF validation behavior.
+- `firestore.rules` — explicit `allow read, write: if false;` match blocks for `/documents/{documentId}`, `/documentUploadIntents/{intentId}`, and `/documentAuditEvents/{eventId}` (source only; not deployed).
+- `tests/storage-readiness.mjs` (`npm run test:storage-readiness`) — adversarial unit and repo-invariant suite covering disabled fail-closed behavior, config guards, opaque keys, intent/finalize validation, RBAC/cross-tenant isolation, lifecycle transitions, minimization, error sanitization, SHA-256, and build manifests.
+- Packaging fix — added missing `js/io/file-security.js` (imported by `js/ui/app.js`) plus `js/storage/*.js` to `package.json` `build`, `scripts/build-static.mjs`, `scripts/make-zip.mjs`, `tests/static-build.mjs`, and `tests/packaging.mjs`.
+
+## 9. Exact steps required for future provider activation
+
+1. Confirm the account billing/subscription gate for the chosen provider (recommended target: Cloudflare R2 Standard + Worker R2 binding — see `docs/M4-storage-provider-decision.md`).
+2. Decide and sign off on retention, legal-hold, backup-erasure window, document visibility, malware scanning policy, and production CORS origin allowlist.
+3. Provision a dedicated **non-production** private bucket (public access disabled, no `r2.dev` domain, no public listing) and Worker API with strict secret isolation.
+4. Implement the server-side adapter conforming to `assertValidStorageAdapter()` with Firebase ID token verification (signature, issuer, audience, expiry, `email_verified`), live Firestore membership/project checks, rate limiting, and atomic finalize/delete state transitions.
+5. Pass staging integration tests using synthetic PDFs only (cross-tenant denial, replay/expiry, spoofed signature/size/MIME, inactive/unverified/viewer denials, deletion retry, log/Firestore minimization) and benchmark Worker CPU budget.
+6. Only after explicit owner approval, promote to production and update `evaluateStorageReadiness()` flags.
+
+## 10. Explicitly out of scope for this stage
 
 - No Firebase Storage import, Cloudflare R2 bucket, Worker, API route, service account, secret, billing upgrade, Firebase rules deployment, Cloudflare connection, or customer upload.
-- No changes to the current local-only PDF/OCR flow.
-- No claim that private cloud storage is already implemented.
+- No fake upload UI or simulated cloud storage claiming to store PDFs remotely.
+- No changes to legal research or state requirement rules (18 researched states remain untouched).
+- No claim that private cloud storage is active in production.
+

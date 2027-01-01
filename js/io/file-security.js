@@ -47,3 +47,16 @@ export async function validatePdfFile(file, opts = {}) {
   }
   return { ok: true, code: null, error: null, safeName: metadata.safeName };
 }
+
+export async function computeFileSha256(file) {
+  if (!file || typeof file.arrayBuffer !== 'function') {
+    throw new Error('Selected file cannot be hashed locally.');
+  }
+  const subtle = globalThis.crypto?.subtle;
+  if (!subtle || typeof subtle.digest !== 'function') {
+    throw new Error('Web Crypto SHA-256 is unavailable in this environment.');
+  }
+  const buf = await file.arrayBuffer();
+  const digest = new Uint8Array(await subtle.digest('SHA-256', buf));
+  return Array.from(digest, b => b.toString(16).padStart(2, '0')).join('');
+}
