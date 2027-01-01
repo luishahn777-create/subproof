@@ -1,9 +1,3 @@
-// Engine compare.js emits 'not_compliant', while Firestore rules and stored records use 'non_compliant'.
-export function normalizeVerdictForStorage(verdict) {
-  if (verdict === 'not_compliant') return 'non_compliant';
-  return ALLOWED_VERDICTS.includes(verdict) ? verdict : 'needs_review';
-}
-
 // Shared M3 Firestore schema constants, validators, and data-minimization serializers.
 // Synchronized verbatim with firebase-blueprint.json and firestore.rules.
 // Pure module (no DOM or network imports) so it runs identically in browser and Node tests.
@@ -31,6 +25,12 @@ export const ALLOWED_SUB_STATUSES = Object.freeze(['active', 'inactive']);
 export const ALLOWED_VERDICTS = Object.freeze(['verified', 'needs_review', 'non_compliant', 'not_a_certificate']);
 export const ALLOWED_SUB_VERDICTS = Object.freeze(['none', ...ALLOWED_VERDICTS]);
 export const ALLOWED_CONFIDENCES = Object.freeze(['high', 'medium', 'low', 'none']);
+
+// Engine compare.js emits 'not_compliant', while Firestore rules and stored records use 'non_compliant'.
+export function normalizeVerdictForStorage(verdict) {
+  if (verdict === 'not_compliant') return 'non_compliant';
+  return ALLOWED_VERDICTS.includes(verdict) ? verdict : 'needs_review';
+}
 
 export const TENANT_KEYS = Object.freeze(['name', 'ownerId', 'isActive', 'createdAt', 'updatedAt']);
 export const TENANT_USER_KEYS = Object.freeze(['userId', 'tenantId', 'displayName', 'email', 'role', 'isActive', 'createdAt', 'updatedAt']);
