@@ -23,6 +23,7 @@ The current legal research catalog covers 18 researched states (TX, FL, CA, NY, 
 - [x] M8 is merged to canonical `main`.
 - [x] Post-merge CI passed, including M8, unit, regression, M2, M3, Firebase emulator, M4.1, M4.2, legal catalog/source registry, real-PDF parser, packaging, build and static-build checks.
 - [x] Remove duplicate `test:m8` package script entry.
+- [x] Add the M9 pilot notice/data-boundary automated test and pass it in CI.
 - [ ] Keep this checklist synchronized with actual evidence; do not mark a gate complete based on a report alone.
 
 ### Gate 2 — Live Firebase configuration and security (not yet verified)
@@ -42,13 +43,14 @@ The current legal research catalog covers 18 researched states (TX, FL, CA, NY, 
 - [ ] Inspect browser network activity and confirm original PDF bytes and OCR text are not sent to application servers or external processing APIs.
 - [ ] Repeat Firebase-mode flows only after Gate 2 has been verified.
 
-### Gate 4 — Customer-facing trust and onboarding (not yet complete)
-- [ ] Add a clear beta/pilot notice describing what is and is not checked.
-- [ ] Explain that users must verify actual policies and endorsements; do not imply that a COI proves Additional Insured status or guarantees coverage.
-- [ ] Publish plain-language privacy/data-handling information, including what metadata may be stored in Firestore and that original PDFs/OCR remain browser-local.
-- [ ] Explain Local Demo Mode data is browser-local and may be lost when browser data is cleared.
-- [ ] Provide a support/contact route and a simple defect-report process before inviting external pilot users.
-- [ ] Prepare a short onboarding guide and a synthetic-data demo; do not use real customer personal or policy data during unverified testing.
+### Gate 4 — Customer-facing trust and onboarding (partially complete)
+- [x] Add a clear in-app beta/pilot notice describing what is and is not checked.
+- [x] Explain that users must verify actual policies and endorsements; the notice and user guide do not imply that a COI proves Additional Insured status or guarantees coverage.
+- [x] Publish plain-language data-handling information in the app and [pilot user guide](M9-pilot-user-guide.md), including Firebase metadata storage and browser-local PDF/OCR handling.
+- [x] Explain Local Demo Mode data is browser-local and may be lost when browser data is cleared.
+- [x] Prepare a short [pilot user guide](M9-pilot-user-guide.md) and [acceptance checklist](M9-pilot-acceptance-checklist.md).
+- [ ] Publish a support/contact route and a simple defect-report process before inviting external pilot users.
+- [ ] Prepare and verify a synthetic-data demo; do not use real customer personal or policy data during unverified testing.
 
 ### Gate 5 — Controlled pilot acceptance (not yet complete)
 - [ ] Run a complete acceptance script with synthetic certificates representing text PDFs and scanned PDFs.

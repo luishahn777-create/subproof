@@ -116,7 +116,7 @@ The Firebase emulator suite is a local integration test; it does not verify the 
 - M9 is limited to release preparation, customer-facing clarity, and verification that can be completed without paid services.
 - No production launch is authorized by this milestone alone. Live Firebase configuration, deployed Firestore rules, browser-level customer workflow, privacy/support disclosures, and a controlled pilot acceptance test must be verified before onboarding real customer data.
 - Cloudflare Pages, R2, Workers, Firebase Blaze, paid OCR/AI, paid monitoring, custom domains, and billing remain explicitly deferred until the first customer and the user's approval.
-- A visible in-app pilot/data-handling notice and concise pilot guide are being added; see [M9 zero-cost pilot readiness](docs/M9-zero-cost-pilot-readiness.md), [pilot user guide](docs/M9-pilot-user-guide.md), and [pilot acceptance checklist](docs/M9-pilot-acceptance-checklist.md).
+- A visible in-app pilot/data-handling notice, user guide and acceptance checklist are now implemented; live Firebase verification and manual pilot gates remain open. See [M9 zero-cost pilot readiness](docs/M9-zero-cost-pilot-readiness.md), [pilot user guide](docs/M9-pilot-user-guide.md), and [pilot acceptance checklist](docs/M9-pilot-acceptance-checklist.md).
 
 ## Not yet production-complete
 
