@@ -1,6 +1,6 @@
 {
   "title": "SubProof official legal source registry",
-  "version": "1.14.2-research",
+  "version": "1.14.3-research",
   "registry_status": "RESEARCH_ONLY_NOT_ENABLED",
   "review_policy": {
     "default_review_interval_days": 90,
@@ -6332,7 +6332,7 @@
       ],
       "review_state": "LINKED_NOT_FULL_TEXT_VALIDATED",
       "review_interval_days": 90,
-      "notes": "Official local permitting application identifies the DOWC Declaration of Compliance as Form WC205 and requests it for qualifying projects, along with a separate Broomfield acknowledgment. This is a local example only, not a statewide universal form or attachment rule.",
+      "notes": "Official local permitting application identifies the DOWC Declaration of Compliance as Form WC205 and requests it for the permit holder and contractors/subcontractors as applicable, along with Broomfield's own acknowledgment. This is a local example only, not a statewide universal form or attachment rule.",
       "last_link_check_date": "2027-01-01",
       "last_text_review_date": "2027-01-01",
       "effective_date": null,
@@ -6354,6 +6354,28 @@
           "note": "Confirmed local application references DOWC Form WC205; not generalized to other jurisdictions."
         }
       ]
+    },
+    {
+      "id": "CO-DOWC-WC205-FORM-LINK-UNVERIFIED",
+      "jurisdiction": "CO",
+      "authority": "Colorado Department of Labor and Employment, Division of Workers' Compensation (link supplied in official DOWC newsletter)",
+      "instrument": "Declaration of Compliance form for building permit applications (DOWC Box share link; full text not reviewed)",
+      "source_type": "OFFICIAL_AGENCY_GUIDANCE",
+      "url": "https://codwc.box.com/s/bzxfonrb9e3altldgk9hil711nrgjb4t",
+      "supports": [
+        "CO-WC-BUILDING-PERMIT-DECLARATION-001"
+      ],
+      "review_state": "LINKED_NOT_FULL_TEXT_VALIDATED",
+      "review_interval_days": 90,
+      "notes": "Direct link 16 from the official DOWC July 2026 newsletter. The Box share target was inaccessible during review; form contents, version, fields and whether it is WC205 were not independently inspected. Do not rely on this record for form-field validation until the actual file is accessible.",
+      "last_link_check_date": null,
+      "last_text_review_date": null,
+      "effective_date": null,
+      "pinpoint_citation": null,
+      "reviewer": null,
+      "next_review_due": null,
+      "supersedes": null,
+      "review_events": []
     }
   ],
   "excluded_sources": [
