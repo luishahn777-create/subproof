@@ -18,7 +18,7 @@
 | P-08 | Workspace | M3 auth state, schema, minimization, pagination (`tests/m3.mjs`) | Exact keys, zero PDF/OCR leakage, tenant/RBAC demo isolation, ID sync | **PASS** | 11/11 passed |
 | P-09 | M8 MVP | Verdict integrity, contract PDF basis, stale guard, a11y (`npm run test:m8`) | `not_compliant` persists as `non_compliant`, contract basis shown in PDF | **PASS** | 5/5 passed |
 | P-10 | M9 Support | Safe local support/defect report (`npm run test:m9`) | No invented email, no network calls, redacts emails/phones/`%PDF-` | **PASS — automated** | `tests/m9-pilot.mjs` passed in canonical Node 24 CI; manual browser UX check still pending |
-| P-11 | M9 Demo | Fictional synthetic-data demo (`npm run test:m9`) | 100% fictional data, retry-safe idempotent seed, demo-only gating, zero leakage | **PASS — automated** | `tests/m9-pilot.mjs` passed in canonical Node 24 CI; manual browser UX check still pending |
+| P-11 | M9/M10 Demo | Fictional synthetic-data demo (`npm run test:m9`) | 100% fictional data, retry-safe idempotent seed, Redwood=`needs_review`, demo-only gating, zero leakage | **PASS — automated** | Canonical Node 24 CI plus M10 regression assertions; manual visual check still pending |
 | P-12 | Packaging | Deterministic ZIP (`node tests/packaging.mjs`) | Identical SHA-256, serves all `/vendor/*` + M9 modules, blocks secrets | **PASS** | 5/5 passed |
 | P-13 | Static Build | Cloudflare Pages dist check (`npm run test:static-build`) | All required assets present, no `server.js`/`tests`/`node_modules` | **PASS** | 33 required assets verified |
 | P-14 | Emulator | Firebase Auth & Firestore emulator tests (`npm run test:firebase-emulator`) | All emulator auth & rules tests pass | **PASS — CI** | Canonical Node 24 GitHub Actions run `53193625147` completed successfully |
@@ -29,9 +29,34 @@
 | P-19 | Legal Scope | Preserve 18-state research, 113 catalog rules, 241 source records | No states added; legal thresholds untouched; research-only non-automated | **DEFERRED / CANONICAL** | Not present in this staging snapshot; **no** legal rules or thresholds were modified here |
 | P-20 | Cloud Storage | Private cloud PDF storage (Cloudflare R2 / Worker API) | Original PDFs remain browser-local until funded | **DEFERRED** | Requires paid/external account; intentionally disabled |
 
+## M10 Real-Browser QA Evidence (Headless Chromium vs `dist/`)
+
+Executed via `playwright-core` using container Chromium (`chrome-headless-shell-linux64`) against `scripts/serve.mjs dist`:
+
+| QA ID | Workflow | Result | Observed Evidence |
+| --- | --- | --- | --- |
+| QA-01 | Local Demo Mode entry & workspace creation | **PASS** | `#dashboard-view`, `#demo-banner`, `#ws-demo-tools` visible; tenant `ws_demo_local_owner`, role `OWNER` |
+| QA-02 | Load fictional demo project & 3 subs (idempotent) | **PASS** | 1 project, 3 subs (`Pinecrest — NOT COMPLIANT`, `Redwood — NEEDS REVIEW`, `Cobalt — NOT COMPLIANT`); second click reports `already loaded` with no duplicates |
+| QA-03 | Run all 3 synthetic samples in UI | **PASS** | Fixed in M10: `pinecrest_umb_gap` → `NOT COMPLIANT`, `redwood_ai_review` → `NEEDS HUMAN REVIEW`, `cobalt_expired` → `NOT COMPLIANT`; `#stale-banner` hidden immediately on load |
+| QA-04 | Valid, invalid, malformed, oversized PDF uploads | **PASS** | Renamed non-PDF rejected (`#analyse` disabled), `.txt` rejected, >15 MB PDF rejected, corrupted PDF shows `Unreadable:` safely, valid text PDF extracts and analyses |
+| QA-05 | Scanned PDF (image-only, no text layer) & local OCR | **PASS** | Detected `No embedded text layer`, ran local Tesseract.js WASM (`92%` avg confidence), tagged fields `inferred`, displayed OCR warning banner, never `VERIFIED` (`Verdict: NOT COMPLIANT`) |
+| QA-06 | Stale-result guard after changing contract settings | **PASS** | Changing `#contract-gl-each` to `3000000` displayed `#stale-banner`, blocked `#save-summary`, and downloaded PDF without saving mismatched metadata |
+| QA-07 | Real PDF report export + checklist copy | **PASS** | Downloaded 12,146-byte `%PDF-` report containing `SubProof Compliance Report`, `NOT COMPLIANT`, `User-entered contract terms`, `SYNTHETIC MSA`, `Findings summary:`, contract disclaimer (no false illustrative-only disclaimer), saved metadata, and copied checklist |
+| QA-08 | Support report preview, copy, download & redaction | **PASS** | Redacted `victim@company.com` → `[REDACTED_EMAIL]`, `(555) 987-6543` → `[REDACTED_PHONE]`, `%PDF-1.7 SECRETBYTES` → `[REDACTED PDF CONTENT]`; clipboard & downloaded `.txt` exactly matched generated preview; no owner email/UID leaked |
+| QA-09 | Browser network activity audit | **PASS** | 38 total requests, 0 local 404s, 0 console errors, 0 page errors; only 1 outbound POST occurred during initial page load (`firestore.googleapis.com/.../Listen/channel` connectivity check for `gen-lang-client-0775253430`). Zero POSTs and zero PDF/OCR/synthetic bytes transmitted during demo entry, analysis, OCR, PDF export, or support reporting |
+
+### M10 Defects Reproduced & Fixed
+1. **Redwood synthetic sample returned `NOT COMPLIANT` instead of `NEEDS HUMAN REVIEW`:** Its contract profile inherited all 6 endorsements (`ai`, `ai_umb`, `wos`, `pnc`, `notice`, `wc`) while the sample text only demonstrated the GL Additional Insured `Y` flag + CG 20 10 form mention without an endorsement page. Added a per-sample `contractProfile` (`endorsements: ['ai', 'wc']`, limits `1M/2M/2M`) in `js/cloud/synthetic-demo.js` so Redwood accurately yields `needs_review` (zero gaps, never verified). Tightened `tests/m9-pilot.mjs` to assert this.
+2. **False stale-result warning after running a synthetic sample:** Clicking **Analyse synthetic sample** analysed `evaluated.job` without updating visible job/contract inputs, so if form values differed from the sample, `#stale-banner` immediately fired on a fresh result. Added `applyJobMetaToForm(evaluated.job)` in `js/ui/app.js` so visible controls match the analysed sample and subsequent user edits still trigger `#stale-banner`. Added regression assertion in `tests/m9-pilot.mjs`.
+
+### Not Tested / Blocked in M10
+- **Live Firebase Auth sign-up/sign-in & live Firestore writes:** **BLOCKED** (no live test credentials or console access; see `docs/M9-firebase-audit-evidence.md`).
+- **OCR cancellation button (`#cancel-ocr`) & real-world customer scanned PDFs:** **BLOCKED / SKIPPED** (no real scanned fixtures in `tests/pdfs/`; local canvas-generated scanned PDF completed cleanly).
+- **AI Studio iframe preview UI visually inspected by a human:** **BLOCKED** (verified in headless Chromium against `dist/`, not interactively inside the live AI Studio iframe).
+
 ## Pilot Go / No-Go Summary
 
 - **Automated code/CI gate:** **PASS** — canonical Node 24 CI run `53193625147` passed, including M9 tests, Firebase Emulator tests, real PDF fixtures, packaging, and static build.
-- **Browser-local & Local Demo Mode pilot:** **NOT YET APPROVED** — manual browser QA of sign-in fallback, PDF intake, OCR, synthetic demo controls, exports, and support report copy/download remains outstanding. Automated tests do not replace this check.
+- **Browser-local & Local Demo Mode pilot:** **NOT YET APPROVED** — M10 passed 9 headless-Chromium E2E scenarios against the built `dist/` bundle, but human visual inspection in the AI Studio iframe and OCR-cancel testing remain outstanding. Automated browser tests do not replace these checks.
 - **Live multi-user Firebase pilot:** **BLOCKED** — live Firestore rules, Auth providers, authorized domains, and index state remain unverified in Firebase Console. No live Firebase changes were made. See `docs/M9-firebase-audit-evidence.md`.
 - **Legal disclaimer:** SubProof is a screening aid only. It does **not** guarantee legal compliance, operative endorsement wording, or insurance coverage.
