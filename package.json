@@ -21,7 +21,9 @@
     "test:file-security": "node tests/file-security.mjs",
     "test:legal-catalog": "node tests/legal-catalog.mjs",
     "test:legal-source-registry": "node tests/legal-source-registry.mjs",
-    "test:storage-readiness": "node tests/storage-readiness.mjs"
+    "test:storage-readiness": "node tests/storage-readiness.mjs",
+    "test:m8": "node tests/m8-mvp.mjs",
+    "test:m8": "node tests/m8-mvp.mjs"
   },
   "dependencies": {
     "@tesseract.js-data/eng": "^1.0.0",

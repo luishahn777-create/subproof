@@ -26,6 +26,12 @@ export const ALLOWED_VERDICTS = Object.freeze(['verified', 'needs_review', 'non_
 export const ALLOWED_SUB_VERDICTS = Object.freeze(['none', ...ALLOWED_VERDICTS]);
 export const ALLOWED_CONFIDENCES = Object.freeze(['high', 'medium', 'low', 'none']);
 
+// Engine compare.js emits 'not_compliant', while Firestore rules and stored records use 'non_compliant'.
+export function normalizeVerdictForStorage(verdict) {
+  if (verdict === 'not_compliant') return 'non_compliant';
+  return ALLOWED_VERDICTS.includes(verdict) ? verdict : 'needs_review';
+}
+
 export const TENANT_KEYS = Object.freeze(['name', 'ownerId', 'isActive', 'createdAt', 'updatedAt']);
 export const TENANT_USER_KEYS = Object.freeze(['userId', 'tenantId', 'displayName', 'email', 'role', 'isActive', 'createdAt', 'updatedAt']);
 export const PROJECT_KEYS = Object.freeze(['tenantId', 'name', 'state', 'trade', 'valueBand', 'tier', 'status', 'contractProfile', 'assignedUserIds', 'createdBy', 'createdAt', 'updatedAt']);
@@ -339,8 +345,7 @@ export function buildAnalysisSummaryPayload({
   ocrConfidence = null,
   createdAt
 }) {
-  const rawVerdict = result?.verdict;
-  const verdict = ALLOWED_VERDICTS.includes(rawVerdict) ? rawVerdict : 'needs_review';
+  const verdict = normalizeVerdictForStorage(result?.verdict);
   const confidence = deriveSummaryConfidence(result, { ocrUsed, ocrConfidence });
   const ocrNum = ocrUsed && ocrConfidence !== null && ocrConfidence !== undefined && Number.isFinite(Number(ocrConfidence))
     ? Math.max(0, Math.min(100, Number(ocrConfidence)))
@@ -393,7 +398,7 @@ export function buildReportMetadataPayload({
   if (summaryId !== '' && !isValidId(summaryId)) {
     throw new Error('Invalid summaryId');
   }
-  const safeVerdict = ALLOWED_VERDICTS.includes(verdict) ? verdict : 'needs_review';
+  const safeVerdict = normalizeVerdictForStorage(verdict);
   const payload = {
     tenantId: assertValidId(tenantId, 'tenantId'),
     projectId: assertValidId(projectId, 'projectId'),
