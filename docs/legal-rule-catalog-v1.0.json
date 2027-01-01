@@ -1,6 +1,6 @@
 {
   "title": "SubProof U.S. Construction Insurance Rule Research Catalog",
-  "version": "1.6.0-research",
+  "version": "1.7.0-research",
   "catalog_status": "RESEARCH_ONLY_NOT_ENABLED",
   "last_reviewed": "2027-01-01",
   "safety_policy": {
@@ -3336,6 +3336,258 @@
       ],
       "limitations": [
         "Sections 22, 55A and 65B were not fully text-reviewed in this pass; regulatory and policy-form requirements remain unresolved."
+      ]
+    },
+    {
+      "id": "MD-WC-EMPLOYER-COVERAGE-001",
+      "jurisdiction": "MD",
+      "status": "CONFIRMED",
+      "legal_classification": "STATE_STATUTE",
+      "applicability": "Employers with at least one covered employee in Maryland.",
+      "verified_facts": [
+        "Labor & Employment Article §9-201 applies to each person and governmental unit or quasi-public corporation that has at least one covered employee.",
+        "Under §9-202, an individual, including a minor, is presumed to be a covered employee while in the service of an employer under an express or implied contract of hire; a minor may be covered even if employed unlawfully.",
+        "To overcome the presumption, the employer must establish that the individual is an independent contractor under common law or is specifically exempted under the subtitle.",
+        "Maryland therefore has no general three-employee or 35-hours-per-week threshold; one covered employee is sufficient, subject to statutory exclusions."
+      ],
+      "validation": "Apply the one-covered-employee rule and the statutory presumption. Do not treat a 1099, invoice or contractor agreement as sufficient proof of independent-contractor status.",
+      "required_evidence": [
+        "Employee roster and contracts of hire",
+        "Actual work arrangement and control evidence",
+        "Any specific statutory exclusion/election",
+        "Coverage effective dates"
+      ],
+      "human_review_required": true,
+      "official_sources": [
+        "https://mgaleg.maryland.gov/2026RS/Statute_Web/gle/9-201.pdf",
+        "https://mgaleg.maryland.gov/2026RS/Statute_Web/gle/9-202.pdf"
+      ],
+      "limitations": [
+        "Other statutory exclusions exist; this rule does not enumerate every occupation-specific exclusion."
+      ]
+    },
+    {
+      "id": "MD-WC-EMPLOYEE-CLASSIFICATION-001",
+      "jurisdiction": "MD",
+      "status": "CONFIRMED",
+      "legal_classification": "STATE_STATUTE_AND_CASE_LAW",
+      "applicability": "Determining whether a worker is a covered employee or independent contractor under Maryland's Workers' Compensation Act.",
+      "verified_facts": [
+        "Section 9-202 presumes covered-employee status for an individual in service under an express or implied contract of hire; the employer bears the burden to establish common-law independent-contractor status or a specific statutory exemption.",
+        "In Elms v. Renewal by Andersen, 439 Md. 381 (2014), the Court of Appeals held that the first inquiry is whether a common-law employer/employee relationship exists between the injured worker and the direct employer.",
+        "The Court identified five common-law factors: power to select and hire, payment of wages, power to discharge, power to control conduct, and whether the work is part of the employer's regular business.",
+        "The right to control the employee in the manner of employment is the most important and decisive factor."
+      ],
+      "validation": "Use the common-law control test and all relevant factors. Do not classify a worker from tax form, business name or contract label alone; factual disputes require human review.",
+      "required_evidence": [
+        "Written agreement and actual work instructions",
+        "Hiring, wage-payment and discharge authority",
+        "Who controls manner and means of work",
+        "Whether work is part of regular business",
+        "Worksite rules, schedules, tools and supervision"
+      ],
+      "human_review_required": true,
+      "official_sources": [
+        "https://mgaleg.maryland.gov/2026RS/Statute_Web/gle/9-202.pdf",
+        "https://www.courts.state.md.us/data/opinions/coa/2014/89a13.pdf"
+      ],
+      "limitations": [
+        "The five-factor test is fact-specific; control is most important but not the only factor."
+      ]
+    },
+    {
+      "id": "MD-WC-OWNER-ELECTIONS-001",
+      "jurisdiction": "MD",
+      "status": "CONFIRMED",
+      "legal_classification": "STATE_STATUTE_AND_OFFICIAL_AGENCY_GUIDANCE",
+      "applicability": "Corporate officers, LLC members, partners and sole proprietors who seek statutory exemption or personal inclusion.",
+      "verified_facts": [
+        "Under §9-206, a compensated corporate officer or LLC member is ordinarily a covered employee, but specified categories may elect exemption: close-corporation officers; up to five officers of a general corporation; qualifying farm-corporation officers who own at least 20% and whose corporation earns at least 75% of income from farm operations; qualifying professional-corporation officers who own at least 20% and perform professional services; and LLC members who own at least 20% of outstanding interests in profits.",
+        "A general-corporation officer under §9-206(b)(2) does not have a separate 20% ownership threshold in the statutory text; no more than five such officers may elect exemption. Do not incorrectly apply the 20% tests for farm/professional corporations or LLC profit interests to all general-corporation officers.",
+        "Under §9-206(c), the corporation or LLC must submit written notice naming the person to the Commission and insurer; the statute specifically makes close-corporation and professional-corporation elections ineffective until the notice requirement is met.",
+        "Under §9-219, a partner is not a covered employee unless the partnership elects coverage, the partner devotes full time to the partnership business, and written notice naming the partner is submitted to the Commission and insurer.",
+        "Under §9-227, a sole proprietor is not a covered employee unless the proprietor devotes full time to the proprietorship business and submits written notice naming the individual to the Commission and insurer.",
+        "The WCC states that since August 2023, LLC owners, partners and officers must file exclusions through CompHub; paper exclusion forms are no longer accepted."
+      ],
+      "validation": "Require the exact entity category, role, ownership/income threshold where applicable, full-time devotion for partners/sole proprietors, and filed election/exclusion evidence. Do not treat all officers as exempt or assume a sole proprietor is covered by a policy without election.",
+      "required_evidence": [
+        "Entity formation and corporate type",
+        "Officer/member/partner status",
+        "Ownership percentage and profit interest",
+        "Farm income or professional-service facts where relevant",
+        "Written notice to WCC and insurer",
+        "CompHub exclusion filing and signed form",
+        "Sole proprietor/partner inclusion election"
+      ],
+      "human_review_required": true,
+      "official_sources": [
+        "https://mgaleg.maryland.gov/2026RS/Statute_Web/gle/9-206.pdf",
+        "https://mgaleg.maryland.gov/2026RS/Statute_Web/gle/9-219.pdf",
+        "https://mgaleg.maryland.gov/2026RS/Statute_Web/gle/9-227.pdf",
+        "https://newweb.wcc.state.md.us/employers.html",
+        "https://comphub.wcc.state.md.us/Web/Public/Exclusion"
+      ],
+      "limitations": [
+        "The statutory exemptions are category-specific. A general corporation's five-officer limit is not a universal 20% ownership test."
+      ]
+    },
+    {
+      "id": "MD-WC-STATUTORY-EMPLOYER-001",
+      "jurisdiction": "MD",
+      "status": "CONFIRMED",
+      "legal_classification": "STATE_STATUTE_AND_MARYLAND_COURT_OF_APPEALS_CASE_LAW",
+      "applicability": "Potential principal-contractor liability for a covered employee of a subcontractor under Labor & Employment Article §9-508.",
+      "verified_facts": [
+        "Section 9-508(a) requires three elements: the principal contractor undertakes work that is part of its business, occupation or trade; contracts with a subcontractor for execution of all or part of that work; and the covered employee is employed in execution of that work.",
+        "In Elms v. Renewal by Andersen, 439 Md. 381 (2014), the Court of Appeals held that §9-508 requires two contracts: first, the principal contractor contracts with a third party to perform work; second, the principal contractor subcontracts all or part of that same work. The principal must first contract to do the work itself and then sublet it.",
+        "The Court held that the first inquiry is common-law employment with the alleged direct employer. If the worker is a common-law employee of the alleged principal contractor, §9-508 is not the appropriate analysis. If the worker is a covered employee of the direct employer but cannot recover benefits through that employer, only then is §9-508 analyzed.",
+        "The Court stated §9-508 only operates when an employee is unable to recover from the direct employer, apparently for whatever reason; an uninsured subcontractor is a common example, but the Court did not limit the statutory language to that single reason.",
+        "Under §9-508(f), the principal is not liable to specified individuals: a corporate officer/LLC member who elects exemption under §9-206; a partner whose partnership does not elect coverage under §9-219; or a sole proprietor who neither notifies the principal contractor on a Commission-approved form of covered status nor elects coverage under §9-227.",
+        "Under §9-508(f)(2), a sole proprietor is presumed not to be a covered employee for this section if a substantial part of income is derived from the trade/business and the individual either notifies the principal contractor on the approved form that coverage was not elected or filed Schedule C or F for the prior taxable year.",
+        "The principal may join the subcontractor/intermediate contractor as a defendant, may obtain indemnity from an employer independently liable, and the employee may recover from the subcontractor instead."
+      ],
+      "validation": "Do not label every general contractor a statutory employer. Verify the two-contract chain, work as part of the principal's trade/business, covered-employee status, inability to recover from direct employer and the specific §9-508(f) owner/sole-proprietor exclusions.",
+      "required_evidence": [
+        "Prime contract between principal and project owner/customer",
+        "Subcontract for all/part of that same work",
+        "Principal's business/trade and actual work scope",
+        "Direct employer identity and common-law status",
+        "Evidence direct employer cannot pay/recoverability",
+        "Worker's covered-employee status",
+        "Any §9-206/9-219/9-227 election",
+        "Commission-approved sole-proprietor notice to principal"
+      ],
+      "human_review_required": true,
+      "official_sources": [
+        "https://mgaleg.maryland.gov/2026RS/Statute_Web/gle/9-508.pdf",
+        "https://mgaleg.maryland.gov/2026RS/Statute_Web/gle/9-206.pdf",
+        "https://mgaleg.maryland.gov/2026RS/Statute_Web/gle/9-219.pdf",
+        "https://mgaleg.maryland.gov/2026RS/Statute_Web/gle/9-227.pdf",
+        "https://www.courts.state.md.us/data/opinions/coa/2014/89a13.pdf"
+      ],
+      "limitations": [
+        "Section 9-508 application is fact-specific. Do not reduce it to a simple 'subcontractor uninsured' checkbox; Elms describes inability to recover from the direct employer and a two-contract requirement."
+      ]
+    },
+    {
+      "id": "MD-WC-COVERAGE-METHODS-001",
+      "jurisdiction": "MD",
+      "status": "CONFIRMED",
+      "legal_classification": "STATE_STATUTE",
+      "applicability": "Employers securing compensation for covered employees in Maryland.",
+      "verified_facts": [
+        "Under §9-402, employers must secure compensation for all covered employees by: insurance with an authorized insurer; participation in a governmental self-insurance group under §9-404; participation in a private-employer self-insurance group under Insurance Article Title 25, Subtitle 3; or individual-employer self-insurance under §9-405, subject to statutory exceptions for specified educational/public entities.",
+        "Governmental self-insurance groups require a Commission certificate of authority, financial ability, annual gross premiums of at least $250,000 and excess insurance under §9-404.",
+        "An individual employer self-insuring under §9-405 must satisfy the Commission as to financial ability and may be required to provide security/letters of credit and excess insurance; the Commission can require in-state claims-handling capability and annual reporting.",
+        "Chesapeake Employers' Insurance Company is an insurer option identified by the WCC; it is not the only authorized insurer."
+      ],
+      "validation": "Accept only an authorized insurer, Commission-authorized governmental group, qualifying private self-insurance group or Commission-approved individual self-insurer. Verify the correct self-insurance category; a generic statement that a company is 'self-insured' is not enough.",
+      "required_evidence": [
+        "Policy and authorized carrier details",
+        "Current governmental group certificate of authority",
+        "Private self-insurance group approval/status",
+        "Individual employer self-insurance approval, security and excess coverage"
+      ],
+      "human_review_required": true,
+      "official_sources": [
+        "https://mgaleg.maryland.gov/2026RS/Statute_Web/gle/9-402.pdf",
+        "https://mgaleg.maryland.gov/2026RS/Statute_Web/gle/9-404.pdf",
+        "https://mgaleg.maryland.gov/2026RS/Statute_Web/gle/9-405.pdf",
+        "https://newweb.wcc.state.md.us/employers.html",
+        "https://newweb.wcc.state.md.us/insurers.html"
+      ],
+      "limitations": [
+        "The group and individual self-insurance routes have separate statutory requirements; do not conflate them."
+      ]
+    },
+    {
+      "id": "MD-WC-COVERAGE-VERIFICATION-001",
+      "jurisdiction": "MD",
+      "status": "CONFIRMED",
+      "legal_classification": "OFFICIAL_AGENCY_GUIDANCE",
+      "applicability": "Checking whether a Maryland employer's workers' compensation coverage was reported for a specific date.",
+      "verified_facts": [
+        "The WCC provides a public Employer Coverage Verification search that opens an NCCI search hosted outside the WCC website.",
+        "Search results are date-specific, state-specific for reported employers, and the employer's FEIN is the best/fastest search key; legal trading name and business address can also help.",
+        "The WCC expressly warns that no search result does not necessarily mean the employer has no insurance; it may mean no result for the entered information or that coverage has not yet been reported.",
+        "The WCC does not guarantee third-party search accuracy and directs users to contact the Commission for additional verification; self-insurance status should be checked separately through Commission records."
+      ],
+      "validation": "Never treat a blank NCCI search result as a negative insurance finding. Search by FEIN and the correct coverage date, then contact WCC or inspect the Commission's insurer/self-insurer records if no result appears.",
+      "required_evidence": [
+        "Exact FEIN and legal entity name",
+        "Business address",
+        "Coverage date matching the project/work date",
+        "NCCI search result and carrier identity",
+        "WCC confirmation where search returns no result",
+        "Separate self-insurance approval where applicable"
+      ],
+      "human_review_required": true,
+      "official_sources": [
+        "https://www.wcc.state.md.us/WFMS/Online_CVS.html",
+        "https://newweb.wcc.state.md.us/insurers.html",
+        "https://www.wcc.state.md.us/PDF/ICR/IC_1_instructions.pdf"
+      ],
+      "limitations": [
+        "The NCCI search is an external third-party service, not a WCC API; WCC disclaims accuracy and does not provide support for the search application."
+      ]
+    },
+    {
+      "id": "MD-WC-CERTIFICATE-OF-COMPLIANCE-001",
+      "jurisdiction": "MD",
+      "status": "CONFIRMED",
+      "legal_classification": "STATE_STATUTE_AND_OFFICIAL_AGENCY_PROCESS",
+      "applicability": "Employers applying for specified Maryland governmental or state-agency licenses/permits for activities that may employ covered employees.",
+      "verified_facts": [
+        "Under §9-105, before a governmental unit issues a license or permit to an employer for an activity in which the employer might employ a covered employee, the employer must submit either a Certificate of Compliance or the number of a workers' compensation policy or binder.",
+        "The WCC must determine compliance and mail a Certificate of Compliance or rejection with reasons within 10 days after receiving the application.",
+        "Under State Government Article §10-401, before a State agency issues a license or permit for an activity in which the employer may employ a covered employee, the employer must file a Certificate of Compliance or a policy/binder number.",
+        "The CompHub Certificate of Compliance application requires business/entity details and an affirmation under penalties of perjury; it is a Commission compliance certificate, not an insurance policy or a universal substitute for a carrier COI."
+      ],
+      "validation": "Use this rule only for the governmental/state licensing contexts covered by §§9-105 and 10-401. Do not claim every private construction contract or every private project owner is entitled to a Certificate of Compliance.",
+      "required_evidence": [
+        "License/permit type and issuing governmental unit",
+        "WCC Certificate of Compliance or policy/binder number",
+        "CompHub application and signed affirmation",
+        "WCC decision/rejection and date"
+      ],
+      "human_review_required": true,
+      "official_sources": [
+        "https://mgaleg.maryland.gov/2026RS/Statute_Web/gle/9-105.pdf",
+        "https://mgaleg.maryland.gov/2026RS/Statute_Web/gsg/10-401.pdf",
+        "https://comphub.wcc.state.md.us/Public/CertificateOfCompliance"
+      ],
+      "limitations": [
+        "The certificate process is tied to governmental licensing/permit statutes; it is not a blanket COI requirement for private contracts."
+      ]
+    },
+    {
+      "id": "MD-WC-UNINSURED-EMPLOYER-PENALTY-001",
+      "jurisdiction": "MD",
+      "status": "CONFIRMED",
+      "legal_classification": "STATE_STATUTE_AND_OFFICIAL_AGENCY_GUIDANCE",
+      "applicability": "Employers failing to secure compensation for all covered employees under §9-402.",
+      "verified_facts": [
+        "Under §9-407, after notice and a Commission hearing, an employer that failed to secure compensation must be ordered to secure and maintain insurance and submit proof; the Commission may assess a penalty not exceeding $25,000 to the Uninsured Employers' Fund.",
+        "If the employer fails to comply with an order to insure within 30 days, the Commission must hold another hearing and may assess an additional penalty not exceeding $25,000.",
+        "If the employer is a corporation or LLC with insufficient assets to pay the penalty, an officer or LLC member responsible for general management in Maryland may be jointly and severally liable if that person knowingly failed to secure coverage.",
+        "The current WCC Insurers page states the $25,000 maximum is effective July 1, 2024. The WCC Employers FAQ still says up to $10,000, which conflicts with the current statute and current Insurers page and is outdated."
+      ],
+      "validation": "Use the current statutory $25,000 maximum, not the stale $10,000 FAQ. Penalties and personal liability require Commission findings/hearings and must not be inferred automatically from a missing search result.",
+      "required_evidence": [
+        "Coverage records and policy/self-insurance approval",
+        "WCC notice to show cause and hearing outcome",
+        "Order to secure coverage and 30-day compliance period",
+        "Corporate/LLC assets and general-management responsibility",
+        "Evidence of knowing failure"
+      ],
+      "human_review_required": true,
+      "official_sources": [
+        "https://mgaleg.maryland.gov/2026RS/Statute_Web/gle/9-407.pdf",
+        "https://newweb.wcc.state.md.us/insurers.html",
+        "https://newweb.wcc.state.md.us/employers.html"
+      ],
+      "limitations": [
+        "The WCC Employers FAQ contains an outdated $10,000 summary; the 2026 statutory text and current Insurers page state up to $25,000."
       ]
     }
   ],

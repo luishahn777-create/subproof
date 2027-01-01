@@ -18,7 +18,7 @@ const allowedHosts = new Set([
   "www.acquisition.gov", "acquisition.gov", "statutes.capitol.texas.gov",
   "flrules.org", "www.flsenate.gov", "www.myfloridacfo.com", "myfloridacfo.com",
   "www.cslb.ca.gov", "www2.cslb.ca.gov", "cslb.ca.gov", "www.cslb.ca.gov", "web.cslb.ca.gov", "leginfo.legislature.ca.gov", "www.nysenate.gov", "nysenate.gov", "www.wcb.ny.gov",
-  "apps.wcb.ny.gov", "content.govdelivery.com", "www.ncleg.gov", "www3.ncleg.gov", "reports.oah.state.nc.us", "www.ic.nc.gov", "ic.nc.gov", "documents.ic.nc.gov", "ccms.ic.nc.gov", "sbwc.georgia.gov", "oci.georgia.gov", "georgiacommons.org", "law.justia.com", "www.tn.gov", "tn.gov", "lwdsupport.tn.gov", "homebuilding.tn.gov", "comptroller.extglb.tn.gov", "wapp.capitol.tn.gov", "www.capitol.tn.gov", "olls.info", "content.leg.colorado.gov", "leg.colorado.gov", "www.coloradojudicial.gov", "cdle.nxt-dev.colorado.gov", "content.govdelivery.com", "broomfield.org", "codwc.box.com", "www.azleg.gov", "azleg.gov", "www.azica.gov", "azica.gov", "www.azcourts.gov", "roc.az.gov", "www.legislature.mi.gov", "www.courts.michigan.gov", "www.michigan.gov", "app.leo.state.mi.us", "malegislature.gov", "www.mass.gov", "mass.gov", "law.justia.com", "www.mapoc.org", "mapoc.org", "law.lis.virginia.gov", "workcomp.virginia.gov", "www.ewccv.com", "www.legis.ga.gov", "legis.ga.gov", "www.ilga.gov", "ilga.gov", "my.ilga.gov", "iwcc.illinois.gov", "labor.illinois.gov", "idoi.illinois.gov", "codes.ohio.gov", "www.bwc.ohio.gov", "www.ohioattorneygeneral.gov", "info.bwc.ohio.gov", "dam.assets.ohio.gov", "www.legis.state.pa.us", "www.pa.gov", "www.pacodeandbulletin.gov", "app.leg.wa.gov", "lni.wa.gov", "secure.lni.wa.gov", "nj.gov", "www.nj.gov", "www.njcrib.com", "law.justia.com"
+  "apps.wcb.ny.gov", "content.govdelivery.com", "www.ncleg.gov", "www3.ncleg.gov", "reports.oah.state.nc.us", "www.ic.nc.gov", "ic.nc.gov", "documents.ic.nc.gov", "ccms.ic.nc.gov", "sbwc.georgia.gov", "oci.georgia.gov", "georgiacommons.org", "law.justia.com", "www.tn.gov", "tn.gov", "lwdsupport.tn.gov", "homebuilding.tn.gov", "comptroller.extglb.tn.gov", "wapp.capitol.tn.gov", "www.capitol.tn.gov", "olls.info", "content.leg.colorado.gov", "leg.colorado.gov", "www.coloradojudicial.gov", "cdle.nxt-dev.colorado.gov", "content.govdelivery.com", "broomfield.org", "codwc.box.com", "www.azleg.gov", "azleg.gov", "www.azica.gov", "azica.gov", "www.azcourts.gov", "roc.az.gov", "www.legislature.mi.gov", "www.courts.michigan.gov", "www.michigan.gov", "app.leo.state.mi.us", "malegislature.gov", "www.mass.gov", "mass.gov", "law.justia.com", "www.mapoc.org", "mapoc.org", "mgaleg.maryland.gov", "www.courts.state.md.us", "newweb.wcc.state.md.us", "www.wcc.state.md.us", "comphub.wcc.state.md.us", "law.lis.virginia.gov", "workcomp.virginia.gov", "www.ewccv.com", "www.legis.ga.gov", "legis.ga.gov", "www.ilga.gov", "ilga.gov", "my.ilga.gov", "iwcc.illinois.gov", "labor.illinois.gov", "idoi.illinois.gov", "codes.ohio.gov", "www.bwc.ohio.gov", "www.ohioattorneygeneral.gov", "info.bwc.ohio.gov", "dam.assets.ohio.gov", "www.legis.state.pa.us", "www.pa.gov", "www.pacodeandbulletin.gov", "app.leg.wa.gov", "lni.wa.gov", "secure.lni.wa.gov", "nj.gov", "www.nj.gov", "www.njcrib.com", "law.justia.com"
 ]);
 const reviewedFederalIds = new Set(["US-FAR-28-307", "US-FAR-28-307-2", "US-FAR-28-310", "US-FAR-52-228-5"]);
 const reviewedTexasIds = new Set(["TX-INS-CH1811", "TX-LAB-CH406"]);
@@ -35,6 +35,7 @@ const reviewedColoradoIds = new Set(["CO-CRS-2026-TITLE8", "CO-GA-2026-CRS-PAGE"
 const reviewedArizonaIds = new Set(["AZ-ARS-23-902", "AZ-ARS-23-961", "AZ-ARS-23-907", "AZ-ICA-SOLE-PROPRIETOR-FORM", "AZ-COURT-JAFRAMING-2021-NONPRECEDENTIAL"]);
 const reviewedMichiganIds = new Set(["MI-CHAP418-2026-12-19", "MI-MCQUEER-2018", "MI-WDCA-INSURANCE-REQUIREMENTS", "MI-WDCA-THRESHOLDS-AND-EXCLUSIONS", "MI-WDCA-IRS-87-41", "MI-WDCA-EDI-PROOF-OF-COVERAGE", "MI-WDCA-GROUP-FUNDS", "MI-WDCA-WC337-EXCLUSION"]);
 const reviewedMassachusettsIds = new Set(["MA-GL-C152-SECTION25A", "MA-GL-C152-SECTION63", "MA-452-CMR-8.00-UNOFFICIAL", "MA-DIA-WHO-COVERED", "MA-DIA-INSURANCE-REQUIREMENTS", "MA-DIA-OUT-OF-STATE-COVERAGE", "MA-DIA-OFFICE-INSURANCE", "MA-DIA-OFFICE-INVESTIGATIONS", "MA-DIA-SELF-INSURED-EMPLOYERS", "MA-DIA-EXEMPTED-OFFICERS-LIST", "MA-WENTWORTH-2011"]);
+const reviewedMarylandIds = new Set(["MD-LE-9-201", "MD-LE-9-202", "MD-LE-9-206", "MD-LE-9-219", "MD-LE-9-227", "MD-LE-9-402", "MD-LE-9-404", "MD-LE-9-405", "MD-LE-9-407", "MD-LE-9-508", "MD-LE-9-105", "MD-SG-10-401", "MD-COURT-ELMS-2014", "MD-WCC-EMPLOYERS", "MD-WCC-INSURERS", "MD-WCC-COVERAGE-VERIFICATION", "MD-WCC-COMPHUB-EXCLUSION", "MD-WCC-COMPHUB-COC", "MD-WCC-IC1-MANUAL"]);
 const reviewedWashingtonIds = new Set(["WA-RCW-51-12-070","WA-RCW-51-08-070","WA-RCW-51-08-180","WA-RCW-51-08-181","WA-RCW-51-08-195","WA-RCW-51-12-020","WA-RCW-51-14-010","WA-RCW-51-14-020","WA-WAC-296-17-31004","WA-LNI-VERIFY","WA-LNI-TRACKING","WA-RCW-51-12-120","WA-RCW-18-27-030","WA-RCW-18-27-010","WA-RCW-18-27-020","WA-RCW-18-106-010","WA-RCW-18-106-400","WA-RCW-19-28-006","WA-RCW-19-28-041","WA-RCW-18-27-050"]);
 const reviewedNewJerseyIds = new Set(["NJ-DOL-EMPLOYER-REQ","NJ-DOL-WC-LAW-2023","NJ-DOL-EMPLOYER-GUIDE","NJ-DOL-EMPLOYER-FAQ","NJ-CRIB-POC","NJ-CRIB-FORM16","NJ-DOBI-FORM290"]);
 const reviewedVirginiaIds = new Set(["VA-RCW-65-2-101","VA-RCW-65-2-300","VA-RCW-65-2-302","VA-RCW-65-2-303","VA-RCW-65-2-304","VA-RCW-65-2-305","VA-RCW-65-2-508","VA-RCW-65-2-800","VA-RCW-65-2-801","VA-RCW-65-2-805","VA-RCW-65-2-806","VA-RCW-65-2-808","VA-VAC-16VAC30-80-20","VA-VWC-INSURANCE-DEPT","VA-VWC-CONTRACTOR-INFO","VA-VWC-EMPLOYER-FAQ","VA-VWC-COVERAGE-SEARCH","VA-VWC-FORM-61A","VA-VWC-FORM-16A","VA-VWC-FORM-17A","VA-VWC-ACROSS-STATE-LINES"]);
@@ -48,7 +49,7 @@ for (const source of registry.sources) {
   assert.ok(source.supports.length > 0);
   for (const ruleId of source.supports) assert.ok(ruleIds.has(ruleId), `Unknown rule reference: ${ruleId}`);
   assert.ok(source.review_interval_days > 0);
-  if (reviewedFederalIds.has(source.id) || reviewedTexasIds.has(source.id) || reviewedFloridaIds.has(source.id) || reviewedCaliforniaIds.has(source.id) || reviewedNewYorkIds.has(source.id) || reviewedNorthCarolinaIds.has(source.id) || reviewedGeorgiaIds.has(source.id) || reviewedIllinoisIds.has(source.id) || reviewedOhioIds.has(source.id) || reviewedPennsylvaniaIds.has(source.id) || reviewedWashingtonIds.has(source.id) || reviewedNewJerseyIds.has(source.id) || reviewedVirginiaIds.has(source.id) || reviewedTennesseeIds.has(source.id) || reviewedColoradoIds.has(source.id) || reviewedArizonaIds.has(source.id) || reviewedMichiganIds.has(source.id) || reviewedMassachusettsIds.has(source.id)) {
+  if (reviewedFederalIds.has(source.id) || reviewedTexasIds.has(source.id) || reviewedFloridaIds.has(source.id) || reviewedCaliforniaIds.has(source.id) || reviewedNewYorkIds.has(source.id) || reviewedNorthCarolinaIds.has(source.id) || reviewedGeorgiaIds.has(source.id) || reviewedIllinoisIds.has(source.id) || reviewedOhioIds.has(source.id) || reviewedPennsylvaniaIds.has(source.id) || reviewedWashingtonIds.has(source.id) || reviewedNewJerseyIds.has(source.id) || reviewedVirginiaIds.has(source.id) || reviewedTennesseeIds.has(source.id) || reviewedColoradoIds.has(source.id) || reviewedArizonaIds.has(source.id) || reviewedMichiganIds.has(source.id) || reviewedMassachusettsIds.has(source.id) || reviewedMarylandIds.has(source.id)) {
     assert.equal(source.last_link_check_date, "2027-01-01");
     assert.equal(source.last_text_review_date, "2027-01-01");
     assert.ok(source.pinpoint_citation);
@@ -415,4 +416,37 @@ assert.ok([maEmployer,maHome,maIC,ma18,maTort,maOfficer,maSole,maOut,maMethods,m
 assert.ok(registry.sources.find(source => source.id === "MA-452-CMR-8.00-UNOFFICIAL").notes.includes("unofficial version"));
 assert.ok(registry.sources.find(source => source.id === "MA-WENTWORTH-2011").notes.includes("direct employee"));
 assert.equal(registry.sources.find(source => source.id === "MA-DIA-FORM154-LINK-ONLY").last_text_review_date, null);
+const mdEmployer = catalog.rules.find(rule => rule.id === "MD-WC-EMPLOYER-COVERAGE-001");
+const mdClass = catalog.rules.find(rule => rule.id === "MD-WC-EMPLOYEE-CLASSIFICATION-001");
+const mdOwners = catalog.rules.find(rule => rule.id === "MD-WC-OWNER-ELECTIONS-001");
+const mdStatutory = catalog.rules.find(rule => rule.id === "MD-WC-STATUTORY-EMPLOYER-001");
+const mdMethods = catalog.rules.find(rule => rule.id === "MD-WC-COVERAGE-METHODS-001");
+const mdVerify = catalog.rules.find(rule => rule.id === "MD-WC-COVERAGE-VERIFICATION-001");
+const mdCoc = catalog.rules.find(rule => rule.id === "MD-WC-CERTIFICATE-OF-COMPLIANCE-001");
+const mdPenalty = catalog.rules.find(rule => rule.id === "MD-WC-UNINSURED-EMPLOYER-PENALTY-001");
+assert.ok(mdEmployer.verified_facts.some(fact => fact.includes("at least one covered employee")));
+assert.ok(mdEmployer.verified_facts.some(fact => fact.includes("no general three-employee")));
+assert.ok(mdClass.verified_facts.some(fact => fact.includes("presumes covered-employee status")));
+assert.ok(mdClass.verified_facts.some(fact => fact.includes("most important and decisive factor")));
+assert.ok(mdClass.verified_facts.some(fact => fact.includes("five common-law factors")));
+assert.ok(mdOwners.verified_facts.some(fact => fact.includes("at least 20% of outstanding interests in profits")));
+assert.ok(mdOwners.verified_facts.some(fact => fact.includes("no more than five such officers")));
+assert.ok(mdOwners.verified_facts.some(fact => fact.includes("does not have a separate 20% ownership threshold")));
+assert.ok(mdOwners.verified_facts.some(fact => fact.includes("devotes full time")));
+assert.ok(mdStatutory.verified_facts.some(fact => fact.includes("two contracts")));
+assert.ok(mdStatutory.verified_facts.some(fact => fact.includes("cannot recover benefits through that employer")));
+assert.ok(mdStatutory.verified_facts.some(fact => fact.includes("Schedule C or F")));
+assert.ok(mdMethods.verified_facts.some(fact => fact.includes("private-employer self-insurance group")));
+assert.ok(mdMethods.verified_facts.some(fact => fact.includes("individual-employer self-insurance")));
+assert.ok(mdVerify.verified_facts.some(fact => fact.toLowerCase().includes("no search result does not necessarily mean")));
+assert.ok(mdVerify.verified_facts.some(fact => fact.includes("FEIN is the best")));
+assert.ok(mdCoc.verified_facts.some(fact => fact.toLowerCase().includes("within 10 days")));
+assert.ok(mdCoc.verified_facts.some(fact => fact.includes("not an insurance policy")));
+assert.ok(mdPenalty.verified_facts.some(fact => fact.includes("$25,000")));
+assert.ok(mdPenalty.verified_facts.some(fact => fact.includes("30 days")));
+assert.ok(mdPenalty.verified_facts.some(fact => fact.includes("outdated")));
+assert.ok([mdEmployer,mdClass,mdOwners,mdStatutory,mdMethods,mdVerify,mdCoc,mdPenalty].every(rule => rule.human_review_required === true));
+assert.ok(registry.sources.find(source => source.id === "MD-WCC-EMPLOYERS").notes.includes("outdated"));
+assert.ok(registry.sources.find(source => source.id === "MD-WCC-INSURERS").notes.includes("$25,000"));
+assert.ok(registry.sources.find(source => source.id === "MD-WCC-COVERAGE-VERIFICATION").notes.includes("no result"));
 console.log(`M5 source review queue: ${registry.sources.length} sources; review metadata, Florida reciprocity safeguards and human-review boundaries passed.`);
