@@ -18,6 +18,10 @@ import {
   ASSIGNABLE_MEMBER_ROLES,
   JOB_SUMMARY_KEYS,
   METRICS_KEYS,
+  REVIEW_TASK_KEYS,
+  ALLOWED_REVIEW_TASK_CATEGORIES,
+  ALLOWED_REVIEW_TASK_STATUSES,
+  ALLOWED_REVIEW_TASK_PRIORITIES,
   PROJECT_KEYS,
   REPORT_META_KEYS,
   SUB_KEYS,
@@ -476,7 +480,8 @@ await test('M3 firestore.rules: enforces default deny, exact collections, active
     ['Project', 'isValidProject', PROJECT_KEYS],
     ['Subcontractor', 'isValidSubcontractor', SUB_KEYS],
     ['AnalysisSummary', 'isValidAnalysisSummary', SUMMARY_KEYS],
-    ['ReportMetadata', 'isValidReportMetadata', REPORT_META_KEYS]
+    ['ReportMetadata', 'isValidReportMetadata', REPORT_META_KEYS],
+    ['ReviewTask', 'isValidReviewTask', REVIEW_TASK_KEYS]
   ];
   for (const [entityName, helperName, keys] of expectedKeysByEntity) {
     assert.deepEqual(Object.keys(bp.entities[entityName].properties).sort(), [...keys].sort(), `${entityName} blueprint keys drifted from schema.js`);
