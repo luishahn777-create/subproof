@@ -3,7 +3,7 @@
 **Status:** Implemented in the canonical repository; legal rule activation remains disabled.  
 **Initial M6.1 project state codes:** TX, FL, CA, NY, NC, GA, IL, OH, PA, WA, NJ, VA.
 
-**Current location metadata:** M6.2 expands project location codes to all 50 U.S. states plus DC. The legal research catalog still covers only the twelve states listed above.
+**Current location metadata:** M6.2 expands project location codes to all 50 U.S. states plus DC. Subsequent research milestones expanded the research-only catalog to 18 states (TX, FL, CA, NY, NC, GA, IL, OH, PA, WA, NJ, VA, TN, CO, AZ, MI, MA and MD). This later catalog expansion did not activate state rules in the decision engine.
 
 ## What this milestone changes
 
@@ -18,7 +18,7 @@
 
 - Selecting a state does **not** load or apply that state's legal rules.
 - No automatic statutory compliance verdict, insurance coverage determination or legal PASS/FAIL is generated.
-- The legal catalog and source registry remain research-only and human-review-only.
+- The legal catalog and source registry remain research-only and human-review-only; the current catalog covers 18 states (TX, FL, CA, NY, NC, GA, IL, OH, PA, WA, NJ, VA, TN, CO, AZ, MI, MA and MD).
 - No live Firebase rules are deployed by this change.
 - No Cloudflare, R2, billing, customer document storage or production configuration is changed.
 

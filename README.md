@@ -1,4 +1,4 @@
-# SubProof — implementation status (M1–M8 zero-cost MVP)
+# SubProof — implementation status (M1–M9 zero-cost pilot readiness)
 
 SubProof is a browser-based assistant for reviewing subcontractor Certificates of Insurance (ACORD 25) against configurable project requirements. It is an informational workflow tool, not legal advice and not a determination that an insurer will provide coverage.
 
