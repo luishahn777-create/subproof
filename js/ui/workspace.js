@@ -69,6 +69,8 @@ export function createWorkspaceController({ getJobMeta } = {}) {
   let reportCursor = null;
   let reportHasMore = false;
   let reportLoading = false;
+  let reviewTasks = [];
+  let reviewTasksLoading = false;
   let selectedProjectId = '';
   let selectedSubId = '';
   let lastSavedSummaryId = '';
@@ -195,6 +197,8 @@ export function createWorkspaceController({ getJobMeta } = {}) {
     const memberCard = $('ws-members-panel');
     const summaryList = $('ws-summaries-list');
     const reportList = $('ws-reports-list');
+    const reviewTaskForm = $('ws-review-task-form');
+    const reviewTaskList = $('ws-review-task-list');
     const role = currentMembership?.role || '';
     const isOwner = role === 'owner';
     const isEditor = (role === 'owner' || role === 'member') && (authState.mode === 'demo' || authState.user?.emailVerified);
@@ -218,6 +222,10 @@ export function createWorkspaceController({ getJobMeta } = {}) {
     if (subFormCard) {
       const subBtn = $('ws-sub-create-btn');
       if (subBtn) subBtn.disabled = !selectedProjectId || !isEditor;
+    }
+    if (reviewTaskForm) {
+      const disabled = !currentTenant || !selectedProjectId || !selectedSubId || !isEditor;
+      for (const control of reviewTaskForm.elements) control.disabled = disabled;
     }
 
     if (memberCard) {
@@ -371,6 +379,45 @@ export function createWorkspaceController({ getJobMeta } = {}) {
           `<div class="ws-history-more"><button type="button" class="secondary ws-mini-btn" data-load-more-reports ${reportLoading ? 'disabled' : ''}>${reportLoading ? 'Loading…' : 'Load older reports'}</button></div>`);
       }
     }
+
+    if (reviewTaskList) {
+      if (reviewTasksLoading) {
+        reviewTaskList.innerHTML = '<p class="hint">Loading manual review tasks…</p>';
+      } else if (!reviewTasks.length) {
+        reviewTaskList.innerHTML = selectedProjectId
+          ? '<p class="hint">No manual review tasks for this selection yet.</p>'
+          : '<p class="hint">Select a project to view its manual review tasks.</p>';
+      } else {
+        const categoryLabels = {
+          missing_document: 'Missing document',
+          endorsement_review: 'Endorsement review',
+          policy_dates: 'Policy dates',
+          limits: 'Coverage limits',
+          workers_compensation: "Workers' compensation",
+          other: 'Other follow-up'
+        };
+        const statusLabels = {
+          open: 'Open',
+          in_review: 'In review',
+          blocked: 'Blocked',
+          resolved: 'Resolved'
+        };
+        reviewTaskList.innerHTML = reviewTasks.map(task => `<article class="ws-history-item">
+          <div class="ws-history-heading">
+            <div>
+              <strong>${esc(task.title)}</strong>
+              <span class="ws-sub">${esc(categoryLabels[task.category] || task.category)} · ${esc(task.priority)} priority</span>
+            </div>
+            <span class="ws-sub">${esc(fmtDate(task.createdAt))}</span>
+          </div>
+          <label class="ws-review-status">Status
+            <select class="ws-inline-sel" data-review-task-status="${esc(task.id)}" ${isEditor ? '' : 'disabled'}>
+              ${Object.entries(statusLabels).map(([value, label]) => `<option value="${value}"${task.status === value ? ' selected' : ''}>${label}</option>`).join('')}
+            </select>
+          </label>
+        </article>`).join('');
+      }
+    }
   }
 
   async function refreshMembers() {
@@ -421,9 +468,30 @@ export function createWorkspaceController({ getJobMeta } = {}) {
     }
     applyProjectContractProfile(project?.contractProfile || null);
   }
+  async function refreshReviewTasks() {
+    if (!activeClient || !currentTenant || !selectedProjectId) {
+      reviewTasks = [];
+      reviewTasksLoading = false;
+      return;
+    }
+    reviewTasksLoading = true;
+    renderWorkspacePanels();
+    try {
+      reviewTasks = await activeClient.listReviewTasks(currentTenant.id, selectedProjectId, selectedSubId);
+    } catch (err) {
+      reviewTasks = [];
+      setStatus('ws-msg', err.message || 'Could not load manual review tasks.', true);
+    } finally {
+      reviewTasksLoading = false;
+      renderWorkspacePanels();
+    }
+  }
+
   async function refreshSubcontractors() {
     if (!activeClient || !currentTenant || !selectedProjectId) {
       subcontractors = [];
+      reviewTasks = [];
+      reviewTasksLoading = false;
       selectedSubId = '';
       renderWorkspacePanels();
       emit();
@@ -439,6 +507,7 @@ export function createWorkspaceController({ getJobMeta } = {}) {
       subcontractors = [];
       selectedSubId = '';
     }
+    await refreshReviewTasks();
     renderWorkspacePanels();
     emit();
   }
@@ -521,6 +590,8 @@ export function createWorkspaceController({ getJobMeta } = {}) {
     reportCursor = null;
     reportHasMore = false;
     reportLoading = false;
+    reviewTasks = [];
+    reviewTasksLoading = false;
     selectedProjectId = '';
     selectedSubId = '';
     lastSavedSummaryId = '';
@@ -816,11 +887,58 @@ export function createWorkspaceController({ getJobMeta } = {}) {
 
     const subSel = $('ws-sub-select');
     if (subSel) {
-      subSel.addEventListener('change', () => {
+      subSel.addEventListener('change', async () => {
         selectedSubId = subSel.value;
         lastSavedSummaryId = '';
+        await refreshReviewTasks();
         renderWorkspacePanels();
         emit();
+      });
+    }
+
+    const reviewTaskForm = $('ws-review-task-form');
+    if (reviewTaskForm) {
+      reviewTaskForm.addEventListener('submit', async event => {
+        event.preventDefault();
+        if (!currentTenant || !selectedProjectId || !selectedSubId || !activeClient) {
+          setStatus('ws-msg', 'Select a project and subcontractor before adding a review task.', true);
+          return;
+        }
+        const title = $('ws-review-task-title').value.trim();
+        const category = $('ws-review-task-category').value;
+        const priority = $('ws-review-task-priority').value;
+        if (!title) return;
+        const submit = $('ws-review-task-submit');
+        if (submit) submit.disabled = true;
+        try {
+          await activeClient.createReviewTask(currentTenant.id, selectedProjectId, selectedSubId, { title, category, priority });
+          reviewTaskForm.reset();
+          $('ws-review-task-priority').value = 'normal';
+          await refreshReviewTasks();
+          setStatus('ws-msg', 'Manual review task added.');
+        } catch (err) {
+          setStatus('ws-msg', err.message || 'Could not add manual review task.', true);
+        } finally {
+          renderWorkspacePanels();
+        }
+      });
+    }
+
+    const reviewTaskList = $('ws-review-task-list');
+    if (reviewTaskList) {
+      reviewTaskList.addEventListener('change', async event => {
+        const select = event.target.closest('[data-review-task-status]');
+        if (!select || !currentTenant || !selectedProjectId || !activeClient) return;
+        const taskId = select.getAttribute('data-review-task-status');
+        select.disabled = true;
+        try {
+          await activeClient.updateReviewTask(currentTenant.id, selectedProjectId, taskId, { status: select.value });
+          await refreshReviewTasks();
+          setStatus('ws-msg', 'Review task status updated.');
+        } catch (err) {
+          setStatus('ws-msg', err.message || 'Could not update review task.', true);
+          await refreshReviewTasks();
+        }
       });
     }
 
