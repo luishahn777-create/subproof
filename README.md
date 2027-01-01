@@ -77,6 +77,10 @@ SubProof is a browser-based assistant for reviewing subcontractor Certificates o
 - Firebase live rules, Auth and index state remain unverified; no live Firebase changes were made. Publish only the canonical CI-verified Firestore rules after live-console reconciliation.
 - No billing, Cloudflare/R2, paid APIs, PDF upload, OCR upload, or legal-rule activation.
 
+### M14 — Manual pilot verification
+- Added a read-only operator checklist for Firebase configuration, rules/index review, authentication settings, document-storage boundaries, privacy, tenant access, PDF locality, mobile, keyboard and screen-reader checks: [M14 operator checklist](docs/M14-manual-pilot-operator-checklist.md).
+- The checklist does not approve a live pilot. Live settings remain unverified; any publishing, account creation, index changes, data migration, billing or infrastructure action requires separate explicit authorization. No Firebase changes are made by this documentation milestone.
+
 ## Build and deploy
 
 ### Cloudflare Pages (static deployment)
