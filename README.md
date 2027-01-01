@@ -1,4 +1,4 @@
-# SubProof — implementation status (M1–M6.2 nationwide project location metadata)
+# SubProof — implementation status (M1–M7.1 manual review queue)
 
 SubProof is a browser-based assistant for reviewing subcontractor Certificates of Insurance (ACORD 25) against configurable project requirements. It is an informational workflow tool, not legal advice and not a determination that an insurer will provide coverage.
 
@@ -42,6 +42,14 @@ SubProof is a browser-based assistant for reviewing subcontractor Certificates o
 - State is project metadata only. Selecting a state does not apply legal rules or generate a state-specific compliance decision. The legal research catalog currently covers 12 states and remains research-only and human-review-only.
 - The Firestore rules in this repository are source code only and have not been deployed to the live Firebase project.
 - Scope and future update checklist: [M6.2 nationwide project location metadata](docs/project-jurisdiction-context-m6.2.md).
+
+### M7.1 — Project-scoped manual review queue
+- Owners and project-assigned members can create and update manual follow-up tasks for a selected subcontractor; viewers can read but not change them.
+- Tasks use fixed categories, bounded titles, priority and status. Resolved tasks are retained as an audit trail; deletion is disabled.
+- Tasks contain workflow metadata only. PDFs, OCR text, policy text, extracted document contents and legal/coverage verdicts are never stored in task records.
+- Tasks are created manually; the application does not automatically infer or resolve legal/coverage decisions.
+- The same workflow is available in Local Demo Mode. Cloud Firestore rules are source code only and have not been deployed to the live Firebase project.
+- Scope and security details: [M7.1 manual review queue](docs/M7-manual-review-queue-v1.md).
 
 ## Build and deploy
 
