@@ -1,6 +1,6 @@
 {
   "title": "SubProof U.S. Construction Insurance Rule Research Catalog",
-  "version": "1.3.1-research",
+  "version": "1.4.0-research",
   "catalog_status": "RESEARCH_ONLY_NOT_ENABLED",
   "last_reviewed": "2027-01-01",
   "safety_policy": {
@@ -2547,6 +2547,220 @@
       ],
       "limitations": [
         "A different policy or express agreement may change the result; this is not a universal no-notice rule for every contract."
+      ]
+    },
+    {
+      "id": "AZ-WC-EMPLOYER-COVERAGE-001",
+      "jurisdiction": "AZ",
+      "status": "CONFIRMED",
+      "legal_classification": "STATE_STATUTE",
+      "applicability": "Arizona employers with workers or operatives regularly employed in the same business or establishment under a contract of hire.",
+      "verified_facts": [
+        "A.R.S. §23-902(A) applies to the state and listed political subdivisions and every person who employs any workers or operatives regularly employed in the same business or establishment under a contract of hire, except domestic servants.",
+        "Regularly employed includes employment that is continuous throughout the year or only for a portion of the year in the employer's usual trade, business, profession or occupation.",
+        "Arizona's statute does not state a general three- or five-employee threshold; §23-902(A) uses 'any workers or operatives' who are regularly employed."
+      ],
+      "validation": "Determine whether workers are regularly employed in the usual business under a contract of hire. Do not rely on a universal headcount threshold or 1099 label.",
+      "required_evidence": [
+        "Worker roster and work dates",
+        "Contract-of-hire facts",
+        "Employer's usual trade/business"
+      ],
+      "human_review_required": true,
+      "official_sources": [
+        "https://www.azleg.gov/ars/23/00902.htm"
+      ],
+      "limitations": [
+        "Domestic servants are excepted by §23-902(A); other statutory exclusions and special rules may apply."
+      ]
+    },
+    {
+      "id": "AZ-WC-STATUTORY-EMPLOYER-001",
+      "jurisdiction": "AZ",
+      "status": "INCOMPLETE",
+      "legal_classification": "STATE_STATUTE_AND_CASE_LAW",
+      "applicability": "Potential statutory employer liability for contractors, subcontractors and their employees under A.R.S. §23-902(B).",
+      "verified_facts": [
+        "Under §23-902(B), when an employer procures work through a contractor over whose work the employer retains supervision or control, and the work is a part or process in the employer's trade or business, the contractor and its employees and any subcontractor and its employees are treated as employees of the original employer for this chapter.",
+        "Section 23-902(B) defines a part or process as a particular work activity that, in an ongoing and integral business process, is regular, ordinary or routine in the employer's operation or is routinely done through the employer's own employees.",
+        "The statute requires both retained supervision/control and the part-or-process relationship; a contractor label or a direct contract with the injured worker is not the complete test.",
+        "JA Framing, LLC v. CopperPoint Casualty Insurance Co., No. 1 CA-IC 20-0035 (Ariz. Ct. App. Apr. 22, 2021), is expressly marked NOT FOR OFFICIAL PUBLICATION and nonprecedential under Arizona Supreme Court Rule 111(c). It is only an illustrative fact pattern, not binding precedent."
+      ],
+      "validation": "Keep this rule INCOMPLETE and human-review-only. Analyze supervision/control, the ordinary/integral nature of the work, project facts, and the complete contracting chain; obtain qualified Arizona counsel review before any legal conclusion.",
+      "required_evidence": [
+        "Prime and subcontract agreements",
+        "Scope of work and employer's ordinary business operations",
+        "Who directs methods, schedules, inspections and quality",
+        "Payment method, tools/equipment, hiring/firing rights and insurance responsibility",
+        "Evidence of the full contractor/subcontractor chain"
+      ],
+      "human_review_required": true,
+      "official_sources": [
+        "https://www.azleg.gov/ars/23/00902.htm",
+        "https://www.azcourts.gov/Portals/0/OpinionFiles/Div1/2021/1%20CA-IC%2020-0035.pdf"
+      ],
+      "limitations": [
+        "Statutory-employer status is fact-sensitive. The cited 2021 Court of Appeals memorandum decision is nonprecedential and may be cited only as authorized by Rule 111(c)."
+      ]
+    },
+    {
+      "id": "AZ-WC-INDEPENDENT-CONTRACTOR-AGREEMENT-001",
+      "jurisdiction": "AZ",
+      "status": "CONFIRMED",
+      "legal_classification": "STATE_STATUTE",
+      "applicability": "A business relying on a written independent-contractor agreement under A.R.S. §23-902(D).",
+      "verified_facts": [
+        "Section 23-902(C) describes an independent contractor as a person independent in executing a definite job or piece of work, not subject to the business's rule or control, and subordinate only as to achieving the result in accordance with the business design.",
+        "Under §23-902(D), a written agreement used to prove an independent-contractor relationship must evidence that the business lacks authority to supervise or control the actual work, be dated and signed by both parties, and state (unless otherwise provided by law) eight conditions: no exclusivity requirement; no provision of required business registrations/licenses; no salary/hourly pay instead of a fixed contract amount; no early termination except breach or violation of law; no tools provided; no control of performance time; payment in the name on the agreement; and separate business operations.",
+        "The agreement creates a rebuttable presumption only if it also contains a disclosure that the independent contractor is not entitled to workers' compensation benefits from the business.",
+        "Section 23-902(F) makes the agreement null and void and removes the presumption if either party's consent was obtained through misrepresentation, false statements, fraud, intimidation, coercion or duress.",
+        "Section 23-902(D) requires a dated agreement and both parties' signatures; it does not state a notarization requirement."
+      ],
+      "validation": "Do not decide status from a contract label alone. Check all eight statutory statements, both signatures/date, the required disclosure for the presumption, actual work practices and any coercion/fraud facts. Do not import Colorado's notarization requirement into Arizona.",
+      "required_evidence": [
+        "Complete dated agreement signed by both parties",
+        "All eight statutory statements or documented statutory exception",
+        "Disclosure that contractor is not entitled to WC benefits, if relying on presumption",
+        "Actual supervision/control and work-practice evidence",
+        "Evidence addressing fraud, misrepresentation, intimidation, coercion or duress"
+      ],
+      "human_review_required": true,
+      "official_sources": [
+        "https://www.azleg.gov/ars/23/00902.htm"
+      ],
+      "limitations": [
+        "The statutory presumption is rebuttable, not conclusive. The written agreement does not override actual facts or other legal requirements."
+      ]
+    },
+    {
+      "id": "AZ-WC-SOLE-PROPRIETOR-WAIVER-001",
+      "jurisdiction": "AZ",
+      "status": "CONFIRMED",
+      "legal_classification": "STATE_STATUTE_AND_OFFICIAL_FORM",
+      "applicability": "A sole proprietor performing services as an independent contractor for an employer subject to Arizona workers' compensation law.",
+      "verified_facts": [
+        "Under §23-961(N), a sole proprietor may waive the sole proprietor's rights to workers' compensation coverage and benefits only if both the sole proprietor and the insurance carrier of the employer for which the sole proprietor performs services sign and date a waiver substantially in the statutory form.",
+        "The statutory form identifies the sole proprietor, the business for which the work is performed, states that the sole proprietor is not entitled to benefits from that employer, and acknowledges that any employees of the sole proprietor must be covered.",
+        "Under §23-902(E), a business using a sole proprietor who has validly waived under §23-961(N) is not liable for workers' compensation coverage or payment of premiums for that sole proprietor.",
+        "The Industrial Commission's sole proprietor form contains signature/date fields for both the sole proprietor and the insurance carrier."
+      ],
+      "validation": "Accept only the specific sole-proprietor waiver signed and dated by both required parties. Do not treat a subcontractor's own unilateral declaration, generic independent-contractor agreement, LLC/corporation form or COI as this waiver. Verify coverage for the sole proprietor's employees separately.",
+      "required_evidence": [
+        "Completed statutory/ICA sole proprietor waiver",
+        "Sole proprietor signature and date",
+        "Employer's workers' compensation carrier signature and date",
+        "Evidence that any employees of the sole proprietor are insured"
+      ],
+      "human_review_required": true,
+      "official_sources": [
+        "https://www.azleg.gov/ars/23/00961.htm",
+        "https://www.azleg.gov/ars/23/00902.htm",
+        "https://www.azica.gov/sites/default/files/migrated_pdf/Claims_SoleProprietorStatement.pdf"
+      ],
+      "limitations": [
+        "This is a narrow sole-proprietor waiver, not a general exemption for all independent contractors or business entities."
+      ]
+    },
+    {
+      "id": "AZ-WC-COVERAGE-METHODS-001",
+      "jurisdiction": "AZ",
+      "status": "CONFIRMED",
+      "legal_classification": "STATE_STATUTE_AND_OFFICIAL_AGENCY_GUIDANCE",
+      "applicability": "Arizona employers securing workers' compensation under A.R.S. §23-961(A).",
+      "verified_facts": [
+        "Section 23-961(A) allows an employer to secure compensation by an insurance carrier authorized by the Arizona Director of the Department of Insurance and Financial Institutions, or by furnishing satisfactory proof of financial ability to pay directly or through a workers' compensation pool approved by the Commission.",
+        "Section 23-961(B) prohibits securing statutory workers' compensation through a substitute mechanism that does not comply with §23-961.",
+        "The Industrial Commission's coverage-information page describes an NCCI verification service but warns that the service does not show whether an employer is self-insured or identify the employer's third-party administrator; the page also provides separate authorized self-insured employer information."
+      ],
+      "validation": "Verify coverage using the NCCI/ICA lookup for insured employers and separately check the ICA authorized self-insured list or obtain direct ICA confirmation. A missing NCCI result alone is not proof of no coverage.",
+      "required_evidence": [
+        "Carrier-issued policy certificate/declarations or direct carrier confirmation",
+        "NCCI/ICA coverage search result for the relevant date",
+        "ICA authorized self-insured employer list or Commission confirmation",
+        "Approved workers' compensation pool evidence where applicable"
+      ],
+      "human_review_required": true,
+      "official_sources": [
+        "https://www.azleg.gov/ars/23/00961.htm",
+        "https://www.azica.gov/obtaining-workers-compensation-coverage-information"
+      ],
+      "limitations": [
+        "The ICA coverage-information page was not fully accessible during this review; its search-indexed text describes NCCI limitations. Keep this verification path human-reviewed until the page and current tool behavior are confirmed."
+      ]
+    },
+    {
+      "id": "AZ-WC-CANCELLATION-NOTICE-001",
+      "jurisdiction": "AZ",
+      "status": "CONTRACT_DEPENDENT",
+      "legal_classification": "STATE_STATUTE_AND_POLICY",
+      "applicability": "Insurer-initiated cancellation or nonrenewal of an Arizona workers' compensation policy and requests for certificate-holder notice.",
+      "verified_facts": [
+        "Under §23-961(E), except for nonpayment of premiums, the carrier must carry the risk to the conclusion of the policy period unless the policy is cancelled by the employer or a professional employer agreement is terminated.",
+        "Under §23-961(F), at least 30 days' notice of insurer-elected cancellation or nonrenewal must be given to the employer and the Industrial Commission. The carrier must promptly notify the Commission of employer cancellation or failure to renew.",
+        "Section 23-961(F) identifies the employer and Commission as notice recipients; it does not create a statutory cancellation-notice right for every certificate holder."
+      ],
+      "validation": "Inspect the actual policy, endorsements and separate contract for any certificate-holder notice promise. Do not infer a 30-day notice right for a project owner or certificate holder from §23-961(F).",
+      "required_evidence": [
+        "Policy cancellation/nonrenewal provisions",
+        "Named-insured and certificate-holder identities",
+        "Any endorsement or separate agreement granting notice",
+        "Carrier and Commission notice records"
+      ],
+      "human_review_required": true,
+      "official_sources": [
+        "https://www.azleg.gov/ars/23/00961.htm"
+      ],
+      "limitations": [
+        "Notice rights may arise from policy wording or a separate contract; the statute's 30-day recipients are the employer and Commission."
+      ]
+    },
+    {
+      "id": "AZ-WC-UNINSURED-EMPLOYER-ENFORCEMENT-001",
+      "jurisdiction": "AZ",
+      "status": "CONFIRMED",
+      "legal_classification": "STATE_STATUTE",
+      "applicability": "Arizona employers subject to §§23-961 or 23-962 who fail to secure workers' compensation.",
+      "verified_facts": [
+        "Under §23-907(A), an employer subject to the chapter that fails to comply with §23-961 or §23-962 loses the chapter's protections during noncompliance and may be liable in an action under other applicable law; assumption-of-risk and contributory-negligence defenses are unavailable in that action.",
+        "Under §23-907(F), an employer with one or more employees who is required to comply but fails to obtain coverage through an insurer or as a self-insurer may be subject to a Commission action seeking an injunction that causes the employer to cease business until compliance.",
+        "Sections 23-907(H)-(J) authorize civil penalties for uninsured employers, with increased maximum penalties for repeat failures within five years."
+      ],
+      "validation": "Treat these as enforcement consequences, not an automated coverage adjudication. Confirm employer status, applicable exclusions, insurance/self-insurance status and procedural findings before displaying a legal conclusion.",
+      "required_evidence": [
+        "Employer and employee facts",
+        "Policy or self-insurance evidence",
+        "Commission notices/orders and compliance records"
+      ],
+      "human_review_required": true,
+      "official_sources": [
+        "https://www.azleg.gov/ars/23/00907.htm",
+        "https://www.azleg.gov/ars/23/00961.htm"
+      ],
+      "limitations": [
+        "Penalties and injunctions require statutory conditions and Commission/court process; do not automatically label a contractor uninsured from a failed lookup."
+      ]
+    },
+    {
+      "id": "AZ-WC-PREMIUM-AUDIT-001",
+      "jurisdiction": "AZ",
+      "status": "CONFIRMED",
+      "legal_classification": "STATE_STATUTE",
+      "applicability": "An Arizona workers' compensation carrier proposing to assess an employer premium for a contractor alleged to be an employee under §23-902(B) or (C).",
+      "verified_facts": [
+        "Under §23-961(M), an authorized carrier may not assess an employer premiums for services provided by a contractor alleged to be an employee under §23-902(B) or (C) unless the carrier has prepared written audit or field-investigation findings establishing that all applicable employment-status factors are met and provided a copy of those findings to the employer before assessing the premium."
+      ],
+      "validation": "Keep this rule separate from the contractor's duty to maintain workers' compensation coverage. It governs carrier premium assessment and does not itself decide whether the worker is an employee.",
+      "required_evidence": [
+        "Carrier's written audit/field-investigation findings",
+        "Evidence that findings were provided to employer before assessment",
+        "Relevant §23-902(B)/(C) classification facts"
+      ],
+      "human_review_required": true,
+      "official_sources": [
+        "https://www.azleg.gov/ars/23/00961.htm"
+      ],
+      "limitations": [
+        "This is a carrier premium-assessment protection, not an exemption from coverage obligations or a substitute for an independent classification analysis."
       ]
     }
   ],
