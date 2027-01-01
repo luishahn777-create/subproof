@@ -92,9 +92,10 @@ await test('synthetic demo samples are 100% fictional and yield expected conserv
   assert.match(render(pinecrest.result), /NOT COMPLIANT/);
 
   const redwood = evaluateSyntheticSample('redwood_ai_review');
-  // Certificate Y flag + CG 20 10 mention without attached endorsement page must NEVER be verified
-  assert.notEqual(redwood.result.verdict, 'verified');
+  // Certificate Y flag + CG 20 10 mention without attached endorsement page must yield needs_review (never verified, never gap-noise)
+  assert.equal(redwood.result.verdict, 'needs_review');
   assert.ok(redwood.result.findings.some(f => f.status === 'needs_review'));
+  assert.equal(redwood.result.findings.some(f => f.status === 'gap'), false);
 
   const cobalt = evaluateSyntheticSample('cobalt_expired');
   assert.equal(cobalt.result.verdict, 'not_compliant');
@@ -147,7 +148,7 @@ await test('synthetic demo seeding is idempotent, stores zero PDF/OCR text, and 
   const verdicts = new Map(subs.map(s => [s.name, s.latestVerdict]));
   assert.equal(verdicts.get('Pinecrest Roofing Co. (Fictional)'), 'non_compliant');
   assert.equal(verdicts.get('Cobalt Concrete LLC (Fictional)'), 'non_compliant');
-  assert.notEqual(verdicts.get('Redwood Electrical Group (Fictional)'), 'verified');
+  assert.equal(verdicts.get('Redwood Electrical Group (Fictional)'), 'needs_review');
 });
 
 await test('synthetic demo seeding recovers safely after an interrupted partial attempt', async () => {
@@ -209,6 +210,7 @@ await test('M9 security, privacy, and UI wiring invariants hold', async () => {
   assert.match(html, /id="demo-run-sample-btn"/);
 
   assert.match(appSrc, /initSupportPanel/);
+  assert.match(appSrc, /applyJobMetaToForm/);
   assert.match(appSrc, /ctx\.mode !== 'demo'/);
   assert.match(wsSrc, /demoTools\.hidden = authState\.mode !== 'demo'/);
 
