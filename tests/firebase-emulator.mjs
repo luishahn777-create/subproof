@@ -999,7 +999,8 @@ async function runFirestoreRulesTests() {
       assignedUserIds: ['review_owner', 'review_member', 'review_viewer'],
       updatedAt: serverTimestamp()
     }));
-    const taskRef = doc(owner, 'tenants/ws_review/projects/proj_1/reviewTasks/task_1');
+    const taskPath = 'tenants/ws_review/projects/proj_1/reviewTasks/task_1';
+    const ownerTaskRef = doc(owner, taskPath);
     const task = {
       tenantId: 'ws_review', projectId: 'proj_1', subId: 'sub_1',
       category: 'endorsement_review', title: 'Confirm AI endorsement copy',
@@ -1007,27 +1008,30 @@ async function runFirestoreRulesTests() {
       createdBy: 'review_owner', updatedBy: 'review_owner',
       createdAt: serverTimestamp(), updatedAt: serverTimestamp()
     };
-    await assertSucceeds(setDoc(taskRef, task));
+    await assertSucceeds(setDoc(ownerTaskRef, task));
 
     const member = userDb('review_member', 'review-member@example.test');
-    await assertSucceeds(getDoc(taskRef));
+    const memberTaskRef = doc(member, taskPath);
+    await assertSucceeds(getDoc(memberTaskRef));
     const memberTasks = await assertSucceeds(getDocs(query(
       collection(member, 'tenants/ws_review/projects/proj_1/reviewTasks'),
       orderBy('createdAt', 'desc'), limit(50)
     )));
     assert.equal(memberTasks.size, 1);
-    await assertSucceeds(updateDoc(taskRef, {
+    await assertSucceeds(updateDoc(memberTaskRef, {
       status: 'in_review', updatedBy: 'review_member', updatedAt: serverTimestamp()
     }));
 
     const viewer = userDb('review_viewer', 'review-viewer@example.test');
-    await assertSucceeds(getDoc(taskRef));
-    await assertFails(updateDoc(taskRef, {
+    const viewerTaskRef = doc(viewer, taskPath);
+    await assertSucceeds(getDoc(viewerTaskRef));
+    await assertFails(updateDoc(viewerTaskRef, {
       status: 'resolved', updatedBy: 'review_viewer', updatedAt: serverTimestamp()
     }));
 
     const unassigned = userDb('review_unassigned', 'review-unassigned@example.test');
-    await assertFails(getDoc(taskRef));
+    const unassignedTaskRef = doc(unassigned, taskPath);
+    await assertFails(getDoc(unassignedTaskRef));
     await assertFails(getDocs(query(
       collection(unassigned, 'tenants/ws_review/projects/proj_1/reviewTasks'),
       orderBy('createdAt', 'desc'), limit(50)
@@ -1042,7 +1046,7 @@ async function runFirestoreRulesTests() {
     await assertFails(setDoc(doc(owner, 'tenants/ws_review/projects/proj_1/reviewTasks/task_extra_content'), {
       ...task, ocrText: 'must never be stored'
     }));
-    await assertFails(deleteDoc(taskRef));
+    await assertFails(deleteDoc(ownerTaskRef));
   });
 
 
