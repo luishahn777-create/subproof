@@ -7,7 +7,9 @@ import { extractFromFile } from '../io/pdf.js';
 import { validatePdfFile, sanitizePdfFilename } from '../io/file-security.js';
 import { DEFAULT_MAX_OCR_PAGES, needsOcr, markOcrCert } from '../io/ocr-core.js';
 import { runOcrOnFile } from '../io/ocr.js';
+import { evaluateSyntheticSample } from '../cloud/synthetic-demo.js';
 import { createWorkspaceController } from './workspace.js';
+import { initSupportPanel } from './support.js';
 
 const $ = id => document.getElementById(id);
 const fileInput = $('file'), button = $('analyse'), out = $('out'), hint = $('hint');
@@ -17,6 +19,7 @@ const DEFAULT_HINT = 'Text-based or scanned PDF (max 15 MB, up to 50 pages; loca
 let activeOcrController = null;
 let lastValidatedFile = null;
 let activeAnalysisState = null;
+let lastAnalysisDiag = null;
 
 function canEnableAnalyse() {
   return Boolean(lastValidatedFile && fileInput.files.length > 0 && fileInput.files[0] === lastValidatedFile);
@@ -148,7 +151,43 @@ const workspace = createWorkspaceController({ getJobMeta });
 workspace.onChange(() => updateStaleBanner());
 workspace.start();
 
-function renderResultView({ result, text, file, extracted, job, ocrUsed, ocrConfidence, ocrTruncated }) {
+initSupportPanel({
+  getContext: () => {
+    const ctx = workspace.getContext();
+    return {
+      mode: ctx.mode,
+      view: ctx.view,
+      role: ctx.role || 'none',
+      lastAnalysis: lastAnalysisDiag,
+      browserSummary: typeof navigator !== 'undefined' ? navigator.userAgent : ''
+    };
+  }
+});
+
+const runSampleBtn = $('demo-run-sample-btn');
+if (runSampleBtn) {
+  runSampleBtn.addEventListener('click', () => {
+    const ctx = workspace.getContext();
+    if (ctx.mode !== 'demo') return;
+    cancelActiveOcr();
+    const sampleId = $('demo-sample-select')?.value;
+    const evaluated = evaluateSyntheticSample(sampleId);
+    out.hidden = false;
+    renderResultView({
+      result: evaluated.result,
+      text: evaluated.extracted.text,
+      file: { name: evaluated.sample.filename },
+      extracted: evaluated.extracted,
+      job: evaluated.job,
+      ocrUsed: false,
+      ocrConfidence: null,
+      ocrTruncated: false,
+      syntheticNote: evaluated.sample.note
+    });
+  });
+}
+
+function renderResultView({ result, text, file, extracted, job, ocrUsed, ocrConfidence, ocrTruncated, syntheticNote = '' }) {
   const safeFilename = sanitizePdfFilename(file.name);
   const truncNote = extracted.truncated
     ? `<div class="disc"><b>Processing limit reached:</b> ${
@@ -166,9 +205,14 @@ function renderResultView({ result, text, file, extracted, job, ocrUsed, ocrConf
     ? `OCR-recognized text (${extracted.pagesProcessed} of ${extracted.pageCount} pages)`
     : `Extracted text (${extracted.pagesProcessed} of ${extracted.pageCount} pages)`;
 
+  const syntheticBanner = syntheticNote
+    ? `<div class="demo-sample-note"><b>Fictional synthetic demo certificate:</b> ${esc(syntheticNote)}</div>`
+    : '';
+
   out.innerHTML =
     '<div class="card">' +
       '<div id="stale-banner" class="stale-note" role="alert" hidden></div>' +
+      syntheticBanner +
       ocrBanner +
       truncNote +
       render(result) +
@@ -181,6 +225,12 @@ function renderResultView({ result, text, file, extracted, job, ocrUsed, ocrConf
     '</div>' +
     '<div class="card"><h2>' + esc(textLabel) + '</h2><pre>' + esc(text) + '</pre></div>';
 
+  lastAnalysisDiag = {
+    verdict: result?.verdict || 'none',
+    basis: result?.requirements?.basis || 'illustrative_example',
+    ocrUsed: Boolean(ocrUsed),
+    pagesProcessed: Number(extracted?.pagesProcessed || 0)
+  };
   activeAnalysisState = {
     jobFp: jobFingerprint(job),
     targetFp: targetFingerprint(workspace.getContext()),
