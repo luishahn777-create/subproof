@@ -1,6 +1,6 @@
 {
   "title": "SubProof U.S. Construction Insurance Rule Research Catalog",
-  "version": "1.2.0-research",
+  "version": "1.3.0-research",
   "catalog_status": "RESEARCH_ONLY_NOT_ENABLED",
   "last_reviewed": "2027-01-01",
   "safety_policy": {
@@ -2315,6 +2315,230 @@
       ],
       "limitations": [
         "The factors are a totality-of-circumstances analysis; do not convert them into a simple numeric pass/fail without legal review."
+      ]
+    },
+    {
+      "id": "CO-WC-EMPLOYER-COVERAGE-001",
+      "jurisdiction": "CO",
+      "status": "CONFIRMED",
+      "legal_classification": "STATE_STATUTE",
+      "applicability": "General Colorado workers' compensation employer coverage; analyze construction-specific rules separately.",
+      "verified_facts": [
+        "C.R.S. §8-40-203(1)(b) defines a private employer to include a person or entity with one or more persons engaged in the same business or employment under a contract of hire, express or implied; public employers are covered without regard to employee count under §8-40-203(1)(a).",
+        "Do not use the former four-employee threshold found in older annotations or obsolete summaries; the current 2026 codified text says one or more persons.",
+        "Construction work has an additional, separate coverage and proof regime under §8-41-404, which applies to every person performing covered construction work subject to the listed statutory exceptions."
+      ],
+      "validation": "Confirm actual employee/contract-of-hire facts and separately apply §8-41-404 to construction work; do not infer coverage status from payroll labels or headcount alone.",
+      "required_evidence": [
+        "Payroll/worker roster",
+        "Work relationship and contract evidence",
+        "Project scope and construction-site classification"
+      ],
+      "human_review_required": true,
+      "official_sources": [
+        "https://olls.info/crs/crs2026-title-08.htm",
+        "https://content.leg.colorado.gov/agencies/office-legislative-legal-services/2026-crs-titles-download"
+      ],
+      "limitations": [
+        "This is a statutory employer definition, not a complete list of every employee exclusion or special industry rule."
+      ]
+    },
+    {
+      "id": "CO-WC-EMPLOYEE-CLASSIFICATION-001",
+      "jurisdiction": "CO",
+      "status": "CONFIRMED",
+      "legal_classification": "STATE_STATUTE",
+      "applicability": "Paid service providers whose status as employees or independent contractors is disputed under the Colorado Workers' Compensation Act.",
+      "verified_facts": [
+        "Under C.R.S. §8-40-202(2)(a), an individual performing services for pay for another is deemed an employee unless the individual is free from control and direction both under the service contract and in fact, and is customarily engaged in an independent trade, occupation, profession, or business related to the service.",
+        "Section 8-40-202(2)(b)(II) lists nine factors concerning exclusivity, quality standards, hourly/salary pay, termination rights, training, tools/benefits, work hours, payee identity, and separate business operations.",
+        "A written document may help establish independence, but the statutory rebuttable presumption requires the document to be signed by both parties, include the prescribed conspicuous disclosure, and have all signatures notarized under §8-40-202(2)(b)(IV).",
+        "An individual factor is not conclusive evidence of employee status; §8-40-102(2) says the nine criteria supersede common law for this Act."
+      ],
+      "validation": "Do not decide worker classification from a 1099, business name, LLC registration, contract label, or one factor. Record facts and send mixed or disputed cases to human review.",
+      "required_evidence": [
+        "Signed service agreement and any independent-contractor disclosure",
+        "Evidence for each of the nine statutory factors",
+        "Payroll/payment records and evidence of separate business operations",
+        "Notarization evidence if relying on statutory rebuttable presumption"
+      ],
+      "human_review_required": true,
+      "official_sources": [
+        "https://olls.info/crs/crs2026-title-08.htm",
+        "https://content.leg.colorado.gov/agencies/office-legislative-legal-services/2026-crs-titles-download"
+      ],
+      "limitations": [
+        "The nine factors are fact-sensitive; automated classification or legal conclusions are unsafe."
+      ]
+    },
+    {
+      "id": "CO-WC-CONSTRUCTION-COVERAGE-PROOF-001",
+      "jurisdiction": "CO",
+      "status": "CONFIRMED",
+      "legal_classification": "STATE_STATUTE",
+      "applicability": "Construction work at a construction site as defined in C.R.S. §8-41-404(5).",
+      "verified_facts": [
+        "Under §8-41-404(1)(a), every person performing construction work on a construction site must be covered by workers' compensation insurance, subject to subsection (4).",
+        "A person who contracts for construction work on a construction site must either provide workers' compensation coverage for, or require proof of coverage from, every person with whom that person has a direct contract to perform construction work on that site.",
+        "Under §8-41-404(5)(c), proof of coverage includes a certificate or other written confirmation issued by the insurer or its authorized agent confirming coverage in force during the period the construction work is performed.",
+        "A construction site is a location where a structure attached or to be attached to real property is constructed, altered, or remodeled. Construction work includes construction, alteration, or remodeling, but excludes surveying, engineering, examination, inspection, and delivery of materials to the site.",
+        "Section 8-41-404(1)(b)-(c) limits the administrative fine under subsection (3): a site owner/general contractor not directly party to the construction contract is not liable under subsection (3) solely from ownership/general supervision, and a direct contracting person exercising due diligence by providing coverage or requiring proof from every direct contractor is not liable under subsection (3)."
+      ],
+      "validation": "Check the actual project period, construction work/site definitions, direct contractual chain, issuer authority, named insured and policy period. Do not treat this proof/fine provision as a universal immunity from separate statutory-employer liability under §8-41-401 or property-owner liability under §8-41-402.",
+      "required_evidence": [
+        "Certificate or written confirmation issued by insurer/authorized agent",
+        "Named insured and legal entity identity",
+        "Policy effective dates covering the full work period",
+        "Direct contract/subcontract chain and scope of work",
+        "Evidence that work is not an excluded delivery/survey/engineering/inspection activity"
+      ],
+      "human_review_required": true,
+      "official_sources": [
+        "https://olls.info/crs/crs2026-title-08.htm",
+        "https://content.leg.colorado.gov/agencies/office-legislative-legal-services/2026-crs-titles-download"
+      ],
+      "limitations": [
+        "A COI may satisfy the statute's definition of proof only if issued by the insurer or authorized agent and coverage is in force for the work period; it does not prove all policy terms or create cancellation-notice rights."
+      ]
+    },
+    {
+      "id": "CO-WC-CONSTRUCTION-EXCEPTIONS-001",
+      "jurisdiction": "CO",
+      "status": "CONFIRMED",
+      "legal_classification": "STATE_STATUTE",
+      "applicability": "Exceptions to §8-41-404(1) only; do not treat them as blanket exemptions from all Colorado workers' compensation duties.",
+      "verified_facts": [
+        "Section 8-41-404(4)(a) excludes from that section: (I) an owner/occupant of qualified residential real property contracting out work, unless the worker is otherwise that owner's/occupant's employee; (II) an owner/occupant hiring persons specifically for routine repair and maintenance; (III) a natural-person independent contractor who formed a corporation or LLC and rejected coverage under §8-41-202; (IV) corporate officers and LLC members who rejected coverage under §8-41-202; (V) qualifying partners who filed the specified partnership/trade-name record and a Division-approved rejection form; and (VI) sole proprietors who filed a trade-name statement and a Division-approved rejection form.",
+        "Section 8-41-404(4)(b) expressly preserves the corporation, LLC, partnership, and sole proprietorship's responsibility to provide coverage for its employees.",
+        "Under §8-41-202(4), a corporate officer must be one of the listed officers, own at least 10% of the corporation's stock, and control/supervise/manage business affairs; an LLC member must own at least 10% of membership interest and control/supervise/manage business affairs.",
+        "An election under §8-41-202 becomes effective the day after the insurer or Division receives the written notice; it continues while the company's policy remains in effect or until the election is revoked."
+      ],
+      "validation": "Verify the exact statutory category, ownership/control facts, filed trade-name record, Division-approved rejection filing and effective date. Do not infer exemption merely because a person is a sole proprietor, partner, officer, or LLC member.",
+      "required_evidence": [
+        "Division-approved rejection form and filing/receipt confirmation",
+        "Secretary of State trade-name/partnership filing where required",
+        "Corporate/LLC ownership and management evidence",
+        "Evidence of employee coverage maintained by the entity"
+      ],
+      "human_review_required": true,
+      "official_sources": [
+        "https://olls.info/crs/crs2026-title-08.htm",
+        "https://content.leg.colorado.gov/agencies/office-legislative-legal-services/2026-crs-titles-download"
+      ],
+      "limitations": [
+        "The exemptions are narrow and apply to §8-41-404(1); they do not erase the entity's duty to cover its employees or automatically determine liability under other sections."
+      ]
+    },
+    {
+      "id": "CO-WC-STATUTORY-EMPLOYER-001",
+      "jurisdiction": "CO",
+      "status": "INCOMPLETE",
+      "legal_classification": "STATE_STATUTE_AND_CASE_LAW",
+      "applicability": "Potential statutory-employer exposure when a business contracts out part or all of its work, and property-owner exposure when work on real property is contracted out.",
+      "verified_facts": [
+        "Under §8-41-401(1)(a)(I), a person/company/corporation conducting a business by leasing or contracting out any part or all of its work to a lessee, sublessee, contractor, or subcontractor may be treated as an employer regardless of the number of workers engaged in the work and may be liable for compensation to those contractors/subcontractors and their employees.",
+        "Under §8-41-401(1)(b), the upstream employer must insure and keep insured the relevant liability before the work commences.",
+        "Under §8-41-401(2), if the downstream contractor/subcontractor is itself an employer and insures its liability before commencing the work, the statute removes contribution/action rights against the upstream person described in subsection (1).",
+        "Section 8-41-402 separately addresses an owner of real property or improvements contracting out work to a contractor/subcontractor/person who hires or uses employees, subject to the qualified-residence exception.",
+        "Colorado Supreme Court annotations describe fact-sensitive statutory-employer analysis; a supplier of goods is not automatically a subcontractor, and the statutory-employer test is not simply a general contractor label or proof of control."
+      ],
+      "validation": "Do not automatically classify every owner, general contractor, or project participant as a statutory employer. Escalate to qualified Colorado counsel; assess the regular business/work relationship, contract scope, parties, insured status and applicable exceptions.",
+      "required_evidence": [
+        "Prime contract and every subcontract in the relevant work chain",
+        "Description of the upstream entity's ordinary business and contracted-out work",
+        "Subcontractor policy and coverage effective before work began",
+        "Property ownership/occupancy and qualified-residence facts"
+      ],
+      "human_review_required": true,
+      "official_sources": [
+        "https://olls.info/crs/crs2026-title-08.htm",
+        "https://content.leg.colorado.gov/agencies/office-legislative-legal-services/2026-crs-titles-download"
+      ],
+      "limitations": [
+        "This rule is intentionally INCOMPLETE and must remain human-review-only; statutory employer status and immunity are fact- and case-dependent."
+      ]
+    },
+    {
+      "id": "CO-WC-BUILDING-PERMIT-DECLARATION-001",
+      "jurisdiction": "CO",
+      "status": "CONFIRMED",
+      "legal_classification": "STATE_STATUTE_AND_2026_SESSION_LAW",
+      "applicability": "Building or construction permit applications for projects with total construction cost strictly greater than $1,000,000, subject to the statutory exclusions.",
+      "verified_facts": [
+        "C.R.S. §8-41-213, added by SB 26-093, applies to a building permit or construction permit for a project with a total construction cost of more than $1,000,000; a permit issued by the Division of Professions and Occupations is excluded.",
+        "The statute defines governmental entity to include the state, county, municipality, city and county, or other political subdivision, but expressly excludes a special district.",
+        "Before commencing any work under a qualifying permit, the applicant must file a signed declaration under penalty of perjury with the permitting agency ensuring that every person, including subcontractors, working under the permit maintains compliant workers' compensation coverage for the duration of the work.",
+        "Section 8-41-213 permits a person to file a complaint with the Division alleging that a person's coverage is not compliant.",
+        "SB 26-093 became effective May 29, 2026; the 2026 CRS notes it applies to conduct on or after that date, including permit/license applications pending on that date."
+      ],
+      "validation": "Apply only when the permit, total construction cost, governmental entity and effective-date tests are satisfied. Use the statutory threshold 'more than $1,000,000'; do not convert it to '$1,000,000 or more'.",
+      "required_evidence": [
+        "Permit application and issuing agency identity",
+        "Project total construction-cost evidence",
+        "Signed declaration under penalty of perjury",
+        "Coverage evidence for all workers and subcontractors for the permit work duration"
+      ],
+      "human_review_required": true,
+      "official_sources": [
+        "https://olls.info/crs/crs2026-title-08.htm",
+        "https://content.leg.colorado.gov/agencies/office-legislative-legal-services/2026-crs-titles-download",
+        "https://leg.colorado.gov/bills/sb26-093"
+      ],
+      "limitations": [
+        "An agency webpage summary uses '$1 million or more' in one location; the operative statute says 'more than $1 million' and controls."
+      ]
+    },
+    {
+      "id": "CO-WC-OUT-OF-STATE-RECIPROCITY-001",
+      "jurisdiction": "CO",
+      "status": "CONFIRMED",
+      "legal_classification": "STATE_STATUTE",
+      "applicability": "Out-of-state employees hired or regularly employed outside Colorado who temporarily work in Colorado.",
+      "verified_facts": [
+        "Under §8-41-212(1), an out-of-state employer and an employee hired or regularly employed outside Colorado are exempt from Colorado Articles 40–47 while temporarily working in Colorado only if the home-state coverage applies during the work and that state is contiguous to Colorado and provides reciprocal exemption for Colorado employers.",
+        "Under §8-41-212(5)(b), temporary work means sustained work not exceeding six months or engaging in interstate movement of goods or commodities.",
+        "The statute preserves Colorado employers' obligation to cover their employees under §8-41-212(4)."
+      ],
+      "validation": "Do not accept an out-of-state policy merely because it exists. Confirm the employee's hiring/regular-employment state, that state is contiguous and reciprocal, coverage applies in Colorado, and the work meets the temporary definition.",
+      "required_evidence": [
+        "Home-state workers' compensation policy and state coverage confirmation",
+        "Employee hiring/regular-employment location",
+        "Evidence of contiguous-state reciprocity",
+        "Work dates and nature of temporary work"
+      ],
+      "human_review_required": true,
+      "official_sources": [
+        "https://olls.info/crs/crs2026-title-08.htm",
+        "https://content.leg.colorado.gov/agencies/office-legislative-legal-services/2026-crs-titles-download"
+      ],
+      "limitations": [
+        "Reciprocity is limited to contiguous states with a reciprocal provision; a general out-of-state certificate alone is insufficient."
+      ]
+    },
+    {
+      "id": "CO-WC-CERTIFICATE-CANCELLATION-NOTICE-001",
+      "jurisdiction": "CO",
+      "status": "CONTRACT_DEPENDENT",
+      "legal_classification": "COLORADO_SUPREME_COURT_CASE_LAW_AND_POLICY",
+      "applicability": "A non-insured certificate holder seeking cancellation notice under a workers' compensation certificate.",
+      "verified_facts": [
+        "In Pinnacol Assurance v. Hoff, 2016 CO 53, the Colorado Supreme Court held that the insurer had no contractual or statutory duty to notify a non-insured certificate holder of cancellation where the certificate referred notice to policy provisions and the policy did not promise notice to certificate holders.",
+        "The 2026 CRS annotation to §8-41-404 states that the section does not require an insurer to notify a noninsured certificate holder when the evidenced policy is cancelled."
+      ],
+      "validation": "Inspect the actual policy, certificate wording, named-insured status and any separate written notice agreement. Do not infer a cancellation-notice right from certificate-holder status alone.",
+      "required_evidence": [
+        "Complete certificate and policy notice provisions",
+        "Named-insured and certificate-holder identities",
+        "Any separate contract or endorsement expressly granting notice"
+      ],
+      "human_review_required": true,
+      "official_sources": [
+        "https://olls.info/crs/crs2026-title-08.htm",
+        "https://content.leg.colorado.gov/agencies/office-legislative-legal-services/2026-crs-titles-download",
+        "https://www.coloradojudicial.gov/sites/default/files/2024-05/15SC87.pdf"
+      ],
+      "limitations": [
+        "A different policy or express agreement may change the result; this is not a universal no-notice rule for every contract."
       ]
     }
   ],
