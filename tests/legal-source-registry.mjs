@@ -281,10 +281,13 @@ assert.ok(coExceptions.verified_facts.some(fact => fact.includes("qualified resi
 assert.ok(coExceptions.verified_facts.some(fact => fact.includes("responsibility of corporations")));
 assert.equal(coStatutory.status, "INCOMPLETE");
 assert.ok(coStatutory.human_review_required);
+assert.ok(coStatutory.verified_facts.some(fact => fact.includes("§8-41-403")));
 assert.equal(coPermit.status, "CONFIRMED");
 assert.ok(coPermit.verified_facts.some(fact => fact.includes("more than $1,000,000")));
 assert.ok(!coPermit.verified_facts.some(fact => fact.includes("$1,000,000 or more")));
 assert.ok(coPermit.verified_facts.some(fact => fact.includes("May 29, 2026")));
+assert.ok(coPermit.verified_facts.some(fact => fact.includes("form designated by the Division")));
+assert.ok(coPermit.required_evidence.some(item => item.includes("Division-designated Declaration form")));
 assert.ok(coOutOfState.verified_facts.some(fact => fact.includes("contiguous to Colorado")));
 assert.ok(coOutOfState.verified_facts.some(fact => fact.includes("six months")));
 assert.equal(coCancellation.status, "CONTRACT_DEPENDENT");
