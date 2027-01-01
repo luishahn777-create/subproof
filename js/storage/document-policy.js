@@ -457,10 +457,15 @@ export function authorizeDocumentAction({
   }
 
   if (document !== null) {
-    if (document.tenantId !== tenant.id || document.projectId !== project.id) {
-      return { allowed: false, code: 'permission_denied' };
-    }
-    if (subcontractor !== null && document.subId !== subcontractor.id) {
+    // Every document operation must prove the live subcontractor relationship;
+    // never let callers omit this lookup and silently skip the association check.
+    if (!subcontractor
+      || !isValidId(subcontractor.id)
+      || subcontractor.tenantId !== tenant.id
+      || subcontractor.projectId !== project.id
+      || document.subId !== subcontractor.id
+      || document.tenantId !== tenant.id
+      || document.projectId !== project.id) {
       return { allowed: false, code: 'permission_denied' };
     }
     if (!isValidOpaqueObjectKey(document.objectKey, { tenantId: tenant.id, projectId: project.id })) {
