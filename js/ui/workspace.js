@@ -12,6 +12,7 @@ import {
 import { createDemoClient } from '../cloud/demo-store.js';
 import { formatAuthError, initFirebase } from '../cloud/firebase-client.js';
 import { buildContractProfilePayload, deriveDefaultTenantId, isValidId } from '../cloud/schema.js';
+import { SYNTHETIC_SAMPLES, seedSyntheticDemo } from '../cloud/synthetic-demo.js';
 
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -193,6 +194,8 @@ export function createWorkspaceController({ getJobMeta } = {}) {
 
     if (demoBanner) {
       demoBanner.hidden = authState.mode !== 'demo';
+      const demoTools = $('ws-demo-tools');
+      if (demoTools) demoTools.hidden = authState.mode !== 'demo';
       if (demoReason && authState.demoReason) demoReason.textContent = authState.demoReason;
     }
     const homeBtn = $('ws-home-btn');
@@ -1020,6 +1023,37 @@ export function createWorkspaceController({ getJobMeta } = {}) {
           await refreshTenantData();
         } catch (err) {
           setStatus('ws-msg', err.message || 'Could not create project.', true);
+        }
+      });
+    }
+
+    const demoSelect = $('demo-sample-select');
+    if (demoSelect && !demoSelect.options.length) {
+      demoSelect.innerHTML = SYNTHETIC_SAMPLES
+        .map(s => `<option value="${esc(s.id)}">${esc(s.label)}</option>`)
+        .join('');
+    }
+
+    const seedDemoBtn = $('ws-seed-demo-btn');
+    if (seedDemoBtn) {
+      seedDemoBtn.addEventListener('click', async () => {
+        if (authState.mode !== 'demo' || !activeClient || !currentTenant) {
+          setStatus('ws-msg', 'Fictional demo seeding is only available in Local Demo Mode.', true);
+          return;
+        }
+        seedDemoBtn.disabled = true;
+        try {
+          const outcome = await seedSyntheticDemo(activeClient, currentTenant.id);
+          selectedProjectId = outcome.project.id;
+          selectedSubId = outcome.subcontractors[0]?.id || '';
+          await refreshTenantData();
+          setStatus('ws-msg', outcome.seeded
+            ? `Loaded fictional demo project "${outcome.project.name}" with ${outcome.subcontractors.length} fictional subcontractors and minimized summaries.`
+            : `Fictional demo project "${outcome.project.name}" is already loaded.`);
+        } catch (err) {
+          setStatus('ws-msg', err?.message || 'Could not load fictional demo workspace.', true);
+        } finally {
+          seedDemoBtn.disabled = false;
         }
       });
     }
