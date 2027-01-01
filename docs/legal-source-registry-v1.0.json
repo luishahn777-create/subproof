@@ -1,6 +1,6 @@
 {
   "title": "SubProof official legal source registry",
-  "version": "1.14.0-research",
+  "version": "1.14.1-research",
   "registry_status": "RESEARCH_ONLY_NOT_ENABLED",
   "review_policy": {
     "default_review_interval_days": 90,
@@ -6243,7 +6243,7 @@
       "notes": "Official Colorado Judicial Branch opinion. Holds no statutory or contractual cancellation-notice duty to a non-insured certificate holder on the certificate/policy facts before the Court; different policy wording or an express agreement may change the result.",
       "last_link_check_date": "2027-01-01",
       "last_text_review_date": "2027-01-01",
-      "effective_date": "2016-06-27",
+      "effective_date": null,
       "pinpoint_citation": "2016 CO 53, No. 15SC87, opinion pp. 1–2 and analysis",
       "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
       "next_review_due": "2027-04-01",
@@ -6262,6 +6262,28 @@
           "note": "Reviewed the holding on non-insured certificate-holder cancellation notice; applicability remains policy- and fact-dependent."
         }
       ]
+    },
+    {
+      "id": "CO-CDLE-EMPLOYER-PAGE-UNVERIFIED",
+      "jurisdiction": "CO",
+      "authority": "Colorado Department of Labor and Employment — Division of Workers' Compensation (indexed page; host requires verification)",
+      "instrument": "Employers — workers' compensation insurance requirements and SB 26-093 summary",
+      "source_type": "OFFICIAL_AGENCY_GUIDANCE",
+      "url": "https://cdle.nxt-dev.colorado.gov/dwc/employers",
+      "supports": [
+        "CO-WC-BUILDING-PERMIT-DECLARATION-001"
+      ],
+      "review_state": "LINKED_NOT_FULL_TEXT_VALIDATED",
+      "review_interval_days": 90,
+      "notes": "Search-indexed as a Colorado Department of Labor and Employment page, but the hostname is a NXT development subdomain and was not independently opened or validated. Its indexed summary uses '$1 million or more' for the permit declaration. Do not rely on this summary; the operative 2026 CRS §8-41-213 says 'more than $1,000,000'. This source remains unreviewed pending confirmation of the canonical production URL.",
+      "last_link_check_date": null,
+      "last_text_review_date": null,
+      "effective_date": null,
+      "pinpoint_citation": null,
+      "reviewer": null,
+      "next_review_due": null,
+      "supersedes": null,
+      "review_events": []
     }
   ],
   "excluded_sources": [
