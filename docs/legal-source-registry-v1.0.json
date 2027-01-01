@@ -1,6 +1,6 @@
 {
   "title": "SubProof official legal source registry",
-  "version": "1.15.0-research",
+  "version": "1.16.0-research",
   "registry_status": "RESEARCH_ONLY_NOT_ENABLED",
   "review_policy": {
     "default_review_interval_days": 90,
@@ -6623,6 +6623,346 @@
           "note": "Reviewed statutory-employer discussion and confirmed the decision is expressly nonprecedential."
         }
       ]
+    },
+    {
+      "id": "MI-CHAP418-2026-12-19",
+      "jurisdiction": "MI",
+      "authority": "Michigan Legislature",
+      "instrument": "Michigan Compiled Laws, Chapter 418 — Workers' Disability Compensation Act (complete through PA 114 of 2026; rendered Dec. 19, 2026)",
+      "source_type": "STATE_STATUTE",
+      "url": "https://www.legislature.mi.gov/documents/mcl/pdf/mcl-chap418.pdf",
+      "supports": [
+        "MI-WC-EMPLOYER-THRESHOLD-001",
+        "MI-WC-EMPLOYEE-CLASSIFICATION-001",
+        "MI-WC-PRINCIPAL-CONTRACTOR-LIABILITY-001",
+        "MI-WC-OWNER-OFFICER-EXCLUSIONS-001",
+        "MI-WC-COVERAGE-METHODS-VERIFICATION-001",
+        "MI-WC-VOLUNTARY-ASSUMPTION-001",
+        "MI-WC-CONSTRUCTION-SITE-POLICY-001",
+        "MI-WC-UNINSURED-EMPLOYER-ENFORCEMENT-001"
+      ],
+      "review_state": "LINKED_NOT_FULL_TEXT_VALIDATED",
+      "review_interval_days": 90,
+      "notes": "Current official Michigan Legislature chapter PDF, rendered Dec. 19, 2026 and complete through PA 114 of 2026. Sections reviewed: §§418.115, 418.121, 418.151, 418.161, 418.171, 418.611, 418.621, 418.641, 418.645 and 418.647.",
+      "last_link_check_date": "2027-01-01",
+      "last_text_review_date": "2027-01-01",
+      "effective_date": null,
+      "pinpoint_citation": "MCL §§418.115, 418.121, 418.151, 418.161(1)(n), 418.161(2)-(5), 418.171, 418.611, 418.621(2)-(3), 418.641, 418.645, 418.647",
+      "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+      "next_review_due": "2027-04-01",
+      "supersedes": null,
+      "review_events": [
+        {
+          "event_type": "LINK_CHECK",
+          "date": "2027-01-01",
+          "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+          "note": "Opened current Michigan Legislature Chapter 418 PDF and confirmed compilation currency through PA 114 of 2026."
+        },
+        {
+          "event_type": "TEXT_REVIEW",
+          "date": "2027-01-01",
+          "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+          "note": "Reviewed employer thresholds, independent-contractor definition, statutory employer, exclusions, insurance methods, site-specific construction policy and enforcement sections."
+        }
+      ]
+    },
+    {
+      "id": "MI-MCQUEER-2018",
+      "jurisdiction": "MI",
+      "authority": "Michigan Supreme Court",
+      "instrument": "McQueer v. Perfect Fence Co., 504 Mich. 938 (2019), No. 153829 (opinion issued July 10, 2018)",
+      "source_type": "CASE_LAW",
+      "url": "https://www.courts.michigan.gov/siteassets/case-documents/uploads/Opinions/Final/SCt/153829_58_01.pdf",
+      "supports": [
+        "MI-WC-PRINCIPAL-CONTRACTOR-LIABILITY-001"
+      ],
+      "review_state": "LINKED_NOT_FULL_TEXT_VALIDATED",
+      "review_interval_days": 90,
+      "notes": "Official Michigan Supreme Court opinion. Majority holds §418.171 creates a tripartite relationship among principal, contractor and contractor's employees; the principal is not automatically every employer, and the principal's direct employee is not a contractor's employee under §171. Footnote 21 notes the parties accepted §161(1)(n) rather than the statute's printed §161(1)(d) cross-reference, but the Court did not decide the validity of that interpretation.",
+      "last_link_check_date": "2027-01-01",
+      "last_text_review_date": "2027-01-01",
+      "effective_date": null,
+      "pinpoint_citation": "Majority opinion pp. 8-15, especially pp. 9-14 and footnote 21",
+      "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+      "next_review_due": "2027-04-01",
+      "supersedes": null,
+      "review_events": [
+        {
+          "event_type": "LINK_CHECK",
+          "date": "2027-01-01",
+          "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+          "note": "Opened official Michigan Supreme Court opinion PDF."
+        },
+        {
+          "event_type": "TEXT_REVIEW",
+          "date": "2027-01-01",
+          "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+          "note": "Reviewed statutory-employer holding and footnote 21 cross-reference qualification."
+        }
+      ]
+    },
+    {
+      "id": "MI-WDCA-INSURANCE-REQUIREMENTS",
+      "jurisdiction": "MI",
+      "authority": "Michigan Department of Labor and Economic Opportunity, Workers' Disability Compensation Agency",
+      "instrument": "Insurance Requirements and Insurance Coverage Look-up overview",
+      "source_type": "OFFICIAL_AGENCY_GUIDANCE",
+      "url": "https://www.michigan.gov/leo/bureaus-agencies/wdca/insurance-requirements",
+      "supports": [
+        "MI-WC-COVERAGE-METHODS-VERIFICATION-001"
+      ],
+      "review_state": "LINKED_NOT_FULL_TEXT_VALIDATED",
+      "review_interval_days": 90,
+      "notes": "Official WDCA page states the Insurance Compliance Division maintains current and historical records for more than 243,000 employers, including insured employers, self-insurers and employers excluded from the Act, and links the Insurance Coverage Look-up.",
+      "last_link_check_date": "2027-01-01",
+      "last_text_review_date": "2027-01-01",
+      "effective_date": null,
+      "pinpoint_citation": "Insurance Requirements, lines 385-401",
+      "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+      "next_review_due": "2027-04-01",
+      "supersedes": null,
+      "review_events": [
+        {
+          "event_type": "LINK_CHECK",
+          "date": "2027-01-01",
+          "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+          "note": "Opened official WDCA Insurance Requirements page and its Insurance Coverage Look-up link."
+        },
+        {
+          "event_type": "TEXT_REVIEW",
+          "date": "2027-01-01",
+          "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+          "note": "Reviewed coverage-record scope and distinction between EDI reporting and public lookup."
+        }
+      ]
+    },
+    {
+      "id": "MI-WDCA-THRESHOLDS-AND-EXCLUSIONS",
+      "jurisdiction": "MI",
+      "authority": "Michigan Department of Labor and Economic Opportunity, Workers' Disability Compensation Agency",
+      "instrument": "Workers' Disability Compensation Insurance Requirements",
+      "source_type": "OFFICIAL_AGENCY_GUIDANCE",
+      "url": "https://www.michigan.gov/leo/bureaus-agencies/wdca/insurance-requirements/pages/workers-disability-compensation-insurance-requirements",
+      "supports": [
+        "MI-WC-EMPLOYER-THRESHOLD-001",
+        "MI-WC-OWNER-OFFICER-EXCLUSIONS-001",
+        "MI-WC-VOLUNTARY-ASSUMPTION-001"
+      ],
+      "review_state": "LINKED_NOT_FULL_TEXT_VALIDATED",
+      "review_interval_days": 90,
+      "notes": "Official WDCA overview states the 3-employee and 1-employee/35-hours/13-weeks thresholds, public employer rule, sole-proprietor status and voluntary coverage. Its simplified 'three methods' summary includes individual exclusions; the statute distinguishes coverage methods under §418.611 from eligible-person exclusions under §418.161.",
+      "last_link_check_date": "2027-01-01",
+      "last_text_review_date": "2027-01-01",
+      "effective_date": null,
+      "pinpoint_citation": "Workers' Disability Compensation Insurance Requirements, lines 385-403",
+      "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+      "next_review_due": "2027-04-01",
+      "supersedes": null,
+      "review_events": [
+        {
+          "event_type": "LINK_CHECK",
+          "date": "2027-01-01",
+          "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+          "note": "Opened official WDCA employer requirements page."
+        },
+        {
+          "event_type": "TEXT_REVIEW",
+          "date": "2027-01-01",
+          "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+          "note": "Cross-checked threshold and sole-proprietor summary against current Chapter 418 text."
+        }
+      ]
+    },
+    {
+      "id": "MI-WDCA-IRS-87-41",
+      "jurisdiction": "MI",
+      "authority": "Michigan Department of Labor and Economic Opportunity, Workers' Disability Compensation Agency",
+      "instrument": "IRS Revenue Ruling 87-41 — Michigan employee/independent contractor classification",
+      "source_type": "OFFICIAL_AGENCY_GUIDANCE",
+      "url": "https://www.michigan.gov/leo/bureaus-agencies/wdca/insurance-requirements/pages/irs-revenue-ruling-87-41",
+      "supports": [
+        "MI-WC-EMPLOYEE-CLASSIFICATION-001"
+      ],
+      "review_state": "LINKED_NOT_FULL_TEXT_VALIDATED",
+      "review_interval_days": 90,
+      "notes": "Official WDCA page reproduces §418.161(1)(n), confirms the 20-factor test in IRS Revenue Ruling 87-41 applies from Jan. 1, 2013, and says an individual subject to federal income-tax withholding is prima facie an employee. The Agency notes the original ruling is no longer posted on IRS.gov and that its copy was obtained from San Jose State University.",
+      "last_link_check_date": "2027-01-01",
+      "last_text_review_date": "2027-01-01",
+      "effective_date": "2013-01-01",
+      "pinpoint_citation": "IRS Revenue Ruling 87-41 page, lines 385-395",
+      "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+      "next_review_due": "2027-04-01",
+      "supersedes": null,
+      "review_events": [
+        {
+          "event_type": "LINK_CHECK",
+          "date": "2027-01-01",
+          "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+          "note": "Opened official WDCA Revenue Ruling 87-41 guidance page."
+        },
+        {
+          "event_type": "TEXT_REVIEW",
+          "date": "2027-01-01",
+          "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+          "note": "Reviewed statutory 20-factor reference and Agency note on source copy provenance."
+        }
+      ]
+    },
+    {
+      "id": "MI-WDCA-EDI-PROOF-OF-COVERAGE",
+      "jurisdiction": "MI",
+      "authority": "Michigan Department of Labor and Economic Opportunity, Workers' Disability Compensation Agency",
+      "instrument": "Overview of EDI Proof of Coverage",
+      "source_type": "OFFICIAL_AGENCY_GUIDANCE",
+      "url": "https://www.michigan.gov/leo/bureaus-agencies/wdca/edi/insurance/overview-of-edi-proof-of-coverage",
+      "supports": [
+        "MI-WC-COVERAGE-METHODS-VERIFICATION-001"
+      ],
+      "review_state": "LINKED_NOT_FULL_TEXT_VALIDATED",
+      "review_interval_days": 90,
+      "notes": "Official WDCA EDI page describes electronic Proof of Coverage transactions submitted by insurers to the Agency. This is state reporting, not a certificate-holder cancellation or evidence-delivery rule.",
+      "last_link_check_date": "2027-01-01",
+      "last_text_review_date": "2027-01-01",
+      "effective_date": null,
+      "pinpoint_citation": "Overview of EDI Proof of Coverage, sections on POC transactions",
+      "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+      "next_review_due": "2027-04-01",
+      "supersedes": null,
+      "review_events": [
+        {
+          "event_type": "LINK_CHECK",
+          "date": "2027-01-01",
+          "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+          "note": "Opened official WDCA EDI Proof of Coverage page."
+        },
+        {
+          "event_type": "TEXT_REVIEW",
+          "date": "2027-01-01",
+          "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+          "note": "Reviewed insurer-to-Agency reporting description."
+        }
+      ]
+    },
+    {
+      "id": "MI-WDCA-GROUP-FUNDS",
+      "jurisdiction": "MI",
+      "authority": "Michigan Department of Labor and Economic Opportunity, Workers' Disability Compensation Agency",
+      "instrument": "Group Funds — An Alternative to Commercial Insurance",
+      "source_type": "OFFICIAL_AGENCY_GUIDANCE",
+      "url": "https://www.michigan.gov/leo/bureaus-agencies/wdca/insurance-requirements/pages/group-funds-an-alternative-to-commercial-insurance",
+      "supports": [
+        "MI-WC-COVERAGE-METHODS-VERIFICATION-001"
+      ],
+      "review_state": "LINKED_NOT_FULL_TEXT_VALIDATED",
+      "review_interval_days": 90,
+      "notes": "Official WDCA page states two or more employers in the same industry may pool liabilities through a group self-insurer approved by the Agency; it links the current approved group list.",
+      "last_link_check_date": "2027-01-01",
+      "last_text_review_date": "2027-01-01",
+      "effective_date": null,
+      "pinpoint_citation": "Group Funds page, lines 385-388",
+      "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+      "next_review_due": "2027-04-01",
+      "supersedes": null,
+      "review_events": [
+        {
+          "event_type": "LINK_CHECK",
+          "date": "2027-01-01",
+          "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+          "note": "Opened official WDCA Group Funds page."
+        },
+        {
+          "event_type": "TEXT_REVIEW",
+          "date": "2027-01-01",
+          "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+          "note": "Reviewed group self-insurer eligibility and approval requirement."
+        }
+      ]
+    },
+    {
+      "id": "MI-WDCA-WC337-EXCLUSION",
+      "jurisdiction": "MI",
+      "authority": "Michigan Department of Labor and Economic Opportunity, Workers' Disability Compensation Agency",
+      "instrument": "WC-337 — Notice of Exclusion",
+      "source_type": "OFFICIAL_AGENCY_GUIDANCE",
+      "url": "https://www.michigan.gov/leo/bureaus-agencies/wdca/forms/insurance/wc-337-notice-of-exclusion",
+      "supports": [
+        "MI-WC-OWNER-OFFICER-EXCLUSIONS-001"
+      ],
+      "review_state": "LINKED_NOT_FULL_TEXT_VALIDATED",
+      "review_interval_days": 90,
+      "notes": "Official WDCA page states WC-337 is used to exclude certain individuals as permitted by statute, is not available online, and is not valid unless stamped by the Agency showing it is on file.",
+      "last_link_check_date": "2027-01-01",
+      "last_text_review_date": "2027-01-01",
+      "effective_date": null,
+      "pinpoint_citation": "WC-337 Notice of Exclusion page, lines 385-390",
+      "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+      "next_review_due": "2027-04-01",
+      "supersedes": null,
+      "review_events": [
+        {
+          "event_type": "LINK_CHECK",
+          "date": "2027-01-01",
+          "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+          "note": "Opened official WDCA WC-337 page."
+        },
+        {
+          "event_type": "TEXT_REVIEW",
+          "date": "2027-01-01",
+          "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+          "note": "Reviewed form availability and agency-stamp validity condition."
+        }
+      ]
+    },
+    {
+      "id": "MI-WDCA-WC338-TERMINATE-EXCLUSION",
+      "jurisdiction": "MI",
+      "authority": "Michigan Department of Labor and Economic Opportunity, Workers' Disability Compensation Agency",
+      "instrument": "WC-338 — Notice to Terminate Exclusion",
+      "source_type": "OFFICIAL_AGENCY_GUIDANCE",
+      "url": "https://www.michigan.gov/leo/bureaus-agencies/wdca/forms/insurance/wc-338-notice-to-terminate-exclusion",
+      "supports": [
+        "MI-WC-OWNER-OFFICER-EXCLUSIONS-001"
+      ],
+      "review_state": "LINKED_NOT_FULL_TEXT_VALIDATED",
+      "review_interval_days": 90,
+      "notes": "Official WDCA page for the form used to terminate an exclusion election; verify the current form and filing process with the Agency before changing an exclusion status.",
+      "last_link_check_date": "2027-01-01",
+      "last_text_review_date": null,
+      "effective_date": null,
+      "pinpoint_citation": "WC-338 Notice to Terminate Exclusion page",
+      "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+      "next_review_due": "2027-04-01",
+      "supersedes": null,
+      "review_events": [
+        {
+          "event_type": "LINK_CHECK",
+          "date": "2027-01-01",
+          "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+          "note": "Opened official WDCA WC-338 page; page content is limited and form process requires confirmation."
+        }
+      ]
+    },
+    {
+      "id": "MI-WDCA-INSURANCE-LOOKUP-TOOL-UNVERIFIED",
+      "jurisdiction": "MI",
+      "authority": "Michigan Department of Labor and Economic Opportunity, Workers' Disability Compensation Agency",
+      "instrument": "Insurance Coverage Look-up tool",
+      "source_type": "OFFICIAL_AGENCY_GUIDANCE",
+      "url": "https://app.leo.state.mi.us/WORCS/WORCS/InsuranceCoverageLookup",
+      "supports": [
+        "MI-WC-COVERAGE-METHODS-VERIFICATION-001"
+      ],
+      "review_state": "LINKED_NOT_FULL_TEXT_VALIDATED",
+      "review_interval_days": 90,
+      "notes": "Direct tool link from the official WDCA Insurance Requirements page. The tool itself was not independently exercised; verify current access, query fields, date coverage and usage restrictions before product integration.",
+      "last_link_check_date": null,
+      "last_text_review_date": null,
+      "effective_date": null,
+      "pinpoint_citation": null,
+      "reviewer": null,
+      "next_review_due": null,
+      "supersedes": null,
+      "review_events": []
     }
   ],
   "excluded_sources": [
