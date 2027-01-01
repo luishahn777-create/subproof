@@ -866,10 +866,25 @@ export function createWorkspaceController({ getJobMeta, initFirebaseFn = initFir
   }
 
   function bindUiEvents() {
-    for (const tab of ['login', 'signup', 'reset']) {
+    const authTabs = ['login', 'signup', 'reset'];
+    authTabs.forEach((tab, idx) => {
       const btn = $(`tab-${tab}`);
-      if (btn) btn.addEventListener('click', () => setAuthTab(tab, true));
-    }
+      if (!btn) return;
+      btn.addEventListener('click', () => setAuthTab(tab, true));
+      btn.addEventListener('keydown', e => {
+        let nextIdx = -1;
+        if (e.key === 'ArrowRight') nextIdx = (idx + 1) % authTabs.length;
+        else if (e.key === 'ArrowLeft') nextIdx = (idx - 1 + authTabs.length) % authTabs.length;
+        else if (e.key === 'Home') nextIdx = 0;
+        else if (e.key === 'End') nextIdx = authTabs.length - 1;
+        if (nextIdx === -1) return;
+        e.preventDefault();
+        const nextTab = authTabs[nextIdx];
+        setAuthTab(nextTab, true);
+        const nextBtn = $(`tab-${nextTab}`);
+        if (nextBtn && typeof nextBtn.focus === 'function') nextBtn.focus();
+      });
+    });
 
     window.addEventListener('hashchange', () => applyRouting());
 

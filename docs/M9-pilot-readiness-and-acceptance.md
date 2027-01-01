@@ -114,6 +114,13 @@ Reported M11.1 staging verification:
 4. **Silent whitespace submissions & missing double-submit protection (`js/ui/workspace.js`):** Added explicit trim validation messages and pending button disable/restore on workspace switch, project create, contract save, subcontractor create, and member add forms (plus null guards in `applyProjectContractProfile()`).
 5. **Missing first-run guidance & invisible history counts (`index.html`, `css/app.css`, `js/ui/workspace.js`):** Added `#ws-onboarding-hint` step progression, dynamic `#ws-history-summary` counts per active project/subcontractor, and improved empty-state copy.
 
+### M13 Release Candidate Audit (staging evidence; canonical CI pending)
+
+- **Reported staging fixes:** Firestore error sanitization (no email/UID/providerData/path in thrown messages or logs), keyboard navigation for auth tabs, narrow-screen select overflow constraints, and explicit labels for eight controls.
+- **Reported staging checks:** Headless Chromium at 1280×800, 390×844, and 320×568; `npm run test:m13` (3/3); full local Node/static suite. These are staging results, not canonical acceptance evidence.
+- **Canonical reconciliation:** M13 changes were selectively integrated while preserving M12, M11/M11.1, M10, canonical M9 fifth retry-safe test, M5–M7 reviewTasks, and the 18-state/113-rule/241-source legal research catalog.
+- **Remaining gate:** Node 24 CI must run the new `test:m13` suite alongside the complete canonical suite. Live Firebase verification and human visual/screen-reader checks remain blocked; no live rules deployment is authorized by this milestone.
+
 ## Pilot Go / No-Go Summary
 
 - **Automated code/CI gate:** **PASS** — canonical Node 24 CI run `53193625147` passed, including M9 tests, Firebase Emulator tests, real PDF fixtures, packaging, and static build.

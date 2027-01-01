@@ -37,25 +37,23 @@ export const OperationType = Object.freeze({
 let initPromise = null;
 let cached = null;
 
-export function handleFirestoreError(auth, error, operationType, path) {
-  const user = auth?.currentUser || null;
-  const errInfo = {
-    error: error instanceof Error ? error.message : String(error),
-    authInfo: {
-      userId: user?.uid ?? null,
-      email: user?.email ?? null,
-      emailVerified: user?.emailVerified ?? null,
-      isAnonymous: user?.isAnonymous ?? null,
-      tenantId: user?.tenantId ?? null,
-      providerInfo: Array.isArray(user?.providerData)
-        ? user.providerData.map(p => ({ providerId: p.providerId, email: p.email }))
-        : []
-    },
-    operationType,
-    path
+export function handleFirestoreError(_auth, error, operationType, _path) {
+  const code = typeof error?.code === 'string' ? error.code : '';
+  const messages = {
+    'permission-denied': 'Permission denied for this workspace action.',
+    'unauthenticated': 'Please sign in again to continue.',
+    'failed-precondition': 'A required database index or condition is not ready yet. Try again later or verify Firebase Console indexes.',
+    'unavailable': 'Cloud workspace service is temporarily unavailable. Check your connection or use Local Demo Mode.',
+    'deadline-exceeded': 'Cloud workspace request timed out. Please try again.',
+    'resource-exhausted': 'Cloud workspace quota limit reached. Please try again later.',
+    'not-found': 'The requested workspace record was not found.'
   };
-  console.error('Firestore Error: ', JSON.stringify(errInfo));
-  throw new Error(JSON.stringify(errInfo));
+  const safeOp = typeof operationType === 'string' ? operationType : 'unknown';
+  console.error('Firestore Error:', code || 'unknown', safeOp);
+  const friendly = messages[code] || 'Could not complete the cloud workspace request. Please try again.';
+  const wrapped = new Error(friendly);
+  if (code) wrapped.code = code;
+  throw wrapped;
 }
 
 export function formatAuthError(err) {

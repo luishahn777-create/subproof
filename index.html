@@ -95,16 +95,16 @@
 
       <div class="ws-forms">
         <form id="ws-project-create-form" class="ws-inline-form">
-          <input type="text" id="ws-project-name" maxlength="120" placeholder="New project name (uses Job settings below)" required>
+          <input type="text" id="ws-project-name" maxlength="120" aria-label="New project name" placeholder="New project name (uses Job settings below)" required>
           <button type="submit" id="ws-project-create-btn" class="secondary ws-mini-btn">Add project</button>
         </form>
         <form id="ws-sub-create-form" class="ws-inline-form">
-          <input type="text" id="ws-sub-name" maxlength="120" placeholder="New subcontractor name" required>
+          <input type="text" id="ws-sub-name" maxlength="120" aria-label="New subcontractor name" placeholder="New subcontractor name" required>
           <button type="submit" id="ws-sub-create-btn" class="secondary ws-mini-btn">Add subcontractor</button>
         </form>
         <button type="button" id="ws-save-contract-btn" class="secondary ws-mini-btn">Save contract requirements to selected project</button>
         <form id="ws-switch-form" class="ws-inline-form">
-          <input type="text" id="ws-switch-input" maxlength="128" placeholder="Switch workspace ID (if invited)">
+          <input type="text" id="ws-switch-input" maxlength="128" aria-label="Switch workspace ID" placeholder="Switch workspace ID (if invited)">
           <button type="submit" class="secondary ws-mini-btn">Open</button>
           <button type="button" id="ws-home-btn" class="secondary ws-mini-btn" hidden>My workspace</button>
         </form>
@@ -159,10 +159,10 @@
       <details id="ws-members-panel" class="ws-details" hidden>
         <summary>Workspace members (owner only)</summary>
         <form id="ws-member-add-form" class="ws-member-form">
-          <input type="text" id="ws-member-uid" maxlength="128" placeholder="Member Firebase UID" required>
-          <input type="email" id="ws-member-email" maxlength="254" placeholder="Member email">
-          <input type="text" id="ws-member-name" maxlength="100" placeholder="Display name">
-          <select id="ws-member-role">
+          <input type="text" id="ws-member-uid" maxlength="128" aria-label="Member Firebase UID" placeholder="Member Firebase UID" required>
+          <input type="email" id="ws-member-email" maxlength="254" aria-label="Member email" placeholder="Member email">
+          <input type="text" id="ws-member-name" maxlength="100" aria-label="Member display name" placeholder="Display name">
+          <select id="ws-member-role" aria-label="Member role">
             <option value="member">member</option>
             <option value="viewer">viewer</option>
           </select>
@@ -272,7 +272,7 @@
     </section>
     <section class="card">
       <h2>2. Certificate</h2>
-      <input type="file" id="file" accept="application/pdf,.pdf">
+      <input type="file" id="file" accept="application/pdf,.pdf" aria-label="Certificate PDF file">
       <button id="analyse" disabled>Analyse</button>
       <p class="hint" id="hint" role="status" aria-live="polite">Text-based or scanned PDF (max 15 MB, up to 50 pages; local OCR up to 10 pages). Nothing leaves the browser.</p>
     </section>
