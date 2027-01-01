@@ -2614,7 +2614,9 @@
         "Under §23-902(D), a written agreement used to prove an independent-contractor relationship must evidence that the business lacks authority to supervise or control the actual work, be dated and signed by both parties, and state (unless otherwise provided by law) eight conditions: no exclusivity requirement; no provision of required business registrations/licenses; no salary/hourly pay instead of a fixed contract amount; no early termination except breach or violation of law; no tools provided; no control of performance time; payment in the name on the agreement; and separate business operations.",
         "The agreement creates a rebuttable presumption only if it also contains a disclosure that the independent contractor is not entitled to workers' compensation benefits from the business.",
         "Section 23-902(F) makes the agreement null and void and removes the presumption if either party's consent was obtained through misrepresentation, false statements, fraud, intimidation, coercion or duress.",
-        "Section 23-902(D) requires a dated agreement and both parties' signatures; it does not state a notarization requirement."
+        "Section 23-902(D) requires a dated agreement and both parties' signatures; it does not state a notarization requirement.",
+        "If a fully completed agreement satisfying §23-902(D) is submitted to the carrier and the rebuttable presumption is not overcome, the carrier may not collect a premium on the business's payments to the independent contractor (§23-902(D)).",
+        "If the agreement is found null and void under §23-902(F), the carrier is entitled to collect a premium (§23-902(G))."
       ],
       "validation": "Do not decide status from a contract label alone. Check all eight statutory statements, both signatures/date, the required disclosure for the presumption, actual work practices and any coercion/fraud facts. Do not import Colorado's notarization requirement into Arizona.",
       "required_evidence": [
@@ -2669,10 +2671,9 @@
       "applicability": "Arizona employers securing workers' compensation under A.R.S. §23-961(A).",
       "verified_facts": [
         "Section 23-961(A) allows an employer to secure compensation by an insurance carrier authorized by the Arizona Director of the Department of Insurance and Financial Institutions, or by furnishing satisfactory proof of financial ability to pay directly or through a workers' compensation pool approved by the Commission.",
-        "Section 23-961(B) prohibits securing statutory workers' compensation through a substitute mechanism that does not comply with §23-961.",
-        "The Industrial Commission's coverage-information page describes an NCCI verification service but warns that the service does not show whether an employer is self-insured or identify the employer's third-party administrator; the page also provides separate authorized self-insured employer information."
+        "Section 23-961(B) prohibits securing statutory workers' compensation through a substitute mechanism that does not comply with §23-961."
       ],
-      "validation": "Verify coverage using the NCCI/ICA lookup for insured employers and separately check the ICA authorized self-insured list or obtain direct ICA confirmation. A missing NCCI result alone is not proof of no coverage.",
+      "validation": "For insured employers, use a coverage search only as an aid and confirm directly with the insurer or ICA. Separately verify authorized self-insurance or approved-pool status. The ICA coverage-information page's NCCI tool behavior is not fully validated; absence of an NCCI match is not conclusive evidence of no coverage.",
       "required_evidence": [
         "Carrier-issued policy certificate/declarations or direct carrier confirmation",
         "NCCI/ICA coverage search result for the relevant date",
@@ -2685,7 +2686,8 @@
         "https://www.azica.gov/obtaining-workers-compensation-coverage-information"
       ],
       "limitations": [
-        "The ICA coverage-information page was not fully accessible during this review; its search-indexed text describes NCCI limitations. Keep this verification path human-reviewed until the page and current tool behavior are confirmed."
+        "The ICA coverage-information page was not fully accessible during this review; its search-indexed text describes NCCI limitations. Keep this verification path human-reviewed until the page and current tool behavior are confirmed.",
+        "The ICA coverage-information page's search-indexed summary says the NCCI tool does not show self-insured employers or TPA names, but the page could not be opened. This is unverified operational information and must not drive an automated no-coverage result."
       ]
     },
     {
