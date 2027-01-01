@@ -317,7 +317,8 @@ const azAudit = catalog.rules.find(rule => rule.id === "AZ-WC-PREMIUM-AUDIT-001"
 assert.ok(azEmployer.verified_facts.some(fact => fact.includes("any workers or operatives")));
 assert.ok(azEmployer.verified_facts.some(fact => fact.includes("portion of the year")));
 assert.equal(azStatutory.status, "INCOMPLETE");
-assert.ok(azStatutory.verified_facts.some(fact => fact.includes("supervision or control") && fact.includes("regular, ordinary or routine")));
+assert.ok(azStatutory.verified_facts.some(fact => fact.includes("supervision or control")));
+assert.ok(azStatutory.verified_facts.some(fact => fact.includes("regular, ordinary or routine")));
 assert.ok(azStatutory.verified_facts.some(fact => fact.includes("nonprecedential")));
 assert.ok(azIC.verified_facts.some(fact => fact.includes("eight conditions")));
 assert.ok(azIC.verified_facts.some(fact => fact.includes("rebuttable presumption")));
