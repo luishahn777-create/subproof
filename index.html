@@ -1,3 +1,4 @@
+          <button type="button" id="ws-home-btn" class="secondary ws-mini-btn" hidden>My workspace</button>
 <!doctype html>
 <html lang="en">
 <head>
@@ -12,36 +13,36 @@
   <p>Upload a certificate, describe the job, read the findings. PDFs and OCR stay strictly in your browser.</p>
 </header>
 <main>
-  <section id="auth-loading" class="card">
+  <section id="auth-loading" class="card" role="status" aria-live="polite">
     <p class="hint">Checking sign-in status…</p>
   </section>
 
   <section id="auth-view" class="card" hidden>
-    <div class="auth-tabs" role="tablist">
-      <button type="button" id="tab-login" class="auth-tab active" role="tab">Sign in</button>
-      <button type="button" id="tab-signup" class="auth-tab" role="tab">Create account</button>
-      <button type="button" id="tab-reset" class="auth-tab" role="tab">Reset password</button>
+    <div class="auth-tabs" role="tablist" aria-label="Account access">
+      <button type="button" id="tab-login" class="auth-tab active" role="tab" aria-selected="true" aria-controls="form-login" tabindex="0">Sign in</button>
+      <button type="button" id="tab-signup" class="auth-tab" role="tab" aria-selected="false" aria-controls="form-signup" tabindex="-1">Create account</button>
+      <button type="button" id="tab-reset" class="auth-tab" role="tab" aria-selected="false" aria-controls="form-reset" tabindex="-1">Reset password</button>
     </div>
 
-    <form id="form-login" class="auth-form">
+    <form id="form-login" class="auth-form" role="tabpanel" aria-labelledby="tab-login">
       <label>Email<input type="email" id="login-email" autocomplete="email" required></label>
       <label>Password<input type="password" id="login-password" autocomplete="current-password" required></label>
       <button type="submit" id="login-submit">Sign in</button>
     </form>
 
-    <form id="form-signup" class="auth-form" hidden>
+    <form id="form-signup" class="auth-form" role="tabpanel" aria-labelledby="tab-signup" hidden>
       <label>Display name<input type="text" id="signup-name" maxlength="100" autocomplete="name"></label>
       <label>Email<input type="email" id="signup-email" autocomplete="email" required></label>
       <label>Password<input type="password" id="signup-password" minlength="6" autocomplete="new-password" required></label>
       <button type="submit" id="signup-submit">Create account</button>
     </form>
 
-    <form id="form-reset" class="auth-form" hidden>
+    <form id="form-reset" class="auth-form" role="tabpanel" aria-labelledby="tab-reset" hidden>
       <label>Account email<input type="email" id="reset-email" autocomplete="email" required></label>
       <button type="submit" id="reset-submit">Send reset email</button>
     </form>
 
-    <p id="auth-msg" class="ws-msg" hidden></p>
+    <p id="auth-msg" class="ws-msg" role="status" aria-live="polite" hidden></p>
 
     <div id="demo-fallback-box" class="disc" hidden>
       <b>Local Demo Mode fallback:</b> <span id="demo-fallback-reason"></span>
@@ -101,7 +102,7 @@
         </form>
       </div>
 
-      <p id="ws-msg" class="ws-msg" hidden></p>
+      <p id="ws-msg" class="ws-msg" role="status" aria-live="polite" hidden></p>
 
       <details class="ws-details">
         <summary>Analysis history &amp; report metadata</summary>
@@ -151,7 +152,7 @@
           <button type="submit" class="secondary ws-mini-btn">Add member</button>
         </form>
         <div id="ws-members-list"></div>
-        <p class="hint">Project access is enforced by Firebase rules. Only active workspace members can be assigned; project creators remain included.</p>
+        <p class="hint">Owner-only management on free-tier Firestore rules. Members must be added by their Firebase UID; only active workspace members can be assigned to projects, and project creators remain included.</p>
       </details>
     </section>
 
@@ -254,11 +255,11 @@
     </section>
     <section class="card">
       <h2>2. Certificate</h2>
-      <input type="file" id="file" accept="application/pdf">
+      <input type="file" id="file" accept="application/pdf,.pdf">
       <button id="analyse" disabled>Analyse</button>
-      <p class="hint" id="hint">Text-based or scanned PDF (max 15 MB, up to 50 pages; local OCR up to 10 pages). Nothing leaves the browser.</p>
+      <p class="hint" id="hint" role="status" aria-live="polite">Text-based or scanned PDF (max 15 MB, up to 50 pages; local OCR up to 10 pages). Nothing leaves the browser.</p>
     </section>
-    <section id="out" hidden></section>
+    <section id="out" aria-live="polite" hidden></section>
   </div>
 </main>
 <script type="module" src="/js/ui/app.js"></script>
