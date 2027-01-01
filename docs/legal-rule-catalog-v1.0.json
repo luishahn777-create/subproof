@@ -2440,7 +2440,7 @@
         "Under §8-41-401(1)(b), the upstream employer must insure and keep insured the relevant liability before the work commences.",
         "Under §8-41-401(2), if the downstream contractor/subcontractor is itself an employer and insures its liability before commencing the work, the statute removes contribution/action rights against the upstream person described in subsection (1).",
         "Section 8-41-402 separately addresses an owner of real property or improvements contracting out work to a contractor/subcontractor/person who hires or uses employees, subject to the qualified-residence exception.",
-        "Colorado Supreme Court annotations describe fact-sensitive statutory-employer analysis; a supplier of goods is not automatically a subcontractor, and the statutory-employer test is not simply a general contractor label or proof of control.",
+        "Under §8-41-401(1)(a)(II), a buyer of goods is presumed not to be a statutory employer when a contractor/subcontractor or its employee is injured while delivering goods off the buyer's premises; the presumption may be overcome by showing the worker was performing a job function normally performed by the buyer's employee. No such presumption is created when the injury occurs on the buyer's premises.",
         "Section 8-41-403 separately excludes a lessor/sublessor of real property renting or leasing it to a lessee/sublessee for the purpose of conducting that lessee's business, except where the lessee/sublessee is itself an employee under §8-40-202."
       ],
       "validation": "Do not automatically classify every owner, general contractor, or project participant as a statutory employer. Escalate to qualified Colorado counsel; assess the regular business/work relationship, contract scope, parties, insured status and applicable exceptions.",
@@ -2448,7 +2448,8 @@
         "Prime contract and every subcontract in the relevant work chain",
         "Description of the upstream entity's ordinary business and contracted-out work",
         "Subcontractor policy and coverage effective before work began",
-        "Property ownership/occupancy and qualified-residence facts"
+        "Property ownership/occupancy and qualified-residence facts",
+        "For goods-delivery cases: delivery location, whether injury occurred on buyer premises, goods sale/delivery records, and whether the work is normally performed by buyer employees"
       ],
       "human_review_required": true,
       "official_sources": [
