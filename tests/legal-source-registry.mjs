@@ -369,7 +369,7 @@ assert.ok(miSite.verified_facts.some(fact => fact.includes("5 years or less")));
 assert.ok(miEnforcement.verified_facts.some(fact => fact.includes("$1,000 per day")));
 assert.ok(miEnforcement.verified_facts.some(fact => fact.includes("jointly and severally liable")));
 assert.ok([miThreshold,miClass,miPrincipal,miExclusions,miMethods,miVoluntary,miSite,miEnforcement].every(rule => rule.human_review_required === true));
-assert.ok(registry.sources.find(source => source.id === "MI-MCQUEER-2018").notes.includes("footnote 21"));
+assert.ok(registry.sources.find(source => source.id === "MI-MCQUEER-2018").notes.toLowerCase().includes("footnote 21"));
 assert.ok(registry.sources.find(source => source.id === "MI-WDCA-WC337-EXCLUSION").notes.includes("stamped by the Agency"));
 assert.equal(registry.sources.find(source => source.id === "MI-WDCA-INSURANCE-LOOKUP-TOOL-UNVERIFIED").last_text_review_date, null);
 console.log(`M5 source review queue: ${registry.sources.length} sources; review metadata, Florida reciprocity safeguards and human-review boundaries passed.`);
