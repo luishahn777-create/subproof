@@ -1,12 +1,3 @@
-  const counts = GROUPS.map(([status]) => [status, findings.filter(f => f.status === status).length]);
-  const countMap = Object.fromEntries(counts);
-  const summaryBar = `<div class="summary-counts" aria-label="Findings summary">` +
-    `<span><b>${countMap.verified || 0}</b> verified</span>` +
-    `<span><b>${countMap.gap || 0}</b> gaps</span>` +
-    `<span><b>${countMap.expired || 0}</b> expired</span>` +
-    `<span><b>${countMap.missing || 0}</b> missing</span>` +
-    `<span><b>${countMap.needs_review || 0}</b> review</span>` +
-  `</div>`;
 const VC = { verified:'verified', needs_review:'review', not_compliant:'non', non_compliant:'non',
   not_a_certificate:'na', unreadable:'na', invalid_requirements:'na' };
 const VL = { verified:'VERIFIED', needs_review:'NEEDS HUMAN REVIEW', not_compliant:'NOT COMPLIANT', non_compliant:'NOT COMPLIANT',
@@ -68,6 +59,15 @@ export function render(result) {
     return head + basisNotice + g + findings.map(f =>
       `<div class="f bad">${esc(f.label)}<em>${esc(f.detail)}</em></div>`).join('');
   }
+  const counts = GROUPS.map(([status]) => [status, findings.filter(f => f.status === status).length]);
+  const countMap = Object.fromEntries(counts);
+  const summaryBar = `<div class="summary-counts" aria-label="Findings summary">` +
+    `<span><b>${countMap.verified || 0}</b> verified</span>` +
+    `<span><b>${countMap.gap || 0}</b> gaps</span>` +
+    `<span><b>${countMap.expired || 0}</b> expired</span>` +
+    `<span><b>${countMap.missing || 0}</b> missing</span>` +
+    `<span><b>${countMap.needs_review || 0}</b> review</span>` +
+  `</div>`;
   const body = GROUPS.map(([status, title, cls]) => {
     const rows = findings.filter(f => f.status === status);
     if (!rows.length) return '';
