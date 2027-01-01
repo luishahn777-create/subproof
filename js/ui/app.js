@@ -201,9 +201,11 @@ function renderResultView({ result, text, file, extracted, job, ocrUsed, ocrConf
         ocrConfidence !== null && ocrConfidence !== undefined ? ` (average confidence ${ocrConfidence}%)` : ''
       }. All OCR-derived fields are marked <b>inferred</b> / <b>needs review</b> and must be checked against the original scanned document.</div>`
     : '';
-  const textLabel = ocrUsed
-    ? `OCR-recognized text (${extracted.pagesProcessed} of ${extracted.pageCount} pages)`
-    : `Extracted text (${extracted.pagesProcessed} of ${extracted.pageCount} pages)`;
+  const textLabel = syntheticNote
+    ? 'Synthetic certificate fixture text (not an uploaded PDF)'
+    : ocrUsed
+      ? `OCR-recognized text (${extracted.pagesProcessed} of ${extracted.pageCount} pages)`
+      : `Extracted text (${extracted.pagesProcessed} of ${extracted.pageCount} pages)`;
 
   const syntheticBanner = syntheticNote
     ? `<div class="demo-sample-note"><b>Fictional synthetic demo certificate:</b> ${esc(syntheticNote)}</div>`

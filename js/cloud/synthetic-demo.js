@@ -158,46 +158,65 @@ export async function seedSyntheticDemo(client, tenantId) {
 
   const existingProjects = await client.listProjects(tenantId);
   let project = existingProjects.find(p => p.name === SYNTHETIC_PROJECT_NAME);
-  if (project) {
-    const subs = await client.listSubcontractors(tenantId, project.id);
-    return { project, subcontractors: subs, seeded: false };
+  let seeded = false;
+
+  if (!project) {
+    project = await client.createProject(tenantId, {
+      name: SYNTHETIC_PROJECT_NAME,
+      state: SYNTHETIC_JOB_SETTINGS.state,
+      trade: SYNTHETIC_JOB_SETTINGS.trade,
+      valueBand: SYNTHETIC_JOB_SETTINGS.value,
+      tier: SYNTHETIC_JOB_SETTINGS.tier,
+      contractProfile: {
+        ...SYNTHETIC_CONTRACT_PROFILE,
+        limits: { ...SYNTHETIC_CONTRACT_PROFILE.limits },
+        endorsements: [...SYNTHETIC_CONTRACT_PROFILE.endorsements]
+      }
+    });
+    seeded = true;
   }
 
-  project = await client.createProject(tenantId, {
-    name: SYNTHETIC_PROJECT_NAME,
-    state: SYNTHETIC_JOB_SETTINGS.state,
-    trade: SYNTHETIC_JOB_SETTINGS.trade,
-    valueBand: SYNTHETIC_JOB_SETTINGS.value,
-    tier: SYNTHETIC_JOB_SETTINGS.tier,
-    contractProfile: {
-      ...SYNTHETIC_CONTRACT_PROFILE,
-      limits: { ...SYNTHETIC_CONTRACT_PROFILE.limits },
-      endorsements: [...SYNTHETIC_CONTRACT_PROFILE.endorsements]
-    }
+  // Reconcile each fixture independently so an interrupted first attempt can be retried safely.
+  const existingSubs = await client.listSubcontractors(tenantId, project.id);
+  const existingSummaries = await client.listAnalysisSummaries(tenantId, {
+    pageSize: 50,
+    projectIds: [project.id]
   });
-
+  const summaries = existingSummaries?.items || [];
   const subcontractors = [];
+
   for (const sample of SYNTHETIC_SAMPLES) {
-    const sub = await client.createSubcontractor(tenantId, project.id, {
-      name: sample.subName,
-      trade: sample.trade,
-      tier: sample.tier
-    });
-    const evaluated = evaluateSyntheticSample(sample.id);
-    await client.saveAnalysisSummary({
-      tenantId,
-      projectId: project.id,
-      subId: sub.id,
-      result: evaluated.result,
-      job: evaluated.job,
-      pageCount: 1,
-      pagesProcessed: 1,
-      truncated: false,
-      ocrUsed: false,
-      ocrConfidence: null
-    });
+    let sub = existingSubs.find(item => item.name === sample.subName);
+    if (!sub) {
+      sub = await client.createSubcontractor(tenantId, project.id, {
+        name: sample.subName,
+        trade: sample.trade,
+        tier: sample.tier
+      });
+      existingSubs.push(sub);
+      seeded = true;
+    }
+
+    const hasSummary = summaries.some(item => item.subId === sub.id && item.projectId === project.id);
+    if (!hasSummary) {
+      const evaluated = evaluateSyntheticSample(sample.id);
+      const saved = await client.saveAnalysisSummary({
+        tenantId,
+        projectId: project.id,
+        subId: sub.id,
+        result: evaluated.result,
+        job: evaluated.job,
+        pageCount: 1,
+        pagesProcessed: 1,
+        truncated: false,
+        ocrUsed: false,
+        ocrConfidence: null
+      });
+      summaries.push(saved);
+      seeded = true;
+    }
     subcontractors.push(sub);
   }
 
-  return { project, subcontractors, seeded: true };
+  return { project, subcontractors, seeded };
 }
