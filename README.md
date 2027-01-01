@@ -1,4 +1,4 @@
-# SubProof — implementation status (M1–M7.1 manual review queue)
+# SubProof — implementation status (M1–M8 zero-cost MVP)
 
 SubProof is a browser-based assistant for reviewing subcontractor Certificates of Insurance (ACORD 25) against configurable project requirements. It is an informational workflow tool, not legal advice and not a determination that an insurer will provide coverage.
 
@@ -56,7 +56,7 @@ SubProof is a browser-based assistant for reviewing subcontractor Certificates o
 - The same workflow is available in Local Demo Mode. Cloud Firestore rules are source code only and have not been deployed to the live Firebase project.
 - Scope and security details: [M7.1 manual review queue](docs/M7-manual-review-queue-v1.md).
 
-### M8 — Zero-Cost MVP Completion (staging workspace)
+### M8 — Zero-Cost MVP Completion (merged to canonical main)
 - **Verdict integrity fix:** `js/cloud/schema.js` now explicitly normalizes engine verdict `not_compliant` to Firestore/schema enum `non_compliant` via `normalizeVerdictForStorage()`, preventing `NOT COMPLIANT` certificates from being silently downgraded to `needs_review` in saved summaries, report metadata, and subcontractor status. `js/ui/workspace.js` formats `non_compliant` cleanly as `NOT COMPLIANT`.
 - **Accurate PDF report export:** `js/report/pdf-export.js` now prints the actual requirements basis (`user_supplied_contract` reference, effective date, GL/umbrella limits, and selected endorsements vs. illustrative examples), a findings summary count row, and a matching disclaimer.
 - **Safer local workflow & review tools:** `js/ui/app.js` enforces `lastValidatedFile` so invalid/spoofed files can never re-enable analysis after cancel/error, warns via `#stale-banner` when job/contract settings or the selected project/subcontractor change after analysis, prevents saving stale summaries under modified job settings, preserves unsaved form edits when saving summaries/reports (`preserveForm`), surfaces metadata save errors instead of swallowing them, and adds a local zero-cost **Copy review checklist** button (`buildReviewChecklistText()`).
@@ -111,6 +111,12 @@ See [DEPLOY.md](DEPLOY.md) for deployment details.
 - Browser harnesses: `/tests/run.html` and `/tests/m2-browser.html`
 
 The Firebase emulator suite is a local integration test; it does not verify the live Firebase project's deployed rules, production Auth settings, or real customer accounts.
+
+### M9 — Zero-cost pilot readiness (in progress)
+- M9 is limited to release preparation, customer-facing clarity, and verification that can be completed without paid services.
+- No production launch is authorized by this milestone alone. Live Firebase configuration, deployed Firestore rules, browser-level customer workflow, privacy/support disclosures, and a controlled pilot acceptance test must be verified before onboarding real customer data.
+- Cloudflare Pages, R2, Workers, Firebase Blaze, paid OCR/AI, paid monitoring, custom domains, and billing remain explicitly deferred until the first customer and the user's approval.
+- Current release gate and evidence checklist: [M9 zero-cost pilot readiness](docs/M9-zero-cost-pilot-readiness.md).
 
 ## Not yet production-complete
 
