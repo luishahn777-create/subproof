@@ -2,7 +2,7 @@
 
 This document records the M6.2 implementation and its boundaries.  
 **Project location codes:** all 50 U.S. states plus District of Columbia (51 codes).  
-**Legal research catalog:** 12 states only (TX, FL, CA, NY, NC, GA, IL, OH, PA, WA, NJ and VA).
+**Legal research catalog (current, after later research milestones):** 18 states — TX, FL, CA, NY, NC, GA, IL, OH, PA, WA, NJ, VA, TN, CO, AZ, MI, MA and MD. M6.2 itself changed project-location metadata only; it did not add legal research or activate rules.
 
 ## What this milestone changes
 
@@ -11,13 +11,13 @@ This document records the M6.2 implementation and its boundaries.
 - Shared client schema validation, Firebase blueprint and both Firestore state allowlists use the same 51-code list.
 - Unit tests verify every code is accepted and an unsupported value (XX) is rejected.
 - Firebase emulator tests verify that a non-researched state (AZ) is valid project metadata, a researched state (VA) is valid analysis-summary metadata, and unsupported code XX is rejected.
-- The UI explains that state is location metadata only and that the legal research catalog currently covers 12 states.
+- The UI explains that state is location metadata only. The current research catalog covers 18 states, but remains research-only and is not connected to the decision engine.
 
 ## What this milestone does not change
 
 - A state selection does **not** load or apply that state's legal rules.
 - No automatic statutory compliance verdict, insurance coverage determination or legal PASS/FAIL is generated.
-- The legal catalog and source registry remain research-only and human-review-only.
+- The legal catalog and source registry remain research-only and human-review-only; the current catalog covers 18 states (TX, FL, CA, NY, NC, GA, IL, OH, PA, WA, NJ, VA, TN, CO, AZ, MI, MA and MD).
 - No live Firebase rules are deployed by this change.
 - No Cloudflare, R2, billing, customer document storage or production configuration is changed.
 
