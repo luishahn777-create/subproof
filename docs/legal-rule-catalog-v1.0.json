@@ -2440,7 +2440,8 @@
         "Under §8-41-401(1)(b), the upstream employer must insure and keep insured the relevant liability before the work commences.",
         "Under §8-41-401(2), if the downstream contractor/subcontractor is itself an employer and insures its liability before commencing the work, the statute removes contribution/action rights against the upstream person described in subsection (1).",
         "Section 8-41-402 separately addresses an owner of real property or improvements contracting out work to a contractor/subcontractor/person who hires or uses employees, subject to the qualified-residence exception.",
-        "Colorado Supreme Court annotations describe fact-sensitive statutory-employer analysis; a supplier of goods is not automatically a subcontractor, and the statutory-employer test is not simply a general contractor label or proof of control."
+        "Colorado Supreme Court annotations describe fact-sensitive statutory-employer analysis; a supplier of goods is not automatically a subcontractor, and the statutory-employer test is not simply a general contractor label or proof of control.",
+        "Section 8-41-403 separately excludes a lessor/sublessor of real property renting or leasing it to a lessee/sublessee for the purpose of conducting that lessee's business, except where the lessee/sublessee is itself an employee under §8-40-202."
       ],
       "validation": "Do not automatically classify every owner, general contractor, or project participant as a statutory employer. Escalate to qualified Colorado counsel; assess the regular business/work relationship, contract scope, parties, insured status and applicable exceptions.",
       "required_evidence": [
@@ -2466,13 +2467,15 @@
       "applicability": "Building or construction permit applications for projects with total construction cost strictly greater than $1,000,000, subject to the statutory exclusions.",
       "verified_facts": [
         "C.R.S. §8-41-213, added by SB 26-093, applies to a building permit or construction permit for a project with a total construction cost of more than $1,000,000; a permit issued by the Division of Professions and Occupations is excluded.",
+        "The statutory declaration is a form designated by the Division and made available on the Division's website; an ordinary COI is not a substitute for filing that permit declaration (§8-41-213(1)(b)).",
         "The statute defines governmental entity to include the state, county, municipality, city and county, or other political subdivision, but expressly excludes a special district.",
         "Before commencing any work under a qualifying permit, the applicant must file a signed declaration under penalty of perjury with the permitting agency ensuring that every person, including subcontractors, working under the permit maintains compliant workers' compensation coverage for the duration of the work.",
         "Section 8-41-213 permits a person to file a complaint with the Division alleging that a person's coverage is not compliant.",
         "SB 26-093 became effective May 29, 2026; the 2026 CRS notes it applies to conduct on or after that date, including permit/license applications pending on that date."
       ],
-      "validation": "Apply only when the permit, total construction cost, governmental entity and effective-date tests are satisfied. Use the statutory threshold 'more than $1,000,000'; do not convert it to '$1,000,000 or more'.",
+      "validation": "Apply only when the permit, total construction cost, governmental entity and effective-date tests are satisfied. Obtain the Division-designated declaration form, not merely a COI. Use the statutory threshold 'more than $1,000,000'; do not convert it to '$1,000,000 or more'.",
       "required_evidence": [
+        "Division-designated Declaration form completed and signed under penalty of perjury",
         "Permit application and issuing agency identity",
         "Project total construction-cost evidence",
         "Signed declaration under penalty of perjury",
