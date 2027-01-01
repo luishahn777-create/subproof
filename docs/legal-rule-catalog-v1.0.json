@@ -3129,7 +3129,7 @@
       "verified_facts": [
         "M.G.L. c.152, §23 releases an insured from common-law claims when the injured employee accepts compensation, but the immunity is tied to the insured employer employing that employee.",
         "In Wentworth v. Henry C. Becker Custom Building Ltd., 459 Mass. 768 (2011), the Supreme Judicial Court held that a general contractor whose insurer paid benefits under §18 to employees of an uninsured subcontractor was not thereby immune from those employees' common-law negligence/wrongful-death claims.",
-        "The SJC explained that §15 immunity is limited to the insured person's direct employees; §18 payment does not create direct employment or §23 immunity for the general contractor."
+        "The SJC explained that §23 immunity is limited to the insured person's direct employees; §18 payment does not create direct employment or §23 immunity for the general contractor."
       ],
       "validation": "Do not display a general contractor as tort-immune merely because its insurer may owe §18 benefits. Keep the distinction between statutory compensation payment, direct-employer status and third-party tort liability.",
       "required_evidence": [
@@ -3143,7 +3143,8 @@
       "official_sources": [
         "https://malegislature.gov/Laws/GeneralLaws/PartI/TitleXXI/Chapter152/Section18",
         "https://malegislature.gov/Laws/GeneralLaws/PartI/TitleXXI/Chapter152/Section23",
-        "https://law.justia.com/cases/massachusetts/supreme-court/volumes/459/459mass768.html"
+        "https://law.justia.com/cases/massachusetts/supreme-court/volumes/459/459mass768.html",
+        "https://malegislature.gov/Laws/GeneralLaws/PartI/TitleXXI/Chapter152/Section15"
       ],
       "limitations": [
         "Wentworth is a published SJC decision; the linked text is a case-law mirror. Verify the official reporter text for formal legal reliance."
