@@ -17,6 +17,8 @@ const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;
 const DEFAULT_HINT = 'Text-based or scanned PDF (max 15 MB, up to 50 pages; local OCR up to 10 pages). Nothing leaves the browser.';
 
 let activeOcrController = null;
+let activePdfController = null;
+let activeRunId = 0;
 let lastValidatedFile = null;
 let activeAnalysisState = null;
 let lastAnalysisDiag = null;
@@ -27,9 +29,22 @@ function canEnableAnalyse() {
 
 function cancelActiveOcr() {
   if (activeOcrController) {
-    activeOcrController.abort();
+    const c = activeOcrController;
     activeOcrController = null;
+    c.abort();
   }
+}
+
+function cancelActiveAnalysis() {
+  activeRunId += 1;
+  cancelActiveOcr();
+  if (activePdfController) {
+    const c = activePdfController;
+    activePdfController = null;
+    c.abort();
+  }
+  fileInput.disabled = false;
+  button.disabled = !canEnableAnalyse();
 }
 
 function getContractProfile() {
@@ -194,7 +209,7 @@ if (runSampleBtn) {
   runSampleBtn.addEventListener('click', () => {
     const ctx = workspace.getContext();
     if (ctx.mode !== 'demo') return;
-    cancelActiveOcr();
+    cancelActiveAnalysis();
     const sampleId = $('demo-sample-select')?.value;
     const evaluated = evaluateSyntheticSample(sampleId);
     applyJobMetaToForm(evaluated.job);
@@ -291,9 +306,12 @@ function renderResultView({ result, text, file, extracted, job, ocrUsed, ocrConf
 
   if (saveBtn) {
     saveBtn.addEventListener('click', async () => {
+      const analysisRef = activeAnalysisState;
+      if (!analysisRef) return;
       const ctx = workspace.getContext();
+      const startTargetFp = targetFingerprint(ctx);
       exportStatus.hidden = false;
-      if (jobFingerprint(getJobMeta()) !== activeAnalysisState.jobFp) {
+      if (jobFingerprint(getJobMeta()) !== analysisRef.jobFp) {
         exportStatus.textContent = 'Job or contract requirements changed. Click Analyse again before saving a summary.';
         return;
       }
@@ -317,21 +335,25 @@ function renderResultView({ result, text, file, extracted, job, ocrUsed, ocrConf
           ocrUsed,
           ocrConfidence
         });
-        activeAnalysisState.savedSummaryId = saved.id;
-        activeAnalysisState.savedSummaryTargetFp = targetFingerprint(ctx);
-        activeAnalysisState.targetFp = activeAnalysisState.savedSummaryTargetFp;
+        if (activeAnalysisState !== analysisRef) return;
+        analysisRef.savedSummaryId = saved.id;
+        analysisRef.savedSummaryTargetFp = startTargetFp;
+        analysisRef.targetFp = startTargetFp;
         updateStaleBanner();
         exportStatus.textContent = `Saved summary ${saved.id} (verdict & metrics only; original PDF/text stayed in browser).`;
       } catch (err) {
+        if (activeAnalysisState !== analysisRef) return;
         exportStatus.textContent = 'Could not save summary: ' + (err?.message || 'unknown error');
       } finally {
-        saveBtn.disabled = false;
+        if (activeAnalysisState === analysisRef) saveBtn.disabled = false;
       }
     });
   }
 
   if (dlBtn) {
     dlBtn.addEventListener('click', async () => {
+      const analysisRef = activeAnalysisState;
+      if (!analysisRef) return;
       dlBtn.disabled = true;
       exportStatus.hidden = false;
       exportStatus.textContent = 'Generating PDF report locally…';
@@ -346,13 +368,14 @@ function renderResultView({ result, text, file, extracted, job, ocrUsed, ocrConf
           ocrUsed,
           ocrConfidence
         });
+        if (activeAnalysisState !== analysisRef) return;
         let msg = `Downloaded ${info.filename} (${info.pageCount} page${info.pageCount === 1 ? '' : 's'}, ${Math.round(info.byteLength / 1024)} KB).`;
         const ctx = workspace.getContext();
         const currentTargetFp = targetFingerprint(ctx);
-        const matchingSummaryId = activeAnalysisState.savedSummaryTargetFp === currentTargetFp
-          ? activeAnalysisState.savedSummaryId
+        const matchingSummaryId = analysisRef.savedSummaryTargetFp === currentTargetFp
+          ? analysisRef.savedSummaryId
           : '';
-        if (ctx.projectId && ctx.subId && ctx.canWrite && jobFingerprint(getJobMeta()) === activeAnalysisState.jobFp) {
+        if (ctx.projectId && ctx.subId && ctx.canWrite && jobFingerprint(getJobMeta()) === analysisRef.jobFp) {
           try {
             await workspace.saveReportMeta({
               filename: info.filename,
@@ -362,8 +385,10 @@ function renderResultView({ result, text, file, extracted, job, ocrUsed, ocrConf
               verdict: result.verdict,
               summaryId: matchingSummaryId
             });
+            if (activeAnalysisState !== analysisRef) return;
             msg += ' Report metadata saved (no PDF bytes stored).';
           } catch (metaErr) {
+            if (activeAnalysisState !== analysisRef) return;
             msg += ` Report downloaded, but metadata could not be saved: ${metaErr?.message || 'unknown error'}`;
           }
         } else if (ctx.projectId && ctx.subId && ctx.canWrite) {
@@ -371,9 +396,10 @@ function renderResultView({ result, text, file, extracted, job, ocrUsed, ocrConf
         }
         exportStatus.textContent = msg;
       } catch (err) {
+        if (activeAnalysisState !== analysisRef) return;
         exportStatus.textContent = 'Could not generate PDF report: ' + (err && err.message ? err.message : 'unknown error');
       } finally {
-        dlBtn.disabled = false;
+        if (activeAnalysisState === analysisRef) dlBtn.disabled = false;
       }
     });
   }
@@ -402,14 +428,28 @@ function showOcrPrompt(file, extracted, coverage) {
   }
 }
 
+function showOcrCancelled(file) {
+  activeAnalysisState = null;
+  out.innerHTML =
+    '<div class="card">' +
+      '<div class="disc">Local OCR cancelled. No document left your browser.</div>' +
+      '<div class="actions"><button type="button" id="retry-ocr" class="secondary">Retry local OCR</button></div>' +
+    '</div>';
+  const retry = document.getElementById('retry-ocr');
+  if (retry) retry.addEventListener('click', () => startLocalOcr(file));
+}
+
 async function startLocalOcr(file) {
   if (!lastValidatedFile || file !== lastValidatedFile) {
     out.innerHTML = '<div class="card"><div class="disc">Select and validate a PDF file before running local OCR.</div></div>';
     return;
   }
-  cancelActiveOcr();
+  cancelActiveAnalysis();
+  const runId = ++activeRunId;
+  const startJob = getJobMeta();
   const controller = new AbortController();
   activeOcrController = controller;
+  activeAnalysisState = null;
   button.disabled = true;
   fileInput.disabled = true;
 
@@ -425,13 +465,21 @@ async function startLocalOcr(file) {
   const cancelBtn = document.getElementById('cancel-ocr');
   if (cancelBtn) {
     cancelBtn.addEventListener('click', () => {
+      if (runId !== activeRunId) return;
       cancelBtn.disabled = true;
       cancelBtn.textContent = 'Cancelling…';
+      // Invalidate this run immediately so UI recovers even if WASM worker startup is slow.
+      activeRunId += 1;
+      if (activeOcrController === controller) activeOcrController = null;
       controller.abort();
+      fileInput.disabled = false;
+      button.disabled = !canEnableAnalyse();
+      showOcrCancelled(file);
     });
   }
 
   const updateProgress = ({ phase, page, total, pageProgress }) => {
+    if (runId !== activeRunId || controller.signal.aborted) return;
     const el = document.getElementById('progress');
     const bar = document.getElementById('prog-bar');
     const wrap = document.getElementById('prog-wrap');
@@ -461,14 +509,14 @@ async function startLocalOcr(file) {
       maxOcrPages: DEFAULT_MAX_OCR_PAGES,
       onProgress: updateProgress
     });
+    if (runId !== activeRunId || controller.signal.aborted) return;
     const ocrCoverage = needsOcr(ocrResult);
     if (ocrCoverage.reason === 'no_text_layer') {
       activeAnalysisState = null;
       out.innerHTML = '<div class="card"><div class="disc">Local OCR completed across ' + ocrResult.pagesProcessed + ' page(s), but no readable text could be recognized. Please upload a clearer scan or a text-based PDF.</div></div>';
       return;
     }
-    const job = getJobMeta();
-    const req = build({ state: job.state, trade: job.trade, value: job.value, tier: job.tier, contractProfile: job.contractProfile });
+    const req = build({ state: startJob.state, trade: startJob.trade, value: startJob.value, tier: startJob.tier, contractProfile: startJob.contractProfile });
     const cert = markOcrCert(fromText(ocrResult.text), {
       pagesOcr: ocrResult.pagesOcr,
       meanConfidence: ocrResult.meanConfidence,
@@ -486,28 +534,25 @@ async function startLocalOcr(file) {
       text: ocrResult.text,
       file,
       extracted: ocrResult,
-      job,
+      job: startJob,
       ocrUsed: true,
       ocrConfidence: ocrResult.meanConfidence,
       ocrTruncated: ocrResult.ocrTruncated
     });
   } catch (e) {
+    if (runId !== activeRunId) return;
     activeAnalysisState = null;
     if (e && e.code === 'ocr_cancelled') {
-      out.innerHTML =
-        '<div class="card">' +
-          '<div class="disc">Local OCR cancelled. No document left your browser.</div>' +
-          '<div class="actions"><button type="button" id="retry-ocr" class="secondary">Retry local OCR</button></div>' +
-        '</div>';
-      const retry = document.getElementById('retry-ocr');
-      if (retry) retry.addEventListener('click', () => startLocalOcr(file));
+      showOcrCancelled(file);
     } else {
       out.innerHTML = '<div class="card"><div class="disc">' + esc(e && e.message ? e.message : 'Local OCR failed.') + '</div></div>';
     }
   } finally {
     if (activeOcrController === controller) activeOcrController = null;
-    fileInput.disabled = false;
-    button.disabled = !canEnableAnalyse();
+    if (runId === activeRunId) {
+      fileInput.disabled = false;
+      button.disabled = !canEnableAnalyse();
+    }
   }
 }
 
@@ -515,7 +560,7 @@ let fileSelectionVersion = 0;
 
 fileInput.addEventListener('change', async () => {
   const version = ++fileSelectionVersion;
-  cancelActiveOcr();
+  cancelActiveAnalysis();
   lastValidatedFile = null;
   activeAnalysisState = null;
   const file = fileInput.files[0];
@@ -548,7 +593,11 @@ button.addEventListener('click', async () => {
     out.innerHTML = '<div class="card"><div class="disc">Select a valid PDF file before running analysis.</div></div>';
     return;
   }
-  cancelActiveOcr();
+  cancelActiveAnalysis();
+  const runId = ++activeRunId;
+  const controller = new AbortController();
+  activePdfController = controller;
+  const startJob = getJobMeta();
   activeAnalysisState = null;
   button.disabled = true;
   out.hidden = false;
@@ -557,18 +606,20 @@ button.addEventListener('click', async () => {
   try {
     const file = lastValidatedFile;
     const extracted = await extractFromFile(file, {
+      signal: controller.signal,
       onProgress: ({ page, total }) => {
+        if (runId !== activeRunId || controller.signal.aborted) return;
         const el = progress();
         if (el) el.textContent = `Reading page ${page} of ${total}…`;
       }
     });
+    if (runId !== activeRunId || controller.signal.aborted) return;
     const coverage = needsOcr(extracted);
     if (coverage.needsOcr) {
       showOcrPrompt(file, extracted, coverage);
       return;
     }
-    const job = getJobMeta();
-    const req = build({ state: job.state, trade: job.trade, value: job.value, tier: job.tier, contractProfile: job.contractProfile });
+    const req = build({ state: startJob.state, trade: startJob.trade, value: startJob.value, tier: startJob.tier, contractProfile: startJob.contractProfile });
     const result = run(fromText(extracted.text), req, {
       pageCount: extracted.pageCount,
       pagesProcessed: extracted.pagesProcessed,
@@ -579,14 +630,18 @@ button.addEventListener('click', async () => {
       text: extracted.text,
       file,
       extracted,
-      job,
+      job: startJob,
       ocrUsed: false,
       ocrConfidence: null,
       ocrTruncated: false
     });
   } catch (e) {
+    if (runId !== activeRunId || (e && e.code === 'analysis_cancelled')) return;
     out.innerHTML = '<div class="card"><div class="disc">Unreadable: ' + esc(e.message) + '</div></div>';
   } finally {
-    button.disabled = !canEnableAnalyse();
+    if (activePdfController === controller) activePdfController = null;
+    if (runId === activeRunId) {
+      button.disabled = !canEnableAnalyse();
+    }
   }
 });
