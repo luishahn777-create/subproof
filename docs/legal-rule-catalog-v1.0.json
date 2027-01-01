@@ -1,6 +1,6 @@
 {
   "title": "SubProof U.S. Construction Insurance Rule Research Catalog",
-  "version": "1.4.0-research",
+  "version": "1.5.0-research",
   "catalog_status": "RESEARCH_ONLY_NOT_ENABLED",
   "last_reviewed": "2027-01-01",
   "safety_policy": {
@@ -2763,6 +2763,241 @@
       ],
       "limitations": [
         "This is a carrier premium-assessment protection, not an exemption from coverage obligations or a substitute for an independent classification analysis."
+      ]
+    },
+    {
+      "id": "MI-WC-EMPLOYER-THRESHOLD-001",
+      "jurisdiction": "MI",
+      "status": "CONFIRMED",
+      "legal_classification": "STATE_STATUTE",
+      "applicability": "Private and public employers subject to Michigan's Workers' Disability Compensation Act; construction employers are not within the agricultural threshold.",
+      "verified_facts": [
+        "MCL 418.115 requires private employers that regularly employ 1 or more employees for 35 hours or more per week for 13 weeks or longer during the preceding 52 weeks to secure coverage.",
+        "Coverage is also required for private employers regularly employing 3 or more employees at one time; this includes part-time employees.",
+        "All public employers are subject to the Act regardless of employee count. Agricultural employers and householders employing domestic servants have separate thresholds.",
+        "A sole proprietor is not an employee of the sole proprietorship, but that does not exempt the business from covering other employees when a statutory threshold is met."
+      ],
+      "validation": "Evaluate both private-employer tests independently, plus the public-employer rule and any specific agricultural/domestic exception. Do not reduce Michigan to a simple 3-employee threshold.",
+      "required_evidence": [
+        "Employee roster and headcount at each relevant time",
+        "Hours worked per week and 13-week history",
+        "Public/private employer status",
+        "Industry and any agricultural/domestic classification"
+      ],
+      "human_review_required": true,
+      "official_sources": [
+        "https://www.legislature.mi.gov/documents/mcl/pdf/mcl-chap418.pdf",
+        "https://www.michigan.gov/leo/bureaus-agencies/wdca/insurance-requirements/pages/workers-disability-compensation-insurance-requirements"
+      ],
+      "limitations": [
+        "A private employer below the thresholds may voluntarily assume coverage under §418.121 by purchasing a valid policy."
+      ]
+    },
+    {
+      "id": "MI-WC-EMPLOYEE-CLASSIFICATION-001",
+      "jurisdiction": "MI",
+      "status": "CONFIRMED",
+      "legal_classification": "STATE_STATUTE_AND_OFFICIAL_AGENCY_GUIDANCE",
+      "applicability": "Determining whether a person performing services in an employer's trade/business is an employee under MCL 418.161(1)(n).",
+      "verified_facts": [
+        "Under MCL 418.161(1)(n), a person performing services in the course of an employer's trade, business, profession or occupation is within the statutory employee definition if, in relation to the service, the person does not maintain a separate business, does not hold himself/herself out to and render service to the public, and is not an employer subject to the Act.",
+        "On and after January 1, 2013, services are employment if the Michigan administrative hearing system determines an employer-employee relationship using the 20-factor test in IRS Revenue Ruling 87-41.",
+        "An individual for whom the employer is required to withhold federal income tax is prima facie considered to perform employment under the Act.",
+        "A business entity may request a Michigan administrative hearing system determination for one or more individuals and similarly situated individuals performing similar services under similar circumstances."
+      ],
+      "validation": "Do not decide status from a 1099, invoice, LLC name or contractor agreement alone. Evaluate the statutory conditions and, where required, the 20-factor test; preserve human review and use the statutory determination process for disputed groups.",
+      "required_evidence": [
+        "Written contract and actual work-practice evidence",
+        "Separate business registration and evidence of services offered to the public",
+        "Other employees/employer status of the service provider",
+        "Federal income-tax withholding facts",
+        "Evidence relevant to the 20 factors in Revenue Ruling 87-41",
+        "Any Michigan administrative coverage determination"
+      ],
+      "human_review_required": true,
+      "official_sources": [
+        "https://www.legislature.mi.gov/documents/mcl/pdf/mcl-chap418.pdf",
+        "https://www.michigan.gov/leo/bureaus-agencies/wdca/insurance-requirements/pages/irs-revenue-ruling-87-41"
+      ],
+      "limitations": [
+        "The 20-factor test is specifically incorporated by Michigan statute; do not replace it with a simplified current federal tax summary."
+      ]
+    },
+    {
+      "id": "MI-WC-PRINCIPAL-CONTRACTOR-LIABILITY-001",
+      "jurisdiction": "MI",
+      "status": "INCOMPLETE",
+      "legal_classification": "STATE_STATUTE_AND_MICHIGAN_SUPREME_COURT_CASE_LAW",
+      "applicability": "Potential statutory-employer liability where an employer subject to the Act contracts out work to a contractor that is not subject to the Act or has not complied with §418.611.",
+      "verified_facts": [
+        "Under MCL 418.171(1), if a principal subject to the Act contracts with a contractor that is not subject to the Act or has not complied with §418.611 before the injury, for execution of all or part of work undertaken by the principal, the principal is liable for compensation to a person employed in execution of that work as if immediately employed by the principal.",
+        "If the principal permits any part of the work to be subcontracted, the contractor includes subcontractors for purposes of §418.171.",
+        "Section 418.171 does not require the principal to retain supervision or control in its text; do not import Arizona's separate supervision/control test.",
+        "Under §418.171(2), a principal that pays compensation may seek indemnification from the contractor/subcontractor; an employee who takes compensation from the principal cannot recover common-law damages against the contractor for the same injury.",
+        "In McQueer v. Perfect Fence Co., 504 Mich. 938 (2019), the Michigan Supreme Court described §418.171 as a tripartite relationship among principal, contractor and contractor's employees. The principal is not automatically every employer, and §171 does not convert the principal's own direct employee into a contractor's employee.",
+        "Current §418.171(3) text refers to MCL 418.161(1)(d), but footnote 21 of McQueer records that the litigants accepted the intended employee definition as §161(1)(n); the Court expressly did not decide the validity of that interpretation."
+      ],
+      "validation": "Keep this rule INCOMPLETE and human-review-only. Confirm the principal is subject to the Act, the contractor's coverage/subject status on the injury date, the contractor's employees, permission for subcontracting, and the unresolved §171(3) cross-reference. Do not automatically classify every owner or general contractor as a statutory employer.",
+      "required_evidence": [
+        "Principal's policy or self-insurance status",
+        "Prime contract and all subcontract agreements",
+        "Evidence of permission to subcontract",
+        "Contractor's employee roster and worker classification facts",
+        "Contractor's coverage status on injury date",
+        "Any Michigan Supreme Court/agency determination"
+      ],
+      "human_review_required": true,
+      "official_sources": [
+        "https://www.legislature.mi.gov/documents/mcl/pdf/mcl-chap418.pdf",
+        "https://www.courts.michigan.gov/siteassets/case-documents/uploads/Opinions/Final/SCt/153829_58_01.pdf"
+      ],
+      "limitations": [
+        "The §171(3) cross-reference issue is unresolved by the Michigan Supreme Court. McQueer footnote 21 notes the parties' interpretation but says the Court did not address its validity."
+      ]
+    },
+    {
+      "id": "MI-WC-OWNER-OFFICER-EXCLUSIONS-001",
+      "jurisdiction": "MI",
+      "status": "CONFIRMED",
+      "legal_classification": "STATE_STATUTE_AND_OFFICIAL_AGENCY_FORM",
+      "applicability": "Excluding specifically eligible partners, family members, LLC managers/members or corporate officers/stockholders from Michigan WDCA coverage.",
+      "verified_facts": [
+        "Under §418.161(2), a policy endorsement may exclude named partners or the spouse, child or parent in the employer's family.",
+        "Under §418.161(3), an LLC employee may elect exclusion only if the LLC has not more than 10 members, the individual is both manager and member, owns at least 10%, and the LLC consents by the statutory voting process; written notice goes to the carrier and the exclusion remains until revoked.",
+        "Under §418.161(4), a corporate employee may elect exclusion only if the corporation has not more than 10 stockholders, the individual is both officer and stockholder, owns at least 10%, and the board consents; written notice goes to the carrier and the exclusion remains until revoked.",
+        "Under §418.161(5), if persons excluded under subsections (2)-(4) comprise all employees, they may elect exclusion by written notice to the Director on the prescribed form.",
+        "The WDCA agency states that Form WC-337 (Notice of Exclusion) is not valid unless stamped by the Agency showing it is on file; the form is not available online and must be obtained from the Agency."
+      ],
+      "validation": "Require the exact eligible category, ownership percentage, manager/officer role, entity-size limit, required corporate/LLC consent, carrier notice/endorsement and, where all employees are excluded, the agency-stamped WC-337. An exclusion for an owner does not exempt ordinary employees.",
+      "required_evidence": [
+        "Entity type and current ownership records",
+        "LLC membership count or corporate shareholder count",
+        "Manager/member or officer/stockholder role",
+        "Ownership at or above 10% where required",
+        "Board/member consent and notice to carrier",
+        "Policy endorsement or agency-stamped WC-337",
+        "Any WC-338 termination notice"
+      ],
+      "human_review_required": true,
+      "official_sources": [
+        "https://www.legislature.mi.gov/documents/mcl/pdf/mcl-chap418.pdf",
+        "https://www.michigan.gov/leo/bureaus-agencies/wdca/forms/insurance/wc-337-notice-of-exclusion",
+        "https://www.michigan.gov/leo/bureaus-agencies/wdca/forms/insurance/wc-338-notice-to-terminate-exclusion"
+      ],
+      "limitations": [
+        "This is an exclusion for narrowly eligible individuals, not an alternative way to insure the rest of the workforce. Do not treat a self-signed waiver or generic independent-contractor agreement as WC-337."
+      ]
+    },
+    {
+      "id": "MI-WC-COVERAGE-METHODS-VERIFICATION-001",
+      "jurisdiction": "MI",
+      "status": "CONFIRMED",
+      "legal_classification": "STATE_STATUTE_AND_OFFICIAL_AGENCY_GUIDANCE",
+      "applicability": "Employers required to secure compensation under MCL 418.611.",
+      "verified_facts": [
+        "Under MCL 418.611(1), an employer subject to the Act must secure payment through an authorized workers' compensation insurer or by obtaining authorization to self-insure and satisfying the Director's security requirements.",
+        "Under §418.611(2), two or more employers in the same industry may form a group self-insurer, subject to Director approval and statutory requirements.",
+        "The WDCA's Insurance Compliance Division maintains current and historical records for more than 243,000 employers, including insured employers, self-insurers and employers excluded from the Act; its official Insurance Coverage Look-up is linked from the agency page.",
+        "Michigan insurers submit electronic Proof of Coverage (EDI) transactions to the Agency. This is insurer-to-state reporting and is not the same thing as a COI delivered to a project owner.",
+        "The Agency's insurance requirements overview describes exclusion forms as one of three ways to comply, but the statute distinguishes securing coverage under §418.611 from excluding eligible individuals under §418.161(2)-(5); an exclusion form does not replace coverage for ordinary employees."
+      ],
+      "validation": "Use the Michigan WDCA Insurance Coverage Look-up for current/historical status and separately inspect self-insurance/group-fund authorization or agency-stamped exclusions. Do not treat a certificate alone, contractor license or a generic exclusion form as conclusive state coverage evidence.",
+      "required_evidence": [
+        "Insurer policy and effective dates",
+        "Michigan WDCA Insurance Coverage Look-up result for the relevant date",
+        "Director authorization for individual self-insurance",
+        "Approved group self-insurer membership/status",
+        "Agency-stamped exclusion record where applicable",
+        "EDI Proof of Coverage record, if available"
+      ],
+      "human_review_required": true,
+      "official_sources": [
+        "https://www.legislature.mi.gov/documents/mcl/pdf/mcl-chap418.pdf",
+        "https://www.michigan.gov/leo/bureaus-agencies/wdca/insurance-requirements",
+        "https://www.michigan.gov/leo/bureaus-agencies/wdca/edi/insurance/overview-of-edi-proof-of-coverage",
+        "https://www.michigan.gov/leo/bureaus-agencies/wdca/insurance-requirements/pages/group-funds-an-alternative-to-commercial-insurance",
+        "https://app.leo.state.mi.us/WORCS/WORCS/InsuranceCoverageLookup"
+      ],
+      "limitations": [
+        "The Insurance Coverage Look-up tool itself was not independently exercised in this review; its existence and record scope were confirmed from the official Agency page. Verify current tool behavior before any automated integration."
+      ]
+    },
+    {
+      "id": "MI-WC-VOLUNTARY-ASSUMPTION-001",
+      "jurisdiction": "MI",
+      "status": "CONFIRMED",
+      "legal_classification": "STATE_STATUTE",
+      "applicability": "A private Michigan employer not otherwise included under MCL 418.115 or 418.118 that elects to assume workers' compensation liability.",
+      "verified_facts": [
+        "Under MCL 418.121, a private employer not otherwise included by §§418.115 and 418.118 may assume liability for compensation and benefits imposed by the Act.",
+        "Purchase and acceptance of a valid workers' compensation policy (except for domestics and agricultural employees) constitutes the assumption without further act; the assumption begins on the policy effective date and continues only while the policy remains in force."
+      ],
+      "validation": "If a small subcontractor is below the general employee threshold, inspect whether it voluntarily assumed coverage through a valid policy. Do not assume that being below the threshold automatically means the subcontractor has no workers' compensation policy or obligations.",
+      "required_evidence": [
+        "Valid policy and effective date",
+        "Employer identity and entity details",
+        "Evidence of policy continuation/cancellation"
+      ],
+      "human_review_required": true,
+      "official_sources": [
+        "https://www.legislature.mi.gov/documents/mcl/pdf/mcl-chap418.pdf"
+      ],
+      "limitations": [
+        "A policy voluntarily assumed under §418.121 may change the subcontractor's status for §418.171 analysis."
+      ]
+    },
+    {
+      "id": "MI-WC-CONSTRUCTION-SITE-POLICY-001",
+      "jurisdiction": "MI",
+      "status": "CONFIRMED",
+      "legal_classification": "STATE_STATUTE",
+      "applicability": "A special project-specific workers' compensation policy for a Michigan construction site with very high construction cost.",
+      "verified_facts": [
+        "Under MCL 418.621(2), an insurer issuing a policy to an employer not permitted to self-insure must generally cover all the employer's businesses, employees, enterprises and activities in the same policy.",
+        "Section 418.621(3) permits a separate policy for employers performing work at a specified construction site only if the Director finds each employer's liability to all employees will be fully secured, construction cost excluding land acquisition will exceed $65,000,000, and the contemplated completion period is 5 years or less.",
+        "The special site policy requires an appointed full-time construction safety and health director with relevant experience and site-based duties."
+      ],
+      "validation": "Do not assume a project-specific WC policy is available for ordinary projects or that it covers all work by the employer. Verify the Director's approval, project threshold, time period, all-employer coverage and safety-director requirements.",
+      "required_evidence": [
+        "Project cost excluding land acquisition",
+        "Expected completion period",
+        "Director's approval and policy documents",
+        "Named employers and all covered employees",
+        "Construction safety director appointment and qualifications"
+      ],
+      "human_review_required": true,
+      "official_sources": [
+        "https://www.legislature.mi.gov/documents/mcl/pdf/mcl-chap418.pdf"
+      ],
+      "limitations": [
+        "The $65 million threshold and 5-year limit are narrow conditions for the special policy exception, not general WC coverage thresholds."
+      ]
+    },
+    {
+      "id": "MI-WC-UNINSURED-EMPLOYER-ENFORCEMENT-001",
+      "jurisdiction": "MI",
+      "status": "CONFIRMED",
+      "legal_classification": "STATE_STATUTE",
+      "applicability": "Michigan employers or principals failing to comply with MCL 418.171 or 418.611.",
+      "verified_facts": [
+        "Under §418.641(1), an employer failing to comply with §418.611 commits a misdemeanor and may be fined up to $1,000, imprisoned up to 6 months, or both; each day is a separate offense.",
+        "Under §418.641(2), an employee of an employer violating §418.171 or §418.611 may recover damages in a civil action for an injury arising out of and in the course of employment, notwithstanding the exclusive-remedy provision.",
+        "Under §418.645, the Director may seek an injunction against an employer that failed to comply with §418.611 within the preceding 3 years; an injunction may restrain the employer from employing any person while noncompliant, and the court may assess a civil fine up to $1,000 per day.",
+        "Under §418.647, if an award is entered against an uninsured corporation, its officers/directors may be jointly and severally liable for an unsatisfied judgment; for an LLC, managers who are also members may be liable; for an LLP, partners may be liable."
+      ],
+      "validation": "Treat penalties, injunctions and personal liability as legal consequences requiring statutory findings and court/agency process. Do not automatically label a contractor uninsured from an absent lookup record.",
+      "required_evidence": [
+        "Employer and entity records",
+        "Coverage lookup and policy/self-insurance records",
+        "Agency notices and court orders",
+        "Evidence of the injury date and subcontract chain"
+      ],
+      "human_review_required": true,
+      "official_sources": [
+        "https://www.legislature.mi.gov/documents/mcl/pdf/mcl-chap418.pdf"
+      ],
+      "limitations": [
+        "These consequences are not an automated COI pass/fail test and require human legal review."
       ]
     }
   ],
