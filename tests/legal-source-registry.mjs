@@ -278,7 +278,7 @@ assert.ok(coProof.verified_facts.some(fact => fact.includes("every person perfor
 assert.ok(coProof.verified_facts.some(fact => fact.includes("insurer or its authorized agent")));
 assert.ok(coProof.verified_facts.some(fact => fact.includes("direct contract")));
 assert.ok(coExceptions.verified_facts.some(fact => fact.includes("qualified residential real property")));
-assert.ok(coExceptions.verified_facts.some(fact => fact.includes("responsibility of corporations")));
+assert.ok(coExceptions.verified_facts.some(fact => fact.includes("responsibility to provide coverage for its employees")));
 assert.equal(coStatutory.status, "INCOMPLETE");
 assert.ok(coStatutory.human_review_required);
 assert.ok(coStatutory.verified_facts.some(fact => fact.includes("§8-41-403")));
