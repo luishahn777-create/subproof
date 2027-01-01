@@ -12,9 +12,9 @@
 | Category | Item | Exact Status |
 | --- | --- | --- |
 | **Verified Fact (repo)** | Target config in `firebase-applet-config.json`: project `gen-lang-client-0775253430`, database `ai-studio-subproof-077fd220-60a0-44d5-963c-2bef73cbbb05`, `authDomain` `gen-lang-client-0775253430.firebaseapp.com` | Verified locally (file inspected) |
-| **Verified Fact (repo)** | `firebase-applet-config.json` also lists `storageBucket` (`gen-lang-client-0775253430.firebasestorage.app`) and `oAuthClientId` | Present in config, **unused by app** (no Firebase Storage uploads, no Google Sign-In UI) |
-| **Verified Fact (repo)** | Local `firestore.rules` locks `/documents`, `/documentUploadIntents`, and `/documentAuditEvents` (`allow read, write: if false;`) and passes `eslint` | Verified locally; **NOT deployed from staging** |
-| **Verified Fact (repo)** | Local `firestore.indexes.json` defines 4 composite indexes (`analysisSummaries` & `reportMetadata`, with and without `projectId`) | Verified locally; live index state unverified |
+| **Verified Fact (repo)** | `firebase-applet-config.json` also lists `storageBucket` (`gen-lang-client-0775253430.firebasestorage.app`), `oAuthClientId`, `messagingSenderId` (`898096304892`), `measurementId` (`""`), and `recaptchaSiteKey` (`""`); `apiKey` is a browser Web key (never copy into reports) | `storageBucket`, `oAuthClientId`, and FCM are **unused**; Analytics and App Check are **unconfigured** |
+| **Verified Fact (repo)** | Staging `firestore.rules` (561 lines) locks `/documents`, `/documentUploadIntents`, and `/documentAuditEvents` (`allow read, write: if false;`), sets `tenants` `list` to `false`, makes `analysisSummaries`/`reportMetadata` immutable (`update: if false;`), and passes `eslint` | Verified locally against **staging** rules only; **canonical `main` rules were NOT available in this workspace to compare** |
+| **Verified Fact (repo)** | Local `firestore.indexes.json` defines 4 `COLLECTION`-scope composite indexes (`analysisSummaries` & `reportMetadata`, with and without `projectId`; `fieldOverrides: []`) | Verified locally; live index state unverified |
 | **Verified Fact (repo)** | Runtime requirement is Node 24 (`.nvmrc`: `24`; `package.json` `engines`: `>=24.12.0`) | Fixed stale `NODE_VERSION=20` references in `README.md` and `DEPLOY.md` |
 | **Verified Fact (repo)** | Staging snapshot lacks canonical `main` M5 (18-state catalog, 113 rules, 241 sources), M6.1/M6.2, M7 (`reviewTasks`), and the 5th M9 regression test (staging has **4** M9 tests) | Verified locally; **do NOT deploy rules from staging** |
 | **Verified Fact (auto)** | Automated checks & headless Chromium QA (`1280×800`, `390×844`, `320×568`) passed in M13 (`docs/M13-release-acceptance-report.md`) | Automated evidence only (not real Firebase or human visual QA) |
@@ -53,7 +53,7 @@ Do **not** click Publish, Save, Enable, Add, or Delete in this section.
 
 ### A4. Verify All 4 Composite Indexes Are Enabled
 - **Where:** **Firestore Database → Indexes → Composite**.
-- **Expected result:** All 4 indexes from `firestore.indexes.json` appear with status **Enabled**:
+- **Expected result:** All 4 indexes from `firestore.indexes.json` appear with **Query scope: Collection** and status **Enabled** (`fieldOverrides: []`):
   1. `analysisSummaries`: `tenantId` (ASC), `createdAt` (DESC), `__name__` (DESC)
   2. `analysisSummaries`: `tenantId` (ASC), `projectId` (ASC), `createdAt` (DESC), `__name__` (DESC)
   3. `reportMetadata`: `tenantId` (ASC), `generatedAt` (DESC), `__name__` (DESC)
@@ -109,32 +109,32 @@ Use dedicated **non-customer test accounts** and **fictional/synthetic PDFs only
 
 ### C1. Owner, Member & Viewer Access + Tenant Isolation
 - **Steps:**
-  1. Sign up/sign in as **Test Owner** (verify email first), confirm mode badge reads `FIREBASE CLOUD (SUMMARIES ONLY)` and Workspace card says `Cloud PDF storage is disabled.`
-  2. Create a project and subcontractor, save contract terms, analyse a synthetic PDF, save a summary, and download a PDF report.
-  3. Add **Test Member** (using their Firebase UID) as `member` — do **not** assign them to the project yet. Sign in as **Test Member** in a private window: confirm the unassigned project, its subcontractors, and history are **invisible**.
-  4. As **Test Owner**, assign **Test Member** to the project (confirm creator remains selected). Refresh **Test Member**: confirm project appears and can write.
+  1. Sign up/sign in as **Test Owner** (verify email first), confirm mode badge reads `FIREBASE CLOUD (SUMMARIES ONLY)` and Workspace card says `Cloud PDF storage is disabled.` Note the **Owner's Workspace ID** shown in the top bar.
+  2. Create a project and subcontractor, save contract terms, analyse a synthetic PDF, save a summary, and download a PDF report (note: if job/contract settings are changed after analysis, **Download PDF report** downloads locally *without* saving `reportMetadata`).
+  3. Add **Test Member** (using their Firebase UID) as `member` — do **not** assign them to the project yet. Sign in as **Test Member** in a private window (this initially creates their own personal workspace `ws_<memberUid>`). Paste the **Owner's Workspace ID** into **Switch workspace ID (if invited)** → **Open**: confirm the unassigned project, its subcontractors, and history are **invisible**, and the **Workspace members** panel is hidden (members cannot list/get other members' emails/docs).
+  4. As **Test Owner**, assign **Test Member** to the project (confirm creator remains selected). Refresh **Test Member**: confirm project appears, member can edit contract terms / add subcontractors / save summaries, and **cannot** change `assignedUserIds` or delete records (owner-only).
   5. Downgrade **Test Member** to `viewer`. Refresh: confirm onboarding shows `Read-only access…` and project/sub/contract write buttons are disabled.
-  6. Test an **unverified** email account: confirm verification banner appears and cloud writes are blocked.
-  7. Confirm **cross-tenant isolation**: try switching Workspace ID to another tenant where the account is not a member → confirm rejection (`No active membership found…`).
-- **Failure indicators:** Any unassigned project/history visible, viewer can create/save, unverified account can write to cloud, or cross-tenant data loads.
+  6. Test a brand-new **unverified** email account: confirm `#verify-banner` appears, `#ws-msg` reads `Verify your email address to create and write to your cloud workspace.`, and project/sub/contract controls are disabled (note: because no workspace exists yet, `#ws-onboarding-hint` currently shows `Loading workspace…` until the email is verified and refreshed).
+  7. Confirm **cross-tenant isolation**: try switching Workspace ID to another tenant where the account is not a member → confirm rejection (`No active membership found for workspace "<id>".`). Note: invalid characters return `Enter a valid Workspace ID (letters, numbers, _ or -).`. Because a failed switch clears the active workspace state and hides **My workspace**, **refresh the page** (or re-enter your own Workspace ID) to return.
+- **Failure indicators:** Any unassigned project/history visible, viewer can create/save, member can delete or view other members' docs, unverified account can write to cloud, or cross-tenant data loads.
 - **Safe evidence:** Pass/fail checkbox per sub-step (no real emails, UIDs, or PDFs).
 
 ### C2. Privacy & Sanitized Error-Message Checks
 - **Steps:**
   1. Trigger a harmless expected error (e.g., attempt an invalid workspace ID or viewer write, or observe a real Firestore permission error in DevTools).
   2. Check `#ws-msg`, `#export-status`, and **Console** tab.
-  3. Open **Support & report a defect**, paste `test@example.com`, `(555) 123-4567`, and `%PDF-1.7 FAKE`, click **Download .txt report**, and open the downloaded file.
-- **Expected result:** Error messages are plain English (e.g., `Permission denied for this workspace action.`). **Zero** JSON blobs, user emails, UIDs, `providerData`, or internal Firestore paths appear in the UI or console. Support `.txt` replaces all 3 items with `[REDACTED_EMAIL]`, `[REDACTED_PHONE]`, and `[REDACTED PDF CONTENT]`.
-- **Failure indicators:** Raw `{ "authInfo": ... }` JSON, email address, UID, or `%PDF-` bytes visible anywhere.
+  3. Open **Support & report a defect**, paste `test@example.com`, `(555) 123-4567`, and `%PDF-1.7 FAKE` (in that order), click **Download .txt report**, and open the downloaded file.
+- **Expected result:** Application error messages are plain English (e.g., `Permission denied for this workspace action.`). **Zero** JSON blobs, user emails, UIDs, `providerData`, or internal Firestore paths appear in the UI or app console logs (note: the initial `testConnection()` probe against `test/connection` under default-deny rules may emit a normal browser/SDK permission-denied network message on page load before sign-in). Support `.txt` replaces the email, US phone pattern, and `%PDF-1.7 FAKE` with `[REDACTED_EMAIL]`, `[REDACTED_PHONE]`, and `[REDACTED PDF CONTENT]`. **Important:** `%PDF-` truncates everything after it in that field, and `support.js` does **not** auto-redact arbitrary customer names, street addresses, or policy numbers — never paste those. When context is included, only `{ mode, view, role, lastAnalysis, browserSummary }` (user-agent string) is appended.
+- **Failure indicators:** Raw `{ "authInfo": ... }` JSON, email address, UID, or `%PDF-` bytes visible in UI or downloaded report.
 - **Safe evidence:** Pass/fail note + redacted snippet if a failure occurred.
 
 ### C3. PDF-Locality Check (Network Audit)
 - **Steps:**
   1. Open DevTools → **Network** tab → click **Clear**.
   2. Select a local synthetic PDF (both text-based and scanned/OCR if available), click **Analyse**, save summary, export PDF report, and generate a support report.
-  3. Inspect every request in **Network** (filter by `Method: POST` or `Fetch/XHR`).
-- **Expected result:** Only small Firestore summary/metadata JSON payloads occur in Firebase mode (verdict, counts, filename, byte size, page count, contract snapshot). **Zero** requests carry PDF bytes, base64 data, OCR text, or policy numbers. In **Local Demo Mode**, **zero** POST requests occur after entering Demo Mode.
-- **Failure indicators:** Any upload endpoint, Storage bucket request, or request body containing PDF text or `%PDF-`.
+  3. Inspect requests in **Network** (filter by `Method: POST` or `Fetch/XHR`).
+- **Expected result:** Local OCR fetches self-hosted `/vendor/tesseract/*`, `/vendor/tesseract-core/*`, and `/vendor/tesseract-lang/eng.traineddata.gz` via **same-origin `GET`** requests (no external CDN, no PDF bytes sent). In **Local Demo Mode**, **zero** `POST` requests occur after entering Demo Mode. In **Firebase mode**, the SDK loads via `GET` from `https://www.gstatic.com/firebasejs/13.5.1/...` and uses `POST` requests to `firestore.googleapis.com` — inspect their **payloads** to confirm only small summary/metadata JSON (verdict, counts, filename, byte size, page count, contract snapshot) is sent, with **zero** PDF bytes, base64 data, OCR text, or policy numbers.
+- **Failure indicators:** Any upload endpoint, Storage bucket request, third-party OCR host, or request body containing PDF text or `%PDF-`.
 - **Safe evidence:** Confirm `0 PDF/OCR payloads transmitted` + list only request hostnames if flagging an issue.
 
 ### C4. Desktop & Mobile Visual Inspection (Real Devices)
@@ -163,3 +163,9 @@ Use dedicated **non-customer test accounts** and **fictional/synthetic PDFs only
 3. **`security_spec.md` scope drift:** Added concise updates noting `assignedUserIds` project-level isolation, M4.2 default-deny `/documents*` collections, sanitized `handleFirestoreError()`, and canonical `main`'s M7 `reviewTasks` + 18-state schema.
 4. **`docs/M9-firebase-audit-evidence.md`:** Added cross-reference to this M14 operator checklist and clarified unused `storageBucket` / `oAuthClientId` config fields.
 5. **No application code, legal rules, Firebase rules, or live data were modified.**
+
+## 6. M15 Validation Against Staging Source Code
+- **Validated against:** staging `firestore.rules` (561 lines), `firestore.indexes.json`, `firebase-applet-config.json`, `js/cloud/firebase-client.js`, `js/cloud/auth-state.js`, `js/io/ocr.js`, `js/ui/workspace.js`, `js/ui/app.js`, `js/ui/support.js`, and `index.html`.
+- **Confirmed inaccuracies fixed above:** (1) added `Switch workspace ID` step for Test Member in C1; (2) clarified unverified new-account behavior (`currentTenant === null`, `#ws-onboarding-hint` shows `Loading workspace…`) in C1; (3) added refresh-to-recover instruction after failed cross-tenant switch in C1; (4) clarified `support.js` redaction limits (`%PDF-` truncates remainder; names/policy numbers are not auto-redacted) and initial `testConnection()` probe note in C2; (5) clarified self-hosted `/vendor/*` `GET`s during OCR and `gstatic`/Firestore payloads in C3; (6) specified `COLLECTION` scope/`fieldOverrides: []` in A4 and all remaining `firebase-applet-config.json` fields in Section 1.
+- **Still unverified from staging:** canonical `main`'s `firestore.rules` (M5 18-state schema, M7 `reviewTasks`, and 5th M9 regression) and all live Firebase Console settings.
+
