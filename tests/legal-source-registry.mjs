@@ -431,6 +431,7 @@ assert.ok(mdClass.verified_facts.some(fact => fact.includes("most important and 
 assert.ok(mdClass.verified_facts.some(fact => fact.includes("five common-law factors")));
 assert.ok(mdOwners.verified_facts.some(fact => fact.includes("at least 20% of outstanding interests in profits")));
 assert.ok(mdOwners.verified_facts.some(fact => fact.includes("no more than five officers")));
+assert.ok(mdOwners.verified_facts.some(fact => fact.includes("does not have a separate 20% ownership threshold")));
 assert.ok(mdOwners.verified_facts.some(fact => fact.includes("devotes full time")));
 assert.ok(mdStatutory.verified_facts.some(fact => fact.includes("two contracts")));
 assert.ok(mdStatutory.verified_facts.some(fact => fact.includes("cannot recover benefits through that employer")));
