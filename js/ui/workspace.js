@@ -1,31 +1,3 @@
-    const homeBtn = $('ws-home-btn');
-    if (homeBtn) {
-      homeBtn.addEventListener('click', async () => {
-        if (!authState.user?.uid) return;
-        const ownTid = deriveDefaultTenantId(authState.user.uid);
-        $('ws-switch-input').value = '';
-        await loadDefaultOrSavedWorkspace(ownTid);
-      });
-    }
-
-    const homeBtn = $('ws-home-btn');
-    if (homeBtn) {
-      let isSwitched = false;
-      if (currentTenant && authState.user?.uid) {
-        try {
-          isSwitched = currentTenant.id !== deriveDefaultTenantId(authState.user.uid);
-        } catch {
-          isSwitched = false;
-        }
-      }
-      homeBtn.hidden = !isSwitched;
-    }
-function formatVerdictLabel(verdict) {
-  if (!verdict || verdict === 'none') return 'none';
-  if (verdict === 'non_compliant' || verdict === 'not_compliant') return 'NOT COMPLIANT';
-  return String(verdict).replace(/_/g, ' ').toUpperCase();
-}
-
 // M3 Auth Gate & Tenant Workspace Controller.
 // Manages onAuthStateChanged, login/signup/password-reset UI, protected-dashboard redirect,
 // clearly labeled Local Demo Mode fallback, and minimal summary/report-metadata persistence.
@@ -43,6 +15,12 @@ import { buildContractProfilePayload, deriveDefaultTenantId, isValidId } from '.
 
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+
+function formatVerdictLabel(verdict) {
+  if (!verdict || verdict === 'none') return 'none';
+  if (verdict === 'non_compliant' || verdict === 'not_compliant') return 'NOT COMPLIANT';
+  return String(verdict).replace(/_/g, ' ').toUpperCase();
+}
 
 function fmtDate(val) {
   if (!val) return '—';
@@ -216,6 +194,18 @@ export function createWorkspaceController({ getJobMeta } = {}) {
     if (demoBanner) {
       demoBanner.hidden = authState.mode !== 'demo';
       if (demoReason && authState.demoReason) demoReason.textContent = authState.demoReason;
+    }
+    const homeBtn = $('ws-home-btn');
+    if (homeBtn) {
+      let isSwitched = false;
+      if (currentTenant && authState.user?.uid) {
+        try {
+          isSwitched = currentTenant.id !== deriveDefaultTenantId(authState.user.uid);
+        } catch {
+          isSwitched = false;
+        }
+      }
+      homeBtn.hidden = !isSwitched;
     }
     if (verifyBanner) {
       verifyBanner.hidden = !(authState.mode === 'firebase' && authState.needsEmailVerification);
@@ -994,6 +984,16 @@ export function createWorkspaceController({ getJobMeta } = {}) {
           return;
         }
         await loadDefaultOrSavedWorkspace(tid);
+      });
+    }
+
+    const homeBtn = $('ws-home-btn');
+    if (homeBtn) {
+      homeBtn.addEventListener('click', async () => {
+        if (!authState.user?.uid) return;
+        const ownTid = deriveDefaultTenantId(authState.user.uid);
+        $('ws-switch-input').value = '';
+        await loadDefaultOrSavedWorkspace(ownTid);
       });
     }
 
