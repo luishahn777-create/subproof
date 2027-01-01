@@ -41,13 +41,15 @@ Section 8-41-404(4)(b) preserves the entity's duty to cover its employees. Do no
 - Section 8-41-401 can treat a person/company/corporation conducting a business that contracts out any part or all of its work as an employer, regardless of the number of workers engaged in that work. The upstream employer must insure and keep insured the relevant liability before work begins.
 - If the downstream contractor/subcontractor is itself an employer and insures its liability before work begins, §8-41-401(2) removes contribution/action rights against the upstream person described in subsection (1).
 - Section 8-41-402 separately addresses a property owner contracting out work to a contractor/subcontractor/person who hires or uses employees, subject to the qualified-residence exception.
+- Section 8-41-403 separately excludes certain lessors/sublessors who lease property to a lessee/sublessee to conduct that lessee's business, unless the lessee/sublessee is itself an employee under §8-40-202.
 - These are not automatic conclusions from a party's label as "GC", "owner" or "subcontractor". The statutory-employer analysis is fact-sensitive; keep this rule INCOMPLETE and human-review-only.
 
 ### 5. Building/construction permit declaration — §8-41-213 and SB 26-093
 
 - Effective **May 29, 2026**, §8-41-213 applies to a building or construction permit for a project with a total construction cost of **more than $1,000,000**. A permit issued by the Division of Professions and Occupations is excluded.
 - "Governmental entity" includes the state, county, municipality, city and county, or another political subdivision, but excludes a special district.
-- Before any work begins under a qualifying permit, the applicant must file a signed declaration under penalty of perjury with the permitting agency ensuring every person, including subcontractors, maintains compliant workers' compensation coverage for the duration of the work.
+- The statutory declaration is a form designated by the Division and available on the Division's website; an ordinary COI is not a substitute for this permit filing.
+- Before any work begins under a qualifying permit, the applicant must file the Division-designated form, signed under penalty of perjury, with the permitting agency, ensuring every person, including subcontractors, maintains compliant workers' compensation coverage for the duration of the work.
 - A person may complain to the Division if coverage is noncompliant.
 - A search-indexed CDLE page on a NXT development subdomain summarizes the threshold as "$1 million or more"; that page is not treated as a verified operative source. The operative statute and 2026 CRS say **more than $1 million**. SubProof must follow the statute; a project costing exactly $1,000,000 does not meet the stated threshold.
 
@@ -68,7 +70,7 @@ Section 8-41-404(4)(b) preserves the entity's duty to cover its employees. Do no
 
 - For §8-41-404: inspect issuer/authorized-agent identity, named insured, policy period covering the work, project dates, construction scope and direct contractual chain. If available, cross-check policy status through the relevant insurer or state verification service.
 - For rejection exceptions: require the actual Division-approved rejection filing, receipt/effective date, relevant trade-name/partnership filing, and corporate/LLC ownership/control facts. Keep human review.
-- For §8-41-213: inspect permit type, issuing governmental entity, whether it is a special district, total construction cost, signed declaration, filing date and coverage evidence for all workers/subcontractors throughout the permitted work.
+- For §8-41-213: inspect permit type, issuing governmental entity, whether it is a special district, total construction cost, the Division-designated declaration form, signature under penalty of perjury, filing date and coverage evidence for all workers/subcontractors throughout the permitted work.
 - For §8-41-212: inspect home-state coverage, employee hiring/regular-employment state, reciprocity, contiguous-state status and duration/type of work.
 - For cancellation notice: inspect the actual policy, certificate, endorsements and separate notice agreement; never infer notice rights from certificate-holder status.
 - Do not store original PDFs or OCR text in Firestore or audit logs. Store only minimized verification metadata.
