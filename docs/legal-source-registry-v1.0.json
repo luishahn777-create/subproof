@@ -7650,6 +7650,28 @@
           "note": "Reviewed relevant operative text and noted limitations."
         }
       ]
+    },
+    {
+      "id": "MA-GL-C152-SECTION15",
+      "jurisdiction": "MA",
+      "authority": "Massachusetts General Court",
+      "instrument": "M.G.L. c.152 §15 — third-party actions",
+      "source_type": "STATE_STATUTE",
+      "url": "https://malegislature.gov/Laws/GeneralLaws/PartI/TitleXXI/Chapter152/Section15",
+      "supports": [
+        "MA-WC-SECTION18-TORT-IMMUNITY-001"
+      ],
+      "review_state": "LINKED_NOT_FULL_TEXT_VALIDATED",
+      "review_interval_days": 90,
+      "notes": "Official General Court statute link; full text not independently opened in this review. Wentworth SJC opinion discusses third-party actions and the distinction between §18 benefits and §23 employer immunity.",
+      "last_link_check_date": null,
+      "last_text_review_date": null,
+      "effective_date": null,
+      "pinpoint_citation": null,
+      "reviewer": null,
+      "next_review_due": null,
+      "supersedes": null,
+      "review_events": []
     }
   ],
   "excluded_sources": [
