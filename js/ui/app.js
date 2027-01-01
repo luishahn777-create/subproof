@@ -1,9 +1,136 @@
+  activeAnalysisState = null;
+  if (!canEnableAnalyse()) {
+    button.disabled = true;
+    out.hidden = false;
+    out.innerHTML = '<div class="card"><div class="disc">Select a valid PDF file before running analysis.</div></div>';
+    return;
+  }
+  lastValidatedFile = file;
+    lastValidatedFile = null;
+  lastValidatedFile = null;
+  activeAnalysisState = null;
+    activeAnalysisState = null;
+      activeAnalysisState = null;
+    const wrap = document.getElementById('prog-wrap');
+  if (!lastValidatedFile || file !== lastValidatedFile) {
+    out.innerHTML = '<div class="card"><div class="disc">Select and validate a PDF file before running local OCR.</div></div>';
+    return;
+  }
+        } else if (ctx.projectId && ctx.subId && ctx.canWrite) {
+          msg += ' Report downloaded without saving metadata because job settings changed since analysis.';
+      if (jobFingerprint(getJobMeta()) !== activeAnalysisState.jobFp) {
+        exportStatus.textContent = 'Job or contract requirements changed. Click Analyse again before saving a summary.';
+        return;
+      }
+  if (copyBtn) {
+    copyBtn.addEventListener('click', async () => {
+      exportStatus.hidden = false;
+      try {
+        const checklist = buildReviewChecklistText(result, {
+          filename: safeFilename,
+          job,
+          ocrUsed
+        });
+        await copyTextLocally(checklist);
+        exportStatus.textContent = 'Copied plain-text review checklist to clipboard (no data left your browser).';
+      } catch (err) {
+        exportStatus.textContent = 'Could not copy review checklist: ' + (err?.message || 'unknown error');
+      }
+    });
+  }
+
+  const copyBtn = document.getElementById('copy-checklist');
+        '<button type="button" id="copy-checklist" class="secondary">Copy review checklist</button>' +
+      '<div id="stale-banner" class="stale-note" role="alert" hidden></div>' +
+  const safeFilename = sanitizePdfFilename(file.name);
+workspace.onChange(() => updateStaleBanner());
+const JOB_CONTROL_IDS = [
+  'state', 'trade', 'value', 'tier',
+  'contract-source', 'contract-effective-date',
+  'contract-gl-each', 'contract-gl-aggregate', 'contract-umbrella',
+  'contract-ai', 'contract-ai_umb', 'contract-wos', 'contract-pnc',
+  'contract-notice', 'contract-wc', 'contract-co', 'contract-ppa'
+];
+for (const id of JOB_CONTROL_IDS) {
+  const el = $(id);
+  if (!el) continue;
+  el.addEventListener('change', updateStaleBanner);
+  if (el.tagName === 'INPUT' && (el.type === 'text' || el.type === 'number' || el.type === 'date')) {
+    el.addEventListener('input', updateStaleBanner);
+  }
+}
+
+    updateStaleBanner();
+function jobFingerprint(job) {
+  return JSON.stringify({
+    state: job?.state || '',
+    trade: job?.trade || '',
+    value: job?.value || '',
+    tier: job?.tier || '',
+    contractProfile: job?.contractProfile
+      ? {
+          enabled: true,
+          source: String(job.contractProfile.source || '').trim(),
+          effectiveDate: job.contractProfile.effectiveDate || null,
+          limits: job.contractProfile.limits || {},
+          endorsements: [...(job.contractProfile.endorsements || [])].sort()
+        }
+      : null
+  });
+}
+
+function targetFingerprint(ctx) {
+  return `${ctx?.tenantId || ''}|${ctx?.projectId || ''}|${ctx?.subId || ''}`;
+}
+
+function updateStaleBanner() {
+  const banner = document.getElementById('stale-banner');
+  if (!banner || !activeAnalysisState) return;
+  const currentJobFp = jobFingerprint(getJobMeta());
+  const currentTargetFp = targetFingerprint(workspace.getContext());
+  const jobChanged = currentJobFp !== activeAnalysisState.jobFp;
+  const targetChanged = Boolean(activeAnalysisState.targetFp && currentTargetFp !== activeAnalysisState.targetFp && currentTargetFp !== '||');
+  if (jobChanged) {
+    banner.textContent = 'Job or contract requirements changed since this analysis ran. Click Analyse again before saving a summary or exporting.';
+    banner.hidden = false;
+  } else if (targetChanged) {
+    banner.textContent = 'Selected project or subcontractor changed since this analysis ran. Verify the target or click Analyse again before saving.';
+    banner.hidden = false;
+  } else {
+    banner.hidden = true;
+    banner.textContent = '';
+  }
+}
+
+async function copyTextLocally(text) {
+  if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+    await navigator.clipboard.writeText(text);
+    return;
+  }
+  const ta = document.createElement('textarea');
+  ta.value = text;
+  ta.setAttribute('readonly', '');
+  ta.style.position = 'fixed';
+  ta.style.opacity = '0';
+  document.body.appendChild(ta);
+  ta.select();
+  const ok = document.execCommand('copy');
+  ta.remove();
+  if (!ok) throw new Error('Clipboard permission was denied by the browser.');
+}
+
+function canEnableAnalyse() {
+  return Boolean(lastValidatedFile && fileInput.files.length > 0 && fileInput.files[0] === lastValidatedFile);
+}
+
+let lastValidatedFile = null;
+let activeAnalysisState = null;
 import { fromText } from '../engine/extract.js';
 import { build } from '../engine/requirements.js';
 import { run } from '../engine/compare.js';
-import { render } from '../report/render.js';
+import { buildReviewChecklistText, render } from '../report/render.js';
 import { downloadReportPdf } from '../report/pdf-export.js';
-import { extractFromFile, MAX_PDF_BYTES, validatePdfSize } from '../io/pdf.js';
+import { extractFromFile } from '../io/pdf.js';
 import { validatePdfFile, sanitizePdfFilename } from '../io/file-security.js';
 import { DEFAULT_MAX_OCR_PAGES, needsOcr, markOcrCert } from '../io/ocr-core.js';
 import { runOcrOnFile } from '../io/ocr.js';
@@ -11,7 +138,7 @@ import { createWorkspaceController } from './workspace.js';
 
 const $ = id => document.getElementById(id);
 const fileInput = $('file'), button = $('analyse'), out = $('out'), hint = $('hint');
-const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const DEFAULT_HINT = 'Text-based or scanned PDF (max 15 MB, up to 50 pages; local OCR up to 10 pages). Nothing leaves the browser.';
 
 let activeOcrController = null;
@@ -92,11 +219,18 @@ function renderResultView({ result, text, file, extracted, job, ocrUsed, ocrConf
         '<button type="button" id="download-pdf" class="secondary">Download PDF report</button>' +
         '<button type="button" id="save-summary" class="secondary">Save summary to workspace</button>' +
       '</div>' +
-      '<p class="hint" id="export-status" hidden></p>' +
+      '<p class="hint" id="export-status" role="status" aria-live="polite" hidden></p>' +
     '</div>' +
     '<div class="card"><h2>' + esc(textLabel) + '</h2><pre>' + esc(text) + '</pre></div>';
 
-  let savedSummaryId = '';
+  activeAnalysisState = {
+    jobFp: jobFingerprint(job),
+    targetFp: targetFingerprint(workspace.getContext()),
+    savedSummaryId: '',
+    savedSummaryTargetFp: ''
+  };
+  updateStaleBanner();
+
   const saveBtn = document.getElementById('save-summary');
   const dlBtn = document.getElementById('download-pdf');
   const exportStatus = document.getElementById('export-status');
@@ -125,7 +259,10 @@ function renderResultView({ result, text, file, extracted, job, ocrUsed, ocrConf
           ocrUsed,
           ocrConfidence
         });
-        savedSummaryId = saved.id;
+        activeAnalysisState.savedSummaryId = saved.id;
+        activeAnalysisState.savedSummaryTargetFp = targetFingerprint(ctx);
+        activeAnalysisState.targetFp = activeAnalysisState.savedSummaryTargetFp;
+        updateStaleBanner();
         exportStatus.textContent = `Saved summary ${saved.id} (verdict & metrics only; original PDF/text stayed in browser).`;
       } catch (err) {
         exportStatus.textContent = 'Could not save summary: ' + (err?.message || 'unknown error');
@@ -142,7 +279,7 @@ function renderResultView({ result, text, file, extracted, job, ocrUsed, ocrConf
       exportStatus.textContent = 'Generating PDF report locally…';
       try {
         const info = await downloadReportPdf(result, {
-          filename: file.name,
+          filename: safeFilename,
           generatedAt: new Date(),
           job,
           pageCount: extracted.pageCount,
@@ -153,7 +290,11 @@ function renderResultView({ result, text, file, extracted, job, ocrUsed, ocrConf
         });
         let msg = `Downloaded ${info.filename} (${info.pageCount} page${info.pageCount === 1 ? '' : 's'}, ${Math.round(info.byteLength / 1024)} KB).`;
         const ctx = workspace.getContext();
-        if (ctx.projectId && ctx.subId && ctx.canWrite) {
+        const currentTargetFp = targetFingerprint(ctx);
+        const matchingSummaryId = activeAnalysisState.savedSummaryTargetFp === currentTargetFp
+          ? activeAnalysisState.savedSummaryId
+          : '';
+        if (ctx.projectId && ctx.subId && ctx.canWrite && jobFingerprint(getJobMeta()) === activeAnalysisState.jobFp) {
           try {
             await workspace.saveReportMeta({
               filename: info.filename,
@@ -161,11 +302,11 @@ function renderResultView({ result, text, file, extracted, job, ocrUsed, ocrConf
               pageCount: info.pageCount,
               ocrUsed,
               verdict: result.verdict,
-              summaryId: savedSummaryId
+              summaryId: matchingSummaryId
             });
             msg += ' Report metadata saved (no PDF bytes stored).';
-          } catch {
-            msg += ' (Report downloaded; metadata could not be saved.)';
+          } catch (metaErr) {
+            msg += ` Report downloaded, but metadata could not be saved: ${metaErr?.message || 'unknown error'}`;
           }
         }
         exportStatus.textContent = msg;
@@ -210,8 +351,8 @@ async function startLocalOcr(file) {
 
   out.innerHTML =
     '<div class="card">' +
-      '<p class="hint" id="progress">Loading local OCR engine…</p>' +
-      '<div class="prog"><div id="prog-bar" style="width:2%"></div></div>' +
+      '<p class="hint" id="progress" role="status" aria-live="polite">Loading local OCR engine…</p>' +
+      '<div class="prog" role="progressbar" aria-label="Local OCR progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="2" id="prog-wrap"><div id="prog-bar" style="width:2%"></div></div>' +
       '<div class="actions">' +
         '<button type="button" id="cancel-ocr" class="danger">Cancel OCR</button>' +
       '</div>' +
@@ -244,7 +385,9 @@ async function startLocalOcr(file) {
       el.textContent = `Recognizing text on page ${page} of ${total} (${pageProgress}%)…`;
       pct = total > 0 ? Math.round(15 + (((page - 1) + (pageProgress / 100)) / total) * 83) : 20;
     }
-    if (bar) bar.style.width = `${Math.max(2, Math.min(100, pct))}%`;
+    const clamped = Math.max(2, Math.min(100, pct));
+    if (bar) bar.style.width = `${clamped}%`;
+    if (wrap) wrap.setAttribute('aria-valuenow', String(clamped));
   };
 
   try {
@@ -297,8 +440,7 @@ async function startLocalOcr(file) {
   } finally {
     if (activeOcrController === controller) activeOcrController = null;
     fileInput.disabled = false;
-    const has = fileInput.files.length > 0 && validatePdfSize(fileInput.files[0].size, MAX_PDF_BYTES).ok;
-    button.disabled = !has;
+    button.disabled = !canEnableAnalyse();
   }
 }
 
@@ -332,10 +474,10 @@ button.addEventListener('click', async () => {
   cancelActiveOcr();
   button.disabled = true;
   out.hidden = false;
-  out.innerHTML = '<div class="card"><p class="hint" id="progress">Reading PDF…</p></div>';
+  out.innerHTML = '<div class="card"><p class="hint" id="progress" role="status" aria-live="polite">Reading PDF…</p></div>';
   const progress = () => document.getElementById('progress');
   try {
-    const file = fileInput.files[0];
+    const file = lastValidatedFile;
     const extracted = await extractFromFile(file, {
       onProgress: ({ page, total }) => {
         const el = progress();
@@ -367,7 +509,6 @@ button.addEventListener('click', async () => {
   } catch (e) {
     out.innerHTML = '<div class="card"><div class="disc">Unreadable: ' + esc(e.message) + '</div></div>';
   } finally {
-    const has = fileInput.files.length > 0 && validatePdfSize(fileInput.files[0].size, MAX_PDF_BYTES).ok;
-    button.disabled = !has;
+    button.disabled = !canEnableAnalyse();
   }
 });
