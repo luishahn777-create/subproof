@@ -6925,7 +6925,7 @@
       ],
       "review_state": "LINKED_NOT_FULL_TEXT_VALIDATED",
       "review_interval_days": 90,
-      "notes": "Official WDCA page for the form used to terminate an exclusion election; verify the current form and filing process with the Agency before changing an exclusion status.",
+      "notes": "Official WDCA WC-338 page exposed only a link and did not expose operative text or statutory subsections; verify the current form and filing process with the Agency before changing an exclusion status.",
       "last_link_check_date": "2027-01-01",
       "last_text_review_date": null,
       "effective_date": null,
