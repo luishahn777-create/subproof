@@ -984,6 +984,68 @@ async function runFirestoreRulesTests() {
     await assertFails(deleteDoc(doc(owner1Unverified, 'reportMetadata/rpt_pr17_del_t1')));
     await assertSucceeds(deleteDoc(doc(owner1, 'reportMetadata/rpt_pr17_del_t1')));
   });
+  await test('M7 manual review tasks are project-scoped, metadata-only, and retained as an audit trail', async () => {
+    await seedTenant({
+      tenantId: 'ws_review',
+      ownerId: 'review_owner',
+      extraUsers: [
+        { uid: 'review_member', email: 'review-member@example.test', role: 'member' },
+        { uid: 'review_viewer', email: 'review-viewer@example.test', role: 'viewer' },
+        { uid: 'review_unassigned', email: 'review-unassigned@example.test', role: 'member' }
+      ]
+    });
+    const owner = userDb('review_owner', 'owner@example.test');
+    await assertSucceeds(updateDoc(doc(owner, 'tenants/ws_review/projects/proj_1'), {
+      assignedUserIds: ['review_owner', 'review_member', 'review_viewer'],
+      updatedAt: serverTimestamp()
+    }));
+    const taskRef = doc(owner, 'tenants/ws_review/projects/proj_1/reviewTasks/task_1');
+    const task = {
+      tenantId: 'ws_review', projectId: 'proj_1', subId: 'sub_1',
+      category: 'endorsement_review', title: 'Confirm AI endorsement copy',
+      status: 'open', priority: 'high',
+      createdBy: 'review_owner', updatedBy: 'review_owner',
+      createdAt: serverTimestamp(), updatedAt: serverTimestamp()
+    };
+    await assertSucceeds(setDoc(taskRef, task));
+
+    const member = userDb('review_member', 'review-member@example.test');
+    await assertSucceeds(getDoc(taskRef));
+    const memberTasks = await assertSucceeds(getDocs(query(
+      collection(member, 'tenants/ws_review/projects/proj_1/reviewTasks'),
+      orderBy('createdAt', 'desc'), limit(50)
+    )));
+    assert.equal(memberTasks.size, 1);
+    await assertSucceeds(updateDoc(taskRef, {
+      status: 'in_review', updatedBy: 'review_member', updatedAt: serverTimestamp()
+    }));
+
+    const viewer = userDb('review_viewer', 'review-viewer@example.test');
+    await assertSucceeds(getDoc(taskRef));
+    await assertFails(updateDoc(taskRef, {
+      status: 'resolved', updatedBy: 'review_viewer', updatedAt: serverTimestamp()
+    }));
+
+    const unassigned = userDb('review_unassigned', 'review-unassigned@example.test');
+    await assertFails(getDoc(taskRef));
+    await assertFails(getDocs(query(
+      collection(unassigned, 'tenants/ws_review/projects/proj_1/reviewTasks'),
+      orderBy('createdAt', 'desc'), limit(50)
+    )));
+
+    await assertFails(setDoc(doc(owner, 'tenants/ws_review/projects/proj_1/reviewTasks/task_missing_sub'), {
+      ...task, subId: 'missing_sub'
+    }));
+    await assertFails(setDoc(doc(owner, 'tenants/ws_review/projects/proj_1/reviewTasks/task_bad_category'), {
+      ...task, category: 'unsupported'
+    }));
+    await assertFails(setDoc(doc(owner, 'tenants/ws_review/projects/proj_1/reviewTasks/task_extra_content'), {
+      ...task, ocrText: 'must never be stored'
+    }));
+    await assertFails(deleteDoc(taskRef));
+  });
+
+
 }
 
 try {
