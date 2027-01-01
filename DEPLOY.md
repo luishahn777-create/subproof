@@ -1,4 +1,4 @@
-# SubProof — Run & Deploy Notes (M2)
+# SubProof — Run & Deploy Notes
 
 ## Local Development
 - Install dependencies: `npm install`
@@ -96,3 +96,7 @@ Upload `index.html`, `css/`, `js/`, and `vendor/` as-is.
 
 ## Privacy & Runtime Model
 All PDF parsing, local OCR, compliance checks, and PDF report generation execute locally in the browser; uploaded documents are never transmitted to the server or any external SaaS/API.
+
+
+## M14 manual pilot verification checklist
+See [the operator checklist](docs/M14-manual-pilot-operator-checklist.md). It is a read-only preparation guide first; do not publish rules, create indexes/accounts, modify live data, enable billing, or connect Cloudflare/R2 without separate explicit authorization. The live Firebase configuration remains unverified.

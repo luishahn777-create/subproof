@@ -60,3 +60,7 @@ All steps below are performed directly in your web browser inside Firebase Conso
    - Confirm only legitimate domains for your app are listed (e.g., `gen-lang-client-0775253430.firebaseapp.com`, your actual AI Studio app host, and your real Cloudflare Pages domain once connected). Do not add wildcard or guessed domains.
 6. **Confirm Spark Free Plan Safety:**
    - Confirm the project remains on the **Spark** plan with billing disabled (no Cloud Storage bucket uploads, no Blaze-only triggers).
+
+
+## M14 Manual Pilot Verification
+The read-only operator walkthrough and separately gated actions are documented in [M14 Manual Pilot Verification & Operator Checklist](M14-manual-pilot-operator-checklist.md). Live rules, indexes, Auth providers, authorized domains, billing plan, and Storage state remain unverified until inspected in Firebase Console. No live Firebase changes are authorized by this document.

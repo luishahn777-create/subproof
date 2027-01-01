@@ -28,3 +28,10 @@
 10. **Client-spoofed timestamp / author UID**: `createdAt: "2020-01-01"` or `createdBy: "victimUid"` -> DENIED.
 11. **Path-traversal / oversized filename on `reportMetadata`**: `filename: "../../etc/passwd"` or 500-char string -> DENIED.
 12. **PII scrape by non-owner member**: active `member` lists `tenants/{tid}/users` or gets another user's doc -> DENIED.
+
+
+## 3. Post-M3 Security Additions (Canonical Main)
+- Project-level assignment: non-owner members/viewers are restricted by `assignedUserIds`; legacy projects without it remain owner-only until explicitly reviewed and migrated.
+- Private document collections `/documents`, `/documentUploadIntents`, and `/documentAuditEvents` are explicitly denied in Firestore rules; no cloud PDF storage provider is connected.
+- M13 Firestore error handling exposes sanitized user-facing messages and logs only non-PII error metadata (`code`, `operationType`).
+- Canonical `main` contains M5's 18-state research catalog (113 rules, 241 source records) and M7 `reviewTasks` access controls. Never deploy the older staging rules snapshot.
