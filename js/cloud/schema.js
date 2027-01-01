@@ -462,7 +462,9 @@ export function buildReviewTaskUpdatePayload(patch) {
     if (!ALLOWED_REVIEW_TASK_PRIORITIES.includes(patch.priority)) throw new Error('Invalid review task priority.');
     payload.priority = patch.priority;
   }
-  assertOnlyKeys(payload, allowed, 'ReviewTaskUpdate');
+  for (const key of keys) {
+    if (!allowed.includes(key)) throw new Error(`Review task update contains unsupported field: ${key}`);
+  }
   assertNoForbiddenDocumentContent(payload);
   return payload;
 }
