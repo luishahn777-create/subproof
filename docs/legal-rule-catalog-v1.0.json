@@ -2351,14 +2351,14 @@
       "applicability": "Paid service providers whose status as employees or independent contractors is disputed under the Colorado Workers' Compensation Act.",
       "verified_facts": [
         "Under C.R.S. §8-40-202(2)(a), an individual performing services for pay for another is deemed an employee unless the individual is free from control and direction both under the service contract and in fact, and is customarily engaged in an independent trade, occupation, profession, or business related to the service.",
-        "Section 8-40-202(2)(b)(II) lists nine factors concerning exclusivity, quality standards, hourly/salary pay, termination rights, training, tools/benefits, work hours, payee identity, and separate business operations.",
-        "A written document may help establish independence, but the statutory rebuttable presumption requires the document to be signed by both parties, include the prescribed conspicuous disclosure, and have all signatures notarized under §8-40-202(2)(b)(IV).",
-        "An individual factor is not conclusive evidence of employee status; §8-40-102(2) says the nine criteria supersede common law for this Act."
+        "Section 8-40-202(2)(b)(II) lists nine factors concerning whether the purchaser: (A) requires exclusivity (except a finite period specified in the document); (B) establishes quality standards or directs how work is done (plans/specifications are allowed); (C) pays salary/hourly rather than fixed/contract rate; (D) may terminate during the contract absent breach or failure to meet specifications; (E) provides more than minimal training; (F) provides tools or benefits (materials/equipment may be supplied); (G) dictates time (a completion schedule and mutually agreed range of hours are allowed); (H) pays the individual rather than the individual's trade/business; or (I) combines business operations instead of keeping them separate.",
+        "Under §8-40-202(2)(b)(III), a written document may demonstrate the factors that are appropriate to the parties' situation by a preponderance of the evidence; all nine factors are not automatically required, and no single factor is conclusive. Section 8-40-102(2) makes the nine statutory criteria supersede common law for this Act.",
+        "Any written document used under §8-40-202(2)(b) must be signed by both parties. To create the statutory rebuttable presumption, it must also contain the conspicuous prescribed disclosure that the independent contractor is not entitled to workers' compensation benefits and must pay federal and state income tax; all signatures must be notarized under §8-40-202(2)(b)(IV)."
       ],
-      "validation": "Do not decide worker classification from a 1099, business name, LLC registration, contract label, or one factor. Record facts and send mixed or disputed cases to human review.",
+      "validation": "Do not decide worker classification from a 1099, business name, LLC registration, contract label, or one factor. Evaluate the statutory conditions and the factors appropriate to the parties' situation; no single factor is conclusive and all nine are not automatically required. A written document must be signed by both parties; the rebuttable presumption additionally requires the prescribed conspicuous disclosure and notarization. Record facts and send mixed or disputed cases to human review.",
       "required_evidence": [
         "Signed service agreement and any independent-contractor disclosure",
-        "Evidence for each of the nine statutory factors",
+        "Evidence for the statutory factors applicable to the parties' situation; do not require all nine automatically",
         "Payroll/payment records and evidence of separate business operations",
         "Notarization evidence if relying on statutory rebuttable presumption"
       ],
