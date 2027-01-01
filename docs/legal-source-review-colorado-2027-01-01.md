@@ -13,7 +13,9 @@ This is AI-assisted legal research, not a legal opinion or qualified Colorado co
 - C.R.S. §8-40-203(1)(b) currently defines a private employer to include a person/entity with **one or more** persons engaged in the same business or employment under a contract of hire. Public employers are covered without regard to employee count under §8-40-203(1)(a).
 - Older annotations and older summaries may refer to a four-employee threshold. The current 2026 codified text controls and says one or more.
 - Under §8-40-202(2)(a), a paid individual is deemed an employee unless the individual is both free from control and direction under the contract and in fact, and customarily engaged in an independent trade/business related to the service.
-- Section 8-40-202(2)(b)(II) lists nine factors. A written document does not automatically settle status. To create the statutory rebuttable presumption, the document must meet §8-40-202(2)(b)(IV), including both parties' signatures, a conspicuous disclosure and notarized signatures.
+- Section 8-40-202(2)(b)(II) lists nine factors: exclusivity; quality standards/direction; salary or hourly rather than fixed/contract pay; termination during the contract; more than minimal training; tools or benefits; dictating time; payment to the individual rather than the individual's trade/business; and combining business operations rather than keeping them separate. The statutory list describes what the purchaser does not do, subject to the stated exceptions.
+- Under §8-40-202(2)(b)(III), a written document may demonstrate the factors appropriate to the parties' situation by a preponderance of the evidence; all nine are not automatically required and no single factor is conclusive.
+- Any written document used to show independence must be signed by both parties. To create the rebuttable presumption, it must additionally contain the prescribed conspicuous disclosure that the individual is not entitled to workers' compensation benefits and must pay federal/state income tax, and all signatures must be notarized under §8-40-202(2)(b)(IV).
 - The nine-factor statutory test supersedes common law for this Act under §8-40-102(2). A 1099 or an LLC name is not proof by itself.
 
 ### 2. Construction coverage and proof — §8-41-404
@@ -72,6 +74,7 @@ Section 8-41-404(4)(b) preserves the entity's duty to cover its employees. Do no
 
 ## Software evidence and automation boundaries
 
+- For §8-40-202: gather evidence for the factors appropriate to the parties' situation; do not demand that all nine factors be met automatically. Check both-party signatures and the prescribed disclosure/notarization only if relying on the statutory rebuttable presumption.
 - For §8-41-404: inspect issuer/authorized-agent identity, named insured, policy period covering the work, project dates, construction scope and direct contractual chain. If available, cross-check policy status through the relevant insurer or state verification service.
 - For rejection exceptions: require the actual Division-approved rejection filing, receipt/effective date, relevant trade-name/partnership filing, and corporate/LLC ownership/control facts. Keep human review.
 - For §8-41-213: inspect permit type, issuing governmental entity, whether it is a special district, total construction cost, the Division-designated declaration form, signature under penalty of perjury, filing date and coverage evidence for all workers/subcontractors throughout the permitted work.
