@@ -530,6 +530,7 @@ function createMockElement(id = '') {
     open: false,
     options: [],
     selectedOptions: [],
+    elements: [],
     classList: { toggle() {} },
     setAttribute(k, v) { attrs.set(k, String(v)); },
     getAttribute(k) { return attrs.has(k) ? attrs.get(k) : null; },
