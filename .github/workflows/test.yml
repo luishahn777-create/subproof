@@ -56,6 +56,8 @@ jobs:
         run: npm run test:m9-pilot-notice | tee m9-pilot-notice.log
       - name: M9 pilot support and synthetic demo
         run: npm run test:m9 | tee m9-pilot.log
+      - name: M11 OCR cancellation and workspace async race regressions
+        run: npm run test:m11 | tee m11.log
       - name: M3 Auth state, Firestore schema, and tenant isolation
         run: node tests/m3.mjs | tee m3.log
       - name: M5 legal catalog schema and safety validation
@@ -88,6 +90,7 @@ jobs:
             echo '## M8 zero-cost MVP'; cat m8.log 2>/dev/null || echo 'no log';
             echo '## M9 pilot notice'; cat m9-pilot-notice.log 2>/dev/null || echo 'no log';
             echo '## M9 pilot support and synthetic demo'; cat m9-pilot.log 2>/dev/null || echo 'no log';
+            echo '## M11 OCR cancellation and workspace async races'; cat m11.log 2>/dev/null || echo 'no log';
             echo '## M3.1 Firebase emulator'; cat firebase-emulator.log 2>/dev/null || echo 'no log';
             echo '## Packaging'; cat packaging.log 2>/dev/null || echo 'no log';
             echo '## Cloudflare Pages static build'; cat static-build.log 2>/dev/null || echo 'no log';
