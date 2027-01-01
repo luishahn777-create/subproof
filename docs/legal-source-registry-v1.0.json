@@ -1,6 +1,6 @@
 {
   "title": "SubProof official legal source registry",
-  "version": "1.14.1-research",
+  "version": "1.14.2-research",
   "registry_status": "RESEARCH_ONLY_NOT_ENABLED",
   "review_policy": {
     "default_review_interval_days": 90,
@@ -6284,6 +6284,76 @@
       "next_review_due": null,
       "supersedes": null,
       "review_events": []
+    },
+    {
+      "id": "CO-DOWC-NEWSLETTER-2026-07",
+      "jurisdiction": "CO",
+      "authority": "Colorado Department of Labor and Employment, Division of Workers' Compensation",
+      "instrument": "DOWC Quarterly Newsletter, July 2026 — New Declaration of Compliance Form for Building Permit Applications",
+      "source_type": "OFFICIAL_AGENCY_GUIDANCE",
+      "url": "https://content.govdelivery.com/accounts/CODLE/bulletins/41f3d96",
+      "supports": [
+        "CO-WC-BUILDING-PERMIT-DECLARATION-001"
+      ],
+      "review_state": "LINKED_NOT_FULL_TEXT_VALIDATED",
+      "review_interval_days": 90,
+      "notes": "Official DOWC newsletter confirms the Division published a Declaration of Compliance form for qualifying permit applications and that it is filed with the permitting agency, not DOWC. It does not specify the form number in the newsletter excerpt.",
+      "last_link_check_date": "2027-01-01",
+      "last_text_review_date": "2027-01-01",
+      "effective_date": null,
+      "pinpoint_citation": "July 2026 newsletter, heading 'New Declaration of Compliance Form for Building Permit Applications'",
+      "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+      "next_review_due": "2027-04-01",
+      "supersedes": null,
+      "review_events": [
+        {
+          "event_type": "LINK_CHECK",
+          "date": "2027-01-01",
+          "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+          "note": "Opened official CDLE/DOWC newsletter hosted by the state's GovDelivery account."
+        },
+        {
+          "event_type": "TEXT_REVIEW",
+          "date": "2027-01-01",
+          "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+          "note": "Reviewed the declaration-form announcement and filing destination; operative legal scope remains governed by §8-41-213."
+        }
+      ]
+    },
+    {
+      "id": "CO-BROOMFIELD-WC205-APPLICATION-2026-07",
+      "jurisdiction": "CO",
+      "authority": "City and County of Broomfield, Colorado — Community Development",
+      "instrument": "New Commercial Building Application, July 2026, page 2",
+      "source_type": "OFFICIAL_AGENCY_GUIDANCE",
+      "url": "https://broomfield.org/DocumentCenter/View/2528/New-Commercial-Building-Application",
+      "supports": [
+        "CO-WC-BUILDING-PERMIT-DECLARATION-001"
+      ],
+      "review_state": "LINKED_NOT_FULL_TEXT_VALIDATED",
+      "review_interval_days": 90,
+      "notes": "Official local permitting application identifies the DOWC Declaration of Compliance as Form WC205 and requests it for qualifying projects, along with a separate Broomfield acknowledgment. This is a local example only, not a statewide universal form or attachment rule.",
+      "last_link_check_date": "2027-01-01",
+      "last_text_review_date": "2027-01-01",
+      "effective_date": null,
+      "pinpoint_citation": "Page 2, 'CCOB Form Ensuring Compliance with Workers' Compensation Insurance Coverage Requirements', July 2026",
+      "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+      "next_review_due": "2027-04-01",
+      "supersedes": null,
+      "review_events": [
+        {
+          "event_type": "LINK_CHECK",
+          "date": "2027-01-01",
+          "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+          "note": "Opened official City and County of Broomfield commercial building application PDF."
+        },
+        {
+          "event_type": "TEXT_REVIEW",
+          "date": "2027-01-01",
+          "reviewer": "ChatGPT AI-assisted research (not qualified legal counsel)",
+          "note": "Confirmed local application references DOWC Form WC205; not generalized to other jurisdictions."
+        }
+      ]
     }
   ],
   "excluded_sources": [
