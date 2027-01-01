@@ -77,8 +77,8 @@
     </section>
 
     <section class="card">
-      <h2>Workspace (Summaries &amp; Metadata Only)</h2>
-      <p class="hint">Only workspace records, verdict/metric summaries, and report metadata are stored. Original PDFs, OCR text, and extracted document contents never leave your browser.</p>
+      <h2>Workspace (Summaries, Metadata &amp; Review Tasks)</h2>
+      <p class="hint">Workspace records, verdict/metric summaries, report metadata, and short manual review tasks are stored. Original PDFs, OCR text, policy text, and extracted document contents never leave your browser.</p>
 
       <div class="grid ws-grid">
         <label>Project<select id="ws-project-select"><option value="">No projects yet</option></select></label>
@@ -113,6 +113,29 @@
           <h3>Exported report metadata</h3>
           <div id="ws-reports-list"><p class="hint">No exported report metadata recorded yet.</p></div>
         </div>
+      </details>
+
+      <details id="ws-review-queue" class="ws-details">
+        <summary>Manual review queue</summary>
+        <p class="hint">Create follow-up tasks for the selected project and subcontractor. Store only a short task title and workflow status—never paste policy text, personal data, PDFs or OCR text. These tasks are reminders, not legal or coverage decisions.</p>
+        <form id="ws-review-task-form" class="ws-inline-form">
+          <input type="text" id="ws-review-task-title" maxlength="120" placeholder="Short follow-up title (no policy text or personal data)" required>
+          <select id="ws-review-task-category" aria-label="Review task category">
+            <option value="missing_document">Missing document</option>
+            <option value="endorsement_review">Endorsement review</option>
+            <option value="policy_dates">Policy dates</option>
+            <option value="limits">Coverage limits</option>
+            <option value="workers_compensation">Workers' compensation</option>
+            <option value="other">Other follow-up</option>
+          </select>
+          <select id="ws-review-task-priority" aria-label="Review task priority">
+            <option value="low">Low priority</option>
+            <option value="normal" selected>Normal priority</option>
+            <option value="high">High priority</option>
+          </select>
+          <button type="submit" id="ws-review-task-submit" class="secondary ws-mini-btn">Add review task</button>
+        </form>
+        <div id="ws-review-task-list"><p class="hint">No manual review tasks yet.</p></div>
       </details>
 
       <details id="ws-members-panel" class="ws-details" hidden>

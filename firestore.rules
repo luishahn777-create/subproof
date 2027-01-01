@@ -272,6 +272,22 @@ service cloud.firestore {
         && d.generatedAt is timestamp;
     }
 
+    function isValidReviewTask(data, tenantId, projectId) {
+      return data.size() == 11
+        && data.keys().hasOnly(['tenantId', 'projectId', 'subId', 'category', 'title', 'status', 'priority', 'createdBy', 'updatedBy', 'createdAt', 'updatedAt'])
+        && isValidId(data.tenantId) && data.tenantId == tenantId
+        && isValidId(data.projectId) && data.projectId == projectId
+        && isValidId(data.subId)
+        && data.category in ['missing_document', 'endorsement_review', 'policy_dates', 'limits', 'workers_compensation', 'other']
+        && data.title is string && data.title.size() >= 1 && data.title.size() <= 120
+        && data.status in ['open', 'in_review', 'blocked', 'resolved']
+        && data.priority in ['low', 'normal', 'high']
+        && isValidId(data.createdBy)
+        && isValidId(data.updatedBy)
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
     // -------------------------------------------------------------------------
     // /tenants/{tenantId}
     // -------------------------------------------------------------------------
@@ -462,6 +478,47 @@ service cloud.firestore {
             && isValidId(projectId)
             && isValidId(subId)
             && isTenantOwner(tenantId);
+        }
+
+        // ---------------------------------------------------------------------
+        // /tenants/{tenantId}/projects/{projectId}/reviewTasks/{taskId}
+        // Manual follow-up metadata only; never stores PDFs/OCR or policy text.
+        // ---------------------------------------------------------------------
+        match /reviewTasks/{taskId} {
+          allow get, list: if isSignedIn()
+            && isValidId(tenantId)
+            && isValidId(projectId)
+            && canAccessProject(tenantId, projectId);
+
+          allow create: if isVerified()
+            && isValidId(tenantId)
+            && isValidId(projectId)
+            && isValidId(taskId)
+            && isValidReviewTask(request.resource.data, tenantId, projectId)
+            && request.resource.data.createdBy == request.auth.uid
+            && request.resource.data.updatedBy == request.auth.uid
+            && request.resource.data.createdAt == request.time
+            && request.resource.data.updatedAt == request.time
+            && exists(subPath(tenantId, projectId, request.resource.data.subId))
+            && canEditProject(tenantId, projectId);
+
+          allow update: if isVerified()
+            && isValidId(tenantId)
+            && isValidId(projectId)
+            && isValidId(taskId)
+            && isValidReviewTask(request.resource.data, tenantId, projectId)
+            && request.resource.data.tenantId == resource.data.tenantId
+            && request.resource.data.projectId == resource.data.projectId
+            && request.resource.data.subId == resource.data.subId
+            && request.resource.data.createdBy == resource.data.createdBy
+            && request.resource.data.createdAt == resource.data.createdAt
+            && request.resource.data.updatedBy == request.auth.uid
+            && request.resource.data.updatedAt == request.time
+            && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['title', 'category', 'status', 'priority', 'updatedBy', 'updatedAt'])
+            && canEditProject(tenantId, projectId);
+
+          // Tasks are retained as an audit trail; resolve them instead of deleting.
+          allow delete: if false;
         }
       }
     }

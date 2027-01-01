@@ -18,6 +18,10 @@ import {
   ASSIGNABLE_MEMBER_ROLES,
   JOB_SUMMARY_KEYS,
   METRICS_KEYS,
+  REVIEW_TASK_KEYS,
+  ALLOWED_REVIEW_TASK_CATEGORIES,
+  ALLOWED_REVIEW_TASK_STATUSES,
+  ALLOWED_REVIEW_TASK_PRIORITIES,
   PROJECT_KEYS,
   REPORT_META_KEYS,
   SUB_KEYS,
@@ -29,6 +33,8 @@ import {
   buildContractProfilePayload,
   buildProjectPayload,
   buildReportMetadataPayload,
+  buildReviewTaskPayload,
+  buildReviewTaskUpdatePayload,
   buildSubcontractorPayload,
   buildTenantPayload,
   buildTenantUserPayload,
@@ -357,6 +363,23 @@ await test('M3 tenant isolation & RBAC in Local Demo Store (owner/member/viewer/
   });
   assert.equal('pdfBase64' in savedRpt, false);
 
+  // Manual review tasks store only short workflow metadata; project members can update, viewers can only read.
+  const reviewTask = await member.createReviewTask(tid, proj.id, sub.id, {
+    category: 'endorsement_review', title: 'Confirm AI endorsement copy', priority: 'high',
+    ocrText: 'SHOULD_BE_DROPPED'
+  });
+  assert.equal(reviewTask.status, 'open');
+  assert.equal(reviewTask.priority, 'high');
+  assert.equal('ocrText' in reviewTask, false);
+  assert.equal((await member.listReviewTasks(tid, proj.id, sub.id)).length, 1);
+  await member.updateReviewTask(tid, proj.id, reviewTask.id, { status: 'in_review' });
+  assert.equal((await member.listReviewTasks(tid, proj.id, sub.id))[0].status, 'in_review');
+  assert.equal((await viewer.listReviewTasks(tid, proj.id, sub.id)).length, 1);
+  await assert.rejects(() => viewer.updateReviewTask(tid, proj.id, reviewTask.id, { status: 'resolved' }));
+  assert.deepEqual(await outsider.listReviewTasks(tid, proj.id, sub.id), []);
+  await assert.rejects(() => outsider.createReviewTask(tid, proj.id, sub.id, { category: 'other', title: 'Unauthorized' }));
+  await assert.rejects(() => member.createReviewTask(tid, proj.id, 'missing_sub', { category: 'other', title: 'Orphan task' }));
+
   // Reject cross-tenant summaryId reference in saveReportMetadata
   const otherOwner = createDemoClient({ uid: 'owner_2', email: 'owner2@example.com', displayName: 'Owner 2' });
   const ws2 = await otherOwner.ensureDefaultWorkspace('Owner 2 WS');
@@ -393,6 +416,38 @@ await test('M3 tenant isolation & RBAC in Local Demo Store (owner/member/viewer/
   }));
 });
 
+await test('M7 manual review task schema is strict, bounded, and metadata-only', () => {
+  const task = buildReviewTaskPayload({
+    tenantId: 'ws_u1', projectId: 'proj_1', subId: 'sub_1',
+    category: 'endorsement_review', title: 'Confirm AI endorsement copy',
+    createdBy: 'u1', createdAt: TS, updatedAt: TS,
+    ocrText: 'SHOULD_BE_DROPPED', pdfBase64: 'SHOULD_BE_DROPPED'
+  });
+  assert.equal(task.status, 'open');
+  assert.equal(task.priority, 'normal');
+  assert.deepEqual(Object.keys(task).sort(), [...REVIEW_TASK_KEYS].sort());
+  assert.equal('ocrText' in task, false);
+  assert.equal('pdfBase64' in task, false);
+  assert.equal(ALLOWED_REVIEW_TASK_CATEGORIES.length, 6);
+  assert.deepEqual(ALLOWED_REVIEW_TASK_STATUSES, ['open', 'in_review', 'blocked', 'resolved']);
+  assert.deepEqual(ALLOWED_REVIEW_TASK_PRIORITIES, ['low', 'normal', 'high']);
+  assert.deepEqual(buildReviewTaskUpdatePayload({ status: 'resolved', priority: 'high' }), { status: 'resolved', priority: 'high' });
+  assert.throws(() => buildReviewTaskPayload({
+    tenantId: 'ws_u1', projectId: 'proj_1', subId: 'sub_1',
+    category: 'unknown', title: 'Task', createdBy: 'u1', createdAt: TS, updatedAt: TS
+  }), /Invalid review task category/);
+  assert.throws(() => buildReviewTaskPayload({
+    tenantId: 'ws_u1', projectId: 'proj_1', subId: 'sub_1',
+    category: 'other', title: 'Task', status: 'pass', createdBy: 'u1', createdAt: TS, updatedAt: TS
+  }), /Invalid review task status/);
+  assert.throws(() => buildReviewTaskPayload({
+    tenantId: 'ws_u1', projectId: 'proj_1', subId: 'sub_1',
+    category: 'other', title: ' ', createdBy: 'u1', createdAt: TS, updatedAt: TS
+  }), /title is required/);
+  assert.throws(() => buildReviewTaskUpdatePayload({ ocrText: 'no', status: 'resolved' }), /unsupported fields/);
+  assert.throws(() => buildReviewTaskUpdatePayload({ status: 'pass' }), /Invalid review task status/);
+});
+
 await test('M3 firestore.rules: enforces default deny, exact collections, active members, no self-owner/admin, immutability, and schema sync', async () => {
   const rules = await readFile(`${ROOT}/firestore.rules`, 'utf8');
   const bp = JSON.parse(await readFile(`${ROOT}/firebase-blueprint.json`, 'utf8'));
@@ -425,7 +480,8 @@ await test('M3 firestore.rules: enforces default deny, exact collections, active
     ['Project', 'isValidProject', PROJECT_KEYS],
     ['Subcontractor', 'isValidSubcontractor', SUB_KEYS],
     ['AnalysisSummary', 'isValidAnalysisSummary', SUMMARY_KEYS],
-    ['ReportMetadata', 'isValidReportMetadata', REPORT_META_KEYS]
+    ['ReportMetadata', 'isValidReportMetadata', REPORT_META_KEYS],
+    ['ReviewTask', 'isValidReviewTask', REVIEW_TASK_KEYS]
   ];
   for (const [entityName, helperName, keys] of expectedKeysByEntity) {
     assert.deepEqual(Object.keys(bp.entities[entityName].properties).sort(), [...keys].sort(), `${entityName} blueprint keys drifted from schema.js`);
