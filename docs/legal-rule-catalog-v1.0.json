@@ -1,6 +1,6 @@
 {
   "title": "SubProof U.S. Construction Insurance Rule Research Catalog",
-  "version": "1.3.0-research",
+  "version": "1.3.1-research",
   "catalog_status": "RESEARCH_ONLY_NOT_ENABLED",
   "last_reviewed": "2027-01-01",
   "safety_policy": {
@@ -2473,7 +2473,7 @@
         "Before commencing any work under a qualifying permit, the applicant must file a signed declaration under penalty of perjury with the permitting agency ensuring that every person, including subcontractors, working under the permit maintains compliant workers' compensation coverage for the duration of the work.",
         "Section 8-41-213 permits a person to file a complaint with the Division alleging that a person's coverage is not compliant.",
         "SB 26-093 became effective May 29, 2026; the 2026 CRS notes it applies to conduct on or after that date, including permit/license applications pending on that date.",
-        "The Division's July 2026 newsletter confirms that DOWC published a Declaration of Compliance form for permit applicants; Broomfield's July 2026 commercial building application identifies the Division form as WC205. This local reference does not establish that every permitting agency uses the same local form or attachment process."
+        "The Division's July 2026 newsletter confirms it published a Declaration of Compliance form. Broomfield's July 2026 application identifies the Division form as WC205 and requests it for the permit holder and contractors/subcontractors as applicable; this is one local agency's process, not a statewide universal attachment rule."
       ],
       "validation": "Apply only when the permit, total construction cost, governmental entity and effective-date tests are satisfied. Obtain the Division-designated declaration form, not merely a COI. Use the statutory threshold 'more than $1,000,000'; do not convert it to '$1,000,000 or more'.",
       "required_evidence": [
