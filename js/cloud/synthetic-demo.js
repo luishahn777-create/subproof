@@ -126,14 +126,15 @@ export function getSyntheticSample(sampleId) {
 
 export function evaluateSyntheticSample(sampleId, jobOverride = null) {
   const sample = getSyntheticSample(sampleId);
+  const profileSource = sample.contractProfile || SYNTHETIC_CONTRACT_PROFILE;
   const job = jobOverride || {
     ...SYNTHETIC_JOB_SETTINGS,
     trade: sample.trade,
     tier: sample.tier,
     contractProfile: {
-      ...SYNTHETIC_CONTRACT_PROFILE,
-      limits: { ...SYNTHETIC_CONTRACT_PROFILE.limits },
-      endorsements: [...SYNTHETIC_CONTRACT_PROFILE.endorsements]
+      ...profileSource,
+      limits: { ...profileSource.limits },
+      endorsements: [...profileSource.endorsements]
     }
   };
   const req = build({
