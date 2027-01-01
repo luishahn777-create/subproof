@@ -30,6 +30,7 @@ function createMockElement(id = '') {
     checked: false,
     open: false,
     options: [],
+    elements: [],
     selectedOptions: [],
     classList: { toggle() {} },
     setAttribute(k, v) { attrs.set(k, String(v)); },
