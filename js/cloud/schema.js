@@ -1,3 +1,9 @@
+// Engine compare.js emits 'not_compliant', while Firestore rules and stored records use 'non_compliant'.
+export function normalizeVerdictForStorage(verdict) {
+  if (verdict === 'not_compliant') return 'non_compliant';
+  return ALLOWED_VERDICTS.includes(verdict) ? verdict : 'needs_review';
+}
+
 // Shared M3 Firestore schema constants, validators, and data-minimization serializers.
 // Synchronized verbatim with firebase-blueprint.json and firestore.rules.
 // Pure module (no DOM or network imports) so it runs identically in browser and Node tests.
@@ -339,8 +345,7 @@ export function buildAnalysisSummaryPayload({
   ocrConfidence = null,
   createdAt
 }) {
-  const rawVerdict = result?.verdict;
-  const verdict = ALLOWED_VERDICTS.includes(rawVerdict) ? rawVerdict : 'needs_review';
+  const verdict = normalizeVerdictForStorage(result?.verdict);
   const confidence = deriveSummaryConfidence(result, { ocrUsed, ocrConfidence });
   const ocrNum = ocrUsed && ocrConfidence !== null && ocrConfidence !== undefined && Number.isFinite(Number(ocrConfidence))
     ? Math.max(0, Math.min(100, Number(ocrConfidence)))
@@ -393,7 +398,7 @@ export function buildReportMetadataPayload({
   if (summaryId !== '' && !isValidId(summaryId)) {
     throw new Error('Invalid summaryId');
   }
-  const safeVerdict = ALLOWED_VERDICTS.includes(verdict) ? verdict : 'needs_review';
+  const safeVerdict = normalizeVerdictForStorage(verdict);
   const payload = {
     tenantId: assertValidId(tenantId, 'tenantId'),
     projectId: assertValidId(projectId, 'projectId'),
