@@ -2472,7 +2472,8 @@
         "The statute defines governmental entity to include the state, county, municipality, city and county, or other political subdivision, but expressly excludes a special district.",
         "Before commencing any work under a qualifying permit, the applicant must file a signed declaration under penalty of perjury with the permitting agency ensuring that every person, including subcontractors, working under the permit maintains compliant workers' compensation coverage for the duration of the work.",
         "Section 8-41-213 permits a person to file a complaint with the Division alleging that a person's coverage is not compliant.",
-        "SB 26-093 became effective May 29, 2026; the 2026 CRS notes it applies to conduct on or after that date, including permit/license applications pending on that date."
+        "SB 26-093 became effective May 29, 2026; the 2026 CRS notes it applies to conduct on or after that date, including permit/license applications pending on that date.",
+        "The Division's July 2026 newsletter confirms that DOWC published a Declaration of Compliance form for permit applicants; Broomfield's July 2026 commercial building application identifies the Division form as WC205. This local reference does not establish that every permitting agency uses the same local form or attachment process."
       ],
       "validation": "Apply only when the permit, total construction cost, governmental entity and effective-date tests are satisfied. Obtain the Division-designated declaration form, not merely a COI. Use the statutory threshold 'more than $1,000,000'; do not convert it to '$1,000,000 or more'.",
       "required_evidence": [
@@ -2480,7 +2481,8 @@
         "Permit application and issuing agency identity",
         "Project total construction-cost evidence",
         "Signed declaration under penalty of perjury",
-        "Coverage evidence for all workers and subcontractors for the permit work duration"
+        "Coverage evidence for all workers and subcontractors for the permit work duration",
+        "Any additional declaration/acknowledgment or coverage documents expressly required by the local permitting agency"
       ],
       "human_review_required": true,
       "official_sources": [
@@ -2489,7 +2491,9 @@
         "https://leg.colorado.gov/bills/sb26-093"
       ],
       "limitations": [
-        "An agency webpage summary uses '$1 million or more' in one location; the operative statute says 'more than $1 million' and controls."
+        "An agency webpage summary uses '$1 million or more' in one location; the operative statute says 'more than $1 million' and controls.",
+        "The final codified §8-41-213 does not expressly state that proof of rejection under §8-41-202 substitutes for the declaration's coverage assurance; this interaction is unresolved. Do not automatically accept a rejection form instead of coverage for the permit declaration without current Division form instructions or qualified counsel confirmation.",
+        "The final codified §8-41-213 requires a signed Division-designated declaration and permits complaints, but does not itself prescribe a universal per-tier COI attachment rule or automatic permit revocation/suspension. Do not import broader provisions from earlier bill drafts; local permitting agencies may have additional application requirements."
       ]
     },
     {
