@@ -63,7 +63,14 @@ export const SYNTHETIC_SAMPLES = Object.freeze([
     trade: 'Electrical',
     tier: 'p',
     filename: 'SYNTHETIC-redwood-electrical-coi.pdf',
-    note: 'Fictional certificate listing adequate limits and an Additional Insured Y indicator referencing CG 20 10, but no attached endorsement page.',
+    note: 'Fictional certificate meeting dollar limits with an Additional Insured Y indicator referencing CG 20 10, but no attached endorsement page. Expected verdict: NEEDS HUMAN REVIEW (never verified from a checkbox alone).',
+    contractProfile: Object.freeze({
+      enabled: true,
+      source: 'SYNTHETIC MSA § 12.4(b) — AI Checkbox Review Example',
+      effectiveDate: '2026-01-01',
+      limits: Object.freeze({ glEach: 1000000, glAgg: 2000000, umb: 2000000 }),
+      endorsements: Object.freeze(['ai', 'wc'])
+    }),
     text: [
       'ACORD 25 (2016/03) CERTIFICATE OF LIABILITY INSURANCE',
       'THIS CERTIFICATE IS A SYNTHETIC FICTIONAL DEMO FIXTURE ONLY',
@@ -119,14 +126,15 @@ export function getSyntheticSample(sampleId) {
 
 export function evaluateSyntheticSample(sampleId, jobOverride = null) {
   const sample = getSyntheticSample(sampleId);
+  const profileSource = sample.contractProfile || SYNTHETIC_CONTRACT_PROFILE;
   const job = jobOverride || {
     ...SYNTHETIC_JOB_SETTINGS,
     trade: sample.trade,
     tier: sample.tier,
     contractProfile: {
-      ...SYNTHETIC_CONTRACT_PROFILE,
-      limits: { ...SYNTHETIC_CONTRACT_PROFILE.limits },
-      endorsements: [...SYNTHETIC_CONTRACT_PROFILE.endorsements]
+      ...profileSource,
+      limits: { ...profileSource.limits },
+      endorsements: [...profileSource.endorsements]
     }
   };
   const req = build({
