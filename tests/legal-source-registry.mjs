@@ -281,7 +281,7 @@ assert.ok(coExceptions.verified_facts.some(fact => fact.includes("qualified resi
 assert.ok(coExceptions.verified_facts.some(fact => fact.includes("responsibility to provide coverage for its employees")));
 assert.equal(coStatutory.status, "INCOMPLETE");
 assert.ok(coStatutory.human_review_required);
-assert.ok(coStatutory.verified_facts.some(fact => fact.includes("§8-41-403")));
+assert.ok(coStatutory.verified_facts.some(fact => fact.includes("Section 8-41-403")));
 assert.ok(coStatutory.verified_facts.some(fact => fact.includes("§8-41-401(1)(a)(II)") && fact.includes("buyer of goods")));
 assert.equal(coPermit.status, "CONFIRMED");
 assert.ok(coPermit.verified_facts.some(fact => fact.includes("more than $1,000,000")));
