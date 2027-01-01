@@ -13,13 +13,13 @@
 | --- | --- | --- |
 | **Verified Fact (repo)** | Target config in `firebase-applet-config.json`: project `gen-lang-client-0775253430`, database `ai-studio-subproof-077fd220-60a0-44d5-963c-2bef73cbbb05`, `authDomain` `gen-lang-client-0775253430.firebaseapp.com` | Verified locally (file inspected) |
 | **Verified Fact (repo)** | `firebase-applet-config.json` also lists `storageBucket` (`gen-lang-client-0775253430.firebasestorage.app`), `oAuthClientId`, `messagingSenderId` (`898096304892`), `measurementId` (`""`), and `recaptchaSiteKey` (`""`); `apiKey` is a browser Web key (never copy into reports) | `storageBucket`, `oAuthClientId`, and FCM are **unused**; Analytics and App Check are **unconfigured** |
-| **Verified Fact (repo)** | Staging `firestore.rules` (561 lines) locks `/documents`, `/documentUploadIntents`, and `/documentAuditEvents` (`allow read, write: if false;`), sets `tenants` `list` to `false`, makes `analysisSummaries`/`reportMetadata` immutable (`update: if false;`), and passes `eslint` | Verified locally against **staging** rules only; **canonical `main` rules were NOT available in this workspace to compare** |
+| **Verified Fact (repo)** | Canonical `main` `firestore.rules` contains global default-deny, `assignedUserIds` project isolation, `reviewTasks` access controls, contract-profile validation/snapshots, email-verification write checks, and explicit deny rules for `/documents`, `/documentUploadIntents`, `/documentAuditEvents` | Inspected directly from canonical `main`; source of truth for any future live Rules publication |
 | **Verified Fact (repo)** | Local `firestore.indexes.json` defines 4 `COLLECTION`-scope composite indexes (`analysisSummaries` & `reportMetadata`, with and without `projectId`; `fieldOverrides: []`) | Verified locally; live index state unverified |
 | **Verified Fact (repo)** | Runtime requirement is Node 24 (`.nvmrc`: `24`; `package.json` `engines`: `>=24.12.0`) | Fixed stale `NODE_VERSION=20` references in `README.md` and `DEPLOY.md` |
-| **Verified Fact (repo)** | Staging snapshot lacks canonical `main` M5 (18-state catalog, 113 rules, 241 sources), M6.1/M6.2, M7 (`reviewTasks`), and the 5th M9 regression test (staging has **4** M9 tests) | Verified locally; **do NOT deploy rules from staging** |
+| **Historical staging limitation** | The AI Studio staging snapshot was behind canonical M5–M7 and the 5th M9 regression test during M15 review | Historical note only; do not use staging as the Firebase deployment source |
 | **Verified Fact (auto)** | Automated checks & headless Chromium QA (`1280×800`, `390×844`, `320×568`) passed in M13 (`docs/M13-release-acceptance-report.md`) | Automated evidence only (not real Firebase or human visual QA) |
-| **Assumption** | Firebase project is intended to remain on the **Spark free plan** in region `us-west2` | **Unverified live** — confirm in Firebase Console |
-| **Unverified Live Setting** | Live deployed Firestore Rules, live composite index status, Email/Password sign-in enabled, Anonymous auth disabled, Authorized domains list, Cloud Storage bucket disabled/unused, legacy projects missing `assignedUserIds` | Must be checked manually in Firebase Console |
+| **Verified Fact (live, 2027-01-02)** | Firebase project is on **Spark / No-cost ($0/month)**; Firestore database ID is `ai-studio-subproof-077fd220-60a0-44d5-963c-2bef73cbbb05`, region `us-west2` | Confirmed from owner's Firebase Console screenshots; no billing upgrade was made |
+| **Verified Fact (live, 2027-01-02)** | Firestore Indexes tab shows the empty-state panel; no composite indexes are listed | Confirmed from owner's screenshot; all 4 repo-defined composite indexes are currently absent from the visible list |\n| **Unresolved Live Setting** | Exact active/published Firestore Rules revision; Email/Password provider, Anonymous provider, Authorized domains, Storage initialization, and legacy project data | Rules history shown in Console is dated Dec 30 and the previously pasted excerpt appears older than canonical `main`; exact active revision still needs final source-to-source confirmation |
 
 ---
 
@@ -29,15 +29,15 @@ Do **not** click Publish, Save, Enable, Add, or Delete in this section.
 
 ### A1. Confirm Spark Free Plan & Billing Disabled
 - **Where:** [Firebase Console](https://console.firebase.google.com) → project `gen-lang-client-0775253430` → bottom-left plan badge (**Usage and billing**).
-- **Expected result:** Plan shows **Spark** (free tier). No active Blaze upgrade or payment method required.
+- **Observed (2027-01-02):** Console shows **Spark — No-cost ($0/month)**. This check is complete; do not upgrade to Blaze.
 - **Failure indicators:** Plan shows **Blaze**, paid usage alerts appear, or Storage/Functions show billable activity.
-- **Safe evidence:** Write `Spark / billing OFF` + date (do **not** screenshot billing addresses or card digits).
+- **Safe evidence:** `Spark / No-cost ($0/month)` confirmed from owner's screenshot on 2027-01-02.
 
 ### A2. Confirm Firestore Database ID & Region
 - **Where:** Firebase Console → **Build → Firestore Database** → database selector dropdown near the top.
-- **Expected result:** Database `ai-studio-subproof-077fd220-60a0-44d5-963c-2bef73cbbb05` exists in region `us-west2`.
+- **Observed (2027-01-02):** Database `ai-studio-subproof-077fd220-60a0-44d5-963c-2bef73cbbb05` is selected and its location is `us-west2`. This check is complete.
 - **Failure indicators:** Database missing, app pointed at `(default)` instead, or unexpected customer documents present.
-- **Safe evidence:** Write exact database ID, region, and `empty / test-only / contains real data` (no customer names or emails).
+- **Safe evidence:** Database ID and region confirmed from owner's screenshot. Data inventory remains a separate read-only check.
 
 ### A3. Read-Only Check of Deployed Firestore Rules
 - **Where:** **Firestore Database → Rules** tab (with `ai-studio-subproof-077fd220-60a0-44d5-963c-2bef73cbbb05` selected).
@@ -53,7 +53,7 @@ Do **not** click Publish, Save, Enable, Add, or Delete in this section.
 
 ### A4. Verify All 4 Composite Indexes Are Enabled
 - **Where:** **Firestore Database → Indexes → Composite**.
-- **Expected result:** All 4 indexes from `firestore.indexes.json` appear with **Query scope: Collection** and status **Enabled** (`fieldOverrides: []`):
+- **Observed (2027-01-02):** The Indexes tab displays the empty-state panel and no composite-index rows. Therefore all four required indexes are currently absent from the visible list. Do not treat the application as pilot-ready until all four are created and reach **Enabled**.\n- **Required definitions** from canonical `firestore.indexes.json` (`fieldOverrides: []`):
   1. `analysisSummaries`: `tenantId` (ASC), `createdAt` (DESC), `__name__` (DESC)
   2. `analysisSummaries`: `tenantId` (ASC), `projectId` (ASC), `createdAt` (DESC), `__name__` (DESC)
   3. `reportMetadata`: `tenantId` (ASC), `generatedAt` (DESC), `__name__` (DESC)
@@ -89,14 +89,14 @@ Do **not** click Publish, Save, Enable, Add, or Delete in this section.
 
 ## 3. Part B — Actions Requiring Explicit Owner Authorization
 
-**STOP.** Do **not** perform any action below during read-only inspection. Each requires explicit project-owner approval and must use **canonical `main`**, not this staging snapshot.
+**STOP.** Do **not** perform any action below during read-only inspection. Each requires explicit project-owner approval. Use **canonical `main`** as the source of truth; never deploy the older staging snapshot.
 
 | Action | Why Authorization Is Required | Prerequisite |
 | --- | --- | --- |
-| **B1. Reconcile staging fixes → canonical `main`** | Prevents overwriting canonical M5 (18 states), M6.1/M6.2, M7 (`reviewTasks`), and the 5th M9 regression test | Manual diff review PR into `luishahn777-create/subproof` |
+| **B1. Reconcile any remaining staging fixes → canonical `main`** | Prevents overwriting canonical M5–M7, M9 regression coverage, and later milestones | Only if a specific staging change is still needed; manual diff review PR into `luishahn777-create/subproof` |
 | **B2. Run Node 24 CI on canonical `main`** | Verifies Emulator (`npm run test:firebase-emulator`) and real PDFs (`npm run test:parser`) | PR open / commit on canonical `main` |
-| **B3. Publish Firestore Rules** | Changes live security boundary for `ai-studio-subproof-077fd220-60a0-44d5-963c-2bef73cbbb05` | B1 + B2 green; **publish only from canonical `main`** |
-| **B4. Create missing composite indexes** | Alters live database configuration | Explicit approval after A4 shows missing index |
+| **B3. Publish Firestore Rules** | Changes the live security boundary for `ai-studio-subproof-077fd220-60a0-44d5-963c-2bef73cbbb05` | Complete full published-source comparison; canonical `main` CI green; verify no destructive impact on existing data; explicit owner approval; publish only canonical `main` rules |
+| **B4. Create the 4 missing composite indexes** | Alters live database configuration; the Console currently shows none | Explicit owner approval; use exact field order/scope in A4; wait until every index status is **Enabled** |
 | **B5. Enable Email/Password / adjust Authorized domains** | Changes who can authenticate against the live project | Explicit approval after A5/A6 |
 | **B6. Create 2+ temporary test accounts & live test data** | Creates live records in Firebase Auth/Firestore | Explicit approval; use dedicated non-customer test addresses and delete afterward |
 | **B7. Backfill `assignedUserIds` on legacy projects** | Modifies existing project documents | Only if A8 found `> 0`; follow `docs/legacy-project-access-migration.md` (creator-only, never auto-assign everyone) |
@@ -177,3 +177,13 @@ Use dedicated **non-customer test accounts** and **fictional/synthetic PDFs only
 - **Post-merge CI:** GitHub Actions run `53207576285` completed successfully; all 33 steps passed on Node 24.
 - **Scope:** Only this checklist document was changed in the M15 PR. No application code, legal catalog, Firestore rules, live Firebase settings, user data, billing, Cloudflare, or R2 were changed.
 - **Pilot status remains NOT APPROVED:** CI success does not replace live Console inspection or human browser/accessibility verification.
+
+
+## 8. M17 Live Firebase Console Evidence (2027-01-02)
+
+- **Spark plan:** confirmed as Spark / No-cost ($0/month) in the owner's Console.
+- **Firestore database:** confirmed database ID `ai-studio-subproof-077fd220-60a0-44d5-963c-2bef73cbbb05`, location `us-west2`.
+- **Composite indexes:** the Indexes page showed the empty-state panel; none of the four canonical composite indexes were listed. Creation is still a separately authorized live change.
+- **Security Rules:** Console history shown by the owner contained Dec 30 entries. The previously pasted Rules excerpt appears older than canonical `main`, but the exact active/published revision was not captured in full; treat this as a blocker pending complete comparison. Do not publish yet.
+- **No live changes:** no index was created, no Rules were published, no billing was enabled, and no Storage/Cloudflare service was initialized.
+- **Remaining Console checks:** Email/Password and Anonymous provider states, authorized domains, Storage state, and existing project-data inventory.
